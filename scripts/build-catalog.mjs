@@ -1,6 +1,8 @@
 // iptv-org API verisini tarayıcı için tek, küçük bir kataloğa indirger.
 // Bağımlılık yok: node scripts/build-catalog.mjs   (Node 18+)
+// --check eklenirse yayın adreslerini de dener.
 import { writeFileSync } from 'node:fs';
+import { check, DEAD, NOCORS } from './check-streams.mjs';
 const API = 'https://raw.githubusercontent.com/iptv-org/api/gh-pages/';
 const get = async f => {
   const r = await fetch(API + f + '.json');
@@ -41,7 +43,15 @@ for (const s of streams) {
     | (s.url.startsWith('http:') ? HTTP : 0) | (s.user_agent || s.referrer ? HEAD : 0);
   out.get(key).src.push([s.url, px(s.quality), fl]);
 }
-const cost = f => (f & HEAD ? 8 : 0) + (f & HTTP ? 4 : 0) + (f & GEO ? 2 : 0) + (f & PART ? 1 : 0);
+if (process.argv.includes('--check')) {
+  const all = [...out.values()].flatMap(c => c.src), res = await check(all.map(s => s[0]));
+  const n = f => [...res.values()].filter(v => v === f).length;
+  console.log({ denenen: all.length, sonuclanan: res.size, acik: n(0), kapali: n(DEAD), tarayiciyaKapali: n(NOCORS) });
+  // Sonuçların çoğu olumsuzsa sorun bizim ağdadır; hiçbir kanalı işaretleme
+  if (n(DEAD) < res.size * .6) for (const s of all) s[2] |= res.get(s[0]) || 0;
+  else console.log('Deneme güvenilir değil, işaretlenmedi.');
+}
+const cost = f => (f & DEAD ? 32 : 0) + (f & NOCORS ? 16 : 0) + (f & HEAD ? 8 : 0) + (f & HTTP ? 4 : 0) + (f & GEO ? 2 : 0) + (f & PART ? 1 : 0);
 const rows = [...out.values()].map(c => {
   c.src.sort((a, b) => cost(a[2]) - cost(b[2]) || b[1] - a[1]);
   return [c.id, c.name, c.cc, c.cats.join(','), c.langs.join(','), c.logo, c.src];

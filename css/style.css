@@ -26,6 +26,11 @@ h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:
 .legend i{width:26px;height:10px}.legend span{margin:0 8px}.legend span:last-child{margin-right:0}
 .legend i:nth-of-type(1){background:var(--l1)}.legend i:nth-of-type(2){background:var(--l2)}.legend i:nth-of-type(3){background:var(--l3)}.legend i:nth-of-type(4){background:var(--l4)}
 .tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);padding:6px 10px;border-radius:5px;font-size:14px;white-space:nowrap;transform:translate(-50%,calc(-100% - 14px));z-index:2}
+.pad{position:absolute;right:0;top:52px;width:204px;padding:12px;border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 10px 30px #0006}
+.pad output{display:block;text-align:center;font-size:18px;font-weight:700;min-height:32px}
+.pad div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pad div button{background:var(--bg2);color:var(--ink);height:48px}.pad div button:last-child{grid-column:2}
+.maptools:has(.pad:not([hidden])){z-index:4}
+.no{width:52px;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:center;font-weight:700;font-size:16px;margin-left:8px;flex:none;appearance:textfield;-moz-appearance:textfield}.no::-webkit-inner-spin-button{display:none}
 /* oynatıcı */
 .player{position:absolute;left:16px;bottom:16px;width:min(540px,calc(100% - 32px));background:var(--bg);color:var(--ink);border-radius:10px;box-shadow:0 14px 40px #0006;z-index:3;display:flex;flex-direction:column}
 [data-view=none] .player{display:none}
@@ -95,7 +100,7 @@ select,input[type=search]{border:1px solid var(--line);background:var(--bg);bord
 @media(max-width:860px){
 body{grid-template-columns:minmax(0,1fr);grid-template-rows:42dvh minmax(0,1fr)}
 .brand{left:16px;top:12px}h1{font-size:26px}.brand p{font-size:13px;max-width:none}.stage::after{height:90px}
-.maptools{right:12px;top:auto;bottom:12px}#zin,#zout{display:none}.legend{display:none}
+.maptools{right:12px;top:auto;bottom:12px}#zin,#zout{display:none}.pad{top:auto;bottom:52px}.pad output{font-size:16px;min-height:24px}.pad{padding:8px}.pad div button{height:44px}.pad div{grid-template-columns:repeat(5,1fr)}.pad{width:270px}.pad div button:last-child{grid-column:auto}.legend{display:none}
 .player{left:8px;right:8px;bottom:8px;width:auto}
 [data-view=dock] .screen{display:none}
 [data-view=dock] .player{z-index:4}

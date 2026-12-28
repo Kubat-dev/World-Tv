@@ -1,5 +1,5 @@
 export const $ = id => document.getElementById(id);
-export const GEO = 1, PART = 2, HTTP = 4, HEAD = 8;   // scripts/build-catalog.mjs ile aynı
+export const GEO = 1, PART = 2, HTTP = 4, HEAD = 8, DEAD = 16, NOCORS = 32;   // scripts/build-catalog.mjs ile aynı
 
 // Öğe oluşturur. Dış veriler yalnızca metin olarak girer, HTML olarak asla.
 export function el(tag, props = {}, ...kids) {

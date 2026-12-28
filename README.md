@@ -28,7 +28,10 @@ Kütüphaneler ve yazı tipi depoda durur, CDN kullanılmaz.
 - `scripts/build-catalog.mjs` TV kataloğunu üretir · `sw.js` çevrimdışı kabuk
 
 ## Kısayollar
-`/` ara · `boşluk` oynat/duraklat · `↑ ↓` önceki/sonraki · `F` tam ekran · `M` sessiz
+`/` ara · `boşluk` oynat/duraklat · `↑ ↓` önceki/sonraki · `F` tam ekran · `M` sessiz · `0-9` favori kanal numarası
+
+## Yayın denemesi
+`node scripts/build-catalog.mjs --check` adresleri tek tek dener. Kapalı olanlar silinmez, listenin sonuna iner. Zaman aşımı ve 403 bölge kısıtı olabileceği için işaretlenmez. Açılış ülkesi `js/app.js` içindeki `HOME` ile değişir.
 
 ## Sınırlar
 Yayınlar üçüncü taraflara aittir; bölge kısıtı, CORS veya kapanma nedeniyle açılmayanlar olur. https sayfada yalnızca http sunan yayınlar oynatılamaz. Yayınları herkese açık bir sitede sunmadan önce hak durumunu değerlendir.

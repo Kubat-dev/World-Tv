@@ -1,5 +1,5 @@
 import { $, el, fold, countryName, langName, num, CATS, TAGS, store, toast, copy, logo } from './util.js';
-import { tv, loadTv, risky, radioSearch, radioById, radioClick, radioCounts, PAGE, parseM3u, toM3u } from './data.js';
+import { tv, loadTv, risky, closed, radioSearch, radioById, radioClick, radioCounts, PAGE, parseM3u, toM3u } from './data.js';
 import { map } from './map.js';
 import { player, describe } from './player.js';
 
@@ -10,9 +10,30 @@ const mode = () => (S.tab === 'radio' ? 'radio' : 'tv');
 const collate = new Intl.Collator('tr', { numeric: true }).compare;
 const same = (a, b) => a && b && a.kind === b.kind && a.id === b.id;
 // Kaydedilen kopya sade kalsın; TV kayıtları açılırken güncel katalogdan tazelenir
-const slim = ({ key, ...i }) => i;
+const slim = ({ key, no, ...i }) => i;
 const fresh = i => (i.kind === 'tv' && tv.byId.get(i.id)) || i;
 const isFav = i => favs.some(f => same(f, i));
+
+/* ---------- kanal numaraları: her favorinin kalıcı bir numarası vardır ---------- */
+const freeNo = () => { const used = new Set(favs.map(f => f.no)); let n = 1; while (used.has(n)) n++; return n; };
+const noOf = i => favs.find(f => same(f, i))?.no;
+const byNo = () => favs.sort((a, b) => a.no - b.no);
+for (const f of favs) f.no ??= freeNo();   // numaradan önce eklenmiş favoriler
+byNo();
+function setNo(i, n) {
+  const f = favs.find(x => same(x, i)), other = favs.find(x => x.no === n);
+  if (f && Number.isInteger(n) && n > 0 && n < 1000 && f !== other) { if (other) other.no = f.no; f.no = n; byNo(); store.set('favs', favs); }
+  render(); marks();
+}
+let dialled = '', dialTimer;
+function dial(d) {
+  dialled = (dialled + d).slice(-3); $('dialled').textContent = dialled; toast(dialled); clearTimeout(dialTimer);
+  dialTimer = setTimeout(() => {
+    const n = +dialled, f = favs.find(x => x.no === n); dialled = ''; $('dialled').textContent = 'Numara tuşla';
+    if (!f) return toast(favs.length ? `${n} numarada kanal yok.` : 'Önce yıldızla favori ekle; her favori bir numara alır.');
+    $('pad').hidden = true; $('keys').setAttribute('aria-expanded', false); queue = favs.map(fresh); start(fresh(f), true);
+  }, 1300);
+}
 
 /* ---------- liste ---------- */
 const observer = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) more?.(); }, { root: $('list'), rootMargin: '500px' });
@@ -20,8 +41,10 @@ const DAY = 864e5;
 function row(i) {
   const failedAt = dead[i.kind + i.id], star = el('button', { className: 'star', textContent: isFav(i) ? '★' : '☆', 'aria-label': i.name + ' favori', 'aria-pressed': isFav(i), title: 'Favori' });
   star.onclick = () => toggleFav(i);
-  const note = failedAt && Date.now() - failedAt < DAY ? 'Son denemede açılmadı · ' : '';
-  const r = el('div', { className: 'row' + (same(i, player.item) ? ' on' : '') }, el('button', { className: 'go', onclick: () => start(i) }, logo(i), el('span', { className: 'txt2' }, el('span', { className: 'name', textContent: i.name }), el('span', { className: 'meta', textContent: note + describe(i) }))), star);
+  const note = failedAt && Date.now() - failedAt < DAY ? 'Son denemede açılmadı · ' : i.kind === 'tv' && closed(i) ? 'Kapalı olabilir · ' : '';
+  const no = S.tab === 'fav' && noOf(i);
+  const box = no ? el('input', { className: 'no', type: 'number', min: 1, max: 999, inputMode: 'numeric', value: no, title: 'Kanal numarası', 'aria-label': i.name + ' kanal numarası', onfocus: e => e.target.select(), onchange: e => setNo(i, +e.target.value) }) : null;
+  const r = el('div', { className: 'row' + (same(i, player.item) ? ' on' : '') }, box, el('button', { className: 'go', onclick: () => start(i) }, logo(i), el('span', { className: 'txt2' }, el('span', { className: 'name', textContent: i.name }), el('span', { className: 'meta', textContent: note + describe(i) }))), star);
   r.item = i; return r;
 }
 function countryRow([cc, n], max) {
@@ -59,7 +82,7 @@ function renderTv() {
   const items = tv.all.filter(c => (!S.cc || c.cc === S.cc) && (!S.cat || c.cats.includes(S.cat)) && (!S.lang || c.langs.includes(S.lang)) && (!S.safe || !risky(c)) && q.every(w => c.key.includes(w)));
   const recentlyDead = c => Date.now() - (dead['tv' + c.id] || 0) < DAY;
   // Türkçe harf duyarlı ad sırası katalogda hazır; "önerilen" açılma olasılığını öne alır
-  if (S.tvSort === 'best') { const w = c => (recentlyDead(c) ? 4 : 0) + (risky(c) ? 2 : 0) + (q.length && !c.key.startsWith(q[0]) ? 1 : 0); items.sort((a, b) => w(a) - w(b)); }
+  if (S.tvSort === 'best') { const w = c => (closed(c) ? 8 : 0) + (recentlyDead(c) ? 4 : 0) + (risky(c) ? 2 : 0) + (q.length && !c.key.startsWith(q[0]) ? 1 : 0); items.sort((a, b) => w(a) - w(b)); }
   $('count').textContent = num(items.length) + ' kanal';
   const found = !S.cc && S.q ? countries(tv.counts).slice(0, 4) : [];
   if (!items.length && !found.length) return message('Bu aramaya uyan kanal yok.', ...worldwide(), act('Filtreleri temizle', resetFilters));
@@ -84,7 +107,7 @@ function renderSaved() {
   $('title').textContent = fav ? 'Favoriler' : 'Geçmiş'; $('count').textContent = items.length ? num(items.length) + ' yayın' : '';
   const tools = fav ? [act('M3U dosyası ekle', () => $('m3u').click()), ...(favs.length ? [act('Favorileri M3U indir', exportFavs)] : []), ...(mine.length ? [act('Eklenen listeyi sil', () => { mine = []; store.set('m3u', mine); render(); })] : [])]
     : recents.length ? [act('Geçmişi temizle', () => { recents = []; store.set('recents', recents); render(); })] : [];
-  if (!items.length) return message(S.q ? 'Eşleşen kayıt yok.' : fav ? 'Bir yayının yanındaki yıldıza dokun, burada dursun. Kendi M3U listeni de ekleyebilirsin.' : 'Açtığın yayınlar burada görünür.', ...tools);
+  if (!items.length) return message(S.q ? 'Eşleşen kayıt yok.' : fav ? 'Bir yayının yanındaki yıldıza dokun, burada dursun ve bir kanal numarası alsın. Kendi M3U listeni de ekleyebilirsin.' : 'Açtığın yayınlar burada görünür.', ...tools);
   paged(items, tools.length ? [acts(...tools)] : []);
 }
 function render() {
@@ -119,15 +142,16 @@ async function paintCounts() {
   if (radioCc) return map.setCounts(radioCc);
   try { radioCc = await radioCounts(); if (S.tab === 'radio') map.setCounts(radioCc); worldDots = await radioSearch({ geo: true, limit: 600 }); if (S.tab === 'radio' && !S.cc && !S.q && !S.tag) dotsFrom(shown); } catch { /* liste zaten hatayı gösteriyor */ }
 }
+const HOME = 'TR';   // adres boşken açılışta gelen ülke
 let hashing = '';
 function hash() {
   const p = new URLSearchParams(); if (S.tab !== 'tv') p.set('sekme', S.tab); if (S.cc) p.set('ulke', S.cc);
   if (player.item && !player.item.id.startsWith('m3u:')) p.set(player.item.kind === 'tv' ? 'kanal' : 'istasyon', player.item.id);
   hashing = p.toString() ? '#' + p : ''; history.replaceState(null, '', hashing || location.pathname + location.search);
 }
-async function fromHash() {
+async function fromHash(first) {
   const p = new URLSearchParams(location.hash.slice(1)), tab = p.get('sekme'), cc = p.get('ulke') || '';
-  S.tab = ['radio', 'fav', 'recent'].includes(tab) ? tab : 'tv'; S.cc = /^[A-Z]{2}$/.test(cc) ? cc : '';
+  S.tab = ['radio', 'fav', 'recent'].includes(tab) ? tab : 'tv'; S.cc = /^[A-Z]{2}$/.test(cc) ? cc : first && !location.hash ? HOME : '';
   const ch = p.get('kanal'), st = p.get('istasyon');
   map.select(S.cc); fillFilters(); paintCounts(); render();
   let i = null; if (ch) i = tv.byId.get(ch); else if (st) i = await radioById(st).catch(() => null);
@@ -137,8 +161,8 @@ async function fromHash() {
 /* ---------- oynatma ---------- */
 const small = matchMedia('(max-width:860px)');
 function view(v) { document.body.dataset.view = v; const big = v === 'cinema'; $('resize').textContent = big ? '⤡' : '⤢'; $('resize').title = big ? 'Oynatıcıyı küçült' : 'Oynatıcıyı büyüt'; $('resize').setAttribute('aria-label', $('resize').title); }
-function start(i) {
-  if (shown.some(x => same(x, i))) queue = shown;   // önceki/sonraki, açıldığı listede ilerler
+function start(i, keepQueue) {
+  if (keepQueue !== true && shown.some(x => same(x, i))) queue = shown;   // önceki/sonraki, açıldığı listede ilerler
   player.play(i);
   const opened = document.body.dataset.view === 'none';
   if (opened || small.matches) view(small.matches && i.kind === 'tv' ? 'cinema' : 'dock');
@@ -147,17 +171,18 @@ function start(i) {
   if (i.kind === 'radio') radioClick(i.id);
   document.title = i.name + ' · Dünya Televizyonları'; marks(); hash();
 }
-function step(d) { const n = queue.findIndex(x => same(x, player.item)), nx = queue[(n + d + queue.length) % queue.length]; if (nx) start(nx); }
+function step(d) { const n = queue.findIndex(x => same(x, player.item)), nx = queue[(n + d + queue.length) % queue.length]; if (nx) start(nx, true); }
 function marks() {
   for (const r of $('list').querySelectorAll('.row')) if (r.item) { r.classList.toggle('on', same(r.item, player.item)); const s = r.querySelector('.star'), f = isFav(r.item); s.textContent = f ? '★' : '☆'; s.setAttribute('aria-pressed', f); }
   const f = !!player.item && isFav(player.item); $('fav').textContent = f ? '★' : '☆'; $('fav').setAttribute('aria-pressed', f);
+  const no = f && noOf(player.item); if (player.item) $('nowname').textContent = (no ? no + ' · ' : '') + player.item.name;
 }
 function toggleFav(i) {
-  favs = isFav(i) ? favs.filter(f => !same(f, i)) : [slim(i), ...favs];
-  if (!store.set('favs', favs)) toast('Tarayıcı depolamaya izin vermiyor; favori bu oturumla sınırlı.');
+  favs = isFav(i) ? favs.filter(f => !same(f, i)) : [...favs, { ...slim(i), no: freeNo() }]; byNo();
+  if (!store.set('favs', favs)) toast('Tarayıcı depolamaya izin vermiyor; favori bu oturumla sınırlı.'); else if (isFav(i)) toast(`Favorilere eklendi, kanal numarası ${noOf(i)}`);
   marks(); if (S.tab === 'fav') render();
 }
-function exportFavs() { const u = URL.createObjectURL(new Blob([toM3u(favs.map(fresh))], { type: 'audio/x-mpegurl' })); el('a', { href: u, download: 'dunya-televizyonlari-favoriler.m3u' }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); }
+function exportFavs() { const u = URL.createObjectURL(new Blob([toM3u(favs.map(f => ({ ...fresh(f), no: f.no })))], { type: 'audio/x-mpegurl' })); el('a', { href: u, download: 'dunya-televizyonlari-favoriler.m3u' }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); }
 async function random() {
   if (S.tab === 'radio') { const pool = shown.length ? shown : await radioSearch({}).catch(() => []); if (pool.length) start(pool[Math.floor(Math.random() * pool.length)]); return; }
   const pool = tv.all.filter(c => c.cc && !risky(c) && (!S.cc || c.cc === S.cc)); if (!pool.length) return toast('Uygun kanal bulunamadı.');
@@ -174,6 +199,9 @@ $('safe').checked = S.safe; $('safe').onchange = e => { store.set('safe', S.safe
 $('back').onclick = () => choose('');
 $('zin').onclick = () => map.by(1.6); $('zout').onclick = () => map.by(1 / 1.6); $('zreset').onclick = () => map.reset();
 $('globe').onclick = () => $('globe').setAttribute('aria-pressed', map.toggleGlobe()); $('random').onclick = random;
+$('keypad').replaceChildren(...'1234567890'.split('').map(d => el('button', { textContent: d, onclick: () => dial(d) })));
+$('keys').onclick = () => { $('pad').hidden = !$('pad').hidden; $('keys').setAttribute('aria-expanded', !$('pad').hidden); };
+$('keys2').onclick = () => { $('more').open = false; $('pad').hidden = false; $('keys').setAttribute('aria-expanded', true); };
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('toggle').onclick = () => player.toggle();
 $('fav').onclick = () => player.item && toggleFav(player.item);
 $('resize').onclick = () => view(document.body.dataset.view === 'cinema' ? 'dock' : 'cinema');
@@ -192,6 +220,7 @@ addEventListener('keydown', e => {
   if (e.key === 'Escape') { $('more').open = false; if (e.target === $('search')) e.target.blur(); return; }
   if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
   if (e.key === '/') { e.preventDefault(); return $('search').focus(); }
+  if (/^\d$/.test(e.key)) return dial(e.key);
   if (!player.item) return; const k = e.key.toLowerCase();
   if (k === ' ' && !/BUTTON|SUMMARY/.test(e.target.tagName)) player.toggle(); else if (k === 'arrowdown') step(1); else if (k === 'arrowup') step(-1); else if (k === 'f' && player.item.kind === 'tv') player.fullscreen(); else if (k === 'm') toast(player.mute() ? 'Ses kapalı' : 'Ses açık'); else return;
   e.preventDefault();
@@ -210,5 +239,5 @@ async function bootTv() {
   catch (e) { tvError = e.message; $('summary').textContent = 'TV kataloğu yüklenemedi'; }
 }
 await Promise.all([bootTv(), map.init(choose, start, (cc, name) => { const n = (S.tab === 'radio' ? radioCc : tv.counts)?.get(cc); return (cc ? countryName(cc) : name) + (n ? ` · ${num(n)} ${S.tab === 'radio' ? 'istasyon' : 'kanal'}` : ' · yayın yok'); }).catch(e => toast(e.message))]);
-await fromHash();
+await fromHash(true);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

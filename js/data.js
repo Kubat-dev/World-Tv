@@ -1,4 +1,4 @@
-import { fold, countryName, HEAD, HTTP, GEO } from './util.js';
+import { fold, countryName, HEAD, HTTP, GEO, DEAD, NOCORS } from './util.js';
 
 /* ---------- TV: depodaki hazır katalog ---------- */
 export const tv = { all: [], byId: new Map(), counts: new Map(), generated: null };
@@ -13,7 +13,8 @@ export async function loadTv() {
   }));
   for (const c of tv.all) { tv.byId.set(c.id, c); if (c.cc) tv.counts.set(c.cc, (tv.counts.get(c.cc) || 0) + 1); }
 }
-export const risky = c => (c.src?.[0]?.flags & (HEAD | HTTP | GEO)) !== 0;
+export const risky = c => (c.src?.[0]?.flags & (HEAD | HTTP | GEO | DEAD | NOCORS)) !== 0;
+export const closed = c => (c.src?.[0]?.flags & (DEAD | NOCORS)) !== 0;   // en iyi kaynağı bile sabahki denemeyi geçemedi
 
 /* ---------- Radyo: Radio Browser (canlı API, yansı sunuculu) ---------- */
 let hosts = ['de1', 'fi1'].map(h => `https://${h}.api.radio-browser.info`);
@@ -70,5 +71,5 @@ export function parseM3u(text) {
 }
 export const toM3u = items => '#EXTM3U\n' + items.map(i => {
   const c = s => String(s).replace(/["\r\n]/g, ' ');
-  return `#EXTINF:-1 tvg-logo="${c(i.logo)}" group-title="${i.kind === 'tv' ? 'TV' : 'Radyo'}${i.cc ? ' - ' + countryName(i.cc) : ''}",${c(i.name)}\n${i.src[0].url}`;
+  return `#EXTINF:-1${i.no ? ` tvg-chno="${i.no}"` : ''} tvg-logo="${c(i.logo)}" group-title="${i.kind === 'tv' ? 'TV' : 'Radyo'}${i.cc ? ' - ' + countryName(i.cc) : ''}",${c(i.name)}\n${i.src[0].url}`;
 }).join('\n') + '\n';

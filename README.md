@@ -1,0 +1,34 @@
+# World AI
+
+Dünya haritasından canlı TV kanallarını ve radyoları keşfetmek için statik web uygulaması. Derleme adımı ve API anahtarı yoktur.
+
+## Çalıştırma
+```bash
+cd world-ai
+python3 -m http.server 8003   # http://localhost:8003
+```
+Dosyayı çift tıklayarak açmak yetmez; tarayıcı modülleri yalnızca bir sunucudan yükler.
+
+**GitHub Pages:** klasörün içindekileri depoya gönder, *Settings → Pages* altında `main` dalını seç. `.github/workflows/katalog.yml` TV kataloğunu her gece yeniler (*Settings → Actions* izinleri "Read and write" olmalı). Elle yenilemek için: `node scripts/build-catalog.mjs`.
+
+## Kaynaklar
+| Ne | Nereden |
+|---|---|
+| TV kanalları, dil, tür, logo | [iptv-org/api](https://github.com/iptv-org/api) → `data/tv.json` |
+| Radyolar | [Radio Browser](https://www.radio-browser.info), canlı API |
+| Ülke sınırları | world-atlas 2.0.2 (Natural Earth) → `data/world-*.json` |
+| Harita | D3 7.9.0, topojson-client 3.1.0 |
+| HLS oynatma | hls.js 1.6.13 |
+| Yazı tipi | Archivo |
+
+Kütüphaneler ve yazı tipi depoda durur, CDN kullanılmaz.
+
+## Dosyalar
+- `js/data.js` kataloglar ve M3U · `js/map.js` harita · `js/player.js` oynatıcı · `js/app.js` arayüz
+- `scripts/build-catalog.mjs` TV kataloğunu üretir · `sw.js` çevrimdışı kabuk
+
+## Kısayollar
+`/` ara · `boşluk` oynat/duraklat · `↑ ↓` önceki/sonraki · `F` tam ekran · `M` sessiz
+
+## Sınırlar
+Yayınlar üçüncü taraflara aittir; bölge kısıtı, CORS veya kapanma nedeniyle açılmayanlar olur. https sayfada yalnızca http sunan yayınlar oynatılamaz. Yayınları herkese açık bir sitede sunmadan önce hak durumunu değerlendir.

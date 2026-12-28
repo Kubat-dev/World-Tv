@@ -1,0 +1,214 @@
+import { $, el, fold, countryName, langName, num, CATS, TAGS, store, toast, copy, logo } from './util.js';
+import { tv, loadTv, risky, radioSearch, radioById, radioClick, radioCounts, PAGE, parseM3u, toM3u } from './data.js';
+import { map } from './map.js';
+import { player, describe } from './player.js';
+
+const S = { tab: 'tv', cc: '', q: '', cat: '', lang: '', tag: '', tvSort: 'best', radioSort: 'clickcount', safe: store.get('safe', false) };
+let favs = store.get('favs', []), recents = store.get('recents', []), mine = store.get('m3u', []), dead = store.get('dead', {});
+let shown = [], cursor = 0, queue = [], radioCc = null, loadId = 0, more = null, sleepTimer;
+const mode = () => (S.tab === 'radio' ? 'radio' : 'tv');
+const collate = new Intl.Collator('tr', { numeric: true }).compare;
+const same = (a, b) => a && b && a.kind === b.kind && a.id === b.id;
+// Kaydedilen kopya sade kalsın; TV kayıtları açılırken güncel katalogdan tazelenir
+const slim = ({ key, ...i }) => i;
+const fresh = i => (i.kind === 'tv' && tv.byId.get(i.id)) || i;
+const isFav = i => favs.some(f => same(f, i));
+
+/* ---------- liste ---------- */
+const observer = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) more?.(); }, { root: $('list'), rootMargin: '500px' });
+const DAY = 864e5;
+function row(i) {
+  const failedAt = dead[i.kind + i.id], star = el('button', { className: 'star', textContent: isFav(i) ? '★' : '☆', 'aria-label': i.name + ' favori', 'aria-pressed': isFav(i), title: 'Favori' });
+  star.onclick = () => toggleFav(i);
+  const note = failedAt && Date.now() - failedAt < DAY ? 'Son denemede açılmadı · ' : '';
+  const r = el('div', { className: 'row' + (same(i, player.item) ? ' on' : '') }, el('button', { className: 'go', onclick: () => start(i) }, logo(i), el('span', { className: 'txt2' }, el('span', { className: 'name', textContent: i.name }), el('span', { className: 'meta', textContent: note + describe(i) }))), star);
+  r.item = i; return r;
+}
+function countryRow([cc, n], max) {
+  const r = el('div', { className: 'row' }, el('button', { className: 'go', onclick: () => choose(cc) }, el('span', { className: 'txt2' }, el('span', { className: 'name', textContent: countryName(cc) }), el('span', { className: 'bar' })), el('span', { className: 'num', textContent: num(n) })));
+  r.querySelector('.bar').style.width = Math.max(1, Math.sqrt(n / max) * 100) + '%'; return r;
+}
+const act = (textContent, onclick) => el('button', { className: 'act', textContent, onclick });
+function message(text, ...acts) { observer.disconnect(); more = null; $('list').replaceChildren(el('div', { className: 'empty' }, el('p', { textContent: text }), ...acts)); }
+const acts = (...a) => el('div', { className: 'acts' }, ...a);
+
+function paged(items, head = [], tail = [], fetchMore = null) {
+  shown = items; cursor = 0; const list = $('list'), sentinel = el('div'); sentinel.style.height = '1px';
+  list.replaceChildren(...head, sentinel, ...tail); list.scrollTop = 0; let busy = false; const id = loadId;
+  more = async () => {
+    if (busy) return;
+    if (cursor < shown.length) { sentinel.before(...shown.slice(cursor, cursor + 60).map(row)); cursor += 60; observer.unobserve(sentinel); observer.observe(sentinel); return; }
+    if (!fetchMore) return;
+    busy = true;
+    try { const add = await fetchMore(shown.length); if (id !== loadId) return; if (add.length < PAGE) fetchMore = null; const have = new Set(shown.map(x => x.id)); shown.push(...add.filter(x => !have.has(x.id))); if (mode() === 'radio') { dotsFrom(shown); setCount(); } }
+    catch { fetchMore = null; } finally { busy = false; }
+    if (cursor < shown.length) more();
+  };
+  observer.disconnect(); more();
+  function setCount() { $('count').textContent = num(shown.length) + (fetchMore ? '+' : '') + ' istasyon'; }
+  if (mode() === 'radio' && S.tab === 'radio') setCount();
+}
+const countries = counts => { const q = fold(S.q); return [...counts].filter(([c]) => !q || fold(countryName(c)).includes(q)).sort((a, b) => b[1] - a[1]); };
+const countryBlock = list => { const max = list[0]?.[1] || 1; return list.map(c => countryRow(c, max)); };
+const worldwide = () => (S.cc && S.q ? [acts(act(`“${S.q}” için tüm dünyada ara`, () => choose('')))] : []);
+
+function renderTv() {
+  const q = fold(S.q).split(/\s+/).filter(Boolean), filtered = S.q || S.cat || S.lang;
+  $('title').textContent = S.cc ? countryName(S.cc) : filtered ? 'Tüm dünya' : 'Ülkeler';
+  if (!S.cc && !filtered) { const c = countries(tv.counts); shown = []; more = null; observer.disconnect(); $('count').textContent = num(c.length) + ' ülke'; $('list').replaceChildren(...countryBlock(c)); $('list').scrollTop = 0; return; }
+  const items = tv.all.filter(c => (!S.cc || c.cc === S.cc) && (!S.cat || c.cats.includes(S.cat)) && (!S.lang || c.langs.includes(S.lang)) && (!S.safe || !risky(c)) && q.every(w => c.key.includes(w)));
+  const recentlyDead = c => Date.now() - (dead['tv' + c.id] || 0) < DAY;
+  // Türkçe harf duyarlı ad sırası katalogda hazır; "önerilen" açılma olasılığını öne alır
+  if (S.tvSort === 'best') { const w = c => (recentlyDead(c) ? 4 : 0) + (risky(c) ? 2 : 0) + (q.length && !c.key.startsWith(q[0]) ? 1 : 0); items.sort((a, b) => w(a) - w(b)); }
+  $('count').textContent = num(items.length) + ' kanal';
+  const found = !S.cc && S.q ? countries(tv.counts).slice(0, 4) : [];
+  if (!items.length && !found.length) return message('Bu aramaya uyan kanal yok.', ...worldwide(), act('Filtreleri temizle', resetFilters));
+  paged(items, countryBlock(found), worldwide());
+}
+async function renderRadio() {
+  const id = loadId; $('title').textContent = S.cc ? countryName(S.cc) : S.q || S.tag ? 'Tüm dünya' : 'Dünyada en çok dinlenenler'; $('count').textContent = '';
+  message('İstasyonlar yükleniyor…');
+  const query = { cc: S.cc, name: S.q.trim(), tag: S.tag, order: S.radioSort };
+  try {
+    const items = await radioSearch(query); if (id !== loadId) return;
+    const found = !S.cc && S.q && radioCc ? countries(radioCc).slice(0, 4) : [];
+    if (!items.length && !found.length) return message('Bu aramaya uyan istasyon yok.', ...worldwide(), act('Filtreleri temizle', resetFilters));
+    paged(items, countryBlock(found), worldwide(), items.length < PAGE ? null : offset => radioSearch({ ...query, offset }));
+    dotsFrom(items);
+  } catch (e) { if (id === loadId) message(e.message + ' İnternet bağlantını denetleyip yeniden dene.', act('Yeniden dene', render)); }
+}
+let worldDots = [];
+const dotsFrom = items => { if (S.tab === 'radio') map.setDots(S.cc || S.q || S.tag ? items : [...worldDots, ...items]); };
+function renderSaved() {
+  const fav = S.tab === 'fav', q = fold(S.q), all = (fav ? [...favs, ...mine.filter(m => !isFav(m))] : recents).map(fresh), items = all.filter(i => fold(i.name).includes(q));
+  $('title').textContent = fav ? 'Favoriler' : 'Geçmiş'; $('count').textContent = items.length ? num(items.length) + ' yayın' : '';
+  const tools = fav ? [act('M3U dosyası ekle', () => $('m3u').click()), ...(favs.length ? [act('Favorileri M3U indir', exportFavs)] : []), ...(mine.length ? [act('Eklenen listeyi sil', () => { mine = []; store.set('m3u', mine); render(); })] : [])]
+    : recents.length ? [act('Geçmişi temizle', () => { recents = []; store.set('recents', recents); render(); })] : [];
+  if (!items.length) return message(S.q ? 'Eşleşen kayıt yok.' : fav ? 'Bir yayının yanındaki yıldıza dokun, burada dursun. Kendi M3U listeni de ekleyebilirsin.' : 'Açtığın yayınlar burada görünür.', ...tools);
+  paged(items, tools.length ? [acts(...tools)] : []);
+}
+function render() {
+  loadId++; const t = S.tab, live = t === 'tv' || t === 'radio';
+  for (const b of document.querySelectorAll('[data-tab]')) b.setAttribute('aria-selected', b.dataset.tab === t);
+  $('back').hidden = !(live && S.cc); $('filters').hidden = !live; $('lang').hidden = t !== 'tv'; $('safewrap').hidden = t !== 'tv';
+  $('search').placeholder = t === 'radio' ? 'İstasyon veya ülke ara' : t === 'tv' ? 'Kanal veya ülke ara' : 'Kayıtlarda ara';
+  if (t !== 'radio') map.setDots([]);
+  if (t === 'tv') tv.all.length ? renderTv() : message(tvError || 'TV kataloğu yükleniyor…', ...(tvError ? [act('Yeniden dene', bootTv)] : [])); else if (t === 'radio') renderRadio(); else renderSaved();
+}
+function fillFilters() {
+  const opts = (id, first, rows, val) => { $(id).replaceChildren(...(first ? [el('option', { value: '', textContent: first })] : []), ...rows.map(([value, textContent]) => el('option', { value, textContent }))); $(id).value = val; };
+  if (S.tab === 'radio') { opts('cat', 'Tüm türler', Object.entries(TAGS), S.tag); opts('sort', '', [['clickcount', 'En çok dinlenen'], ['votes', 'En çok oy alan'], ['bitrate', 'Ses kalitesi'], ['name', 'Ada göre']], S.radioSort); return; }
+  opts('cat', 'Tüm türler', Object.entries(CATS).sort((a, b) => collate(a[1], b[1])), S.cat); opts('sort', '', [['best', 'Önerilen'], ['name', 'Ada göre']], S.tvSort);
+  const n = new Map(); for (const c of tv.all) if (!S.cc || c.cc === S.cc) for (const l of c.langs) n.set(l, (n.get(l) || 0) + 1);
+  if (S.lang && !n.has(S.lang)) S.lang = '';
+  opts('lang', 'Tüm diller', [...n.keys()].map(l => [l, langName(l)]).sort((a, b) => collate(a[1], b[1])), S.lang);
+}
+function resetFilters() { S.q = S.cat = S.lang = S.tag = ''; S.safe = $('safe').checked = false; $('search').value = ''; fillFilters(); render(); }
+
+/* ---------- gezinme ---------- */
+function choose(cc, name) {
+  if (cc === '' && name) return toast(name + ' için ayrı bir yayın listesi yok.');
+  if (S.tab !== 'tv' && S.tab !== 'radio') S.tab = 'tv';
+  if (cc) { S.q = ''; $('search').value = ''; }
+  S.cc = cc; map.select(cc); fillFilters(); render(); hash();
+}
+function setTab(tab) { S.tab = tab; S.q = $('search').value = ''; fillFilters(); paintCounts(); render(); hash(); }
+async function paintCounts() {
+  const radio = S.tab === 'radio'; $('legendlabel').textContent = radio ? 'çok istasyon' : 'çok kanal';
+  if (!radio) return map.setCounts(tv.counts);
+  if (radioCc) return map.setCounts(radioCc);
+  try { radioCc = await radioCounts(); if (S.tab === 'radio') map.setCounts(radioCc); worldDots = await radioSearch({ geo: true, limit: 600 }); if (S.tab === 'radio' && !S.cc && !S.q && !S.tag) dotsFrom(shown); } catch { /* liste zaten hatayı gösteriyor */ }
+}
+let hashing = '';
+function hash() {
+  const p = new URLSearchParams(); if (S.tab !== 'tv') p.set('sekme', S.tab); if (S.cc) p.set('ulke', S.cc);
+  if (player.item && !player.item.id.startsWith('m3u:')) p.set(player.item.kind === 'tv' ? 'kanal' : 'istasyon', player.item.id);
+  hashing = p.toString() ? '#' + p : ''; history.replaceState(null, '', hashing || location.pathname + location.search);
+}
+async function fromHash() {
+  const p = new URLSearchParams(location.hash.slice(1)), tab = p.get('sekme'), cc = p.get('ulke') || '';
+  S.tab = ['radio', 'fav', 'recent'].includes(tab) ? tab : 'tv'; S.cc = /^[A-Z]{2}$/.test(cc) ? cc : '';
+  const ch = p.get('kanal'), st = p.get('istasyon');
+  map.select(S.cc); fillFilters(); paintCounts(); render();
+  let i = null; if (ch) i = tv.byId.get(ch); else if (st) i = await radioById(st).catch(() => null);
+  if (i) { if (!same(i, player.item)) start(i); } else if (ch || st) toast('Bağlantıdaki yayın artık katalogda yok.');
+}
+
+/* ---------- oynatma ---------- */
+const small = matchMedia('(max-width:860px)');
+function view(v) { document.body.dataset.view = v; const big = v === 'cinema'; $('resize').textContent = big ? '⤡' : '⤢'; $('resize').title = big ? 'Oynatıcıyı küçült' : 'Oynatıcıyı büyüt'; $('resize').setAttribute('aria-label', $('resize').title); }
+function start(i) {
+  if (shown.some(x => same(x, i))) queue = shown;   // önceki/sonraki, açıldığı listede ilerler
+  player.play(i);
+  const opened = document.body.dataset.view === 'none';
+  if (opened || small.matches) view(small.matches && i.kind === 'tv' ? 'cinema' : 'dock');
+  if (opened && S.cc) map.select(S.cc);
+  map.setActive(i); recents = [slim(i), ...recents.filter(r => !same(r, i))].slice(0, 60); store.set('recents', recents);
+  if (i.kind === 'radio') radioClick(i.id);
+  document.title = i.name + ' · World AI'; marks(); hash();
+}
+function step(d) { const n = queue.findIndex(x => same(x, player.item)), nx = queue[(n + d + queue.length) % queue.length]; if (nx) start(nx); }
+function marks() {
+  for (const r of $('list').querySelectorAll('.row')) if (r.item) { r.classList.toggle('on', same(r.item, player.item)); const s = r.querySelector('.star'), f = isFav(r.item); s.textContent = f ? '★' : '☆'; s.setAttribute('aria-pressed', f); }
+  const f = !!player.item && isFav(player.item); $('fav').textContent = f ? '★' : '☆'; $('fav').setAttribute('aria-pressed', f);
+}
+function toggleFav(i) {
+  favs = isFav(i) ? favs.filter(f => !same(f, i)) : [slim(i), ...favs];
+  if (!store.set('favs', favs)) toast('Tarayıcı depolamaya izin vermiyor; favori bu oturumla sınırlı.');
+  marks(); if (S.tab === 'fav') render();
+}
+function exportFavs() { const u = URL.createObjectURL(new Blob([toM3u(favs.map(fresh))], { type: 'audio/x-mpegurl' })); el('a', { href: u, download: 'world-ai-favoriler.m3u' }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); }
+async function random() {
+  if (S.tab === 'radio') { const pool = shown.length ? shown : await radioSearch({}).catch(() => []); if (pool.length) start(pool[Math.floor(Math.random() * pool.length)]); return; }
+  const pool = tv.all.filter(c => c.cc && !risky(c) && (!S.cc || c.cc === S.cc)); if (!pool.length) return toast('Uygun kanal bulunamadı.');
+  const i = pool[Math.floor(Math.random() * pool.length)]; if (!S.cc) map.select(i.cc); start(i); if (!S.cc) map.select('', false);
+}
+
+/* ---------- olaylar ---------- */
+for (const b of document.querySelectorAll('[data-tab]')) b.onclick = () => setTab(b.dataset.tab);
+let typing; $('search').oninput = e => { S.q = e.target.value; clearTimeout(typing); typing = setTimeout(render, S.tab === 'radio' ? 350 : 120); };
+$('cat').onchange = e => { S.tab === 'radio' ? S.tag = e.target.value : S.cat = e.target.value; render(); };
+$('lang').onchange = e => { S.lang = e.target.value; render(); };
+$('sort').onchange = e => { S.tab === 'radio' ? S.radioSort = e.target.value : S.tvSort = e.target.value; render(); };
+$('safe').checked = S.safe; $('safe').onchange = e => { store.set('safe', S.safe = e.target.checked); render(); };
+$('back').onclick = () => choose('');
+$('zin').onclick = () => map.by(1.6); $('zout').onclick = () => map.by(1 / 1.6); $('zreset').onclick = () => map.reset();
+$('globe').onclick = () => $('globe').setAttribute('aria-pressed', map.toggleGlobe()); $('random').onclick = random;
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('toggle').onclick = () => player.toggle();
+$('fav').onclick = () => player.item && toggleFav(player.item);
+$('resize').onclick = () => view(document.body.dataset.view === 'cinema' ? 'dock' : 'cinema');
+$('close').onclick = () => { player.stop(); view('none'); map.setActive(null); document.title = 'World AI'; marks(); hash(); };
+$('full').onclick = () => player.fullscreen(); $('screen').ondblclick = () => player.fullscreen();
+$('share').onclick = () => { hash(); copy(location.href, 'Bağlantı kopyalandı'); }; $('copyurl').onclick = () => copy(player.url, 'Yayın adresi kopyalandı');
+$('sleep').onchange = e => { clearTimeout(sleepTimer); const m = +e.target.value; if (m) { toast(`${m} dakika sonra durdurulacak`); sleepTimer = setTimeout(() => { player.media.pause(); $('sleep').value = 0; }, m * 6e4); } };
+document.addEventListener('click', e => { if (!$('more').contains(e.target)) $('more').open = false; });
+$('m3u').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return; const items = parseM3u(await f.text()); if (!items.length) return toast('Dosyada yayın bulunamadı.');
+  const have = new Set(mine.map(m => m.id)); mine = [...mine, ...items.filter(i => !have.has(i.id) && have.add(i.id))];
+  toast(store.set('m3u', mine) ? num(items.length) + ' yayın eklendi' : 'Liste büyük olduğu için yalnızca bu oturumda duracak.'); render();
+};
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Escape') { $('more').open = false; if (e.target === $('search')) e.target.blur(); return; }
+  if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === '/') { e.preventDefault(); return $('search').focus(); }
+  if (!player.item) return; const k = e.key.toLowerCase();
+  if (k === ' ' && !/BUTTON|SUMMARY/.test(e.target.tagName)) player.toggle(); else if (k === 'arrowdown') step(1); else if (k === 'arrowup') step(-1); else if (k === 'f' && player.item.kind === 'tv') player.fullscreen(); else if (k === 'm') toast(player.mute() ? 'Ses kapalı' : 'Ses açık'); else return;
+  e.preventDefault();
+});
+addEventListener('hashchange', () => { if (location.hash !== hashing) fromHash(); });
+
+/* ---------- açılış ---------- */
+player.init({
+  volume: store.get('volume', 1), onVolume: v => store.set('volume', v), step,
+  result(i, ok) { const k = i.kind + i.id; if (ok) delete dead[k]; else dead[k] = Date.now(); dead = Object.fromEntries(Object.entries(dead).filter(([, t]) => Date.now() - t < DAY)); store.set('dead', dead); },
+});
+let tvError = '';
+async function bootTv() {
+  tvError = ''; if (S.tab === 'tv') render();
+  try { await loadTv(); $('summary').textContent = `${num(tv.counts.size)} ülkeden ${num(tv.all.length)} TV kanalı. Katalog: ${tv.generated.toLocaleDateString('tr', { day: 'numeric', month: 'long', year: 'numeric' })}`; }
+  catch (e) { tvError = e.message; $('summary').textContent = 'TV kataloğu yüklenemedi'; }
+}
+await Promise.all([bootTv(), map.init(choose, start, (cc, name) => { const n = (S.tab === 'radio' ? radioCc : tv.counts)?.get(cc); return (cc ? countryName(cc) : name) + (n ? ` · ${num(n)} ${S.tab === 'radio' ? 'istasyon' : 'kanal'}` : ' · yayın yok'); }).catch(e => toast(e.message))]);
+await fromHash();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

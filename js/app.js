@@ -240,4 +240,4 @@ async function bootTv() {
 }
 await Promise.all([bootTv(), map.init(choose, start, (cc, name) => { const n = (S.tab === 'radio' ? radioCc : tv.counts)?.get(cc); return (cc ? countryName(cc) : name) + (n ? ` · ${num(n)} ${S.tab === 'radio' ? 'istasyon' : 'kanal'}` : ' · yayın yok'); }).catch(e => toast(e.message))]);
 await fromHash(true);
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});

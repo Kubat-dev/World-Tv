@@ -27,6 +27,8 @@ Kütüphaneler ve yazı tipi depoda durur, CDN kullanılmaz.
 - `js/data.js` kataloglar ve M3U · `js/map.js` harita · `js/player.js` oynatıcı · `js/app.js` arayüz
 - `scripts/build-catalog.mjs` TV kataloğunu üretir · `sw.js` çevrimdışı kabuk
 
+Kod ya da stil değiştirdiğinde `index.html` içindeki `v=` sayılarını artır.
+
 ## Kısayollar
 `/` ara · `boşluk` oynat/duraklat · `↑ ↓` önceki/sonraki · `F` tam ekran · `M` sessiz · `0-9` favori kanal numarası
 

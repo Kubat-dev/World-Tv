@@ -2,13 +2,15 @@
 // Zaman aşımı ve 403 işaretlenmez: deneme yurt dışından yapıldığı için bölge kısıtı olabilir.
 export const DEAD = 16, NOCORS = 32;   // js/util.js ile aynı bayraklar
 
+// Bazı yayıncılar siteye göre izin verir; sitenin kendi adresiyle sor
+const ORIGIN = `https://${(process.env.GITHUB_REPOSITORY_OWNER || 'example').toLowerCase()}.github.io`;
 export const tally = {};   // yanıtların dökümü: denemenin sağlıklı olup olmadığını gösterir
 const count = k => { tally[k] = (tally[k] || 0) + 1; };
 
 async function probe(url, ms) {
   const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ms);
   try {
-    const r = await fetch(url, { signal: ac.signal, headers: { Origin: 'https://example.com', 'User-Agent': 'Mozilla/5.0' } });
+    const r = await fetch(url, { signal: ac.signal, headers: { Origin: ORIGIN, 'User-Agent': 'Mozilla/5.0' } });
     count(r.status);
     if (r.status === 404 || r.status === 410) return DEAD;
     if (!r.ok) return r.status >= 500 ? 'retry' : null;

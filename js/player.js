@@ -9,6 +9,8 @@ export const loadHls = () => hlsLoading ??= new Promise((ok, no) => {
 });
 
 function overlay(text, ...buttons) { $('overlay').replaceChildren(...(text ? [el('span', { textContent: text }), ...(buttons.length ? [el('div', {}, ...buttons)] : [])] : [])); }
+// Geçiş jeneriği: kapaklar kapanır, yayın gelince açılır
+function cue(text) { document.body.classList.toggle('cue', !!text); if (text) $('cuetext').textContent = text; }
 const button = (textContent, onclick) => el('button', { textContent, onclick });
 
 function clear() {
@@ -52,7 +54,7 @@ function attempt(src, id) {
 
 function lost(id) { if (id !== run) return; started = false; if (srcIndex + 1 < item.src.length) go(srcIndex + 1); else failed(); }
 function failed() {
-  clear(); hooks.result?.(item, false);
+  clear(); cue(''); hooks.result?.(item, false);
   const f = item.src.reduce((a, s) => a | s.flags, 0);
   const why = f & GEO ? 'Bu yayın bazı ülkelerde kapalı.' : f & HEAD ? 'Bu yayın yalnızca VLC gibi bir oynatıcıda açılabilir.' : f & HTTP && location.protocol === 'https:' ? 'Yayıncı güvenli bağlantı sunmuyor.' : f & PART ? 'Bu yayın günün her saati açık değil.' : 'Yayın kapalı olabilir ya da tarayıcıya izin vermiyor.';
   overlay('Açılamadı. ' + why, button('Sonraki yayın', () => hooks.step?.(1)), button('Tekrar dene', () => go(0)));
@@ -63,10 +65,10 @@ async function go(i) {
   const id = ++run; started = false; sync();
   for (srcIndex = i; srcIndex < item.src.length; srcIndex++) {
     clear(); $('source').value = srcIndex;
-    overlay(item.src.length > 1 ? `Bağlanıyor… kaynak ${srcIndex + 1}/${item.src.length}` : 'Bağlanıyor…');
+    overlay(''); cue(srcIndex ? `Kaynak ${srcIndex + 1} deneniyor` : 'Yayına bağlanıyor');
     try {
       const r = await attempt(item.src[srcIndex], id); if (id !== run) return;
-      started = true; overlay(''); if (r === 'gesture') overlay('Tarayıcı otomatik başlatmaya izin vermedi.', button('Oynat', () => { overlay(''); media.play().catch(() => failed()); }));
+      started = true; cue(''); overlay(''); if (r === 'gesture') overlay('Tarayıcı otomatik başlatmaya izin vermedi.', button('Oynat', () => { overlay(''); media.play().catch(() => failed()); }));
       hooks.result?.(item, true); sync(); return;
     } catch { if (id !== run) return; }
   }
@@ -98,6 +100,7 @@ export const player = {
     item = i; media = i.kind === 'tv' ? video : audio; document.body.dataset.kind = i.kind;
     $('nowname').textContent = i.name; $('nowmeta').textContent = describe(i);
     $('art').replaceChildren(logo(i));
+    $('cuelogo').replaceChildren(logo(i)); $('cuename').textContent = i.name; $('bumper').dataset.cut = Math.floor(Math.random() * 3);
     $('source').replaceChildren(...i.src.map((s, n) => el('option', { value: n, textContent: `${n + 1}. ${s.height ? s.height + 'p' : 'Otomatik'}${s.flags & GEO ? ' · bölge kısıtlı' : ''}` })));
     if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: i.name, artist: describe(i), artwork: /^https:/.test(i.logo) ? [{ src: i.logo }] : [] });
     go(0);
@@ -108,7 +111,7 @@ export const player = {
     overlay(''); if (hls?.liveSyncPosition) media.currentTime = hls.liveSyncPosition;   // canlı yayına yetiş
     media.play().catch(() => go(0));
   },
-  stop() { run++; started = false; clear(); item = null; overlay(''); sync(); },
+  stop() { run++; started = false; cue(''); clear(); item = null; overlay(''); sync(); },
   mute() { video.muted = audio.muted = !video.muted; return video.muted; },
   fullscreen() { if (document.fullscreenElement) document.exitFullscreen(); else if ($('screen').requestFullscreen) $('screen').requestFullscreen().catch(() => {}); else video.webkitEnterFullscreen?.(); },
 };

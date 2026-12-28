@@ -4,6 +4,8 @@ import { map } from './map.js';
 import { player, describe } from './player.js';
 import { multi } from './multi.js';
 import { studio } from './studio.js';
+import { initVoice } from './voice.js';
+import './light.js';
 import { initTools, tvMode, tvKey, enterFull, showInfo, tour, toolsResult, sendFavs, receiveFavs } from './tools.js';
 
 const HOME = 'TR';   // adres boşken açılışta gelen ülke
@@ -265,6 +267,21 @@ initTools({
 });
 studio.init({ start, choose, render, favs: () => favs.map(fresh), showAll(k) { S.q = $('search').value = ''; if (k === 'fav') return setTab('fav'); S.tab = 'tv'; S.cc ||= HOME; S.cat = k in CATS ? k : ''; S.lang = ''; fillFilters(); render(); hash(); } });
 $('resume').onclick = () => { const r = recents.map(fresh)[0]; if (r) start(r); else if (shown[0]) start(shown[0]); };
+{ const n = store.get('night', true); map.toggleNight(n); $('night2').setAttribute('aria-pressed', n); $('night2').onclick = () => { const v = map.toggleNight(); $('night2').setAttribute('aria-pressed', v); store.set('night', v); }; }
+const setVolume = v => { $('volume').value = v; $('volume').oninput({ target: $('volume') }); };
+initVoice({
+  start, choose, favs: () => favs, media: () => player.media,
+  radio(cc) { setTab('radio'); choose(cc); },
+  number(n) { for (const d of String(n)) dial(d); },
+  kind(k) { if (S.tab !== 'studio') { S.tab = 'studio'; } const ok = studio.pick(k, S.cc || HOME); render(); hash(); return ok; },
+  step,
+  volume(by) { player.media.muted = false; setVolume(Math.max(.05, Math.min(1, player.media.volume + by))); },
+  search(q) { setTab('tv'); S.cc = ''; S.q = $('search').value = q; fillFilters(); render(); hash(); },
+  act(k) {
+    ({ tour: () => $('ktour').click(), tourstop: () => tour.stop(), mute: () => { player.media.muted = true; }, 'pause': () => { if (!player.media.paused) player.toggle(); }, resume: () => { if (!player.item) $('resume').click(); else if (player.media.paused) player.toggle(); },
+      close: () => { tour.stop(); stop(); }, full: () => player.fullscreen(), map: () => { if (player.item) view('dock'); }, random, multi: () => $('kmulti').click(), fav: () => { if (player.item && !isFav(player.item)) toggleFav(player.item); } })[k]?.();
+  },
+});
 let tvError = '';
 async function bootTv() {
   tvError = ''; if (S.tab === 'tv' || S.tab === 'studio') render();

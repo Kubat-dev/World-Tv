@@ -19,9 +19,38 @@ function resize() {
   // Dar ekranda dünya küçülüp kaybolmasın: yüksekliğin en az %62'sini doldur
   const k = Math.max(W / 5.6, H * .62 / 2.75);
   flat.scale(Math.min(k, W / 3.2)).translate([W / 2, H / 2 + 4]);
-  flatPaths = null; zoom.extent([[0, 0], [W, H]]).translateExtent([[-W * .35, -H * .35], [W * 1.35, H * 1.35]]); draw();
+  flatPaths = null; if (shade) shade.paths = null; zoom.extent([[0, 0], [W, H]]).translateExtent([[-W * .35, -H * .35], [W * 1.35, H * 1.35]]); draw();
 }
 const project = p => globe ? (d3.geoDistance(p, [-rot[0], -rot[1]]) < Math.PI / 2 ? ortho(p) : null) : t.apply(flat(p));
+/* ---------- gece ve gündüz ---------- */
+let night = true, shade = null, lights = [];
+function sun(d = new Date()) {   // güneşin tepede olduğu nokta
+  const day = (d - Date.UTC(2000, 0, 1, 12)) / 864e5, r = Math.PI / 180;
+  const g = (357.529 + .98560028 * day) * r, q = 280.459 + .98564736 * day, l = (q + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * r, e = 23.439 * r;
+  const ra = Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l)) / r, dec = Math.asin(Math.sin(e) * Math.sin(l)) / r, gmst = (18.697374558 + 24.06570982441908 * day) * 15;
+  return [((ra - gmst + 540) % 360 + 360) % 360 - 180, dec];
+}
+function shadeAt() {
+  const now = Math.floor(Date.now() / 6e4); if (shade?.now === now) return shade;
+  const s = sun(), dark = [s[0] > 0 ? s[0] - 180 : s[0] + 180, -s[1]];
+  // Alacakaranlık: iç içe üç daire
+  return shade = { now, dark, rings: [90, 84, 77].map(a => d3.geoCircle().center(dark).radius(a).precision(3)()), paths: null };
+}
+const isNight = (p, s) => d3.geoDistance(p, s.dark) < 84 * Math.PI / 180;
+function paintNight() {
+  const s = shadeAt(); ctx.fillStyle = 'rgba(3,10,22,.24)';
+  if (globe) { const p = d3.geoPath(ortho, ctx); for (const c of s.rings) { ctx.beginPath(); p(c); ctx.fill(); } }
+  else { if (!s.paths) { const p = d3.geoPath(flat); s.paths = s.rings.map(c => new Path2D(p(c) || '')); } ctx.save(); ctx.translate(t.x, t.y); ctx.scale(t.k, t.k); for (const c of s.paths) ctx.fill(c); ctx.restore(); }
+  // Gece tarafındaki ülkelerin yayın ışıkları: kanal sayısı arttıkça büyür
+  for (const l of lights) {
+    if (!isNight(l.at, s)) continue; const q = project(l.at); if (!q || q[0] < -20 || q[1] < -20 || q[0] > W + 20 || q[1] > H + 20) continue;
+    const r = l.r * Math.min(1.9, Math.sqrt(t.k)) * Math.max(.7, Math.min(1, W / 700)), g = ctx.createRadialGradient(...q, 0, ...q, r * 3.2);
+    g.addColorStop(0, 'rgba(255,240,200,.95)'); g.addColorStop(.22, 'rgba(255,205,120,.42)'); g.addColorStop(1, 'rgba(255,190,90,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(...q, r * 3.2, 0, 7); ctx.fill();
+  }
+}
+const light = () => { lights = fine ? [...counts].filter(([, n]) => n > 0).map(([c, n]) => ({ at: map.centre(c), r: .8 + Math.log10(n) * .95 })).filter(l => l.at) : []; };
+setInterval(() => { if (night && !document.hidden) draw(); }, 6e4);
 const fill = code => code === selected && code ? col.hot : col['l' + steps(code)];
 
 function draw() { frame ??= requestAnimationFrame(() => { frame = null; paint(); }); }
@@ -42,6 +71,7 @@ function paint() {
     if (hover && flatPaths.has(hover)) { ctx.strokeStyle = col.onsea; ctx.lineWidth = 2 / t.k; ctx.stroke(flatPaths.get(hover)); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
+  if (night) paintNight();
   if (dots.length) {
     ctx.fillStyle = col.hot; ctx.strokeStyle = col.l4; ctx.lineWidth = 1;
     const r = Math.min(5, 2.2 + t.k * .35);
@@ -83,11 +113,11 @@ export const map = {
       tip.hidden = !text; tip.textContent = text; tip.style.left = Math.max(80, Math.min(W - 80, e.offsetX)) + 'px'; tip.style.top = Math.max(50, e.offsetY) + 'px';
       canvas.style.cursor = text ? 'pointer' : ''; if (hover !== r.country) { hover = r.country; draw(); }
     }).on('pointerleave', () => { $('tip').hidden = true; hover = null; draw(); });
-    load('50m').then(f => { fine = f; flatPaths = null; hover = null; draw(); }).catch(() => {});
+    load('50m').then(f => { fine = f; flatPaths = null; hover = null; light(); draw(); }).catch(() => {});
   },
   setCounts(m) {
     counts = m; const v = [...m.values()].filter(Boolean).sort(d3.ascending), q = [.35, .65, .88].map(p => d3.quantile(v, p));
-    steps = c => { const n = counts.get(c); return !n ? 0 : 1 + q.filter(x => n > x).length; }; draw();
+    steps = c => { const n = counts.get(c); return !n ? 0 : 1 + q.filter(x => n > x).length; }; light(); draw();
   },
   setDots(d) { dots = d.filter(s => Number.isFinite(s.lat) && Number.isFinite(s.lon) && (s.lat || s.lon)); draw(); },
   setActive(item) {
@@ -111,6 +141,7 @@ export const map = {
       const i = d3.interpolateArray(from.slice(), to), timer = d3.timer(e => { const u = Math.min(1, e / ms); rot = i(d3.easeCubicInOut(u)).slice(); moving = u < 1; draw(); if (u === 1) timer.stop(); });
     } else { const [x, y] = flat(c), k = Math.max(3, t.k); sel.transition().duration(ms).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-x, -y)); }
   },
+  toggleNight(v) { night = v ?? !night; draw(); return night; },
   by(k) { sel.transition().duration(still ? 0 : 200).call(zoom.scaleBy, k); },
   reset() { sel.transition().duration(still ? 0 : 450).call(zoom.transform, d3.zoomIdentity); },
   toggleGlobe() {

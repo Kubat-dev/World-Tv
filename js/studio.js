@@ -39,11 +39,13 @@ export const studio = {
     $('livewall').onclick = () => { live = !live; $('livewall').setAttribute('aria-pressed', live); if (live) toast('Önizlemeler sessiz oynar ve internet kotandan harcar'); else for (const b of $('wall').children) b.classList.remove('live'); this.render(cc); };
     document.addEventListener('visibilitychange', () => { if (document.hidden) stopLive(); else if (live && !$('studio').hidden) this.render(cc); });
   },
-  get key() { return key; },
+  // Sesli komut: türü seçer, o ülkede kanalı yoksa false döner
+  pick(k, country) { cc = country; if (!channels(k).length) return false; key = k; return true; },
   // Listenin tamamını döndürür: önceki/sonraki tuşları bunun içinde gezer
   render(country) {
     stopLive(); cc = country; const lists = Object.fromEntries(KEYS.map(([k]) => [k, channels(k)]));
-    let k = lists[key]?.length ? key : KEYS.map(x => x[0]).find(x => lists[x].length) || 'picks';
+    if (!lists[key]) lists[key] = channels(key);
+    let k = lists[key].length ? key : KEYS.map(x => x[0]).find(x => lists[x].length) || 'picks';
     $('keys-cat').replaceChildren(...KEYS.map(([id, name]) => el('button', { textContent: name, disabled: !lists[id].length, 'aria-pressed': id === k, onclick: () => { key = id; store.set('studio', id); app.render(); } })));
     const items = lists[k];
     $('walltitle').textContent = k === 'fav' ? 'Favorilerin' : countryName(cc);

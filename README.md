@@ -32,6 +32,11 @@ Kod ya da stil değiştirdiğinde `index.html` içindeki `v=` sayılarını art�
 ## Stüdyo
 Ana sayfa bir stüdyo setidir: dev ekranda harita ya da yayın, altında reji masası, yanda monitör duvarı. Kod: `js/studio.js`. Türkiye'nin öne çıkan kanalları oradaki `PICKS` listesinden gelir.
 
+- **Ortam ışığı** (`js/light.js`): spotlar ve set, yayının renklerini alır.
+- **Sesli komut** (`js/voice.js`): tarayıcının Türkçe konuşma tanımasını kullanır; desteklemeyen tarayıcıda düğme görünmez. Konuşma, yazıya çevrilmek için tarayıcının servisine gidebilir.
+- **Gece ve gündüz** (`js/map.js`): güneşin konumu cihaz saatinden hesaplanır.
+- **Geçiş jeneriği**: kanal bağlanana kadar kapaklar, logo ve kanal adı gösterilir.
+
 ## Araçlar
 Stüdyo sekmesindeki **Reji** tuşlarında: televizyon görünümü (kumandayla gezinme), 2/4 kanallı çoklu ekran, dünya turu, radyo alarmı ve favorileri bağlantıyla başka cihaza aktarma. Kod: `js/tools.js`, `js/multi.js`.
 

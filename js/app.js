@@ -2,6 +2,8 @@ import { $, el, fold, countryName, langName, num, CATS, TAGS, store, toast, copy
 import { tv, loadTv, risky, closed, radioSearch, radioById, radioClick, radioCounts, PAGE, parseM3u, toM3u } from './data.js';
 import { map } from './map.js';
 import { player, describe } from './player.js';
+import { multi } from './multi.js';
+import { initTools, tvMode, tvKey, enterFull, showInfo, tour, toolsResult, sendFavs, receiveFavs } from './tools.js';
 
 const S = { tab: 'tv', cc: '', q: '', cat: '', lang: '', tag: '', tvSort: 'best', radioSort: 'clickcount', safe: store.get('safe', false) };
 let favs = store.get('favs', []), recents = store.get('recents', []), mine = store.get('m3u', []), dead = store.get('dead', {});
@@ -105,7 +107,7 @@ const dotsFrom = items => { if (S.tab === 'radio') map.setDots(S.cc || S.q || S.
 function renderSaved() {
   const fav = S.tab === 'fav', q = fold(S.q), all = (fav ? [...favs, ...mine.filter(m => !isFav(m))] : recents).map(fresh), items = all.filter(i => fold(i.name).includes(q));
   $('title').textContent = fav ? 'Favoriler' : 'Geçmiş'; $('count').textContent = items.length ? num(items.length) + ' yayın' : '';
-  const tools = fav ? [act('M3U dosyası ekle', () => $('m3u').click()), ...(favs.length ? [act('Favorileri M3U indir', exportFavs)] : []), ...(mine.length ? [act('Eklenen listeyi sil', () => { mine = []; store.set('m3u', mine); render(); })] : [])]
+  const tools = fav ? [act('M3U dosyası ekle', () => $('m3u').click()), ...(favs.length ? [act('Başka cihaza aktar', sendFavs), act('Favorileri M3U indir', exportFavs)] : []), ...(mine.length ? [act('Eklenen listeyi sil', () => { mine = []; store.set('m3u', mine); render(); })] : [])]
     : recents.length ? [act('Geçmişi temizle', () => { recents = []; store.set('recents', recents); render(); })] : [];
   if (!items.length) return message(S.q ? 'Eşleşen kayıt yok.' : fav ? 'Bir yayının yanındaki yıldıza dokun, burada dursun ve bir kanal numarası alsın. Kendi M3U listeni de ekleyebilirsin.' : 'Açtığın yayınlar burada görünür.', ...tools);
   paged(items, tools.length ? [acts(...tools)] : []);
@@ -147,11 +149,14 @@ let hashing = '';
 function hash() {
   const p = new URLSearchParams(); if (S.tab !== 'tv') p.set('sekme', S.tab); if (S.cc) p.set('ulke', S.cc);
   if (player.item && !player.item.id.startsWith('m3u:')) p.set(player.item.kind === 'tv' ? 'kanal' : 'istasyon', player.item.id);
-  hashing = p.toString() ? '#' + p : ''; history.replaceState(null, '', hashing || location.pathname + location.search);
+  hashing = p.toString() ? '#' + p : ''; history.replaceState(history.state, '', hashing || location.pathname + location.search);
 }
 async function fromHash(first) {
+  const code = (location.hash.match(/^#aktar=([\w-]+)$/) || [])[1];
+  if (code) { history.replaceState(null, '', location.pathname + location.search); hashing = ''; first = true; }
   const p = new URLSearchParams(location.hash.slice(1)), tab = p.get('sekme'), cc = p.get('ulke') || '';
   S.tab = ['radio', 'fav', 'recent'].includes(tab) ? tab : 'tv'; S.cc = /^[A-Z]{2}$/.test(cc) ? cc : first && !location.hash ? HOME : '';
+  if (code) receiveFavs(code);
   const ch = p.get('kanal'), st = p.get('istasyon');
   map.select(S.cc); fillFilters(); paintCounts(); render();
   let i = null; if (ch) i = tv.byId.get(ch); else if (st) i = await radioById(st).catch(() => null);
@@ -161,11 +166,13 @@ async function fromHash(first) {
 /* ---------- oynatma ---------- */
 const small = matchMedia('(max-width:860px)');
 function view(v) { document.body.dataset.view = v; const big = v === 'cinema'; $('resize').textContent = big ? '⤡' : '⤢'; $('resize').title = big ? 'Oynatıcıyı küçült' : 'Oynatıcıyı büyüt'; $('resize').setAttribute('aria-label', $('resize').title); }
-function start(i, keepQueue) {
+function start(i, keepQueue, auto) {
+  if (!auto && tour.on) tour.stop();
+  if (multi.open) { if (i.kind === 'tv') return multi.put(i); multi.close(); }
   if (keepQueue !== true && shown.some(x => same(x, i))) queue = shown;   // önceki/sonraki, açıldığı listede ilerler
   player.play(i);
   const opened = document.body.dataset.view === 'none';
-  if (opened || small.matches) view(small.matches && i.kind === 'tv' ? 'cinema' : 'dock');
+  if (tvMode.on && i.kind === 'tv') { view('tvfull'); enterFull(); } else if (opened || small.matches) view(small.matches && i.kind === 'tv' ? 'cinema' : 'dock');
   if (opened && S.cc) map.select(S.cc);
   map.setActive(i); recents = [slim(i), ...recents.filter(r => !same(r, i))].slice(0, 60); store.set('recents', recents);
   if (i.kind === 'radio') radioClick(i.id);
@@ -205,7 +212,8 @@ $('keys2').onclick = () => { $('more').open = false; $('pad').hidden = false; $(
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('toggle').onclick = () => player.toggle();
 $('fav').onclick = () => player.item && toggleFav(player.item);
 $('resize').onclick = () => view(document.body.dataset.view === 'cinema' ? 'dock' : 'cinema');
-$('close').onclick = () => { player.stop(); view('none'); map.setActive(null); document.title = 'Dünya Televizyonları'; marks(); hash(); };
+function stop() { player.stop(); view('none'); map.setActive(null); document.title = 'Dünya Televizyonları'; marks(); hash(); }
+$('close').onclick = () => { tour.stop(); stop(); };
 $('full').onclick = () => player.fullscreen(); $('screen').ondblclick = () => player.fullscreen();
 $('share').onclick = () => { hash(); copy(location.href, 'Bağlantı kopyalandı'); }; $('copyurl').onclick = () => copy(player.url, 'Yayın adresi kopyalandı');
 $('sleep').onchange = e => { clearTimeout(sleepTimer); const m = +e.target.value; if (m) { toast(`${m} dakika sonra durdurulacak`); sleepTimer = setTimeout(() => { player.media.pause(); $('sleep').value = 0; }, m * 6e4); } };
@@ -216,6 +224,8 @@ $('m3u').onchange = async e => {
   toast(store.set('m3u', mine) ? num(items.length) + ' yayın eklendi' : 'Liste büyük olduğu için yalnızca bu oturumda duracak.'); render();
 };
 addEventListener('keydown', e => {
+  if (tvKey(e)) return e.preventDefault();
+  if (document.querySelector('dialog[open]')) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === 'Escape') { $('more').open = false; if (e.target === $('search')) e.target.blur(); return; }
   if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
@@ -230,7 +240,22 @@ addEventListener('hashchange', () => { if (location.hash !== hashing) fromHash()
 /* ---------- açılış ---------- */
 player.init({
   volume: store.get('volume', 1), onVolume: v => store.set('volume', v), step,
-  result(i, ok) { const k = i.kind + i.id; if (ok) delete dead[k]; else dead[k] = Date.now(); dead = Object.fromEntries(Object.entries(dead).filter(([, t]) => Date.now() - t < DAY)); store.set('dead', dead); },
+  result(i, ok) { const k = i.kind + i.id; if (ok) delete dead[k]; else dead[k] = Date.now(); dead = Object.fromEntries(Object.entries(dead).filter(([, t]) => Date.now() - t < DAY)); store.set('dead', dead); toolsResult(i, ok); if (ok && tvMode.on) showInfo(); },
+});
+initTools({
+  start, step, stop, view, hash, favs: () => favs, recents: () => recents,
+  back() { if (S.cc) choose(''); },
+  visit(tab, cc) { if (S.tab !== tab) { S.tab = tab; paintCounts(); } S.cat = S.lang = S.tag = ''; choose(cc); },
+  multi(n) {
+    const seen = new Set(), pool = [player.item, ...favs.map(fresh)].filter(i => i?.kind === 'tv' && !seen.has(i.id) && seen.add(i.id));
+    tour.stop(); stop(); multi.start(n, pool); if (S.tab !== 'tv' && S.tab !== 'fav') setTab('tv');
+  },
+  importFavs(items, replace) {
+    if (replace) favs = [];
+    let n = 0;
+    for (const i of items) if (!isFav(i)) { favs.push({ ...slim(i), no: favs.some(f => f.no === i.no) ? freeNo() : i.no }); n++; }
+    byNo(); store.set('favs', favs); setTab('fav'); marks(); toast(n ? `${n} favori eklendi` : 'Bu favoriler zaten kayıtlıydı');
+  },
 });
 let tvError = '';
 async function bootTv() {

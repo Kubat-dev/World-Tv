@@ -9,9 +9,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 <!-- js ya da css değişince buradaki tüm v= sayılarını artır: yeni sayfa önbellekteki eski kodla karışmasın -->
-<script type="importmap">{"imports":{"./js/util.js":"./js/util.js?v=3","./js/data.js":"./js/data.js?v=3","./js/map.js":"./js/map.js?v=3","./js/player.js":"./js/player.js?v=3"}}</script>
+<script type="importmap">{"imports":{"./js/util.js":"./js/util.js?v=4","./js/data.js":"./js/data.js?v=4","./js/map.js":"./js/map.js?v=4","./js/player.js":"./js/player.js?v=4","./js/multi.js":"./js/multi.js?v=4","./js/tools.js":"./js/tools.js?v=4"}}</script>
 </head>
 <body data-view="none">
 <main class="stage" aria-label="Dünya haritası ve oynatıcı">
@@ -25,6 +25,7 @@
     <button id="globe" class="txt" aria-pressed="false">Küre</button>
     <button id="random" class="txt" title="Rastgele bir yayın aç">Rastgele</button>
     <button id="keys" class="txt" aria-expanded="false" aria-controls="pad" title="Kanal numarası tuşla">123</button>
+    <button id="toolsopen" class="txt" aria-haspopup="dialog">Araçlar</button>
     <div id="pad" class="pad" hidden><output id="dialled">Numara tuşla</output><div id="keypad"></div></div>
   </div>
   <div class="legend" id="legend"><span>az</span><i></i><i></i><i></i><i></i><span id="legendlabel">çok kanal</span></div>
@@ -61,9 +62,14 @@
       </details>
     </div>
   </section>
+  <section class="multi" id="multi" aria-label="Çoklu ekran" hidden>
+    <div class="cells" id="cells"></div>
+    <div class="mbar"><button id="multisize"></button><button id="multifull">Tam ekran</button><button id="multiclose">Kapat</button></div>
+  </section>
 </main>
 
 <aside class="panel" aria-label="Yayın listesi">
+  <div class="strip" id="tour" hidden><span id="tourtext"></span><button id="tourskip">Atla</button><button id="tourstop">Durdur</button></div>
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="tv" aria-selected="true">Televizyon</button>
     <button role="tab" data-tab="radio" aria-selected="false">Radyo</button>
@@ -81,10 +87,31 @@
   <div class="list" id="list" tabindex="-1"></div>
   <input type="file" id="m3u" accept=".m3u,.m3u8,text/plain" hidden>
 </aside>
+<dialog id="tools" aria-labelledby="toolstitle">
+  <div class="dhead"><h2 id="toolstitle">Araçlar</h2><button class="icon" data-close aria-label="Kapat">✕</button></div>
+  <section><h3>Televizyon görünümü</h3><p>Büyük yazılar ve kumandanın ok tuşlarıyla gezinme.</p>
+    <label class="check"><input type="checkbox" id="tvmode">Bu cihazda kullan</label></section>
+  <section><h3>Çoklu ekran</h3><p>Aynı anda birden çok kanal. Ses, dokunduğun ekrandan gelir.</p>
+    <div class="line"><button class="act" data-multi="2">2 ekran</button><button class="act" data-multi="4">4 ekran</button></div></section>
+  <section><h3>Dünya turu</h3><p>Süre dolunca başka bir ülkenin yayınına geçer.</p>
+    <div class="line"><select id="tourkind" aria-label="Yayın türü"><option value="tv">Televizyon</option><option value="radio">Radyo</option></select>
+    <select id="tourmin" aria-label="Süre"><option value="1">1 dakikada bir</option><option value="3" selected>3 dakikada bir</option><option value="5">5 dakikada bir</option><option value="10">10 dakikada bir</option></select>
+    <button class="act main" id="tourstart">Turu başlat</button></div></section>
+  <section><h3>Radyo alarmı</h3><p>Sayfa açık kalmalı. Tek alarmın bu olmasın.</p>
+    <div class="line"><input type="time" id="alarmtime" aria-label="Alarm saati"><select id="alarmstation" aria-label="İstasyon"></select><button class="act main" id="alarmset">Alarmı kur</button></div></section>
+  <section><h3>Favorileri başka cihaza aktar</h3><p>Bağlantıyı kendine gönder, diğer cihazda aç. Kanal numaraların da gelir.</p>
+    <button class="act" id="send">Aktarım bağlantısını kopyala</button></section>
+</dialog>
+<dialog id="import" aria-labelledby="importtitle">
+  <div class="dhead"><h2 id="importtitle">Favoriler aktarılsın mı?</h2><button class="icon" data-close aria-label="Vazgeç">✕</button></div>
+  <section><p id="importtext"></p><div class="line"><button class="act main" id="importadd">Favorilerime ekle</button><button class="act" id="importreplace">Buradakilerin yerine koy</button><button class="act" data-close>Vazgeç</button></div></section>
+</dialog>
+<div class="night" id="night" hidden><div id="clock"></div><p id="nighttext"></p><p id="nighthint"></p>
+  <div class="line"><button class="act" id="snooze">10 dakika ertele</button><button class="act" id="nightoff"></button><button class="act" id="nighthide">Siteye dön</button></div></div>
 <div id="toast" class="toast" role="status"></div>
 <noscript>Bu uygulama JavaScript gerektirir.</noscript>
 <script src="vendor/d3.min.js" defer></script>
 <script src="vendor/topojson-client.min.js" defer></script>
-<script type="module" src="js/app.js?v=3"></script>
+<script type="module" src="js/app.js?v=4"></script>
 </body>
 </html>

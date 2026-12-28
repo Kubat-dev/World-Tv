@@ -4,7 +4,7 @@ const video = $('video'), audio = $('audio');
 let hls = null, run = 0, item = null, srcIndex = 0, media = video, Hls = null, hooks = {}, started = false;
 
 let hlsLoading;
-const loadHls = () => hlsLoading ??= new Promise((ok, no) => {
+export const loadHls = () => hlsLoading ??= new Promise((ok, no) => {
   const s = el('script', { src: 'vendor/hls.min.js', onload: () => ok(Hls = window.Hls), onerror: () => { hlsLoading = null; no(new Error('hls.js yüklenemedi')); } }); document.head.append(s);
 });
 

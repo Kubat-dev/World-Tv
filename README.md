@@ -29,6 +29,9 @@ Kütüphaneler ve yazı tipi depoda durur, CDN kullanılmaz.
 
 Kod ya da stil değiştirdiğinde `index.html` içindeki `v=` sayılarını artır.
 
+## Araçlar
+Haritadaki **Araçlar** düğmesinde: televizyon görünümü (kumandayla gezinme), 2/4 kanallı çoklu ekran, dünya turu, radyo alarmı ve favorileri bağlantıyla başka cihaza aktarma. Kod: `js/tools.js`, `js/multi.js`.
+
 ## Kısayollar
 `/` ara · `boşluk` oynat/duraklat · `↑ ↓` önceki/sonraki · `F` tam ekran · `M` sessiz · `0-9` favori kanal numarası
 

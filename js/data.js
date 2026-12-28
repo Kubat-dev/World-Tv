@@ -19,7 +19,7 @@ export const closed = c => (c.src?.[0]?.flags & (DEAD | NOCORS)) !== 0;   // en 
 /* ---------- Radyo: Radio Browser (canlı API, yansı sunuculu) ---------- */
 let hosts = ['de1', 'fi1'].map(h => `https://${h}.api.radio-browser.info`);
 let discovered;
-const timed = (url, ms) => fetch(url, { signal: AbortSignal.timeout(ms) }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+const timed = (url, ms) => { const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms); return fetch(url, { signal: ac.signal }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).finally(() => clearTimeout(t)); };
 function discover() {   // güncel sunucu listesini API'nin kendisinden al
   return discovered ??= timed('https://all.api.radio-browser.info/json/servers', 4000)
     .then(l => { const live = [...new Set(l.map(s => 'https://' + s.name))]; if (live.length) hosts = [...live, ...hosts.filter(h => !live.includes(h))]; })
@@ -45,6 +45,7 @@ export async function radioSearch({ cc = '', name = '', tag = '', order = 'click
   return (await api('/stations/search?' + q)).map(toRadio);
 }
 export const radioById = async id => (await api('/stations/byuuid/' + encodeURIComponent(id))).map(toRadio)[0];
+export const radioByIds = async ids => (await api('/stations/byuuid?uuids=' + ids.map(encodeURIComponent).join(','))).map(toRadio);
 export const radioClick = id => api('/url/' + encodeURIComponent(id)).catch(() => {});   // topluluk sıralamasına katkı
 export async function radioCounts() {
   const m = new Map();

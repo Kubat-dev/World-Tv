@@ -11,11 +11,11 @@ const two = n => String(n).padStart(2, '0');
 const isTvDevice = /Tizen|Web0S|SmartTV|SMART-TV|BRAVIA|HbbTV|Android TV|GoogleTV|\bAFT/i.test(navigator.userAgent);
 export const tvMode = {
   get on() { return document.body.classList.contains('tv'); },
-  set(on, save = true) { document.body.classList.toggle('tv', on); $('tvmode').checked = on; if (save) store.set('tv', on); if (on) focusList(); else if (document.body.dataset.view === 'tvfull') app.view('dock'); },
+  set(on, save = true) { document.body.classList.toggle('tv', on); $('tvmode').checked = on; if (save) store.set('tv', on); if (on) focusList(); else if (document.body.dataset.view === 'tvfull') app.view('cinema'); },
 };
 const visible = n => { const r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(n).visibility !== 'hidden'; };
 function focus(n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); }
-function focusList() { const n = $('list').querySelector('.row.on .go') || $('list').querySelector('button'); if (n) focus(n); }
+function focusList() { const n = $('list').querySelector('.row.on .go') || ($('studio').hidden ? $('list') : $('studio')).querySelector('button:not(:disabled)'); if (n) focus(n); }
 function move(dx, dy) {
   const from = document.activeElement; if (!from || from === document.body || !visible(from)) return focusList();
   const root = document.querySelector('dialog[open]') || ($('night').hidden ? document : $('night')), a = from.getBoundingClientRect(); let best, score = Infinity;
@@ -34,7 +34,7 @@ const ARROWS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowR
 const isBack = e => ['Escape', 'Backspace', 'GoBack', 'BrowserBack', 'XF86Back'].includes(e.key) || e.keyCode === 10009 || e.keyCode === 461;
 let infoTimer;
 export function showInfo() { document.body.classList.add('info'); clearTimeout(infoTimer); infoTimer = setTimeout(() => document.body.classList.remove('info'), 5000); }
-function leaveFull() { app.view('dock'); setTimeout(focusList); }
+function leaveFull() { app.view('cinema'); setTimeout(focusList); }
 // true dönerse tuş burada işlendi
 export function tvKey(e) {
   if (!tvMode.on) return false;
@@ -151,6 +151,7 @@ export function initTools(a) {
   for (const d of [box, $('import')]) d.onclick = e => { if (e.target === d) d.close(); };
   $('tvmode').onchange = e => { tvMode.set(e.target.checked); if (e.target.checked) box.close(); };
   for (const b of document.querySelectorAll('[data-multi]')) b.onclick = () => { box.close(); app.multi(+b.dataset.multi); };
+  $('kmulti').onclick = () => app.multi(matchMedia('(max-width:860px)').matches ? 2 : 4); $('ktour').onclick = () => tour.start('tv', 3);
   $('tourstart').onclick = () => { box.close(); tour.start($('tourkind').value, +$('tourmin').value); };
   $('tourskip').onclick = tripNext; $('tourstop').onclick = () => tour.stop();
   $('send').onclick = sendFavs;

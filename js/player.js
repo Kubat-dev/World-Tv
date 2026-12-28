@@ -60,7 +60,7 @@ function failed() {
 }
 
 async function go(i) {
-  const id = ++run; started = false;
+  const id = ++run; started = false; sync();
   for (srcIndex = i; srcIndex < item.src.length; srcIndex++) {
     clear(); $('source').value = srcIndex;
     overlay(item.src.length > 1 ? `Bağlanıyor… kaynak ${srcIndex + 1}/${item.src.length}` : 'Bağlanıyor…');
@@ -73,7 +73,7 @@ async function go(i) {
   srcIndex = item.src.length - 1; failed();
 }
 
-function sync() { $('toggle').textContent = media.paused ? 'Oynat' : 'Duraklat'; if ('mediaSession' in navigator) navigator.mediaSession.playbackState = media.paused ? 'paused' : 'playing'; }
+function sync() { document.body.classList.toggle('onair', started && !media.paused); $('sign').textContent = started && !media.paused ? 'Yayında' : 'Yayın dışı'; $('toggle').textContent = media.paused ? 'Oynat' : 'Duraklat'; if ('mediaSession' in navigator) navigator.mediaSession.playbackState = media.paused ? 'paused' : 'playing'; }
 for (const m of [video, audio]) { m.addEventListener('play', sync); m.addEventListener('pause', sync); m.addEventListener('error', () => { if (started && !hls && m === media && m.getAttribute('src')) lost(run); }); }
 video.addEventListener('waiting', () => started && overlay('Arabelleğe alınıyor…'));
 video.addEventListener('playing', () => started && overlay(''));
@@ -108,7 +108,7 @@ export const player = {
     overlay(''); if (hls?.liveSyncPosition) media.currentTime = hls.liveSyncPosition;   // canlı yayına yetiş
     media.play().catch(() => go(0));
   },
-  stop() { run++; started = false; clear(); item = null; overlay(''); },
+  stop() { run++; started = false; clear(); item = null; overlay(''); sync(); },
   mute() { video.muted = audio.muted = !video.muted; return video.muted; },
   fullscreen() { if (document.fullscreenElement) document.exitFullscreen(); else if ($('screen').requestFullscreen) $('screen').requestFullscreen().catch(() => {}); else video.webkitEnterFullscreen?.(); },
 };

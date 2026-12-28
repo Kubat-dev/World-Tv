@@ -5,31 +5,46 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dünya Televizyonları</title>
 <meta name="description" content="Dünya haritasından canlı TV kanallarını ve radyoları keşfet.">
-<meta name="theme-color" content="#0e4b57">
+<meta name="theme-color" content="#0c2026">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 <!-- js ya da css değişince buradaki tüm v= sayılarını artır: yeni sayfa önbellekteki eski kodla karışmasın -->
-<script type="importmap">{"imports":{"./js/util.js":"./js/util.js?v=4","./js/data.js":"./js/data.js?v=4","./js/map.js":"./js/map.js?v=4","./js/player.js":"./js/player.js?v=4","./js/multi.js":"./js/multi.js?v=4","./js/tools.js":"./js/tools.js?v=4"}}</script>
+<script type="importmap">{"imports":{"./js/util.js":"./js/util.js?v=5","./js/data.js":"./js/data.js?v=5","./js/map.js":"./js/map.js?v=5","./js/player.js":"./js/player.js?v=5","./js/multi.js":"./js/multi.js?v=5","./js/tools.js":"./js/tools.js?v=5","./js/studio.js":"./js/studio.js?v=5"}}</script>
 </head>
 <body data-view="none">
-<main class="stage" aria-label="Dünya haritası ve oynatıcı">
-  <canvas id="map" aria-hidden="true"></canvas>
-  <div id="tip" class="tip" hidden></div>
-  <header class="brand"><h1>Dünya Televizyonları</h1><p id="summary">Katalog yükleniyor…</p></header>
-  <div class="maptools" role="group" aria-label="Harita denetimleri">
-    <button id="zin" aria-label="Yakınlaştır" title="Yakınlaştır">+</button>
-    <button id="zout" aria-label="Uzaklaştır" title="Uzaklaştır">−</button>
-    <button id="zreset" class="txt" title="Haritayı başa al">Sıfırla</button>
-    <button id="globe" class="txt" aria-pressed="false">Küre</button>
-    <button id="random" class="txt" title="Rastgele bir yayın aç">Rastgele</button>
-    <button id="keys" class="txt" aria-expanded="false" aria-controls="pad" title="Kanal numarası tuşla">123</button>
-    <button id="toolsopen" class="txt" aria-haspopup="dialog">Araçlar</button>
-    <div id="pad" class="pad" hidden><output id="dialled">Numara tuşla</output><div id="keypad"></div></div>
-  </div>
-  <div class="legend" id="legend"><span>az</span><i></i><i></i><i></i><i></i><span id="legendlabel">çok kanal</span></div>
+<main class="stage" aria-label="Stüdyo">
+  <svg class="set" viewBox="0 0 900 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".34"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4f58"/><stop offset="1" stop-color="#0a1a1f"/></linearGradient>
+      <g id="lamp"><path d="M-3-26h6v12h-6z" fill="#0a1215"/><path d="M-15-14h30l5 26h-40z" fill="#22343a"/><path d="M-20 12h40l3 6h-46z" fill="#ffe9b8"/></g>
+      <g id="slat"><rect width="13" height="450" rx="3" fill="#143a43"/><rect x="4.500" width="4" height="450" fill="#e8b765" opacity=".75"/></g>
+    </defs>
+    <rect width="900" height="800" fill="#0c2026"/>
+    <path d="M0 610q450-70 900 0v190H0z" fill="url(#floor)"/>
+    <path d="M0 610q450-70 900 0" fill="none" stroke="#e8b765" stroke-opacity=".5" stroke-width="2"/>
+    <g><use href="#slat" x="14" y="130"/><use href="#slat" x="42" y="130"/><use href="#slat" x="845" y="130"/><use href="#slat" x="873" y="130"/></g>
+    <g stroke="#2b4148" stroke-width="4" fill="none"><path d="M0 82h900M0 100h900"/><path stroke-width="2" d="M0 100l18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18"/></g>
+    <g fill="url(#beam)"><path d="M75 142h40l110 420H-40z"/><path d="M255 142h40l100 420H150z"/><path d="M605 142h40l105 420H505z"/><path d="M785 142h40l115 420H675z"/></g>
+    <g><use href="#lamp" x="95" y="124"/><use href="#lamp" x="275" y="124"/><use href="#lamp" x="450" y="124"/><use href="#lamp" x="625" y="124"/><use href="#lamp" x="805" y="124"/></g>
+  </svg>
+  <header class="brand"><h1>Dünya Televizyonları</h1><span class="sign" id="sign" role="status">Yayın dışı</span><time id="stageclock"></time></header>
 
+  <div class="wallframe">
+    <canvas id="map" aria-hidden="true"></canvas>
+    <div id="tip" class="tip" hidden></div>
+    <div class="maptools" role="group" aria-label="Harita denetimleri">
+      <button id="zin" aria-label="Yakınlaştır" title="Yakınlaştır">+</button>
+      <button id="zout" aria-label="Uzaklaştır" title="Uzaklaştır">−</button>
+      <button id="zreset" class="txt" title="Haritayı başa al">Sıfırla</button>
+      <button id="globe" class="txt" aria-pressed="false">Küre</button>
+    </div>
+    <div class="legend" id="legend"><span>az</span><i></i><i></i><i></i><i></i><span id="legendlabel">çok kanal</span></div>
+  </div>
+
+  <div class="ready"><div><strong>Stüdyo hazır</strong><span>Haritadan ülke, duvardan kanal seç</span></div><button id="resume">Yayını başlat</button></div>
   <section class="player" id="player" aria-label="Oynatıcı">
     <div class="screen" id="screen">
       <video id="video" playsinline></video>
@@ -37,11 +52,12 @@
       <div class="overlay" id="overlay" role="status"></div>
     </div>
     <audio id="audio" preload="none"></audio>
+    <div class="desk">
     <div class="now">
       <div class="nowtext"><strong id="nowname"></strong><span id="nowmeta"></span></div>
       <button id="fav" class="icon" aria-pressed="false" aria-label="Favorilere ekle" title="Favorilere ekle">☆</button>
-      <button id="resize" class="icon" aria-label="Oynatıcıyı büyüt" title="Oynatıcıyı büyüt">⤢</button>
-      <button id="close" class="icon" aria-label="Oynatıcıyı kapat" title="Kapat">✕</button>
+      <button id="resize" class="swap"></button>
+      <button id="close" class="icon" aria-label="Yayını kapat" title="Yayını kapat">✕</button>
     </div>
     <div class="ctrl">
       <button id="prev" title="Önceki yayın (↑)">Önceki</button>
@@ -61,6 +77,7 @@
         </div>
       </details>
     </div>
+      </div>
   </section>
   <section class="multi" id="multi" aria-label="Çoklu ekran" hidden>
     <div class="cells" id="cells"></div>
@@ -71,7 +88,8 @@
 <aside class="panel" aria-label="Yayın listesi">
   <div class="strip" id="tour" hidden><span id="tourtext"></span><button id="tourskip">Atla</button><button id="tourstop">Durdur</button></div>
   <nav class="tabs" role="tablist">
-    <button role="tab" data-tab="tv" aria-selected="true">Televizyon</button>
+    <button role="tab" data-tab="studio" aria-selected="true">Stüdyo</button>
+    <button role="tab" data-tab="tv" aria-selected="false">TV</button>
     <button role="tab" data-tab="radio" aria-selected="false">Radyo</button>
     <button role="tab" data-tab="fav" aria-selected="false">Favoriler</button>
     <button role="tab" data-tab="recent" aria-selected="false">Geçmiş</button>
@@ -83,10 +101,22 @@
     <select id="sort" aria-label="Sıralama"></select>
     <label class="check" id="safewrap"><input type="checkbox" id="safe">Sorunlu olabilecekleri gizle</label>
   </div>
-  <div class="heading"><button id="back" hidden aria-label="Dünyaya dön" title="Dünyaya dön">←</button><h2 id="title">Dünya</h2><span id="count" aria-live="polite"></span></div>
+  <div class="heading" id="heading"><button id="back" hidden aria-label="Dünyaya dön" title="Dünyaya dön">←</button><h2 id="title">Dünya</h2><span id="count" aria-live="polite"></span></div>
+  <div class="studio" id="studio" hidden>
+    <div class="keys" id="keys-cat" role="group" aria-label="Kanal türü"></div>
+    <div class="shead"><h2 id="walltitle">Türkiye</h2><button id="livewall" aria-pressed="false" title="Monitörlerde canlı görüntü">Canlı önizleme</button><button id="wallall">Tüm kanallar</button></div>
+    <div class="wall" id="wall"></div>
+    <p class="empty" id="wallempty">Bu ülkede açık görünen kanal yok. Haritadan başka bir ülke seç.</p>
+    <h2>Reji</h2>
+    <div class="keys reji"><button id="random">Rastgele</button><button id="keys" aria-expanded="false" aria-controls="pad">Kanal numarası</button><button id="kmulti">Çoklu ekran</button><button id="ktour">Dünya turu</button><button id="toolsopen" aria-haspopup="dialog">Alarm ve araçlar</button></div>
+    <h2>Dünya saatleri</h2>
+    <div class="clocks" id="clocks"></div>
+    <p class="foot" id="summary">Katalog yükleniyor…</p>
+  </div>
   <div class="list" id="list" tabindex="-1"></div>
   <input type="file" id="m3u" accept=".m3u,.m3u8,text/plain" hidden>
 </aside>
+<div id="pad" class="pad" hidden><div class="padhead"><output id="dialled">Numara tuşla</output><button id="padclose" aria-label="Tuşları kapat">✕</button></div><div id="keypad"></div></div>
 <dialog id="tools" aria-labelledby="toolstitle">
   <div class="dhead"><h2 id="toolstitle">Araçlar</h2><button class="icon" data-close aria-label="Kapat">✕</button></div>
   <section><h3>Televizyon görünümü</h3><p>Büyük yazılar ve kumandanın ok tuşlarıyla gezinme.</p>
@@ -112,6 +142,6 @@
 <noscript>Bu uygulama JavaScript gerektirir.</noscript>
 <script src="vendor/d3.min.js" defer></script>
 <script src="vendor/topojson-client.min.js" defer></script>
-<script type="module" src="js/app.js?v=4"></script>
+<script type="module" src="js/app.js?v=5"></script>
 </body>
 </html>

@@ -24,13 +24,16 @@ Dosyayı çift tıklayarak açmak yetmez; tarayıcı modülleri yalnızca bir su
 Kütüphaneler ve yazı tipi depoda durur, CDN kullanılmaz.
 
 ## Dosyalar
-- `js/data.js` kataloglar ve M3U · `js/map.js` harita · `js/player.js` oynatıcı · `js/app.js` arayüz
+- `js/data.js` kataloglar ve M3U · `js/map.js` harita · `js/player.js` oynatıcı · `js/studio.js` stüdyo · `js/app.js` arayüz
 - `scripts/build-catalog.mjs` TV kataloğunu üretir · `sw.js` çevrimdışı kabuk
 
 Kod ya da stil değiştirdiğinde `index.html` içindeki `v=` sayılarını artır.
 
+## Stüdyo
+Ana sayfa bir stüdyo setidir: dev ekranda harita ya da yayın, altında reji masası, yanda monitör duvarı. Kod: `js/studio.js`. Türkiye'nin öne çıkan kanalları oradaki `PICKS` listesinden gelir.
+
 ## Araçlar
-Haritadaki **Araçlar** düğmesinde: televizyon görünümü (kumandayla gezinme), 2/4 kanallı çoklu ekran, dünya turu, radyo alarmı ve favorileri bağlantıyla başka cihaza aktarma. Kod: `js/tools.js`, `js/multi.js`.
+Stüdyo sekmesindeki **Reji** tuşlarında: televizyon görünümü (kumandayla gezinme), 2/4 kanallı çoklu ekran, dünya turu, radyo alarmı ve favorileri bağlantıyla başka cihaza aktarma. Kod: `js/tools.js`, `js/multi.js`.
 
 ## Kısayollar
 `/` ara · `boşluk` oynat/duraklat · `↑ ↓` önceki/sonraki · `F` tam ekran · `M` sessiz · `0-9` favori kanal numarası

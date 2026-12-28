@@ -18,11 +18,9 @@ function resize() {
   canvas.width = W * dpr; canvas.height = H * dpr;
   // Dar ekranda dünya küçülüp kaybolmasın: yüksekliğin en az %62'sini doldur
   const k = Math.max(W / 5.6, H * .62 / 2.75);
-  flat.scale(Math.min(k, W / 3.2)).translate([W / 2, H / 2 + 10]);
+  flat.scale(Math.min(k, W / 3.2)).translate([W / 2, H / 2 + 4]);
   flatPaths = null; zoom.extent([[0, 0], [W, H]]).translateExtent([[-W * .35, -H * .35], [W * 1.35, H * 1.35]]); draw();
 }
-// Oynatıcı sol altta açıkken seçili ülke onun arkasında kalmasın
-const focus = () => (W > 700 && document.body.dataset.view === 'dock' ? [W * .72, H * .3] : [W / 2, H / 2]);
 const project = p => globe ? (d3.geoDistance(p, [-rot[0], -rot[1]]) < Math.PI / 2 ? ortho(p) : null) : t.apply(flat(p));
 const fill = code => code === selected && code ? col.hot : col['l' + steps(code)];
 
@@ -78,7 +76,6 @@ export const map = {
     const load = async r => { const x = await fetch(`data/world-${r}.json`); if (!x.ok) throw new Error('Harita verisi alınamadı'); const j = await x.json(); return topojson.feature(j, j.objects.countries).features.filter(f => f.id !== 'AQ'); };
     fine = coarse = await load('110m');           // önce hafif harita görünsün
     sel.call(zoom).on('dblclick.zoom', null); new ResizeObserver(resize).observe(canvas); resize();
-    matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { colours(); draw(); });
     sel.on('click', e => { const r = at(e.offsetX, e.offsetY); if (r.dot) pickDot(r.dot); else if (r.country) pick(r.country.id, r.country.properties.name); });
     sel.on('pointermove', e => {
       if (e.pointerType === 'touch' || e.buttons) { $('tip').hidden = true; return; }
@@ -112,7 +109,7 @@ export const map = {
       const from = rot, to = [-c[0], -c[1]]; to[0] = from[0] + ((to[0] - from[0] + 540) % 360 + 360) % 360 - 180;
       if (!ms) { rot = to; return draw(); }
       const i = d3.interpolateArray(from.slice(), to), timer = d3.timer(e => { const u = Math.min(1, e / ms); rot = i(d3.easeCubicInOut(u)).slice(); moving = u < 1; draw(); if (u === 1) timer.stop(); });
-    } else { const [x, y] = flat(c), k = Math.max(3, t.k); sel.transition().duration(ms).call(zoom.transform, d3.zoomIdentity.translate(...focus()).scale(k).translate(-x, -y)); }
+    } else { const [x, y] = flat(c), k = Math.max(3, t.k); sel.transition().duration(ms).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-x, -y)); }
   },
   by(k) { sel.transition().duration(still ? 0 : 200).call(zoom.scaleBy, k); },
   reset() { sel.transition().duration(still ? 0 : 450).call(zoom.transform, d3.zoomIdentity); },

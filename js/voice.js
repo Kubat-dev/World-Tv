@@ -42,6 +42,7 @@ export function parse(said, favs) {
   if (/^(oynat|devam|devam et|baslat|yayini baslat)$/.test(t)) return { do: 'resume' };
   if (/^(yayini kapat|televizyonu kapat|radyoyu kapat|kapat)$/.test(t)) return { do: 'close' };
   if (/^tam ekran/.test(t)) return { do: 'full' };
+  { const m = [[/haber merkezi/, 'news'], [/spor (arenasi|sahasi)|stadyum/, 'sports'], [/gece kulubu|disko/, 'club'], [/seksenler|1980|80 ?ler|nostalji|eski televizyon/, 'retro'], [/ana studyo/, 'main'], [/otomatik tema|tema\p{L}* otomatik/u, 'auto']].find(([r]) => r.test(t)); if (m && !has(t, 'kanal', 'kanali', 'kanalini', 'radyo', 'radyosu')) return { do: 'theme', id: m[1] }; }
   if (/^harita/.test(t)) return { do: 'map' };
   if (/^(rastgele|sasirt)/.test(t)) return { do: 'random' };
   if (/^(coklu|dort) ekran/.test(t)) return { do: 'multi' };
@@ -72,6 +73,7 @@ export function initVoice(app) {
       case 'kind': if (!app.kind(c.key)) return say('kanal bulunamadı'); return say(c.key === 'fav' ? 'Favoriler' : CATS[c.key]);
       case 'step': return app.step(c.by);
       case 'vol': app.volume(c.by); return say(c.by > 0 ? 'Ses açıldı' : 'Ses kısıldı');
+      case 'theme': app.theme(c.id); return say('stüdyo değişti');
       case 'search': app.search(c.q); return say('arama sonuçları');
       default: app.act(c.do); return say('tamam');
     }

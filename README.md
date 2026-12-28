@@ -36,6 +36,9 @@ Ana sayfa bir stüdyo setidir: dev ekranda harita ya da yayın, altında reji ma
 - **Sesli komut** (`js/voice.js`): tarayıcının Türkçe konuşma tanımasını kullanır; desteklemeyen tarayıcıda düğme görünmez. Konuşma, yazıya çevrilmek için tarayıcının servisine gidebilir.
 - **Gece ve gündüz** (`js/map.js`): güneşin konumu cihaz saatinden hesaplanır.
 - **Geçiş jeneriği**: kanal bağlanana kadar kapaklar, logo ve kanal adı gösterilir.
+- **Haber bandı**: `.github/workflows/haber.yml` her saat RSS başlıklarını toplar (`scripts/build-news.mjs`) ve tek commit'lik `haber` dalına yazar. Kaynak listesi betiğin başındadır.
+- **Depremler ve hava** (`js/live.js`): [USGS](https://earthquake.usgs.gov) son 24 saat, 2,5 ve üstü; [Open-Meteo](https://open-meteo.com) (CC BY 4.0), ülkenin başkenti için. Ziyaretçinin tarayıcısı doğrudan bu servislere bağlanır. Başkentler: Natural Earth → `data/capitals.json`.
+- **Temalar** (`js/theme.js`): Otomatik seçiliyken tema açılan kanalın türüne göre değişir.
 
 ## Araçlar
 Stüdyo sekmesindeki **Reji** tuşlarında: televizyon görünümü (kumandayla gezinme), 2/4 kanallı çoklu ekran, dünya turu, radyo alarmı ve favorileri bağlantıyla başka cihaza aktarma. Kod: `js/tools.js`, `js/multi.js`.

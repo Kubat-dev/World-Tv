@@ -4,12 +4,13 @@ import { $ } from './util.js';
 const canvas = $('map'), ctx = canvas.getContext('2d');
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let fine, coarse, W = 0, H = 0, dpr = 1, globe = false, rot = [-30, -25], t = d3.zoomIdentity, prev = t, moving = false, settle, frame, flatPaths;
-let counts = new Map(), steps = () => 0, selected = '', dots = [], active = null, hover = null, pick = () => {}, pickDot = () => {}, label = () => '';
+let counts = new Map(), steps = () => 0, selected = '', dots = [], active = null, hover = null, pick = () => {}, pickDot = () => {}, quakes = [], pickQuake = () => {}, label = () => '';
 let col = {};
+const coarsePointer = matchMedia('(pointer:coarse)').matches;
 
 const flat = d3.geoNaturalEarth1(), ortho = d3.geoOrthographic().clipAngle(90);
-const colours = () => { const s = getComputedStyle(document.documentElement), p = document.createElement('i'); document.body.append(p);
-  for (const k of ['sea', 'sea2', 'l0', 'l1', 'l2', 'l3', 'l4', 'edge', 'hot', 'onsea']) { p.style.color = `var(--${k})`; col[k] = getComputedStyle(p).color; } p.remove(); void s; };
+const colours = () => { const p = document.createElement('i'); document.body.append(p);
+  for (const k of ['sea', 'sea2', 'l0', 'l1', 'l2', 'l3', 'l4', 'edge', 'hot', 'onsea']) { p.style.color = `var(--${k})`; col[k] = getComputedStyle(p).color; } p.remove(); };
 const base = () => Math.min(W, H) / 2 * .84;
 
 function resize() {
@@ -94,6 +95,8 @@ const sel = d3.select(canvas);
 function at(x, y) {
   const near = dots.reduce((b, d) => { const q = project([d.lon, d.lat]); if (!q) return b; const m = Math.hypot(q[0] - x, q[1] - y); return m < b.m ? { m, d } : b; }, { m: 10 }).d;
   if (near) return { dot: near };
+  const quake = quakes.reduce((b, d) => { const q = project([d.lon, d.lat]); if (!q) return b; const m = Math.hypot(q[0] - x, q[1] - y); return m < b.m ? { m, d } : b; }, { m: coarsePointer ? 18 : 11 }).d;
+  if (quake) return { quake };
   if (globe && Math.hypot(x - W / 2, y - H / 2 - 8) > base() * t.k) return {};
   const p = globe ? ortho.invert([x, y]) : flat.invert(t.invert([x, y]));
   if (!p || !p.every(Number.isFinite)) return {};
@@ -106,11 +109,11 @@ export const map = {
     const load = async r => { const x = await fetch(`data/world-${r}.json`); if (!x.ok) throw new Error('Harita verisi alınamadı'); const j = await x.json(); return topojson.feature(j, j.objects.countries).features.filter(f => f.id !== 'AQ'); };
     fine = coarse = await load('110m');           // önce hafif harita görünsün
     sel.call(zoom).on('dblclick.zoom', null); new ResizeObserver(resize).observe(canvas); resize();
-    sel.on('click', e => { const r = at(e.offsetX, e.offsetY); if (r.dot) pickDot(r.dot); else if (r.country) pick(r.country.id, r.country.properties.name); });
+    sel.on('click', e => { const r = at(e.offsetX, e.offsetY); if (r.dot) pickDot(r.dot); else if (r.quake) pickQuake(r.quake); else if (r.country) pick(r.country.id, r.country.properties.name); });
     sel.on('pointermove', e => {
       if (e.pointerType === 'touch' || e.buttons) { $('tip').hidden = true; return; }
-      const r = at(e.offsetX, e.offsetY), tip = $('tip'), text = r.dot ? r.dot.name : r.country ? label(r.country.id, r.country.properties.name) : '';
-      tip.hidden = !text; tip.textContent = text; tip.style.left = Math.max(80, Math.min(W - 80, e.offsetX)) + 'px'; tip.style.top = Math.max(50, e.offsetY) + 'px';
+      const r = at(e.offsetX, e.offsetY), tip = $('tip'), text = r.dot ? r.dot.name : r.quake ? `Deprem ${r.quake.mag.toLocaleString('tr', { maximumFractionDigits: 1 })} · ${r.quake.place}` : r.country ? label(r.country.id, r.country.properties.name) : '';
+      tip.hidden = !text; tip.textContent = text; const half = tip.offsetWidth / 2 + 6; tip.style.left = Math.max(half, Math.min(W - half, e.offsetX)) + 'px'; tip.style.top = Math.max(50, e.offsetY) + 'px';
       canvas.style.cursor = text ? 'pointer' : ''; if (hover !== r.country) { hover = r.country; draw(); }
     }).on('pointerleave', () => { $('tip').hidden = true; hover = null; draw(); });
     load('50m').then(f => { fine = f; flatPaths = null; hover = null; light(); draw(); }).catch(() => {});
@@ -140,6 +143,18 @@ export const map = {
       if (!ms) { rot = to; return draw(); }
       const i = d3.interpolateArray(from.slice(), to), timer = d3.timer(e => { const u = Math.min(1, e / ms); rot = i(d3.easeCubicInOut(u)).slice(); moving = u < 1; draw(); if (u === 1) timer.stop(); });
     } else { const [x, y] = flat(c), k = Math.max(3, t.k); sel.transition().duration(ms).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-x, -y)); }
+  },
+  recolour() { colours(); draw(); },
+  setQuakes(q) { quakes = q; }, onQuake(f) { pickQuake = f; }, point: p => W ? project(p) : null,
+  // Denizdeki deprem için en yakın ülke; 600 km içinde yoksa boş
+  nearest(p) {
+    const hit = coarse?.find(f => d3.geoContains(f, p)); if (hit) return hit.id; let best = '', d = 600 / 6371;
+    for (const f of coarse || []) for (const poly of f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates]) for (const q of poly[0]) { const m = d3.geoDistance(p, q); if (m < d) { d = m; best = f.id; } }
+    return best;
+  },
+  fly(p) {
+    if (globe) { rot = [-p[0], -p[1]]; return draw(); }
+    const [x, y] = flat(p); sel.transition().duration(still ? 0 : 650).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(Math.max(3, t.k)).translate(-x, -y));
   },
   toggleNight(v) { night = v ?? !night; draw(); return night; },
   by(k) { sel.transition().duration(still ? 0 : 200).call(zoom.scaleBy, k); },

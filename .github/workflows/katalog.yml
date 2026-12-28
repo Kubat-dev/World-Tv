@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/**', '.github/workflows/katalog.yml']
+    paths: ['scripts/build-catalog.mjs', 'scripts/check-streams.mjs', '.github/workflows/katalog.yml']
 permissions:
   contents: write
   pages: write

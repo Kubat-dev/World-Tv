@@ -1,0 +1,33 @@
+name: Haber bandını güncelle
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/build-news.mjs', '.github/workflows/haber.yml']
+permissions:
+  contents: write
+concurrency: haber
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # Başlıklar tek commit'lik ayrı "haber" dalında durur: ana dalın geçmişi şişmez, site her saat yeniden yayınlanmaz
+      - name: Başlıkları topla ve haber dalına yaz
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/haber"
+          node scripts/build-news.mjs "$RUNNER_TEMP/haber/news.json"
+          cd "$RUNNER_TEMP/haber"
+          git init -q -b haber
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          git commit -q -m "Haber başlıkları"
+          git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" haber

@@ -7,7 +7,6 @@ const SOURCES = [
   ['BBC Türkçe', 'https://feeds.bbci.co.uk/turkce/rss.xml'],
   ['NTV', 'https://www.ntv.com.tr/gundem.rss', 'https://www.ntv.com.tr/son-dakika.rss'],
   ['DW Türkçe', 'https://rss.dw.com/rdf/rss-tur-all', 'https://rss.dw.com/xml/rss-tur-all'],
-  ['Euronews', 'https://tr.euronews.com/rss'],
   ['Hürriyet', 'https://www.hurriyet.com.tr/rss/anasayfa'],
   ['Sözcü', 'https://www.sozcu.com.tr/feeds-rss-category-gundem', 'https://www.sozcu.com.tr/feeds-son-dakika'],
 ];
@@ -17,7 +16,7 @@ const decode = s => s.replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (m, e) => { if (e[0] 
 const tag = (x, n) => { const m = x.match(new RegExp(`<${n}(?:\\s[^>]*)?>([\\s\\S]*?)</${n}>`, 'i')); return m ? decode(decode(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1'))).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim() : ''; };
 export function parse(xml, source, now = Date.now()) {
   const seen = new Set();
-  return (xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || []).map(x => ({ s: source, t: tag(x, 'title').slice(0, 180), u: tag(x, 'link'), d: Date.parse(tag(x, 'pubDate') || tag(x, 'dc:date')) || 0 }))
+  return (xml.match(/<(item|entry)[\s>][\s\S]*?<\/\1>/gi) || []).map(x => ({ s: source, t: tag(x, 'title').slice(0, 180), u: tag(x, 'link') || decode((x.match(/<link\b(?![^>]*rel=["'](?!alternate))[^>]*href=["']([^"']+)/i) || [])[1] || ''), d: Date.parse(tag(x, 'pubDate') || tag(x, 'dc:date') || tag(x, 'published') || tag(x, 'updated')) || 0 }))
     .filter(i => i.t.length > 12 && /^https?:\/\//.test(i.u) && (!i.d || now - i.d < HOURS * 36e5) && !seen.has(i.t) && seen.add(i.t))
     .sort((a, b) => b.d - a.d).slice(0, EACH).map(i => ({ ...i, u: i.u.replace(/^http:/, 'https:'), d: Math.min(i.d, now) }));
 }

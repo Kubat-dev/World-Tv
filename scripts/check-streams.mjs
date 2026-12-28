@@ -2,10 +2,14 @@
 // Zaman aşımı ve 403 işaretlenmez: deneme yurt dışından yapıldığı için bölge kısıtı olabilir.
 export const DEAD = 16, NOCORS = 32;   // js/util.js ile aynı bayraklar
 
+export const tally = {};   // yanıtların dökümü: denemenin sağlıklı olup olmadığını gösterir
+const count = k => { tally[k] = (tally[k] || 0) + 1; };
+
 async function probe(url, ms) {
   const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ms);
   try {
     const r = await fetch(url, { signal: ac.signal, headers: { Origin: 'https://example.com', 'User-Agent': 'Mozilla/5.0' } });
+    count(r.status);
     if (r.status === 404 || r.status === 410) return DEAD;
     if (!r.ok) return r.status >= 500 ? 'retry' : null;
     const cors = r.headers.get('access-control-allow-origin');
@@ -15,12 +19,13 @@ async function probe(url, ms) {
     }
     return cors ? 0 : NOCORS;
   } catch (e) {
-    if (ac.signal.aborted) return 'timeout';
+    if (ac.signal.aborted) { count('zaman aşımı'); return 'timeout'; }
+    count(e.cause?.code || e.name);
     return ['ENOTFOUND', 'ECONNREFUSED'].includes(e.cause?.code) ? 'retry' : null;
   } finally { clearTimeout(timer); ac.abort(); }
 }
 
-export async function check(urls, { workers = 150, perHost = 4, ms = 8000, limit = 20 * 60e3 } = {}) {
+export async function check(urls, { workers = 150, perHost = 4, ms = 12000, limit = 20 * 60e3 } = {}) {
   const end = Date.now() + limit, result = new Map(), hosts = new Map();
   for (const u of urls) { let h; try { h = new URL(u).host; } catch { continue; } if (!hosts.has(h)) hosts.set(h, []); hosts.get(h).push(u); }
   // Aynı sunucuya en çok perHost eşzamanlı istek; büyük sunucular önce başlar
@@ -37,6 +42,7 @@ export async function check(urls, { workers = 150, perHost = 4, ms = 8000, limit
       if (r === 'retry') again.push(u); else if (typeof r === 'number') result.set(u, r);
     }
   }));
+  const skipped = [...hosts.values()].reduce((n, l) => n + l.length, 0); if (skipped) tally['atlanan'] = skipped;
   // Anlık arızayı kapalı sayma: ikinci denemede de olmuyorsa kapalı
   await Promise.all(Array.from({ length: workers / 3 }, async () => {
     for (let u; (u = again.pop()) && Date.now() < end + 3 * 60e3;) { const r = await probe(u, ms); if (r === 'retry') result.set(u, DEAD); else if (typeof r === 'number') result.set(u, r); }

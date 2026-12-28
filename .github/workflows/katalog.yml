@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node scripts/build-catalog.mjs --check
+        env:
+          UV_THREADPOOL_SIZE: 128   # varsayılan 4: alan adı sorguları kuyrukta zaman aşımına düşüyor
       - name: Kaydet ve siteyi yayınla
         env:
           GH_TOKEN: ${{ github.token }}

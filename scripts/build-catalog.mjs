@@ -2,7 +2,7 @@
 // Bağımlılık yok: node scripts/build-catalog.mjs   (Node 18+)
 // --check eklenirse yayın adreslerini de dener.
 import { writeFileSync } from 'node:fs';
-import { check, DEAD, NOCORS } from './check-streams.mjs';
+import { check, tally, DEAD, NOCORS } from './check-streams.mjs';
 const API = 'https://raw.githubusercontent.com/iptv-org/api/gh-pages/';
 const get = async f => {
   const r = await fetch(API + f + '.json');
@@ -47,6 +47,7 @@ if (process.argv.includes('--check')) {
   const all = [...out.values()].flatMap(c => c.src), res = await check(all.map(s => s[0]));
   const n = f => [...res.values()].filter(v => v === f).length;
   console.log({ denenen: all.length, sonuclanan: res.size, acik: n(0), kapali: n(DEAD), tarayiciyaKapali: n(NOCORS) });
+  console.log(tally);
   // Sonuçların çoğu olumsuzsa sorun bizim ağdadır; hiçbir kanalı işaretleme
   if (n(DEAD) < res.size * .6) for (const s of all) s[2] |= res.get(s[0]) || 0;
   else console.log('Deneme güvenilir değil, işaretlenmedi.');

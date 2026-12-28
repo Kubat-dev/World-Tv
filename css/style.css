@@ -107,7 +107,7 @@ body{grid-template-columns:minmax(0,1fr);grid-template-rows:42dvh minmax(0,1fr)}
 [data-view=cinema][data-kind=radio] .screen{flex:1 1 0}
 .vol{display:none}.ctrl{padding:4px 12px 10px;flex-wrap:nowrap;overflow:visible}.ctrl button,.more summary{padding:0 10px}
 #full{display:none}.menu{position:fixed;left:12px;right:12px;bottom:12px;width:auto;z-index:9}
-[data-view=dock] .maptools{bottom:140px}.tabs button{min-height:48px;font-size:14px}.searchbar{padding-top:10px}
+[data-view=dock] .maptools{bottom:140px}[data-view=cinema] .maptools>button:not(#keys){visibility:hidden}.tabs button{min-height:48px;font-size:14px}.searchbar{padding-top:10px}
 }
 @media(min-width:861px) and (max-width:1180px){.maptools{top:104px}}
 @media(max-height:560px) and (min-width:861px){.player{width:400px}}

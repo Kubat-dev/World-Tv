@@ -1,10 +1,10 @@
-# World AI
+# Dünya Televizyonları
 
 Dünya haritasından canlı TV kanallarını ve radyoları keşfetmek için statik web uygulaması. Derleme adımı ve API anahtarı yoktur.
 
 ## Çalıştırma
 ```bash
-cd world-ai
+cd dunya-televizyonlari
 python3 -m http.server 8003   # http://localhost:8003
 ```
 Dosyayı çift tıklayarak açmak yetmez; tarayıcı modülleri yalnızca bir sunucudan yükler.

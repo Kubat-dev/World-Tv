@@ -145,7 +145,7 @@ function start(i) {
   if (opened && S.cc) map.select(S.cc);
   map.setActive(i); recents = [slim(i), ...recents.filter(r => !same(r, i))].slice(0, 60); store.set('recents', recents);
   if (i.kind === 'radio') radioClick(i.id);
-  document.title = i.name + ' · World AI'; marks(); hash();
+  document.title = i.name + ' · Dünya Televizyonları'; marks(); hash();
 }
 function step(d) { const n = queue.findIndex(x => same(x, player.item)), nx = queue[(n + d + queue.length) % queue.length]; if (nx) start(nx); }
 function marks() {
@@ -157,7 +157,7 @@ function toggleFav(i) {
   if (!store.set('favs', favs)) toast('Tarayıcı depolamaya izin vermiyor; favori bu oturumla sınırlı.');
   marks(); if (S.tab === 'fav') render();
 }
-function exportFavs() { const u = URL.createObjectURL(new Blob([toM3u(favs.map(fresh))], { type: 'audio/x-mpegurl' })); el('a', { href: u, download: 'world-ai-favoriler.m3u' }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); }
+function exportFavs() { const u = URL.createObjectURL(new Blob([toM3u(favs.map(fresh))], { type: 'audio/x-mpegurl' })); el('a', { href: u, download: 'dunya-televizyonlari-favoriler.m3u' }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); }
 async function random() {
   if (S.tab === 'radio') { const pool = shown.length ? shown : await radioSearch({}).catch(() => []); if (pool.length) start(pool[Math.floor(Math.random() * pool.length)]); return; }
   const pool = tv.all.filter(c => c.cc && !risky(c) && (!S.cc || c.cc === S.cc)); if (!pool.length) return toast('Uygun kanal bulunamadı.');
@@ -177,7 +177,7 @@ $('globe').onclick = () => $('globe').setAttribute('aria-pressed', map.toggleGlo
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('toggle').onclick = () => player.toggle();
 $('fav').onclick = () => player.item && toggleFav(player.item);
 $('resize').onclick = () => view(document.body.dataset.view === 'cinema' ? 'dock' : 'cinema');
-$('close').onclick = () => { player.stop(); view('none'); map.setActive(null); document.title = 'World AI'; marks(); hash(); };
+$('close').onclick = () => { player.stop(); view('none'); map.setActive(null); document.title = 'Dünya Televizyonları'; marks(); hash(); };
 $('full').onclick = () => player.fullscreen(); $('screen').ondblclick = () => player.fullscreen();
 $('share').onclick = () => { hash(); copy(location.href, 'Bağlantı kopyalandı'); }; $('copyurl').onclick = () => copy(player.url, 'Yayın adresi kopyalandı');
 $('sleep').onchange = e => { clearTimeout(sleepTimer); const m = +e.target.value; if (m) { toast(`${m} dakika sonra durdurulacak`); sleepTimer = setTimeout(() => { player.media.pause(); $('sleep').value = 0; }, m * 6e4); } };

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>365 metre</title>
+<meta name="claude:search" content="Denizin 365 metre altında başlayan, düğmelerle ilerleyen etkileşimli bir deneyim. Ziyaretçi bir ışığa dokunur, yukarı yüzer ve karşısına çıkan nesnelerle oynar; ne olduğu ancak sonunda anlaşılır. Koyu deniz tonları, ışık noktalarından nesneler.">
+<meta name="description" content="Aşağıda bir ışık var.">
+<meta property="og:title" content="365 metre">
+<meta property="og:description" content="Aşağıda bir ışık var.">
+<meta name="theme-color" content="#020c0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020c0d'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffe3c2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Buz;src:url(fonts/climate-crisis-latin-year-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Buz;src:url(fonts/climate-crisis-latin-ext-year-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0100-0130,U+0132-02BA,U+1E00-1E9F}
+@font-face{font-family:Metin;src:url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Metin;src:url(fonts/instrument-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-0130,U+0132-02BA,U+1E00-1E9F}
+:root{--inci:#f6ecdd;--nar:#ff4a3d;--dip:#020c0d;--l:max(20px,env(safe-area-inset-left));--r:max(20px,env(safe-area-inset-right))}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color-scheme:dark;background:linear-gradient(#0a4448,var(--dip) 75%);color:var(--inci);font:17px/1.5 Metin,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+[hidden]{display:none!important}
+.buz{font-family:Buz,Metin,sans-serif;font-variation-settings:"YEAR" var(--yil,1979);font-weight:400}
+
+.metre{position:fixed;left:var(--l);top:max(18px,env(safe-area-inset-top));margin:0;pointer-events:none;transition:opacity .8s}
+.metre b{display:block;font-size:clamp(38px,7vw,68px);line-height:1}
+.metre span{font-size:16px;opacity:.8}
+.cetvel{position:fixed;right:0;top:0;width:44px;height:100%;pointer-events:none;overflow:hidden;opacity:.6;transition:opacity .8s;-webkit-mask:linear-gradient(transparent 12%,#000 40%,#000 60%,transparent 88%);mask:linear-gradient(transparent 12%,#000 40%,#000 60%,transparent 88%)}
+.cetvel svg{position:absolute;right:0;top:50%;width:44px;height:4380px;will-change:transform}
+.cetvel i{position:absolute;right:0;top:50%;width:44px;height:2px;margin-top:-1px;background:var(--nar)}
+#ses{position:fixed;right:var(--r);top:max(18px,env(safe-area-inset-top));z-index:3}
+
+.alt{position:fixed;inset:auto 0 0;padding:0 var(--r) max(34px,calc(env(safe-area-inset-bottom) + 18px)) var(--l);display:grid;justify-items:center;gap:22px;text-align:center;pointer-events:none}
+.alt>*{pointer-events:auto}
+#soz{margin:0;max-width:22em;font-size:clamp(21px,2.6vw,30px);line-height:1.3;font-weight:500;text-wrap:balance;min-height:1.3em;pointer-events:none;transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1);text-shadow:0 1px 22px #021a1c}
+#soz.yok{opacity:0;transform:translateY(12px)}
+#dugmeler{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;min-height:56px}
+button,a.d,input{font:600 17px/1 Metin,system-ui,sans-serif;color:inherit}
+button,a.d{cursor:pointer;min-height:48px;padding:0 24px;border:0;border-radius:99px;background:var(--inci);color:#06201f;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .25s cubic-bezier(.2,1.6,.4,1),background .2s,opacity .4s;touch-action:manipulation}
+button:hover,a.d:hover{background:#fff;transform:scale(1.04)}
+button:active{transform:scale(.95)}
+:focus-visible{outline:3px solid var(--nar);outline-offset:4px}
+.sade{background:#062a2bcc;color:var(--inci)}.sade:hover{background:#0c4243}
+#dugmeler>*{animation:gel .8s cubic-bezier(.2,.9,.2,1) backwards}
+#dugmeler>:nth-child(2){animation-delay:.1s}#dugmeler>:nth-child(3){animation-delay:.2s}#dugmeler>:nth-child(4){animation-delay:.3s}
+@keyframes gel{from{opacity:0;transform:translateY(16px) scale(.9)}}
+
+.tut{--p:0;position:relative;width:124px;height:124px;padding:0 14px;line-height:1.15;touch-action:none;-webkit-touch-callout:none}
+.tut::before{content:"";position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(var(--nar) calc(var(--p)*1turn),#f6ecdd40 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
+.tut.basili{transform:scale(.9);background:#fff}
+
+#say{position:fixed;inset:0;display:grid;place-items:center;font-size:min(46vh,52vw);line-height:1;pointer-events:none;text-shadow:0 0 60px #7ff5e155}
+#say span{animation:vur 1s cubic-bezier(.1,.9,.2,1) both}
+@keyframes vur{0%{transform:scale(1.7);opacity:0}18%{opacity:1}70%{opacity:1}100%{transform:scale(.86);opacity:0}}
+
+#son{position:fixed;inset:auto 0 0;padding:0 var(--r) max(22px,calc(env(safe-area-inset-bottom) + 12px)) var(--l);display:grid;justify-items:center;gap:16px;text-align:center}
+#son>*{animation:gel 1.2s cubic-bezier(.2,.9,.2,1) backwards}
+#son h1{margin:0;font-size:clamp(34px,6vw,76px);line-height:1.08;max-width:94vw;overflow-wrap:anywhere;text-wrap:balance;text-shadow:0 2px 30px #01181a}
+#simdi{margin:0;max-width:34em;padding:7px 18px;border-radius:22px;background:#052526c4;font-size:16px;line-height:1.4;text-wrap:balance}
+#arac{animation-delay:1.2s!important;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 22px}
+#adform{display:flex;gap:6px;padding:5px;border-radius:99px;background:#052526d9}
+#ad{width:150px;background:none;border:0;outline:0;padding:0 8px 0 18px;font-weight:500;user-select:text;-webkit-user-select:text}
+#ad::placeholder{color:#f6ecddb3}#adform:focus-within{outline:3px solid var(--nar);outline-offset:3px}
+#kaynat{width:104px;height:104px;font-size:16px}
+#kaynat small{display:block;font:500 14px/1 Metin,sans-serif;margin-top:6px;font-variant-numeric:tabular-nums}
+.yan{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.yan .sade{padding:0 18px;font-size:16px}
+
+dialog{border:0;padding:0;margin:auto;width:min(900px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:28px;background:var(--inci);color:#0a2424;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#011314b8}
+dialog[open]{animation:gel .5s cubic-bezier(.2,.9,.2,1)}
+.ic{padding:clamp(24px,4.5vw,48px)}
+.ic h2{margin:0 0 16px;font-size:clamp(28px,4.4vw,46px);line-height:1.08;text-wrap:balance}
+.ic>p{margin:0 0 26px;max-width:36em}
+.ic ul{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px 40px}
+.ic li{display:grid;grid-template-columns:62px 1fr;gap:16px}
+.ic li svg{width:62px;height:62px}
+.ic h3{margin:0;font-size:18px;line-height:1.25}.ic li p{margin:5px 0 0;font-size:16px;line-height:1.45}
+.ic .yan{justify-content:start}.ic button{background:#0a2424;color:var(--inci)}#kb:focus{outline:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-height:560px){.alt{gap:10px;padding-bottom:14px}.tut{width:92px;height:92px}#son{gap:8px}#son h1{font-size:30px}#kaynat{width:88px;height:88px;padding:0 6px;font-size:14px}}
+@media(max-width:560px){#son{gap:14px}#arac{gap:14px}#arac{display:grid;grid-template-columns:auto 1fr;width:100%}#adform{grid-column:1/-1;justify-content:space-between}#ad{flex:1}#kaynat{margin:0 6px 0 9px}#arac .yan .sade{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}#say span{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<p class="metre" id="metre"><b class="buz" id="kac">365</b><span>metre</span></p>
+<div class="cetvel" id="cetvel" aria-hidden="true"><svg viewBox="0 0 44 4380"><path id="cizgi" stroke="#f6ecdd" stroke-width="1.5"/></svg><i></i></div>
+<button id="ses" class="sade" type="button" aria-pressed="true">Ses açık</button>
+
+<div class="alt" id="alt">
+  <p id="soz" class="yok" aria-live="polite"></p>
+  <div id="dugmeler"></div>
+</div>
+<div id="say" class="buz" aria-live="assertive"></div>
+
+<main id="son" hidden>
+  <h1 class="buz" id="baslik">Mutlu yıllar</h1>
+  <p id="simdi"></p>
+  <div id="arac">
+    <form id="adform"><label class="sr" for="ad">Gökyüzüne yazılacak ad</label><input id="ad" maxlength="14" placeholder="Bir ad yaz" autocomplete="off" enterkeyhint="go"><button id="yaz">Göğe yaz</button></form>
+    <button id="kaynat" class="tut" type="button"><span>Okyanusu kaynat<small id="derece">4 °C</small></span></button>
+    <div class="yan">
+      <button id="neydi" class="sade" type="button">Bunlar neydi?</button>
+      <button id="gonder" class="sade" type="button">Arkadaşını daldır</button>
+    </div>
+  </div>
+</main>
+
+<dialog id="kart" aria-labelledby="kb"><div class="ic">
+  <h2 id="kb" class="buz" tabindex="-1" autofocus>Baştan beri kutluyordun</h2>
+  <p>Çıktığın her metre geçen yılın bir günüydü. Yolda yaptıkların da dünyanın farklı köşelerinde yılbaşı gecesi yapılıyor.</p>
+  <ul id="liste"></ul>
+  <div class="yan"><button id="kapat" type="button">Gökyüzüne dön</button><button id="tekrar" type="button">Yeniden dal</button></div>
+</div></dialog>
+
+<script>
+'use strict';
+/* ───────── Temel ───────── */
+const $ = i => document.getElementById(i), TAU = Math.PI * 2, rnd = (a = 1, b = 0) => b + Math.random() * (a - b);
+const bekle = s => new Promise(r => setTimeout(r, s * 1000)), kis = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const yavas = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const depo = { al(k) { try { return localStorage.getItem(k) } catch { return null } }, koy(k, v) { try { localStorage.setItem(k, v) } catch {} } };
+// Aralıkta gelecek yıl, ocakta içinde bulunulan yıl kutlanır.
+const bugun = new Date(), YIL = bugun.getMonth() >= 6 ? bugun.getFullYear() + 1 : bugun.getFullYear();
+const dip = 365, duraklar = { can: 274, nar: 183, uzum: 92 };
+
+/* Sahnenin tüm durumu: çizim bunu okur, hikâye bunu değiştirir */
+const S = { d: dip, v: 0, kapi: dip, tut: false, yuzey: 0, lamba: 0, m: 1, sapma: 0, olcek: 1, durak: dip, yenen: 0, vurus: 9, halka: 9, kaynama: 0, isi: 4, parla: 0, sallan: 0, metin: false, alfa: 0, son: false };
+const isaret = { x: 0, y: 0, sx: 0, sy: 0 };
+
+function canlandir(ob, alan, son, sure, ease = x => x < .5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2) {
+  const ilk = ob[alan], t0 = performance.now();
+  return new Promise(r => { const f = () => { const x = kis((performance.now() - t0) / 1000 / sure); ob[alan] = ilk + (son - ilk) * ease(x); x < 1 ? setTimeout(f, 12) : r() }; f() });
+}
+
+/* ───────── Ses: bütün sesler burada üretilir, dosya yok ───────── */
+const Ses = {
+  ac: null, acik: depo.al('365-ses') !== '0',
+  basla() {
+    if (this.ac) { this.ac.resume?.(); return }
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+    try {
+      const ac = this.ac = new A(), n = ac.sampleRate;
+      this.ana = ac.createGain(); this.ana.gain.value = this.acik ? .8 : 0;
+      const sik = ac.createDynamicsCompressor(); this.ana.connect(sik).connect(ac.destination);
+      const ir = ac.createBuffer(2, n * 4, n); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3.2 }
+      this.yanki = ac.createConvolver(); this.yanki.buffer = ir; const y = ac.createGain(); y.gain.value = .55; this.yanki.connect(y).connect(this.ana);
+      this.gur = ac.createBuffer(1, n * 4, n); const g = this.gur.getChannelData(0); let b = 0; for (let i = 0; i < g.length; i++) { b = (b + .02 * (Math.random() * 2 - 1)) / 1.02; g[i] = b * 3.5 }
+      this.bey = ac.createBuffer(1, n, n); const w = this.bey.getChannelData(0); for (let i = 0; i < n; i++) w[i] = Math.random() * 2 - 1;
+      const s = ac.createBufferSource(); s.buffer = this.gur; s.loop = true; this.suz = ac.createBiquadFilter(); this.suz.type = 'lowpass'; this.suz.frequency.value = 110; this.suG = ac.createGain(); this.suG.gain.value = .5; s.connect(this.suz).connect(this.suG).connect(this.ana); s.start();
+      this.ugG = ac.createGain(); this.ugG.gain.value = .07; this.ugG.connect(this.ana);
+      for (const f of [55, 55.4, 82.4, 110.3]) { const o = ac.createOscillator(); o.frequency.value = f; o.connect(this.ugG); o.start() }
+    } catch { this.ac = null }
+  },
+  ton(f, g, sure, tip = 'sine', t = 0, bit = f) {
+    const ac = this.ac; if (!ac) return; const z = ac.currentTime + t, o = ac.createOscillator(), k = ac.createGain();
+    o.type = tip; o.frequency.setValueAtTime(f, z); if (bit !== f) o.frequency.exponentialRampToValueAtTime(bit, z + sure);
+    k.gain.setValueAtTime(0, z); k.gain.linearRampToValueAtTime(g, z + .006); k.gain.exponentialRampToValueAtTime(.0001, z + sure);
+    o.connect(k); k.connect(this.ana); k.connect(this.yanki); o.start(z); o.stop(z + sure + .05);
+  },
+  hisir(g, sure, f, q = .7, tip = 'bandpass', bit = f, t = 0) {
+    const ac = this.ac; if (!ac) return; const z = ac.currentTime + t, s = ac.createBufferSource(), b = ac.createBiquadFilter(), k = ac.createGain();
+    s.buffer = this.bey; s.loop = true; b.type = tip; b.Q.value = q; b.frequency.setValueAtTime(f, z); b.frequency.exponentialRampToValueAtTime(bit, z + sure);
+    k.gain.setValueAtTime(g, z); k.gain.exponentialRampToValueAtTime(.0001, z + sure); s.connect(b).connect(k); k.connect(this.ana); k.connect(this.yanki); s.start(z, Math.random() * .9); s.stop(z + sure);
+  },
+  // Dökme çanın kısmi sesleri tam kat değildir; tiz olanlar daha çabuk söner
+  can(f = 110, g = .3, uz = 9) { [[.5, .7, 1], [.503, .4, 1], [1, .8, .7], [1.19, .5, .5], [1.5, .3, .36], [2, .55, .3], [2.51, .2, .18], [3.01, .2, .13], [4.1, .12, .08]].forEach(([r, a, s]) => this.ton(f * r, g * a, uz * s)); this.hisir(g * .4, .09, 900) },
+  kir() { this.hisir(.7, .16, 700, .6); this.ton(150, .5, .28, 'sine', 0, 48); for (let i = 0; i < 26; i++) this.ton(rnd(2600, 900), rnd(.05, .015), .16, 'sine', .08 + Math.random() ** .6 * 1.5) },
+  yut(i) { this.ton(392 * 2 ** ([0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 28][i] / 12), .16, 1.5, 'triangle'); this.ton(240, .2, .09, 'sine', 0, 640) },
+  kabar() { const f = rnd(700, 220); this.ton(f, rnd(.07, .02), .1, 'sine', 0, f * 1.9) },
+  patla(b = 1, t = 0) { this.ton(92, .5 * b, .7, 'sine', t, 30); this.hisir(.45 * b, 1.1, 1100, .4, 'lowpass', 90, t); for (let i = 0; i < 9; i++) this.hisir(.05 * b, .05, rnd(6500, 2500), 3, 'bandpass', 2400, t + rnd(1.5, .35)) },
+  sicra() { this.hisir(.9, 2.6, 2400, .4, 'lowpass', 180); this.hisir(.3, 1.4, 5200, .5, 'highpass', 1800) },
+  muzik() {
+    if (this.calan || !this.ac) return; this.calan = 1; let n = 0;
+    const A = [[146.8, 220, 293.7, 370, 440, 587.3], [123.5, 185, 246.9, 293.7, 370, 493.9], [98, 196, 246.9, 293.7, 392, 587.3], [110, 220, 277.2, 329.6, 440, 659.3]];
+    const f = () => { if (!S.son) { this.calan = 0; return } if (!document.hidden) { const k = A[n++ % 4]; k.slice(0, 4).forEach(x => this.ton(x, .045, 4.6, 'triangle')); for (let i = 0; i < 8; i++) if (Math.random() < .75) this.ton(k[2 + (Math.random() * 4 | 0)] * 2, .05, 1.7, 'sine', i * .4 + rnd(.03)) } setTimeout(f, 3200) }; f();
+  },
+  ayar() { if (!this.ac) return; const t = this.ac.currentTime, k = 1 - S.d / dip; this.suz.frequency.setTargetAtTime(S.yuzey > .5 ? 420 + S.kaynama * 2600 : 90 + k * k * 700 + S.v * 22, t, .25); this.suG.gain.setTargetAtTime(S.yuzey > .5 ? .25 + S.kaynama * 1.1 : .45 + S.v * .02, t, .3); this.ugG.gain.setTargetAtTime(S.yuzey > .5 ? 0 : .07 * (1 - k * .5), t, .5) }
+};
+const titre = p => { try { navigator.vibrate?.(p) } catch {} };
+
+/* ───────── Işık noktalarından nesneler ───────── */
+const kucuk = Math.min(innerWidth, innerHeight) < 620, N = kucuk ? 15000 : 26000;
+const NAR = [1, .13, .1], INCI = [1, .86, .68], ALTIN = [1, .62, .26], YOSUN = [.28, .95, .72], MERCAN = [1, .42, .3], SAF = [1, .74, .22];
+function yeni(f) { const p = new Float32Array(N * 3), n = new Float32Array(N * 3), c = new Float32Array(N * 4), g = new Float32Array(N); for (let i = 0; i < N; i++) { const o = f(i, i / N); p.set(o[0], i * 3); n.set(o[1], i * 3); c.set(o[2], i * 4); g[i] = o[3] || 0 } return { p, n, c, g } }
+function kure() { const z = rnd(1, -1), a = rnd(TAU), r = Math.sqrt(1 - z * z); return [r * Math.cos(a), z, r * Math.sin(a)] }
+const renk = (c, k = 1, b = 1) => [c[0] * k, c[1] * k, c[2] * k, b];
+const Sekil = {
+  isik: () => yeni(() => { const d = kure(), r = Math.random() ** 1.7 * .3; return [d.map(x => x * r), [0, 0, 1], renk(Math.random() < .2 ? MERCAN : INCI, .3, .8)] }),
+  // Japon tapınak çanı: neredeyse düz gövde, dört panelde toplam 108 düğme, tepede askı halkası
+  can: () => {
+    const yc = h => h < .84 ? .64 - .12 * (h / .84) ** 1.6 + .05 * Math.exp(-h * 16) : .52 * Math.sqrt(Math.max(0, 1 - ((h - .84) / .16) ** 2)), Y = h => (h - .52) * 1.75;
+    return yeni((i, u) => {
+      if (u < .27) { const b = i % 108, pn = b / 27 | 0, k = b % 27, a = pn * TAU / 4 + TAU / 8 + ((k % 9) - 4) * .15, h = .52 + (k / 9 | 0) * .085, d = kure(), r = yc(h) + .012, s = .027, nx = Math.cos(a), nz = Math.sin(a); return [[nx * r + d[0] * s, Y(h) + d[1] * s, nz * r + d[2] * s], [d[0] * .4 + nx * .8, d[1] * .4, d[2] * .4 + nz * .8], renk(SAF, .8, .75)] }
+      if (u < .32) { const a = rnd(Math.PI), t = rnd(TAU), R = .15, q = .035; return [[Math.cos(a) * (R + q * Math.cos(t)), Y(.99) + Math.sin(a) * (R + q * Math.cos(t)), q * Math.sin(t)], [Math.cos(a) * Math.cos(t), Math.sin(a) * Math.cos(t), Math.sin(t)], renk(ALTIN, .9)] }
+      let h, a = rnd(TAU), k = .42, s = 1; const z = Math.random();
+      if (z < .26) { h = [.03, .1, .13, .36, .4, .46, .75, .8][Math.random() * 8 | 0] + rnd(.006, -.006); k = 1 }
+      else if (z < .34) { a = (Math.random() * 4 | 0) * TAU / 4 + (Math.random() < .5 ? .05 : -.05) + rnd(.008, -.008); h = rnd(.8, .13); k = 1 }
+      else if (z < .4) { const t = rnd(TAU), q = .085 * (Math.random() < .5 ? 1 : .55); a = (Math.random() * 2 | 0) * Math.PI + q * Math.cos(t) * 1.7; h = .245 + q * Math.sin(t) * .6; k = 1.3 }
+      else h = Math.random() < .84 ? rnd(.84) : 1 - .16 * Math.random() ** 1.7;
+      const r = yc(h), ny = h > .84 ? (h - .84) / .16 : .08;
+      return [[Math.cos(a) * r, Y(h), Math.sin(a) * r], [Math.cos(a) * (1 - ny * .7), ny, Math.sin(a) * (1 - ny * .7)], renk(Math.random() < .15 ? YOSUN : ALTIN, k * .8, s)];
+    });
+  },
+  nar: () => yeni((i, u) => {
+    if (u > .74) return [kure().map(x => x * rnd(.45)), [0, 0, 1], [0, 0, 0, 0]];
+    if (u > .62) { const s = Math.random() * 6 | 0, h = Math.random(), a = s * TAU / 6 + rnd(1, -1) * (1 - h * .92) * TAU / 13, r = .13 + .16 * h * h; return [[Math.cos(a) * r, .62 + h * .34, Math.sin(a) * r], [Math.cos(a), .25, Math.sin(a)], renk(h > .75 ? SAF : MERCAN, .75)] }
+    const d = kure(), a = Math.atan2(d[2], d[0]), r = .74 * (1 + .025 * Math.cos(a * 6) * (1 - d[1] ** 2)) * (d[1] > .9 ? .94 : 1); return [[d[0] * r, d[1] * r * .93, d[2] * r], d, renk(Math.random() < .16 ? MERCAN : NAR, rnd(.95, .5))];
+  }),
+  narKirik(o) {
+    const yon = Array.from({ length: 8 }, (_, i) => { const y = 1 - (i + .5) / 4, a = i * 2.4; const r = Math.sqrt(1 - y * y); return [r * Math.cos(a), y, r * Math.sin(a)] }), at = yon.map(() => rnd(.85, .45));
+    const T = Array.from({ length: 190 }, () => { const d = kure(), r = rnd(1.5, .25); return [d[0] * r * 1.15, d[1] * r * .8, d[2] * r * .7] });
+    return yeni((i, u) => {
+      if (u > .74) { const d = kure(), t = T[i % 190], s = .035 + (i % 190 % 5) * .005; return [t.map((x, j) => x + d[j] * s * (j == 1 ? 1.35 : 1)), d, renk(d[1] > .6 && d[2] > 0 ? INCI : NAR, 1.5, 1)] }
+      const p = [o.p[i * 3], o.p[i * 3 + 1], o.p[i * 3 + 2]], n = [o.n[i * 3], o.n[i * 3 + 1], o.n[i * 3 + 2]]; let k = 0, e = -9; yon.forEach((y, j) => { const s = p[0] * y[0] + p[1] * y[1] + p[2] * y[2]; if (s > e) { e = s; k = j } });
+      return [p.map((x, j) => x + yon[k][j] * at[k]), n, renk([o.c[i * 4], o.c[i * 4 + 1], o.c[i * 4 + 2]], .8)];
+    });
+  },
+  uzum: () => {
+    const M = [[-.44, .42, 0], [-.15, .47, .12], [.15, .45, .08], [.44, .42, 0], [-.31, .15, .13], [0, .17, .24], [.31, .14, .13], [-.27, -.14, .02], [.02, -.12, .2], [.29, -.15, .02], [-.12, -.41, .08], [.15, -.43, .06]];
+    return yeni((i, u) => {
+      if (u > .955) { const h = Math.random(), a = rnd(TAU); return [[Math.sin(h * 2) * .1 + .025 * Math.cos(a), .6 + h * .36, .025 * Math.sin(a)], [Math.cos(a), 0, Math.sin(a)], renk(ALTIN, .55), 99] }
+      if (u > .88) { const a = rnd(TAU), r = Math.sqrt(Math.random()) * (.2 + .1 * Math.abs(Math.cos(a * 2.5))); const x = .3 + r * Math.cos(a) * 1.15; return [[x, .78 + r * Math.sin(a) * .8 + (x - .3) * .3, .1 + r * .2], [.1, .2, 1], renk(YOSUN, .45 + .5 * (Math.abs(Math.sin(a * 2.5)) < .12)), 99] }
+      const k = i % 12, d = kure(), r = .175; return [M[k].map((x, j) => x + d[j] * r * (j == 1 ? 1.12 : 1)), d, renk(d[1] > .62 && d[0] < .1 ? INCI : [.72, .95, .3], d[1] > .62 ? 1.2 : .72), 12 - k];
+    });
+  },
+  yazi(satirlar, renkler, en, boy) { // en, boy: yazının sığacağı alan
+    const c = document.createElement('canvas'), W = c.width = 1100, H = c.height = satirlar.length > 1 ? 900 : 420, x = c.getContext('2d', { willReadFrequently: true });
+    let s = 400; const F = () => x.font = `${s}px Buz, Metin, sans-serif`; F();
+    s *= Math.min(1060 / Math.max(...satirlar.map(y => x.measureText(y).width)), H / satirlar.length * .98 / 400); F();
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; satirlar.forEach((y, i) => x.fillText(y, W / 2, H / 2 + (i - (satirlar.length - 1) / 2) * s * .94));
+    const D = x.getImageData(0, 0, W, H).data, P = []; let x0 = W, x1 = 0, y0 = H, y1 = 0;
+    for (let j = 0; j < H; j += 2) for (let i = 0; i < W; i += 2) if (D[(j * W + i) * 4 + 3] > 120) { const ic = D[(j * W + i - 7) * 4 + 3] & D[(j * W + i + 7) * 4 + 3] & (D[((j - 7) * W + i) * 4 + 3] ?? 0) & (D[((j + 7) * W + i) * 4 + 3] ?? 0); P.push([i, j, ic > 120 ? 0 : 1]); x0 = Math.min(x0, i); x1 = Math.max(x1, i); y0 = Math.min(y0, j); y1 = Math.max(y1, j) }
+    if (!P.length) return Sekil.isik();
+    const k = Math.min(en / (x1 - x0), boy / (y1 - y0)), K = P.filter(q => q[2]);
+    const o = yeni((i, u) => { const q = u < .4 && K.length ? K[Math.random() * K.length | 0] : P[Math.random() * P.length | 0], f = (q[0] - x0) / (x1 - x0), r = renkler[Math.min(renkler.length - 1, f * renkler.length + rnd(.3, -.3) | 0)] || renkler[0]; return [[(q[0] + rnd(2) - (x0 + x1) / 2) * k, -(q[1] + rnd(2) - (y0 + y1) / 2) * k, rnd(.05, -.05)], [0, 0, 1], renk(q[2] ? INCI : r, q[2] ? .95 : .6, .85)] }); o.parlak = kis(1.6 * Math.sqrt(P.length * 4) * k, .38, 1.15); return o;
+  }
+};
+
+/* ───────── WebGL ───────── */
+const cv = $('c'), G = {}; let gl, asp = 1, W = 1, H = 1, kalite = kucuk ? .5 : .62;
+const GURULTU = `
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){return no(p)*.55+no(p*2.1+7.)*.28+no(p*4.3+3.)*.17;}`;
+const TAM = `#version 300 es
+out vec2 u;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);u=p;gl_Position=vec4(p*2.-1.,0,1);}`;
+const BAS = '#version 300 es\nprecision highp float;in vec2 u;out vec4 o;';
+const ARKA = BAS + `
+uniform float t,asp,d,sf,lam,kay,par;uniform vec2 lp;uniform vec3 pr;uniform sampler2D pt,bl;` + GURULTU + `
+float kos(vec2 p){float a=no(p+t*.25),b=no(p*1.7-t*.2+9.);return pow(1.-abs(a+b-1.),7.);}
+vec3 alti(vec2 p,float d){
+  float k=1.-d/365.,up=p.y*.5+.5;
+  vec3 dp=vec3(.002,.013,.015),or=vec3(0.,.066,.078),us=vec3(.02,.30,.29);
+  float L=clamp(k*.9+(up-.4)*.5*(.25+k),0.,1.3);
+  vec3 c=mix(dp,or,smoothstep(0.,.5,L));c=mix(c,us,smoothstep(.45,1.3,L));
+  c*=.55+.9*fbm(p*1.25+vec2(t*.02,-d*.055));
+  vec2 q=p-vec2(.35,2.);float a=atan(q.x,-q.y);
+  float r=no(vec2(a*9.,t*.11))*no(vec2(a*23.+4.,-t*.08));
+  c+=us*r*k*k*2.2*smoothstep(-1.3,1.1,p.y);
+  float ld=length(p-lp);
+  c+=vec3(1.,.62,.38)*lam*(.10*exp(-ld*2.6)+.05*exp(-ld*7.))*(1.-k*.5);
+  for(int i=0;i<2;i++){float f=float(i),y=-.60-f*.16-(365.-d)*(.045+f*.02)+.13*no(vec2(p.x*(1.1+f*.8)+f*7.,1.))+.02*no(vec2(p.x*9.,f));
+    float m=smoothstep(.012,0.,p.y-y),s=exp(-(y-p.y)*3.);
+    vec3 z=mix(vec3(.004,.022,.024),vec3(.42,.25,.17),lam*(.55-f*.2)*exp(-ld*1.15)*(.55+.45*sin((p.y-y)*60.+no(p*4.)*7.)*.5+.3))*(.35+s);
+    c=mix(c,z*(.6+f*.4),m);}
+  if(p.y>0.&&d<60.){float z=max(d,.02)/p.y,v=exp(-z*.16);vec2 w=vec2(p.x,1.)*z*.8+vec2(0,t*.35);
+    c=mix(c,vec3(.10,.55,.50)*(.45+.6*no(w*.7))+vec3(.75,1.,.85)*kos(w*1.5)*.9,v*.85);}
+  return c;}
+float dal(vec2 p){return no(p+vec2(t*.35,t*.5))*.6+no(p*2.3-vec2(t*.5,-t*.3))*.3+no(p*5.1+vec2(-t*.6,t*.7))*.14;}
+vec3 gok(vec2 p,float hy){
+  float y=max(p.y-hy,0.);
+  vec3 c=mix(vec3(.050,.135,.140),vec3(.006,.022,.034),smoothstep(0.,.75,y));
+  c+=vec3(.20,.09,.06)*exp(-y*9.)*.55;
+  c+=vec3(.03,.06,.06)*pow(fbm(p*vec2(1.3,2.4)+vec2(t*.008,2.)),2.5)*1.6*(1.-exp(-y*4.));
+  return c+pr*(.05+.13*exp(-y*1.4));}
+vec3 ustu(vec2 p,float hy){
+  vec3 c;
+  float te=hy+.012+.075*fbm(vec2(p.x*1.6+3.,2.))*smoothstep(.05,.7,abs(p.x+.1))+.012*no(vec2(p.x*14.,4.));
+  if(p.y>hy){
+    c=gok(p,hy);
+    vec2 s=p*46.,i=floor(s);float h=h1(i);if(h>.93){vec2 f=fract(s)-.5-(vec2(h1(i+3.),h1(i+7.))-.5)*.6;c+=vec3(.9,.95,.85)*smoothstep(.13,0.,length(f))*(h-.93)*11.*(.6+.4*sin(t*2.+h*900.))*smoothstep(0.,.4,p.y-hy);}
+    if(p.y<te){c=vec3(.006,.020,.022)+pr*.02;vec2 g=p*vec2(95.,120.),j=floor(g);float q=h1(j+9.);if(q>.80)c+=vec3(1.,.62,.3)*smoothstep(.36,.05,length(fract(g)-.5))*(.25+.5*sin(t*1.3+q*300.)*.5+.3)*(1.-smoothstep(0.,.06,p.y-hy));}
+    float bu=fbm(vec2(p.x*2.2,p.y*2.-t*.5))*fbm(vec2(p.x*4.+3.,p.y*3.-t*.8));
+    c=mix(c,vec3(.75,.62,.52)*.55,clamp(kay*bu*2.6*exp(-(p.y-hy)*1.5),0.,.75));
+  }else{
+    float dy=hy-p.y,z=.3/(dy+.012);vec2 w=vec2(p.x*z*4.6,z*9.);float A=1./(1.+z*.35);
+    float e=.13,h0=dal(w),hx=dal(w+vec2(e,0.)),hz=dal(w+vec2(0.,e));vec2 n=vec2(h0-hx,h0-hz)/e*(1.+kay*1.6);
+    vec2 r=vec2(p.x+n.x*.22*(dy+.06),hy+dy*(1.+n.y*.35)+.02+abs(n.y)*.07);
+    float fr=mix(.30,.95,exp(-dy*3.2));
+    c=gok(r,hy)*fr+vec3(.0,.055,.055)*(.5+h0)*(1.-fr);
+    vec2 q=vec2(r.x/asp,r.y)*.5+.5;float ic=smoothstep(1.,.93,q.y);
+    c+=(texture(bl,q).rgb*1.5+texture(pt,q).rgb*.55)*ic*(.45+.55*fr);
+    c+=vec3(.6,.8,.7)*pow(max(n.y,0.),4.)*.02;
+    if(kay>.01){vec2 b=vec2(p.x*z*9.,z*15.);float kb=0.;for(int i=0;i<2;i++){vec2 g=b*(1.+float(i)*.8)+float(i)*5.,j=floor(g);float f=fract(t*(.7+h1(j))+h1(j+4.)),R=f*.46;vec2 m=fract(g)-.5;float l=length(m);kb+=smoothstep(.10,0.,abs(l-R))*(1.-f)*step(h1(j+floor(t*(.7+h1(j))+h1(j+4.))),kay*.85)+smoothstep(.12,0.,length(m-vec2(-.4,.5)*R))*(1.-f)*.4*kay;}
+      c+=vec3(1.,.30,.14)*kay*kay*(.28*fbm(w*.6+t*.4)+.12)*(.4+dy);
+      c+=vec3(1.,.82,.66)*kb*.55*kay*A;}
+  }
+  return c;}
+void main(){
+  vec2 p=(u*2.-1.)*vec2(asp,1.);vec3 c;
+  if(sf<=0.)c=alti(p,d);
+  else{float hy=mix(-.75,-.2,smoothstep(.1,1.,sf)),wl=mix(1.5,-1.6,sf)+.07*sin(p.x*2.4+t*3.)+.035*sin(p.x*6.-t*5.);
+    float m=smoothstep(-.012,.012,p.y-wl);
+    if(sf>=1.)c=ustu(p,hy);else{c=mix(alti(p,0.02),ustu(p,hy),m);c+=vec3(.7,1.,.9)*exp(-abs(p.y-wl)*26.)*.7;}
+  }
+  o=vec4(c,1.);}`;
+const NOKTA = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 a;layout(location=1) in vec3 na;layout(location=2) in vec4 ca;layout(location=3) in vec3 b;layout(location=4) in vec3 nb;layout(location=5) in vec4 cb;layout(location=6) in float g;layout(location=7) in float s;
+uniform float t,asp,m,px,ye,vur,kay,alf,sc;uniform vec2 rot,pos,fare;out vec3 c;out float og;
+vec3 sw(vec3 p){return vec3(sin(p.y*3.1+t*.7+s*9.),sin(p.z*2.7-t*.6+s*13.),sin(p.x*2.9+t*.8+s*7.));}
+void main(){
+  float k=clamp(m*1.7-s*.7,0.,1.);k=k*k*(3.-2.*k);float tr=sin(k*3.14159);
+  vec3 p=mix(a,b,k),n=mix(na,nb,k);vec4 q=mix(ca,cb,k);
+  p+=sw(p*1.4)*tr*.42+sw(p)*.007;
+  p*=1.+.035*sin(p.y*16.-vur*26.)*exp(-vur*1.5);
+  p+=sw(p*6.+t*6.)*kay*.028;p.y+=kay*kay*.12*sin(s*50.+t*5.);
+  float al=1.;if(g>.5&&g<13.){float z=ye-g+1.;if(z>0.){float e=min(z,1.);p+=normalize(n+.001)*e*.5+vec3(0.,e*e*.9,0.);al=1.-e;}}
+  float cy=cos(rot.x),sy=sin(rot.x),cx=cos(rot.y),sx=sin(rot.y);
+  p.xz=mat2(cy,sy,-sy,cy)*p.xz;n.xz=mat2(cy,sy,-sy,cy)*n.xz;p.yz=mat2(cx,sx,-sx,cx)*p.yz;n.yz=mat2(cx,sx,-sx,cx)*n.yz;
+  float w=3.6/(3.6-p.z*sc);vec2 e=p.xy*sc*w+pos;
+  vec2 f=e-fare;float fl=dot(f,f);e+=normalize(f+.0001)*.05*exp(-fl*30.);
+  gl_Position=vec4(e.x/asp,e.y,0.,1.);
+  float li=.16+.95*max(dot(normalize(n+.0001),vec3(-.42,.62,.66)),0.)+.4*pow(1.-abs(n.z),3.);
+  float on=smoothstep(-.12,.22,n.z);
+  c=q.rgb*li*mix(on,1.,tr)*al*alf*(.85+.3*sin(t*3.+s*70.))*step(.01,q.a)+vec3(1.,.8,.6)*exp(-vur*3.)*.10*on;
+  og=on*al*(1.-tr)*step(.01,q.a)*min(alf,1.)*.5;gl_PointSize=px*q.a*w*(1.+tr*.3)*mix(1.,sc,.5);}`;
+// Aynı nokta ağı: m=0 denizanası, m=1 havai fişek
+const CANLI = `#version 300 es
+precision highp float;layout(location=0) in vec4 a;layout(location=1) in vec3 y;
+uniform float t,asp,m,e,px,sc,tur,alf,faz;uniform vec2 pos;uniform vec3 c1,c2;out vec3 c;
+void main(){
+  float s=a.w,th=a.x,v=clamp(a.y+(fract(s*7.3)-.5)*.055*(1.-m),0.,1.),T=t*1.7+faz,pu=sin(T);vec3 p;float al;
+  if(a.z<.5){float q=v*1.75;p=vec3(cos(th)*sin(q)*(.62+.10*pu*v),cos(q)*.55-.08*pu*v-.035*pow(v,6.)*(1.+cos(th*12.)),sin(th)*sin(q)*(.62+.10*pu*v));al=.25+.75*pow(v,3.);}
+  else{float r=(a.z<1.5?.60:.2)*(1.+.12*sin(T-v*3.))*(1.-v*.35),l=a.z<1.5?2.3:1.35;p=vec3(cos(th)*r+.16*v*sin(v*6.-T+th),-.08-v*l,sin(th)*r+.16*v*cos(v*5.-T*.8+th*2.));al=(1.-v)*.75;}
+  vec3 d=y;if(tur>.5&&tur<1.5){d=vec3(cos(th)*.98,sin(th)*.30,sin(th)*.9);float g=sin(faz*3.)*.9;d.xy=mat2(cos(g),sin(g),-sin(g),cos(g))*d.xy;}
+  float z=max(e-v*.17,0.),R=(tur>1.5?1.15:1.)*(1.-exp(-3.4*z))*(.86+.14*s);
+  vec3 f=d*R;f.y-=z*z*(tur>1.5?.62:.26);
+  float fa=pow(max(1.-e,0.),tur>1.5?.9:1.35)*(1.-v*.8)*(.55+.75*step(.35,fract(s*17.+t*(3.+s*5.)*step(.35,e))))*1.5;
+  p=mix(p,f,m);al=mix(al,fa,m);
+  float w=3./(3.-p.z*sc*.6);vec2 q=p.xy*sc*w+pos;gl_Position=vec4(q.x/asp,q.y,0.,1.);
+  vec3 k=mix(c1,c2,mix(v,smoothstep(.12,.55,e),m));k=mix(k,vec3(1.,.93,.8),m*exp(-e*14.));
+  c=k*al*alf;gl_PointSize=px*w*mix(.85,1.25*(1.-.3*e),m);}`;
+const KAR = `#version 300 es
+precision highp float;layout(location=0) in vec4 a;uniform float t,asp,d,px,hiz,kay,sf;out vec3 c;
+void main(){float z=.3+a.z*.9;vec3 p=a.xyz;
+  if(sf<.5){p.y=fract(a.y+(d*.05+t*-.006)*z)*2.4-1.2;p.x=(fract(a.x+sin(t*.13+a.w*9.)*.02)*2.-1.)*asp*1.1;
+    gl_Position=vec4(p.x/asp,p.y,0.,1.);c=vec3(.55,.95,.85)*(.10+.22*a.w)*z*(.6+.4*sin(t+a.w*60.))*(1.-sf*2.);gl_PointSize=px*(1.+2.4*z*a.w*a.w)*(1.+hiz*.02);
+  }else{float f=fract(a.y+t*(.10+.22*a.w)*(.5+kay));p=vec3((a.x*2.-1.)*asp*1.05+sin(t*2.+a.w*40.)*.02,-1.05+a.z*.8+f*1.15,0.);
+    gl_Position=vec4(p.x/asp,p.y,0.,1.);c=mix(vec3(1.,.45,.2),vec3(1.,.85,.6),a.w)*(1.-f)*min(f*9.,1.)*step(a.w,kay*1.1)*.9;gl_PointSize=px*(1.+3.*a.w);}
+}`;
+const YUVAR = '#version 300 es\nprecision highp float;in vec3 c;out vec4 o;void main(){float r=length(gl_PointCoord-.5)*2.;o=vec4(c*(smoothstep(1.,.35,r)),0.);}';
+const DOLU = '#version 300 es\nprecision highp float;in vec3 c;in float og;out vec4 o;void main(){float r=length(gl_PointCoord-.5)*2.,k=smoothstep(1.,.45,r);o=vec4(c*k,og*k);}';
+const BULAN = BAS + 'uniform sampler2D x;uniform vec2 y;void main(){vec4 c=texture(x,u)*.2;c+=(texture(x,u+y)+texture(x,u-y))*.17;c+=(texture(x,u+y*2.2)+texture(x,u-y*2.2))*.125;c+=(texture(x,u+y*3.6)+texture(x,u-y*3.6))*.07;c+=(texture(x,u+y*5.2)+texture(x,u-y*5.2))*.035;o=c;}';
+const BIRLES = BAS + 'uniform sampler2D ar,pt,bl;uniform float asp,t,hal,sf;uniform vec2 hp;' + GURULTU + `
+void main(){vec2 q=u,f=(u*2.-1.-hp)*vec2(asp,1.);float l=length(f),R=hal*1.5,w=exp(-pow((l-R)*7.,2.))*exp(-hal*1.5);q-=normalize(f+.0001)/vec2(asp,1.)*w*.045;
+  vec4 P=texture(pt,q),B=texture(bl,q);vec3 c=texture(ar,q).rgb*(1.-.8*clamp(P.a*.35+B.a*1.1,0.,1.))+P.rgb+B.rgb*1.2+vec3(1.,.75,.5)*w*.07;
+  vec2 v=u*2.-1.;c*=1.-.32*dot(v*vec2(.8,.6),v*vec2(.8,.6));c=1.-exp(-c*1.55);c=pow(c,vec3(.80));
+  c+=(h1(gl_FragCoord.xy+fract(t)*91.)-.5)*.022;o=vec4(c,1.);}`;
+
+function program(v, f) {
+  const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS) && !gl.isContextLost()) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h) }
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw Error(gl.getProgramInfoLog(p));
+  const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) || 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = [gl.getUniformLocation(p, a.name), a.type] }
+  return { p, u };
+}
+function kullan(P, o) { gl.useProgram(P.p); koy(P, o) }
+function koy(P, o) { for (const k in o) { const u = P.u[k]; if (!u) continue; const v = o[k]; u[1] === gl.FLOAT ? gl.uniform1f(u[0], v) : u[1] === gl.SAMPLER_2D ? gl.uniform1i(u[0], v) : u[1] === gl.FLOAT_VEC2 ? gl.uniform2fv(u[0], v) : gl.uniform3fv(u[0], v) } }
+function hedef(w, h) { const t = gl.createTexture(), f = gl.createFramebuffer(); w = Math.max(2, w | 0); h = Math.max(2, h | 0); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, G.hdr ? gl.RGBA16F : gl.RGBA8, w, h, 0, gl.RGBA, G.hdr ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE, null); for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f, w, h } }
+function kaynak(yer, boy, veri, tip = gl.STATIC_DRAW) { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, veri, tip); gl.enableVertexAttribArray(yer); gl.vertexAttribPointer(yer, boy, gl.FLOAT, false, 0, 0); return b }
+
+let A0, B0; const tohum = Float32Array.from({ length: N }, Math.random), CN = 2000;
+function kur() {
+  gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) return false;
+  G.hdr = !!gl.getExtension('EXT_color_buffer_float'); // kayan noktalı hedef yoksa 8 bit yeter
+  try { G.arka = program(TAM, ARKA); G.nokta = program(NOKTA, DOLU); G.canli = program(CANLI, YUVAR); G.kar = program(KAR, YUVAR); G.bulan = program(TAM, BULAN); G.birles = program(TAM, BIRLES) } catch (e) { console.error(e); gl = null; return false }
+  G.bos = gl.createVertexArray();
+  G.vN = gl.createVertexArray(); gl.bindVertexArray(G.vN); G.b = {}; [['pa', 0, 3], ['na', 1, 3], ['ca', 2, 4], ['pb', 3, 3], ['nb', 4, 3], ['cb', 5, 4], ['g', 6, 1]].forEach(([k, y, n]) => G.b[k] = kaynak(y, n, new Float32Array(N * n), gl.DYNAMIC_DRAW)); kaynak(7, 1, tohum);
+  G.vC = gl.createVertexArray(); gl.bindVertexArray(G.vC); const c = new Float32Array(CN * 4), y = new Float32Array(CN * 3);
+  for (let i = 0; i < CN; i++) { const r = i / 20 | 0, v = i % 20 / 19, tip = r < 56 ? 0 : r < 82 ? 1 : 2, q = 1 - (r + .5) / 50, R = Math.sqrt(1 - q * q), a = r * 2.39996; c.set([(tip ? r * 2.399 : r / 56 * TAU), v, tip, (r * .618) % 1], i * 4); y.set([Math.cos(a) * R, q, Math.sin(a) * R], i * 3) } kaynak(0, 4, c); kaynak(1, 3, y);
+  G.vK = gl.createVertexArray(); gl.bindVertexArray(G.vK); kaynak(0, 4, Float32Array.from({ length: 3600 }, Math.random)); gl.bindVertexArray(null);
+  G.pt = null; if (B0) { yukle('a', A0); yukle('b', B0) } boyut(); return true;
+}
+function boyut() {
+  asp = innerWidth / innerHeight; if (!gl) return; const dpr = Math.min(devicePixelRatio || 1, kucuk ? 1.8 : 1.6) * (kalite < .4 ? .8 : 1); W = cv.width = Math.max(2, innerWidth * dpr | 0); H = cv.height = Math.max(2, innerHeight * dpr | 0);
+  for (const k of ['pt', 'ar', 'b1', 'b2']) if (G[k]) { gl.deleteTexture(G[k].t); gl.deleteFramebuffer(G[k].f) }
+  G.pt = hedef(W, H); G.ar = hedef(W * kalite, H * kalite); G.b1 = hedef(W / 4, H / 4); G.b2 = hedef(W / 4, H / 4);
+}
+function yukle(y, o) { if (!gl) return; const s = (k, v) => { gl.bindBuffer(gl.ARRAY_BUFFER, G.b[k]); gl.bufferSubData(gl.ARRAY_BUFFER, 0, v) }; s('p' + y, o.p); s('n' + y, o.n); s('c' + y, o.c); if (y == 'b') s('g', o.g) }
+function sekil(o, sure = 1.6) { A0 = B0 || o; B0 = o; yukle('a', A0); yukle('b', B0); if (!sure) { S.m = 1; return Promise.resolve() } S.m = 0; return canlandir(S, 'm', 1, sure, x => x) }
+
+/* Denizanaları ve havai fişekler */
+const PAL = [[MERCAN, SAF], [YOSUN, INCI], [INCI, NAR], [SAF, NAR], [[.5, .72, 1], YOSUN], [NAR, INCI]];
+const anlar = [340, 318, 296, 250, 236, 214, 202, 160, 146, 128, 112, 70, 58, 44, 33, 24, 19, 14, 9, 6].map((d, i) => ({ d, x: (i % 2 ? 1 : -1) * (.35 + (i * .37) % .55), s: .10 + (i * .618 % 1) * .15, f: i * 1.9, r: PAL[i % 6] }));
+const fisekler = [];
+function fisek(o = {}) { if (fisekler.length > (kucuk ? 13 : 20)) return; const k = o.renk ?? PAL[Math.random() * 6 | 0]; fisekler.push({ x: o.x ?? rnd(.85, -.85) * asp, y: o.y ?? rnd(.78, .2), s: o.s ?? rnd(.62, .32) * (asp < .8 ? .72 : 1), tur: o.tur ?? [0, 0, 1, 2][Math.random() * 4 | 0], t: -(o.gec || 0), f: rnd(9), r: k, ses: o.ses ?? .6, cik: o.cik ?? rnd(1.5, 1) }) }
+const yazEn = () => Math.min(asp * 1.78, 2.5), yearSekli = () => asp < .8 ? Sekil.yazi([String(YIL).slice(0, 2), String(YIL).slice(2)], [NAR, MERCAN, SAF], yazEn() * .8, .64) : Sekil.yazi([String(YIL)], [NAR, MERCAN, SAF, YOSUN], yazEn(), .74);
+
+/* ───────── Kare ───────── */
+let son = performance.now(), T = 0, kareler = 0, sureTop = 0, donus = 0, sonKac = '', kabarT = 0;
+function adim(dt) {
+  T += dt; isaret.sx += (isaret.x - isaret.sx) * Math.min(1, dt * 5); isaret.sy += (isaret.y - isaret.sy) * Math.min(1, dt * 5);
+  S.vurus += dt; S.halka += dt; S.parla *= Math.exp(-dt * 2.4); donus += dt * .32;
+  if (S.d > S.kapi) {
+    const uz = S.d - S.kapi; if (S.tut) S.v += (27 - S.v) * Math.min(1, dt * 2.2); else S.v *= Math.exp(-dt * 1.1);
+    S.v = Math.min(S.v, uz * 1.5 + 1.5); S.d = Math.max(S.kapi, S.d - S.v * dt); if (S.d <= S.kapi + .03) { S.d = S.kapi; S.v = 0 }
+  }
+  if (S.son) {
+    if (S.isitiyor && !S.patliyor) S.isi = Math.min(100, S.isi + dt * 23); else S.isi += (4 - S.isi) * Math.min(1, dt * (S.patliyor ? .0 : .55));
+    S.kaynama += (kis((S.isi - 14) / 86) - S.kaynama) * Math.min(1, dt * 4);
+    if ((kabarT -= dt) < 0 && S.kaynama > .08) { Ses.kabar(); kabarT = .16 - S.kaynama * .13 }
+    if (S.isi >= 99.9 && !S.patliyor) kaynadi();
+  }
+  for (let i = fisekler.length; i--;) { const f = fisekler[i], o = f.t; f.t += dt; if (o < f.cik && f.t >= f.cik) { S.parla = Math.min(1.1, S.parla + f.s * (yavas ? .3 : .9)); G.pr = f.r[0]; Ses.patla(f.ses) } if (f.t > f.cik + 2.8) fisekler.splice(i, 1) }
+  Ses.ayar();
+}
+function ciz() {
+  if (!gl || gl.isContextLost()) return; const px = Math.max(1.5, H / 900 * 2.5) * (asp < .8 ? .86 : 1), ob = S.metin ? (asp < .8 ? .44 : .3) : asp < .8 ? .16 : .2;
+  const oy = S.yuzey > 0 || S.serbest ? ob + S.sapma : ob + (S.d - S.durak) * .085 + S.sapma, sc = S.olcek * (S.metin ? 1 : Math.min(.66, asp * .92));
+  gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.bindFramebuffer(gl.FRAMEBUFFER, G.pt.f); gl.viewport(0, 0, G.pt.w, G.pt.h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.bindVertexArray(G.vK); kullan(G.kar, { t: T, asp, d: S.d, px, hiz: S.v, kay: S.kaynama, sf: S.yuzey }); gl.drawArrays(gl.POINTS, 0, 900);
+  gl.bindVertexArray(G.vC); kullan(G.canli, { t: T, asp, px, m: 0, e: 0, tur: 0 });
+  if (S.yuzey < .5) for (const j of anlar) { const y = (S.d - j.d) * (.03 + j.s * .3) * 1 + .12 * Math.sin(T * .3 + j.f); if (Math.abs(y) < 1.6) { koy(G.canli, { pos: [j.x * asp + .05 * Math.sin(T * .2 + j.f), y], sc: j.s, faz: j.f, c1: j.r[0], c2: j.r[1], alf: .62 * (1 - S.yuzey * 2) }); gl.drawArrays(gl.POINTS, 0, CN) } }
+  for (const f of fisekler) { if (f.t < 0) continue; const k = kis(f.t / f.cik), pat = kis((f.t - f.cik) / .16), e = kis((f.t - f.cik) / 2.8), y = -.62 + (f.y + .62) * (1 - (1 - k) ** 2.2); koy(G.canli, { pos: [f.x, y], sc: f.s * (pat ? .24 + .76 * pat : .24), faz: f.f + Math.min(f.t, f.cik) * 6, c1: f.r[0], c2: f.r[1], alf: .5 * Math.min(1, f.t * 4) + pat * .25, m: pat, e, tur: f.tur }); gl.drawArrays(gl.POINTS, 0, CN) }
+  if (B0 && S.alfa > .001 && Math.abs(oy) < 2.4) { gl.bindVertexArray(G.vN); kullan(G.nokta, { t: T, asp, m: S.m, px: px * (kucuk ? 1.9 : 1.55), ye: S.yenen, vur: S.vurus, kay: S.kaynama, alf: S.alfa * (B0.parlak || 1), sc, rot: S.metin ? [isaret.sx * .28 + Math.sin(T * .4) * .06, -isaret.sy * .12] : [(S.sayili ? Math.sin(T * .5) * .38 : donus) + isaret.sx * (S.sayili ? .3 : .8) + Math.sin(S.vurus * 7) * .16 * Math.exp(-S.vurus * .9), .12 - isaret.sy * .3 + Math.sin(S.vurus * 5) * .12 * Math.exp(-S.vurus * .8)], pos: [0, oy + (yavas ? 0 : .015 * Math.sin(T * .9))], fare: [isaret.sx * asp, isaret.sy] }); gl.drawArrays(gl.POINTS, 0, N) }
+  gl.disable(gl.BLEND); gl.bindVertexArray(G.bos); const dok = (i, h) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, h.t) }, tam = h => { gl.bindFramebuffer(gl.FRAMEBUFFER, h ? h.f : null); gl.viewport(0, 0, h ? h.w : W, h ? h.h : H); gl.drawArrays(gl.TRIANGLES, 0, 3) };
+  for (const [k, q] of [[1, G.pt], [1.6, G.b2], [2.7, G.b2]]) { dok(0, q); kullan(G.bulan, { x: 0, y: [k / G.b1.w, 0] }); tam(G.b1); dok(0, G.b1); koy(G.bulan, { y: [0, k / G.b1.h] }); tam(G.b2) }
+  dok(0, G.pt); dok(1, G.b2); const pr = (G.pr || MERCAN).map(x => x * S.parla); kullan(G.arka, { t: T, asp, d: S.d, sf: S.yuzey, lam: S.lamba * (S.durak > 300 || S.serbest ? 1 : .8), kay: S.kaynama, lp: [0, kis(oy, -3, 3)], pr, pt: 0, bl: 1 }); tam(G.ar);
+  dok(2, G.ar); kullan(G.birles, { ar: 2, pt: 0, bl: 1, asp, t: T, hal: yavas ? 9 : S.halka, hp: [0, ob], sf: S.yuzey }); tam(null);
+}
+function kare(z) {
+  requestAnimationFrame(kare); const gercek = (z - son) / 1000; son = z; adim(kis(gercek, 0, .05)); ciz();
+  if (gercek < .3) { sureTop += gercek; if (++kareler == 50) { const o = sureTop / 50; kareler = sureTop = 0; if (o > .027 && kalite > .3) { kalite = Math.max(.3, kalite * .8); boyut() } } } // yavaş cihazda çözünürlüğü düşür
+  const k = String(Math.ceil(S.d)); if (k !== sonKac) { sonKac = k; $('kac').textContent = k; $('kac').style.setProperty('--yil', 1979 + S.d / dip * 45 | 0) } $('cizgi').parentNode.style.transform = `translateY(${-S.d * 12}px)`;
+  if (S.son) { $('baslik').style.setProperty('--yil', 1979 + S.kaynama * 54 | 0); $('kaynat').style.setProperty('--p', kis((S.isi - 4) / 96)); const e = Math.round(S.isi) + ' °C'; if ($('derece').textContent !== e) $('derece').textContent = e }
+}
+
+/* ───────── Hikâye ───────── */
+const soz = async y => { const s = $('soz'); if (s.textContent && !s.classList.contains('yok')) { s.classList.add('yok'); await bekle(.45) } s.textContent = y; if (y) requestAnimationFrame(() => s.classList.remove('yok')) };
+function secim(...ad) { return new Promise(r => { const k = $('dugmeler'); k.replaceChildren(...ad.map((a, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = a; if (a === ATLA) b.className = 'sade'; b.onclick = () => { Ses.basla(); titre(12); k.replaceChildren(); r(i) }; return b })) }) }
+const ATLA = 'Doğrudan yüzeye';
+function tutma(b, bas, birak) {
+  const k = () => { b.classList.remove('basili'); birak() }, a = () => { Ses.basla(); b.classList.add('basili'); titre(10); bas() };
+  b.addEventListener('pointerdown', e => { if (e.button) return; try { b.setPointerCapture(e.pointerId) } catch {} a() }); for (const o of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) b.addEventListener(o, k);
+  b.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) a() } }); b.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); k() } }); b.addEventListener('contextmenu', e => e.preventDefault());
+}
+const sozler = [[352, 'Burası hâlâ soğuk.'], [325, 'Işık biraz erken gelmeye başladı.'], [298, 'Bir yerlerde pencereler açılıyor.'], [255, 'Burada akşamlar uzuyor.'], [225, 'Kimse eve dönmek istemiyor.'], [203, 'Kumda birinin ayak izi var.'], [165, 'Burada geceler kısaydı.'], [135, 'Rüzgâr yön değiştirdi.'], [112, 'Yapraklar düşüyor.'], [74, 'Erken kararıyor artık.'], [45, 'Herkes bir şeyleri toparlıyor.'], [24, 'Bir şey bitmek üzere.']];
+async function yuksel(kapi) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tut'; b.textContent = 'Basılı tut, yüksel'; const bas = S.d; tutma(b, () => { S.tut = true; S.v += 4 }, () => S.tut = false); $('dugmeler').replaceChildren(b); S.kapi = kapi; let sk = '';
+  while (S.d > kapi) { await bekle(.05); b.style.setProperty('--p', (bas - S.d) / (bas - kapi)); const s = sozler.findLast(x => x[0] >= S.d && x[0] < bas); if (s && s[1] !== sk) soz(sk = s[1]); if (S.sonraki && S.d < S.durak - 24) { S.sonraki(); S.sonraki = null } }
+  S.tut = false; $('dugmeler').replaceChildren(); titre(20);
+}
+const hazirla = (ad, durak) => S.sonraki = () => { S.yenen = 0; S.sapma = 0; S.serbest = false; S.durak = durak; S.alfa = 1; S.sayili = ad === 'uzum'; sekil(Sekil[ad](), 0) };
+
+async function bas() {
+  S.kapi = dip; sekil(Sekil.isik(), 0); canlandir(S, 'alfa', 1, 3); canlandir(S, 'lamba', .35, 3); await bekle(1.4); soz('Aşağıda bir ışık var.');
+  await bekle(yavas ? .2 : .9); if (depo.al('365-gordu')) { if (await secim('Işığa dokun', ATLA)) return yuzeyeCik(true) } else await secim('Işığa dokun');
+  Ses.can(220, .1, 4); S.halka = 0; canlandir(S, 'lamba', 1, 2.5); await soz('Seni bekliyordu.'); await bekle(2.4);
+  soz('Yukarı çıkmak için hafiflemen gerek. Neyi burada bırakıyorsun?'); const Y = ['Yorgunluğu', 'Kırgınlığı', 'Aceleyi', 'Keşkeleri'], i = await secim(...Y);
+  soz(''); S.metin = true; Ses.ton(82, .2, 2.5); await sekil(Sekil.yazi([['yorgunluk', 'kırgınlık', 'acele', 'keşke'][i]], [INCI, MERCAN], yazEn() * .9, .4), 1.8); await bekle(.7);
+  S.serbest = true; const batis = canlandir(S, 'sapma', -1.9, 3.2, x => x * x); setTimeout(() => { Ses.ton(60, .5, .9, 'sine', 0, 28); titre(40) }, 2100); canlandir(S, 'lamba', .15, 3); await soz('Bıraktın.'); await batis;
+  S.alfa = 0; S.metin = false; hazirla('can', duraklar.can); S.sonraki(); S.sonraki = null; S.lamba = .5; soz('Şimdi yukarı.');
+  await yuksel(duraklar.can);
+
+  soz('Bu buraya nasıl gelmiş?'); await bekle(.5); await secim('Çana vur'); S.vurus = S.halka = 0; Ses.can(98, .42, 11); titre([60, 40, 160]); soz(''); await bekle(2.4);
+  soz('Bütün deniz duydu.'); if (await secim('Bir daha vur', 'Devam et') === 0) { S.vurus = S.halka = 0; Ses.can(98, .42, 11); titre([60, 40, 160]); await bekle(2.6) }
+  hazirla('nar', duraklar.nar); await yuksel(duraklar.nar);
+
+  soz('İçinde yüzlerce küçük şey saklı.'); await bekle(.5); await secim('Kır'); Ses.kir(); titre([30, 20, 60]); S.halka = 0; soz(''); sekil(Sekil.narKirik(B0), yavas ? 1.4 : .7); await bekle(2);
+  soz('Ne kadar dağılırsa o kadar iyi.'); await secim('Devam et'); hazirla('uzum', duraklar.uzum); await yuksel(duraklar.uzum);
+
+  soz('Tam on iki tane.'); await bekle(.5); await secim('Hepsini ye'); soz('');
+  for (let i = 0; i < 12; i++) { Ses.yut(i); titre(14); canlandir(S, 'yenen', i + 1, .36, x => x); await bekle(.42) }
+  soz('Her biri bir ay gibiydi.'); await bekle(1.7); S.sonraki = null; await yuksel(10); yuzeyeCik(false);
+}
+async function geriSay() {
+  $('dugmeler').replaceChildren(); $('metre').style.opacity = $('cetvel').style.opacity = 0; S.alfa = 0; soz('Nefesini tut.');
+  for (let i = 10; i > 0; i--) {
+    const s = document.createElement('span'); s.textContent = i; $('say').replaceChildren(s); $('say').style.setProperty('--yil', 1979 + (10 - i) * 3); S.kapi = i - 1; S.v = 0; canlandir(S, 'd', i - 1, 1, x => x); S.halka = i < 6 ? .15 : 9; Ses.can(196 + (10 - i) * 14, .16, 2.4); Ses.ton(52, .5, .22, 'sine', 0, 38); titre(18); if (i == 7) soz(''); await bekle(1);
+  }
+  $('say').replaceChildren();
+}
+async function yuzeyeCik(kisa) {
+  if (kisa) { soz(''); S.kapi = 10; S.alfa = 0; await canlandir(S, 'd', 10, 2.6) }
+  await geriSay(); S.d = 0; S.durak = 0; S.metin = true; S.serbest = true; S.sapma = -1.1; S.yenen = 0; S.vurus = 9; sekil(Sekil.isik(), 0); Ses.sicra(); titre([80, 40, 200]); S.alfa = 1; S.olcek = .8;
+  canlandir(S, 'yuzey', 1, 2.1, x => 1 - (1 - x) ** 2.2); await canlandir(S, 'sapma', .12, 1.7, x => 1 - (1 - x) ** 3);
+  Ses.patla(1.2); Ses.can(147, .3, 9); S.parla = yavas ? .3 : 1; G.pr = SAF; S.olcek = 1; S.sapma = 0; S.son = true; S.isi = 4; sekil(yearSekli(), 2.4);
+  for (let i = 0; i < 7; i++) fisek({ x: (i - 3) / 3 * .82 * asp, gec: .3 + Math.abs(i - 3) * .28, tur: i % 3, renk: PAL[i % 6] });
+  Ses.muzik(); depo.koy('365-gordu', '1'); document.title = `Mutlu yıllar ${YIL}`; $('alt').hidden = true; await bekle(2.6);
+  $('baslik').textContent = davet ? `Mutlu yıllar, ${davet}` : 'Mutlu yıllar'; simdi(); $('son').hidden = false; gosteri();
+  if (davet) { $('ad').value = davet; await bekle(4); if (S.son) gogeYaz(davet) }
+}
+let gosteriN = 0;
+async function gosteri() { const n = ++gosteriN; while (S.son && n === gosteriN) { await bekle(rnd(2.6, 1.1)); if (!document.hidden && !$('kart').open && S.son) fisek({ ses: .32 }) } }
+let yaziN = 0;
+async function gogeYaz(ad) {
+  const n = ++yaziN; ad = ad.trim(); if (!ad) return; const p = ad.split(/\s+/), sat = asp < .8 && p.length > 1 ? [p[0], p.slice(1).join(' ')] : [ad];
+  Ses.patla(.8); S.parla = .5; await sekil(Sekil.yazi(sat, [NAR, MERCAN, SAF, YOSUN], yazEn(), asp < .8 ? .6 : .7), 2); for (let i = 0; i < 4; i++) fisek({ gec: i * .3 });
+  await bekle(7); if (n === yaziN && S.son && !S.patliyor) sekil(yearSekli(), 2.2);
+}
+async function kaynadi() {
+  S.patliyor = true; yaziN++; titre([100, 50, 100, 50, 300]); S.halka = 0; Ses.patla(1.4); Ses.sicra(); $('baslik').textContent = 'Okyanus kaynadı';
+  for (let k = 0; k < 3; k++) { for (let i = 0; i < 7; i++) fisek({ x: (i - 3) / 3.2 * asp, y: .25 + .5 * Math.abs(Math.sin(i * 2 + k)), gec: i * .11, cik: .8, tur: k == 2 ? 2 : k, renk: k == 2 ? [SAF, MERCAN] : PAL[(i + k) % 6], s: rnd(.72, .45) * (asp < .8 ? .7 : 1), ses: .5 }); if (k == 0) sekil(Sekil.isik(), 1.2); await bekle(2.3) }
+  S.patliyor = false; S.isitiyor = false; S.isi = 60; if (S.son) sekil(yearSekli(), 2.2); await bekle(4); if (S.son) $('baslik').textContent = davet ? `Mutlu yıllar, ${davet}` : 'Mutlu yıllar';
+}
+
+/* ───────── Dünyada şu an ───────── */
+const SEHIR = [['Kiritimati', 'Pacific/Kiritimati'], ['Auckland', 'Pacific/Auckland'], ['Suva', 'Pacific/Fiji'], ['Sidney', 'Australia/Sydney'], ['Brisbane', 'Australia/Brisbane'], ['Tokyo', 'Asia/Tokyo'], ['Pekin', 'Asia/Shanghai'], ['Jakarta', 'Asia/Jakarta'], ['Dakka', 'Asia/Dhaka'], ['Katmandu', 'Asia/Kathmandu'], ['Yeni Delhi', 'Asia/Kolkata'], ['Taşkent', 'Asia/Tashkent'], ['Bakü', 'Asia/Baku'], ['İstanbul', 'Europe/Istanbul'], ['Atina', 'Europe/Athens'], ['Berlin', 'Europe/Berlin'], ['Londra', 'Europe/London'], ['Praia', 'Atlantic/Cape_Verde'], ['Rio de Janeiro', 'America/Sao_Paulo'], ['Santo Domingo', 'America/Santo_Domingo'], ['New York', 'America/New_York'], ['Meksiko', 'America/Mexico_City'], ['Denver', 'America/Denver'], ['Los Angeles', 'America/Los_Angeles'], ['Anchorage', 'America/Anchorage'], ['Honolulu', 'Pacific/Honolulu'], ['Pago Pago', 'Pacific/Pago_Pago']];
+function kalan(tz) { // o şehirde yeni yıla kalan milisaniye (eksi: çoktan girdi)
+  const n = Date.now(), o = {}; for (const p of new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(n)) o[p.type] = +p.value;
+  return Date.UTC(YIL, 0, 1) - Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute, o.second);
+}
+const sureYaz = ms => { const d = Math.max(1, Math.ceil(ms / 6e4)), g = d / 1440 | 0, s = (d % 1440) / 60 | 0; return g ? `${g} gün${s ? ` ${s} sa` : ''}` : s ? `${s} sa${d % 60 ? ` ${d % 60} dk` : ''}` : `${d} dk` };
+function simdi() {
+  let y = ''; try {
+    const L = SEHIR.map(([a, z]) => [a, kalan(z)]).sort((a, b) => a[1] - b[1]), sira = L.find(x => x[1] > 0), giren = L.filter(x => x[1] <= 0), sen = new Date(YIL, 0, 1) - Date.now();
+    y = !sira ? `${YIL} artık dünyanın her yerinde.` : `${giren.length ? `Yeni yıla en son giren: ${giren.at(-1)[0]}. ` : ''}Sıradaki gece yarısı: ${sira[0]}, ${sureYaz(sira[1])} sonra.`;
+    if (sen > 0) y += ` Sende ${sureYaz(sen)} sonra.`;
+  } catch {} $('simdi').textContent = y;
+}
+setInterval(() => S.son && simdi(), 15000);
+
+/* ───────── Bağlantılar ───────── */
+const temiz = s => s.replace(/[^\p{L}\p{N} .'’-]/gu, '').trim().slice(0, 14);
+const kodla = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, ''), coz = h => { try { return temiz(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(h.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))) } catch { return '' } };
+let davet = coz(location.hash.slice(1));
+$('adform').onsubmit = e => { e.preventDefault(); $('ad').blur(); gogeYaz(temiz($('ad').value)) };
+tutma($('kaynat'), () => S.isitiyor = true, () => S.isitiyor = false);
+$('neydi').onclick = () => $('kart').showModal(); $('kapat').onclick = () => $('kart').close(); $('kart').onclick = e => e.target === $('kart') && $('kart').close();
+$('tekrar').onclick = () => { depo.koy('365-ses', Ses.acik ? '1' : '0'); location.reload() };
+if (self !== top) $('gonder').hidden = true; // çerçeve içinde sayfanın kendi adresi yok
+$('gonder').onclick = async () => { const a = temiz($('ad').value), u = location.href.split('#')[0] + (a ? '#' + kodla(a) : ''), b = $('gonder'), eski = 'Arkadaşını daldır'; try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ title: '365 metre', text: 'Aşağıda bir ışık var.', url: u }); else { await navigator.clipboard.writeText(u); b.textContent = a ? `${a} için kopyalandı` : 'Bağlantı kopyalandı'; setTimeout(() => b.textContent = eski, 2600) } } catch (e) { if (e.name !== 'AbortError') { b.textContent = 'Kopyalanamadı'; setTimeout(() => b.textContent = eski, 2600) } } };
+const sesYaz = () => { $('ses').textContent = Ses.acik ? 'Ses açık' : 'Ses kapalı'; $('ses').setAttribute('aria-pressed', Ses.acik) };
+$('ses').onclick = () => { Ses.acik = !Ses.acik; depo.koy('365-ses', Ses.acik ? '1' : '0'); Ses.basla(); Ses.ana?.gain.setTargetAtTime(Ses.acik ? .8 : 0, Ses.ac.currentTime, .1); sesYaz() }; sesYaz();
+document.addEventListener('visibilitychange', () => { S.tut = S.isitiyor = false; document.hidden ? Ses.ac?.suspend() : Ses.ac?.resume() });
+addEventListener('pointermove', e => { isaret.x = e.clientX / innerWidth * 2 - 1; isaret.y = 1 - e.clientY / innerHeight * 2 }, { passive: true });
+cv.addEventListener('pointerdown', e => { isaret.x = e.clientX / innerWidth * 2 - 1; isaret.y = 1 - e.clientY / innerHeight * 2; if (S.son && S.yuzey >= 1) fisek({ x: isaret.x * asp, y: Math.max(-.02, isaret.y), cik: .7 }); else { const b = $('dugmeler').children; if (b.length && b[0].textContent === 'Işığa dokun' && Math.hypot(isaret.x * asp, isaret.y - .2) < .35) b[0].click(); else if (Ses.ac) Ses.kabar() } });
+let bz; addEventListener('resize', () => { clearTimeout(bz); bz = setTimeout(() => { boyut(); if (S.son && !S.patliyor && S.m >= 1) sekil(yearSekli(), 1.2) }, 180) });
+cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => kur());
+
+/* ───────── Kart ───────── */
+$('liste').innerHTML = [
+  ['Bir şeyi dipte bıraktın', 'Ekvador’da eski yılı temsil eden kuklalar gece yarısı yakılır. Kötü geçen ne varsa onlarla gider.', '<circle cx="32" cy="15" r="9" fill="#ff4a3d"/><path d="M14 32l18-7 18 7-4 7-7-3v22h-6V46h-2v12h-6V36l-7 3z" fill="#0b4a4a"/><path d="M21 13h22l-5-9H26z" fill="#0a2424"/>'],
+  ['Çana vurdun', 'Japonya’da tapınak çanları yılbaşında 108 kez çalınır: Budist inanışındaki 108 dünyevi arzu için.', '<path d="M27 10a5 5 0 0 1 10 0" fill="none" stroke="#0a2424" stroke-width="4"/><path d="M17 24c0-9 7-13 15-13s15 4 15 13l3 32H14z" fill="#c9822f"/><path d="M16 34h32M15 46h34" stroke="#0a2424" stroke-width="2.500"/><g fill="#f6ecdd"><circle cx="24" cy="22" r="2"/><circle cx="32" cy="22" r="2"/><circle cx="40" cy="22" r="2"/><circle cx="24" cy="28" r="2"/><circle cx="32" cy="28" r="2"/><circle cx="40" cy="28" r="2"/></g>'],
+  ['Narı kırdın', 'Türkiye’de ve Yunanistan’da kapının önünde kırılır. Taneler ne kadar dağılırsa eve o kadar bereket girer.', '<path d="M24 5l5 5 3-7 3 7 5-5-2 14H26z" fill="#d92f25"/><circle cx="32" cy="37" r="21" fill="#ff4a3d"/><path d="M32 24c9 0 13 6 12 13s-6 12-12 12-11-5-12-12 3-13 12-13z" fill="#f6ecdd"/><g fill="#b3171b"><circle cx="27" cy="32" r="3.300"/><circle cx="36" cy="31" r="3.300"/><circle cx="32" cy="38" r="3.300"/><circle cx="25" cy="40" r="3.300"/><circle cx="39" cy="39" r="3.300"/><circle cx="32" cy="45" r="2.700"/></g>'],
+  ['On iki üzüm yedin', 'İspanya’da gece yarısının her çan vuruşunda bir üzüm yenir. On iki vuruş, on iki üzüm.', '<path d="M32 16c0-6 3-9 7-11" fill="none" stroke="#0a2424" stroke-width="3.500"/><path d="M33 14c5-8 14-7 18-4-3 6-11 8-18 4z" fill="#0b4a4a"/><g fill="#8fae2f"><circle cx="17" cy="22" r="6"/><circle cx="27" cy="22" r="6"/><circle cx="37" cy="22" r="6"/><circle cx="47" cy="22" r="6"/><circle cx="22" cy="32" r="6"/><circle cx="32" cy="32" r="6"/><circle cx="42" cy="32" r="6"/><circle cx="22" cy="42" r="6"/><circle cx="32" cy="42" r="6"/><circle cx="42" cy="42" r="6"/><circle cx="27" cy="52" r="6"/><circle cx="37" cy="52" r="6"/></g>']
+].map(([b, m, s]) => `<li><svg viewBox="0 0 64 64" aria-hidden="true">${s}</svg><div><h3>${b}</h3><p>${m}</p></div></li>`).join('');
+{ let p = ''; const ay = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; let g = 365; for (const a of ay) { p += `M44 ${g * 12}h-34`; g -= a } for (let i = 0; i <= 365; i += 3) p += `M44 ${i * 12}h-${i % 15 ? 8 : 15}`; $('cizgi').setAttribute('d', p) } // uzun çizgiler ayın ilk günleri
+
+kur(); requestAnimationFrame(kare);
+const yazilar = Promise.all([document.fonts.load('80px Buz', '2027 kırgınlık'), document.fonts.load('80px Buz', 'şğİ')]).catch(() => {});
+Promise.race([yazilar, bekle(2.5)]).then(bas);
+</script>
+</body>
+</html>

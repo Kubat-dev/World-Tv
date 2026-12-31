@@ -51,3 +51,7 @@ Stüdyo sekmesindeki **Reji** tuşlarında: televizyon görünümü (kumandayla 
 
 ## Sınırlar
 Yayınlar üçüncü taraflara aittir; bölge kısıtı, CORS veya kapanma nedeniyle açılmayanlar olur. https sayfada yalnızca http sunan yayınlar oynatılamaz. Yayınları herkese açık bir sitede sunmadan önce hak durumunu değerlendir.
+
+## 365 metre
+
+`365/` klasörü ana siteden bağımsız, tek sayfalık bir yılbaşı deneyimidir. Ne olduğu baştan söylenmez: ziyaretçi 365 metre derinde başlar, her metre geçen yılın bir günüdür, yüzey gece yarısıdır. Yıl kendiliğinden hesaplanır. `365/#<kod>` biçimindeki davet bağlantısı sonunda kişinin adını gökyüzüne yazar; bağlantıyı sayfadaki "Arkadaşını daldır" düğmesi üretir. Görseller WebGL2, sesler Web Audio ile sayfada üretilir. Yazı tipleri: Climate Crisis ve Instrument Sans (OFL, lisansları `365/fonts/` içinde).

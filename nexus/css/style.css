@@ -322,3 +322,8 @@ details summary{cursor:pointer;color:var(--ink-2);font-weight:500}.rule details{
 body:has(.modal-wrap) #toasts{top:16px;bottom:auto}
 @media(max-width:600px){.mc-top.big{flex-wrap:wrap}.mc-top.big>.grow{display:none}.mc-top.big>.btn{width:100%}}
 @media print{#side,#top,.tools,.filters,#toasts{display:none!important}body,#view{overflow:visible;height:auto}}
+
+/* ===== Server edition ===== */
+#sync{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:110;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);padding:9px 14px;border:1px solid var(--line-strong);border-radius:10px;background:var(--warn-bg);color:var(--warn);box-shadow:var(--sh-2);font-weight:500}
+.creds{display:grid;gap:10px;margin-top:14px}.creds div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px}.creds dt{color:var(--ink-3)}.creds dd{overflow-wrap:anywhere;font-weight:550}.creds code{font:600 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;user-select:all}
+#mp-a .setrow{flex-wrap:wrap}#mp-a .setrow>div{flex:1 1 220px}

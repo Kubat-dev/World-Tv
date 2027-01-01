@@ -14,7 +14,7 @@ window.NX = window.NX || {};
 
   /* ---------- Ids, text ---------- */
   let n = 0;
-  NX.uid = (p = 'x') => p + Date.now().toString(36) + (n++).toString(36);
+  NX.uid = (p = 'x') => p + Date.now().toString(36) + (n++).toString(36) + Math.random().toString(36).slice(2, 6);
   /* Case- and diacritic-insensitive key, so "siparis" finds "Sipariş" and "ISTANBUL" finds "İstanbul" */
   NX.fold = s => String(s ?? '').replace(/[İIı]/g, 'i').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   NX.sum = (a, f = x => x) => a.reduce((t, x) => t + (f(x) || 0), 0);

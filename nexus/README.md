@@ -24,6 +24,14 @@ Dosyalar klasik script olarak şu sırayla yüklenir ve tek bir `NX` ad alanın�
 
 Yeni bir ekran, ilgili dosyada tanımlanıp `index.html` içindeki listeye eklenir. Ekrandaki düğmeler `data-act="ad"` ile işaretlenir ve `NX.on('ad', fn)` ile karşılanır.
 
+## PHP + MySQL sürümü
+
+`server/` klasörü giriş, ortak veritabanı ve ekip hesaplarını ekler. İstemci dosyaları aynıdır. `server/js/server.js` verileri tarayıcı yerine `server/api.php` üzerinden okur ve yazar.
+
+- Paket: `server/build.sh` çalıştırın, `nexus-php.zip` oluşur. Kurulum adımları `server/KURULUM.md` içinde.
+- Her kayıt `records` tablosunda bir satırdır. İstemci yalnızca değişen alanları gönderir, son gördüğü revizyondan sonrasını alır. Aynı işin farklı alanlarını iki kişi aynı anda değiştirebilir.
+- Yetki ve veri denetimi sunucudadır: `server/inc/workspace.php`.
+
 ## Dil
 
 Arayüz Türkçe ve İngilizce. İlk açılışta tarayıcının dili kullanılır. Sonra üst bardaki TR/EN düğmesi, Ayarlar > Görünüm veya `L` tuşu ile değişir ve seçim hatırlanır. Kullanıcının yazdığı metinler ve demo içeriği çevrilmez.

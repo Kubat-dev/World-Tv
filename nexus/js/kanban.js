@@ -44,7 +44,7 @@
     render: () => {
       const s = q.active(), f = NX.filter('board'), team = q.db.users.filter(u => q.work().some(i => i.assignee === u.id && i.sprint === s?.id));
       const b = s && q.burndown(s);
-      return html`${ui.head(t('Kanban Board'), s ? t`${s.name}, day ${NX.date.diff(s.start, NX.date.today()) + 1} of ${NX.date.diff(s.start, s.end) + 1}. ${b.now} of ${b.total} points left.` : t('No sprint is running. Showing unscheduled work.'), html`${NX.boardTools('board')}${ui.btn(t('WIP limits'), 'wip-edit', { icon: 'gauge' })}${ui.btn(t('Create issue'), 'create-issue', { icon: 'plus', kind: 'primary' })}`)}
+      return html`${ui.head(t('Kanban Board'), s ? t`${s.name}, day ${NX.date.diff(s.start, NX.date.today()) + 1} of ${NX.date.diff(s.start, s.end) + 1}. ${b.now} of ${b.total} points left.` : t('No sprint is running. Showing unscheduled work.'), html`${NX.boardTools('board')}${(!NX.remote || NX.remote.admin) && ui.btn(t('WIP limits'), 'wip-edit', { icon: 'gauge' })}${ui.btn(t('Create issue'), 'create-issue', { icon: 'plus', kind: 'primary' })}`)}
         ${NX.filterBar('board', ['assignee', 'priority', 'status', 'label', 'sprint', 'due', 'project', 'type'], html`<div class="stack-av pickable">${team.map(u => html`<button type="button" data-act="filter-toggle" data-scope="board" data-k="assignee" data-v="${u.id}" aria-pressed="${String(f.assignee.includes(u.id))}" aria-label="Show work of ${u.name}">${ui.avatar(u, 'm')}</button>`)}</div>`)}
         ${NX.board({ scope: 'board' })}`;
     }

@@ -61,7 +61,7 @@
   on('nav-close', () => document.body.classList.remove('nav-open'));
 
   /* Open views repaint in place, so filters, drafts and the open issue survive a language change */
-  NX.switchLang = l => { NX.prefs.lang = l; NX.savePrefs(); NX.setLang(l); NX.render(); NX.toast(t('Language changed')); };
+  NX.switchLang = l => { NX.prefs.lang = l; NX.savePrefs(); NX.setLang(l); if (NX.remote) document.cookie = `nexus_lang=${l}; max-age=31536000; path=${location.pathname.replace(/[^/]*$/, '')}; samesite=lax`; NX.render(); NX.toast(t('Language changed')); };
   on('lang-menu', el => NX.menu(el, { search: false, items: Object.entries(NX.LANGS).map(([k, l]) => ({ value: k, label: l.label, checked: k === NX.lang() })), onPick: NX.switchLang }));
   on('set-lang', el => NX.switchLang(el.dataset.v));
   const otherLang = () => NX.switchLang(NX.lang() === 'tr' ? 'en' : 'tr');
@@ -89,7 +89,8 @@
   });
 
   on('profile', el => { const u = q.me(); NX.menu(el, { search: false, items: [{ head: html`${u.name}` }, { label: t('My profile'), icon: 'user-check', run: () => NX.memberPanel(u.id) }, { label: t('My work'), icon: 'list-checks', run: () => NX.go('my-work') }, { label: t('Settings'), icon: 'settings', run: () => NX.go('preferences') }, 'sep',
-    { label: t('View as another person'), icon: 'users', run: () => NX.menu($('[data-act="profile"]'), { items: q.db.users.map(x => ({ value: x.id, label: x.name, hint: t(x.dept), lead: ui.avatar(x, 's'), checked: x.id === u.id })), onPick: id => { NX.mutate(db => { db.me = id; }); NX.toast(t`You are now ${q.me().name}`); } }) }] }); });
+    ...(NX.remote ? [{ label: t('Change password'), icon: 'lock', run: () => { location.href = 'password.php'; } }, { label: t('Sign out'), icon: 'arrow-right', run: NX.remote.signOut }] : [{ label: t('View as another person'), icon: 'users', run: () => NX.menu($('[data-act="profile"]'), { items: q.db.users.map(x => ({ value: x.id, label: x.name, hint: t(x.dept), lead: ui.avatar(x, 's'), checked: x.id === u.id })), onPick: id => { NX.mutate(db => { db.me = id; }); NX.toast(t`You are now ${q.me().name}`); } }) }])] }); });
+  on('copy-creds', () => NX.remote.copyCreds());
 
   /* ---------- Help center ---------- */
   const HELP = [
@@ -100,7 +101,7 @@
     ['How project health is calculated', 'NEXUS compares points delivered with schedule used. A gap above 8 points or more than 2 overdue issues means At risk. A gap above 20, or a passed end date, means Off track.'],
     ['How workload is calculated', 'Sprint load is the points assigned to a person in the active sprint divided by their capacity. Weekly load spreads open points over the working days left until each due date.'],
     ['Automate routine steps', 'Each rule has a trigger, optional conditions and one or more actions. Changes made by a rule do not trigger other rules. Due date rules run when NEXUS opens.'],
-    ['Where the data lives', 'Everything stays in this browser. Export a JSON copy from Settings, Data before clearing site data or changing device.'],
+    NX.remote ? ['Where the data lives', 'Everything is saved in the shared database on your server. Changes by others appear within a few seconds.'] : ['Where the data lives', 'Everything stays in this browser. Export a JSON copy from Settings, Data before clearing site data or changing device.'],
     ['Undo a change', 'Moves, deletions and bulk edits show an Undo button. Press Z to undo the most recent one.']
   ];
   const KEYS = [['Ctrl K', 'Search and commands'], ['C', 'Create issue'], ['B', 'Open board'], ['O', 'Open overview'], ['M', 'Open my work'], ['T', 'Switch theme'], ['L', 'Switch language'], ['Z', 'Undo last change'], ['?', 'Open help'], ['Esc', 'Close panel or dialog']];
@@ -146,9 +147,9 @@
   });
 
   /* ---------- Start ---------- */
-  NX.setLang(NX.prefs.lang || NX.firstLang());
+  NX.setLang(NX.prefs.lang || NX.remote?.lang || NX.firstLang());
   NX.load(); NX.applyTheme(); NX.onChange(() => NX.render());
   addEventListener('hashchange', route); route();
-  NX.runOverdue();
+  NX.remote ? NX.remote.start() : NX.runOverdue();
   document.documentElement.classList.add('ready');
 })();

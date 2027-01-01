@@ -1,6 +1,6 @@
 /* NEXUS store: persisted state, queries, mutations, undo, notifications and the automation engine. */
 (() => {
-  const KEY = 'nexus.v1', UIKEY = 'nexus.ui.v1', D = NX.date, t = NX.t;
+  const R = NX.remote, KEY = 'nexus.v1', UIKEY = R ? 'nexus.ui.' + R.me : 'nexus.ui.v1', D = NX.date, t = NX.t;
   let db, depth = 0, undoStack = [], persistent = true;
 
   const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
@@ -90,23 +90,25 @@
   /* ---------- Mutations ---------- */
   const listeners = [];
   NX.onChange = f => listeners.push(f);
-  const save = () => { const ok = write(KEY, db); if (!ok && persistent) { persistent = false; NX.toast?.(t('Changes cannot be stored in this browser. They will last until you close the page.'), { kind: 'warn' }); } return ok; };
+  NX.changed = () => listeners.forEach(f => f());
+  NX.setDb = d => { db = d; undoStack = []; };
+  const save = () => { if (R) return R.saved(); const ok = write(KEY, db); if (!ok && persistent) { persistent = false; NX.toast?.(t('Changes cannot be stored in this browser. They will last until you close the page.'), { kind: 'warn' }); } return ok; };
   /* Every change goes through mutate(); nested calls are folded into the outermost one */
   NX.mutate = (fn, { undo } = {}) => {
-    const snap = undo && depth === 0 ? JSON.stringify(db) : null;
+    const snap = undo && depth === 0 ? (R ? R.mark() : JSON.stringify(db)) : null;
     depth++;
     let r;
     try { r = fn(db); } finally { depth--; }
     if (depth === 0) {
       save(); listeners.forEach(f => f());
-      if (snap) { undoStack.push(snap); undoStack = undoStack.slice(-20); NX.toast(undo, { action: t('Undo'), run: NX.undo }); }
+      if (snap) { undoStack.push(R ? R.inverse(snap) : snap); undoStack = undoStack.slice(-20); NX.toast(undo, { action: t('Undo'), run: NX.undo }); }
     }
     return r;
   };
   NX.undo = () => {
     const s = undoStack.pop();
     if (!s) return NX.toast(t('Nothing to undo'));
-    db = JSON.parse(s); save(); listeners.forEach(f => f()); NX.toast(t('Change undone'));
+    R ? R.undo(s) : db = JSON.parse(s); save(); listeners.forEach(f => f()); NX.toast(t('Change undone'));
   };
   const log = (text, project) => db.log.push({ id: NX.uid('l'), at: Date.now(), by: db.me, text, project: project || null });
   NX.log = log;
@@ -236,13 +238,14 @@
   };
 
   /* ---------- Lifecycle ---------- */
-  NX.load = () => { const d = read(KEY); db = d && d.version === 1 && Array.isArray(d.issues) ? d : NX.seed(); save(); };
-  NX.reset = () => { db = NX.seed(); undoStack = []; save(); listeners.forEach(f => f()); };
+  NX.load = () => { if (R) { db = R.load(); return; } const d = read(KEY); db = d && d.version === 1 && Array.isArray(d.issues) ? d : NX.seed(); save(); };
+  NX.reset = () => { if (R) { const d = NX.seed(); d.settings.workspace = db.settings.workspace; return R.replace(d); } db = NX.seed(); undoStack = []; save(); listeners.forEach(f => f()); };
   NX.importDb = d => {
     const ok = d && d.version === 1 && ['users', 'projects', 'sprints', 'issues', 'rules', 'notifs', 'log', 'labels'].every(k => Array.isArray(d[k])) && d.settings && d.users.some(u => u.id === d.me);
     if (!ok) return false;
+    if (R) return R.replace(d);
     db = d; save(); listeners.forEach(f => f()); return true;
   };
   /* Another tab saved: adopt its state instead of overwriting it later */
-  addEventListener('storage', e => { if (e.key === KEY && e.newValue) { db = read(KEY); listeners.forEach(f => f()); } });
+  addEventListener('storage', e => { if (!R && e.key === KEY && e.newValue) { db = read(KEY); listeners.forEach(f => f()); } });
 })();

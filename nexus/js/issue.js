@@ -112,17 +112,21 @@
   on('link-del', el => NX.mutate(() => { const a = q.issue(el.dataset.from); a.links = a.links.filter(l => !(l.to === el.dataset.to && l.type === el.dataset.t)); }, { undo: t('Link removed') }));
   on('file-add', async el => {
     const id = el.dataset.id, out = []; let big = 0;
-    for (const f of el.files) {
+    for (const f of NX.remote ? [] : el.files) {
       /* Small files are stored whole; larger ones keep only their name so the browser quota is not exhausted */
       const data = f.size <= 200 * 1024 ? await new Promise(r => { const x = new FileReader(); x.onload = () => r(x.result); x.onerror = () => r(null); x.readAsDataURL(f); }) : null;
       if (!data) big++;
       out.push({ id: NX.uid('f'), name: f.name, size: f.size, by: q.db.me, at: Date.now(), data });
     }
-    if (!out.length) return;
+    if (NX.remote) for (const f of [...el.files]) {
+      if (f.size > NX.remote.maxFile) { NX.remote.say({ error: 'file_big' }); continue; }
+      try { const r = await NX.remote.upload(f); out.push({ id: r.id, name: r.name, size: r.size, by: q.db.me, at: Date.now(), remote: true }); } catch (e) { NX.remote.say(e); }
+    }
+    if (!out.length || !q.issue(id)) return;
     NX.mutate(() => { const i = q.issue(id); i.files.push(...out); note(i, 'files', `attached ${out.map(f => f.name).join(', ')}`); });
     if (big) NX.toast(t`${NX.plural(big, 'file')} over 200 KB listed by name only`, { kind: 'warn' });
   });
-  on('file-get', async el => { const f = q.issue(el.dataset.id).files.find(x => x.id === el.dataset.f); if (f.text) return NX.save(f.name, f.text, f.name.endsWith('.csv') ? 'text/csv' : 'text/plain'); if (!f.data) return NX.toast(t('Only the name of this large file is stored in the demo'), { kind: 'warn' }); const [h, b] = f.data.split(','), by = Uint8Array.from(atob(b), c => c.charCodeAt(0)); NX.save(f.name, new Blob([by], { type: h.slice(5).split(';')[0] })); });
+  on('file-get', async el => { const f = q.issue(el.dataset.id).files.find(x => x.id === el.dataset.f); if (f.remote) { const a = document.createElement('a'); a.href = 'api.php?a=file&id=' + encodeURIComponent(f.id); a.download = f.name; document.body.append(a); a.click(); a.remove(); return; } if (f.text) return NX.save(f.name, f.text, f.name.endsWith('.csv') ? 'text/csv' : 'text/plain'); if (!f.data) return NX.toast(t('Only the name of this large file is stored in the demo'), { kind: 'warn' }); const [h, b] = f.data.split(','), by = Uint8Array.from(atob(b), c => c.charCodeAt(0)); NX.save(f.name, new Blob([by], { type: h.slice(5).split(';')[0] })); });
   on('file-del', el => NX.mutate(() => { const i = q.issue(el.dataset.id), f = i.files.find(x => x.id === el.dataset.f); i.files = i.files.filter(x => x !== f); note(i, 'files', `removed ${f.name}`); }, { undo: t('Attachment removed') }));
 
   /* Searchable issue chooser */

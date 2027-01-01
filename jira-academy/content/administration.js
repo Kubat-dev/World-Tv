@@ -6,10 +6,10 @@ const { module, topic: t } = JA;
 module({ id: 'advanced', key: 'UZM', level: 4, title: 'İleri Seviye Jira', desc: 'Alan, ekran ve şema mimarisi; çok ekipli planlama; API, webhook ve entegrasyonlar. Jira’yı kullanan değil, tasarlayan kişi için.' });
 
 t('custom-fields', 'Özel Alanlar (Custom Fields)', 6, `
-Custom field (özel alan), Jira’nın hazır alanlarında bulunmayan bilgiyi tutar: “Müşteri”, “Sözleşme no”, “Etkilenen kullanıcı sayısı”.
+Özel alan (Custom field), Jira’nın hazır alanlarında bulunmayan bilgiyi tutar: “Müşteri”, “Sözleşme no”, “Etkilenen kullanıcı sayısı”.
 
 ## Önce üç soru
-1. **Hazır alan yetmiyor mu?** Priority, Labels, Components çoğu ihtiyacı karşılar.
+1. **Hazır alan yetmiyor mu?** Öncelik (Priority), etiketler (Labels), bileşenler (Components) çoğu ihtiyacı karşılar.
 2. **Bu bilgiyle ne yapılacak?** Filtrelenmeyecek ve raporlanmayacaksa Description şablonuna yaz.
 3. **Kim dolduracak?** Cevap “herkes, belki” ise alan boş kalır.
 
@@ -40,16 +40,16 @@ Context, aynı alanın farklı projelerde **farklı seçenek** göstermesini sa�
 
 !dikkat Özel alan sayısı arttıkça formlar, arama ve yönetim ağırlaşır. “Müşteri”, “Müşteri Adı”, “Customer” üçlüsü bir kez oluşunca temizlemesi aylar alır. Yeni alan isteğini tek kişinin onayına bağla.
 
-Team-managed projelerde alanı proje yöneticisi kendi iş tipine ekler; alan yalnızca o projede geçerlidir.
+Ekip yönetimli (Team-managed) projelerde alanı proje yöneticisi kendi iş tipine ekler; alan yalnızca o projede geçerlidir.
 `, ['Raporlanacak “Müşteri” bilgisi için en uygun alan türü hangisidir?', 'Select list', 'Short text', 'Paragraph', 'URL', 'Serbest metinde aynı müşteri farklı yazılır ve rapor bölünür.'],
-['Aynı alanın projelere göre farklı seçenek göstermesini ne sağlar?', 'Field context', 'Permission scheme', 'Component', 'Board filtresi', 'Context, varsayılan değeri ve seçenekleri proje/tip bazında ayırır.']);
+['Aynı alanın projelere göre farklı seçenek göstermesini ne sağlar?', 'Field context', 'İzin şeması (Permission scheme)', 'Bileşen (Component)', 'Pano (Board) filtresi', 'Context, varsayılan değeri ve seçenekleri proje/tip bazında ayırır.']);
 
 t('field-configuration', 'Alan Yapılandırması ve Alan Şemaları (Field Configuration / Field Schemes)', 5, `
 Alanın **davranışını** belirleyen katmandır: zorunlu mu, gizli mi, açıklaması ne, hangi iş tipinde var?
 
-!degisti Jira Cloud’da bu alan 2026’da sadeleşti: **Field Configuration** ve **Field Configuration Scheme** yerini **Field Schemes**’e bırakıyor. Sitende hangisini görüyorsan ilgili bölümü izle.
+!degisti Jira Cloud’da bu alan 2026’da sadeleşti: **Field Configuration** ve **Field Configuration Scheme** yerini **alan şemalarına** (Field Schemes) bırakıyor. Sitende hangisini görüyorsan ilgili bölümü izle.
 
-## Yeni model: Field Schemes (Cloud)
+## Yeni model: Alan şemaları (Cloud)
 Tek şema, projedeki hangi **iş tipinde** hangi alanın bulunacağını ve davranışını belirler.
 
 1. Settings → Work items → **Field schemes**.
@@ -72,16 +72,16 @@ Field Configuration, Field Configuration Scheme, Project
 ## Zorunlu alan: nerede zorunlu?
 | İhtiyaç | Doğru yer |
 | Her zaman dolu olmalı | Şemada **Required** |
-| Yalnızca teste geçerken | Workflow **validator** (Validate details) |
+| Yalnızca teste geçerken | İş akışı (Workflow) **validator** (Validate details) |
 | Yalnızca portalda | JSM **request type** formu |
 
-!dikkat Alanı hem **Required** yapıp hem ekrana koymazsan kullanıcı issue açamaz: “X is required” hatasını görür ama X’i dolduracak yer yoktur. Otomasyon ve API ile açılan kayıtlar da durur.
+!dikkat Alanı hem **Required** yapıp hem ekrana koymazsan kullanıcı iş kaydı (issue) açamaz: “X is required” hatasını görür ama X’i dolduracak yer yoktur. Otomasyon ve API ile açılan kayıtlar da durur.
 
 !dc Data Center’da Field Configuration modeli kullanılmaya devam eder. Eski modelin API uçlarını kullanan betiklerin Cloud’da güncellenmesi gerekir.
-`, ['Bir alan yalnızca teste geçerken zorunlu olmalıysa nerede ayarlanır?', 'Workflow validator’da', 'Şemada Required olarak', 'Board ayarında', 'Dashboard’da', 'Şemadaki Required, kayıt açılışından itibaren her zaman geçerlidir.']);
+`, ['Bir alan yalnızca teste geçerken zorunlu olmalıysa nerede ayarlanır?', 'İş akışının doğrulayıcı (validator) kuralında', 'Şemada Required olarak', 'Pano (Board) ayarında', 'Gösterge panelinde (Dashboard)', 'Şemadaki Required, kayıt açılışından itibaren her zaman geçerlidir.']);
 
 t('screens', 'Ekranlar (Screens)', 5, `
-Screen (ekran), kullanıcının gördüğü **formdur**: hangi alanlar, hangi sırayla, hangi sekmede?
+Ekran (Screen), kullanıcının gördüğü **formdur**: hangi alanlar, hangi sırayla, hangi sekmede?
 
 ## Üç işlem, üç ekran
 | İşlem | Ne zaman açılır? | Nasıl olmalı? |
@@ -89,7 +89,7 @@ Screen (ekran), kullanıcının gördüğü **formdur**: hangi alanlar, hangi s�
 | Edit | Düzenleme | Daha geniş |
 | View | Görüntüleme | Okuyana gerekenler |
 
-Ayrıca workflow geçişlerinde açılan **transition screen** vardır: “Done’a geçerken Resolution sor.”
+Ayrıca iş akışı (workflow) geçişlerinde açılan **transition screen** vardır: “Done’a geçerken çözüm (Resolution) sor.”
 
 ## Ekran düzenleme
 1. Settings → Work items → **Screens**.
@@ -110,15 +110,15 @@ Attachment=ekran.png
 
 ## “Alan formda görünmüyor” kontrolü
 1. Alan bu **ekranda** var mı?
-2. Field scheme / configuration bu tipte alanı **gizliyor** mu?
+2. Alan şeması (Field scheme) / configuration bu tipte alanı **gizliyor** mu?
 3. Alanın **context**’i bu projeyi kapsıyor mu?
 4. Kullanıcı formda **Configure fields** ile kendisi mi kapattı?
 5. Görüntüleme ekranında alan “More fields” altında mı?
 
-Yöneticiler için hazır araç: issue’da **… → Find your field**. Alan adını yazınca neden görünmediğini söyler.
+Yöneticiler için hazır araç: iş kaydında (issue) **… → Find your field**. Alan adını yazınca neden görünmediğini söyler.
 
 !dikkat Ekran paylaşılan bir parçadır. “Default Screen” üzerinde yaptığın değişiklik onu kullanan **bütün projeleri** etkiler. Önce kopyala.
-`, ['Bir alanın neden görünmediğini en hızlı ne söyler?', 'Find your field aracı', 'Dashboard', 'Velocity raporu', 'Board ayarları', 'Ekran, şema ve context kontrolünü senin yerine yapar.']);
+`, ['Bir alanın neden görünmediğini en hızlı ne söyler?', 'Find your field aracı', 'Gösterge paneli (Dashboard)', 'Ekip hızı (Velocity) raporu', 'Pano (Board) ayarları', 'Ekran, şema ve context kontrolünü senin yerine yapar.']);
 
 t('screen-schemes', 'Ekran Şemaları (Screen Schemes)', 5, `
 Ekranın hangi **işlemde**, hangi **iş tipinde** ve hangi **projede** kullanılacağını iki şema birlikte belirler.
@@ -134,54 +134,54 @@ project ABC projesi
 :::
 
 | Şema | Eşlediği |
-| **Screen Scheme** | İşlem (Create/Edit/View) → Screen |
-| **Issue Type Screen Scheme** | İş tipi → Screen Scheme |
-| Proje | → bir Issue Type Screen Scheme |
+| **Ekran şeması** (Screen Scheme) | İşlem (Create/Edit/View) → Screen |
+| **İş tipi ekran şeması** (Issue Type Screen Scheme) | İş tipi → Screen Scheme |
+| Proje | → bir iş tipi ekran şeması |
 
 ## Örnek: hata için ayrı form
 1. **Screens** → “Hata açma ekranı”nı oluştur ve alanlarını ekle.
 2. **Screen schemes** → “Hata” şeması: Create = yeni ekran, Default = ayrıntı ekranı.
 3. **Issue type screen schemes** → ABC’nin şemasını aç → **Associate an issue type** → Bug = “Hata”.
-4. ABC’de bir Bug ve bir Story açarak ikisini de dene.
+4. ABC’de bir hata (Bug) ve bir hikâye (Story) açarak ikisini de dene.
 
 ## Zinciri tersten okumak
 Sorun giderirken projeden başla: Space settings → **Screens** (Work items → Screens). Hangi tip hangi şemaya, hangi ekrana gidiyor, tek sayfada listelenir. Değiştireceğin ekranın başka projelerce kullanılıp kullanılmadığı da burada görünür.
 
 !ipucu Create ekranını kısa, View ekranını geniş tut. Kullanıcı kısa formu doldurur; ayrıntı, iş ilerledikçe eklenir.
 
-!not Team-managed projelerde bu zincir yoktur: iş tipinin ayar sayfasında alanlar sürüklenerek düzenlenir.
-`, ['Bug için farklı ekran kullanmak hangi şemada eşlenir?', 'Issue Type Screen Scheme', 'Permission Scheme', 'Notification Scheme', 'Workflow', 'İş tipini Screen Scheme’e bağlayan katman budur.']);
+!not Ekip yönetimli (Team-managed) projelerde bu zincir yoktur: iş tipinin ayar sayfasında alanlar sürüklenerek düzenlenir.
+`, ['Hata için farklı ekran kullanmak hangi şemada eşlenir?', 'İş tipi ekran şeması (Issue Type Screen Scheme)', 'İzin şeması (Permission Scheme)', 'Bildirim şeması (Notification Scheme)', 'İş akışı (Workflow)', 'İş tipini ekran şemasına bağlayan katman budur.']);
 
 t('issue-type-schemes', 'İş Tipi Şemaları (Issue Type Schemes)', 5, `
 Projede **hangi iş tiplerinin** açılabileceğini ve varsayılanını belirler.
 
 ## Örnek eşleme
 | Şema | Tipler | Projeler |
-| Yazılım | Epic, Story, Task, Bug, Sub-task | ABC, XYZ |
-| İş süreçleri | Task, Approval, Sub-task | IK |
+| Yazılım | Büyük iş (Epic), hikâye (Story), görev (Task), hata (Bug), alt görev (Sub-task) | ABC, XYZ |
+| İş süreçleri | Görev, Approval, alt görev | IK |
 | Destek | Incident, Service request, Problem | DES |
 
 ## Yeni tip oluşturma ve ekleme
 1. Settings → Work items → **Work types / Issue types** → **Add**.
-2. Ad, açıklama ve tür: **Standard** mı **Sub-task** mı? Bu seçim sonradan değişmez.
+2. Ad, açıklama ve tür: **Standard** mı **Alt görev** (Sub-task) mı? Bu seçim sonradan değişmez.
 3. **Issue type schemes** → şemayı aç → **Edit** → tipi “Current scheme”e sürükle.
 4. Listenin **en üstündeki** ya da seçtiğin tip varsayılan olur.
-5. Yeni tipin workflow’unu ve ekranını kontrol et; eşlenmezse varsayılanlar kullanılır.
+5. Yeni tipin iş akışını (workflow) ve ekranını kontrol et; eşlenmezse varsayılanlar kullanılır.
 
 ## Ne zaman yeni tip açılmalı?
 | Soru | Evet ise |
-| Farklı **workflow**’u mu var? | Yeni tip mantıklı |
+| Farklı **iş akışını** (workflow) mu var? | Yeni tip mantıklı |
 | Farklı **alanları** mı var? | Yeni tip mantıklı |
 | Ayrı **raporlanacak** mı? | Belki; etiket de yeterli olabilir |
 | Yalnızca adı mı farklı? | Yeni tip gereksiz |
 
-!ornek Ekip “Frontend Task”, “Backend Task”, “Acil Task” tiplerini ister. Hepsi aynı workflow ve alanları kullanıyor. Doğru çözüm: tek Task, **Component** = Frontend/Backend, **Priority** = Highest. Üç tip yerine iki mevcut alan.
+!ornek Ekip “Frontend Task”, “Backend Task”, “Acil görev” tiplerini ister. Hepsi aynı iş akışı ve alanları kullanıyor. Doğru çözüm: tek görev, **Bileşen** (Component) = Frontend/Backend, **Öncelik** (Priority) = Highest. Üç tip yerine iki mevcut alan.
 
 ## Tip kaldırma
-Şemadan kaldırdığın tipte kayıt varsa Jira önce bunları başka tipe **taşımanı** ister. Sihirbaz workflow ve alan eşlemesini sorar.
+Şemadan kaldırdığın tipte kayıt varsa Jira önce bunları başka tipe **taşımanı** ister. Sihirbaz iş akışı ve alan eşlemesini sorar.
 
 !dikkat Alt görev ile standart tip doğrudan birbirine dönüşmez; **Convert to sub-task / Convert to work item** işlemi gerekir.
-`, ['Hangisi yeni bir issue type açmak için iyi gerekçedir?', 'Farklı workflow ve alanlara ihtiyaç duyması', 'Adının farklı olması', 'Acil olması', 'Başka bir kişinin yapması', 'Aciliyet Priority, alan ayrımı Component ile ifade edilir.']);
+`, ['Hangisi yeni bir iş tipi (issue type) açmak için iyi gerekçedir?', 'Farklı iş akışı ve alanlara ihtiyaç duyması', 'Adının farklı olması', 'Acil olması', 'Başka bir kişinin yapması', 'Aciliyet öncelik, alan ayrımı bileşen ile ifade edilir.']);
 
 t('permission-schemes', 'İzin Şemaları (Permission Schemes)', 6, `
 Projede **kimin ne yapabileceğini** belirleyen yeniden kullanılabilir izin listesidir. Ayrı izinlerin anlamı için [Proje izinleri](#proje-izinler) sayfasına bak; burada şema tasarımı var.
@@ -191,7 +191,7 @@ Projede **kimin ne yapabileceğini** belirleyen yeniden kullanılabilir izin lis
 | **Project role** | Varsayılan tercih: proje yöneticisi üyeyi kendisi ekler |
 | Group | Şirket geneli roller: “denetçiler” |
 | Any logged in user | Herkesin görebileceği iç projeler |
-| Reporter / Assignee | “Yalnızca kendi açtığını düzenlesin” |
+| Bildiren kişi (Reporter) / atanan kişi (Assignee) | “Yalnızca kendi açtığını düzenlesin” |
 | Single user | Kaçın; kişi ayrılınca bozulur |
 | Public / Anyone | Yalnızca bilinçli dışa açık projeler |
 
@@ -200,7 +200,7 @@ Projede **kimin ne yapabileceğini** belirleyen yeniden kullanılabilir izin lis
 | Browse | ✓ | ✓ | ✓ | ✓ |
 | Create | ✓ | ✓ | ✓ | – |
 | Edit | ✓ | ✓ | ✓ | – |
-| Transition | ✓ | ✓ | ✓ | – |
+| Geçiş (Transition) | ✓ | ✓ | ✓ | – |
 | Assignable | ✓ | ✓ | ✓ | – |
 | Manage sprints | ✓ | ✓ | – | – |
 | Delete | ✓ | – | – | – |
@@ -214,13 +214,13 @@ Projede **kimin ne yapabileceğini** belirleyen yeniden kullanılabilir izin lis
 5. Her rolden birer kişiyle ya da **Permission helper** ile doğrula.
 
 ## Permission helper
-Settings → System → **Permission helper**: kullanıcı, issue ve izin seç; Jira “var/yok” ve **hangi kuraldan** geldiğini söyler. Tahmin etmek yerine bunu kullan.
+Settings → System → **Permission helper**: kullanıcı, iş kaydı (issue) ve izin seç; Jira “var/yok” ve **hangi kuraldan** geldiğini söyler. Tahmin etmek yerine bunu kullan.
 
 !dikkat Browse izni olmayan kişiye diğer izinleri vermek işe yaramaz. “Atama listesinde çıkmıyor” ise **Assignable user** iznine bak.
 
 !not Free planda izin şemaları özelleştirilemez; özel izinler için ücretli plan gerekir.
 `, ['Şemada yetkiyi öncelikle neye vermek önerilir?', 'Proje rolüne', 'Tek kullanıcıya', 'E-posta adresine', 'Herkese', 'Rol sayesinde tek şema çok projede, farklı üyelerle çalışır.'],
-['“Bu kişi neden silemiyor?” sorusunu en doğru ne yanıtlar?', 'Permission helper', 'Burndown', 'Issue history', 'Notification scheme', 'İznin var olup olmadığını ve kaynağını gösterir.']);
+['“Bu kişi neden silemiyor?” sorusunu en doğru ne yanıtlar?', 'Permission helper', 'Kalan iş grafiği (Burndown)', 'İş geçmişi (Issue history)', 'Bildirim şeması (Notification scheme)', 'İznin var olup olmadığını ve kaynağını gösterir.']);
 
 t('notification-schemes', 'Bildirim Şemaları (Notification Schemes)', 5, `
 **Hangi olayda kime e-posta gideceğini** belirler. Kişisel tercihler ([Bildirimler](#bildirimler)) bunun üzerine eklenir: şema gönderir, kişi kendi payına düşeni kısabilir.
@@ -228,34 +228,34 @@ t('notification-schemes', 'Bildirim Şemaları (Notification Schemes)', 5, `
 ## Sade bir şema
 | Olay | Alıcı |
 | Work item created | Component lead |
-| Work item assigned | Assignee |
-| Work item commented | Assignee, Reporter, Watchers |
-| Work item resolved | Reporter, Watchers |
-| Work item updated | **Hiç kimse** ya da yalnızca Watchers |
+| Work item assigned | Atanan kişi (Assignee) |
+| Work item commented | Atanan kişi, bildiren kişi (Reporter), izleyenler (Watchers) |
+| Work item resolved | Bildiren kişi, izleyenler |
+| Work item updated | **Hiç kimse** ya da yalnızca izleyenler |
 
 “Updated” olayı her küçük alan değişikliğinde tetiklenir. Gereksiz e-postanın bir numaralı kaynağıdır.
 
 ## Adımlar
 1. Settings → Work items → **Notification schemes** → kopyala, adlandır.
-2. Her olay için **Add notification** → alıcı türünü seç (Assignee, Reporter, Role, Group…).
+2. Her olay için **Add notification** → alıcı türünü seç (atanan kişi, bildiren kişi, Role, Group…).
 3. Space settings → **Notifications** → şemayı ata.
-4. Test et: **Notification helper** “Şu kişi, şu issue’da, şu olayda e-posta alır mı?” sorusunu yanıtlar.
+4. Test et: **Notification helper** “Şu kişi, şu iş kaydında (issue), şu olayda e-posta alır mı?” sorusunu yanıtlar.
 
 ## E-posta gelmiyorsa
 1. Değişikliği **kendin** mi yaptın? Varsayılan olarak kendi değişikliğin sana gönderilmez.
 2. Kişisel tercihin kapalı mı?
 3. Şemada bu olay için alıcı var mı?
-4. Issue’yu **görme** iznin var mı? Göremediğin kaydın bildirimi gitmez.
+4. İş kaydını **görme** iznin var mı? Göremediğin kaydın bildirimi gitmez.
 5. Mesaj istenmeyen posta klasöründe mi?
 6. Free planda günlük e-posta sınırı dolmuş olabilir.
 
-!ornek IK projesinde 40 kişilik “calisanlar” grubu her olayda alıcı yapılmıştır. Günde 30 değişiklik = 1.200 e-posta. Grup kaldırılıp Reporter ve Assignee bırakılınca sayı 60’ın altına iner.
+!ornek IK projesinde 40 kişilik “calisanlar” grubu her olayda alıcı yapılmıştır. Günde 30 değişiklik = 1.200 e-posta. Grup kaldırılıp bildiren kişi ve atanan kişi bırakılınca sayı 60’ın altına iner.
 
 !ipucu Bildirimi geçici durdurmak istediğin toplu işlemde, Bulk change ekranındaki **Send mail for this update** kutusunu kaldır.
 `, ['Gereksiz e-postaların en yaygın kaynağı hangi olaydır?', 'Work item updated', 'Work item assigned', 'Work item resolved', 'Version released', 'Her alan değişikliğinde tetiklenir.']);
 
 t('security-levels', 'Güvenlik Seviyeleri (Security Levels)', 5, `
-Proje izni “kapıdan girebilir misin?” der; **Security level** ise “içerideki şu **tek kaydı** görebilir misin?” sorusunu yanıtlar. Aynı projede herkese açık ve gizli kayıtlar birlikte durabilir.
+Proje izni “kapıdan girebilir misin?” der; **Güvenlik seviyesi** (Security level) ise “içerideki şu **tek kaydı** görebilir misin?” sorusunu yanıtlar. Aynı projede herkese açık ve gizli kayıtlar birlikte durabilir.
 
 :::flow İki kapı arka arkaya
 Browse projects, Security level, Issue görünür
@@ -265,38 +265,38 @@ Browse projects, Security level, Issue görünür
 | Seviye | Görebilenler | Ne için? |
 | (boş) | Projeyi gören herkes | İzin, ekipman |
 | Yalnız İK | “IK” rolü | Maaş, sözleşme |
-| İK ve ilgili kişi | “IK” rolü + Reporter + Assignee | Çalışan talepleri |
+| İK ve ilgili kişi | “IK” rolü + bildiren kişi (Reporter) + atanan kişi (Assignee) | Çalışan talepleri |
 
 ## Davranış
-- Seviyeye dahil değilsen kayıt **aramada, panoda, dashboard’da hiç görünmez**. Adresiyle açmaya çalışırsan “bulunamadı” benzeri mesaj alırsın.
+- Seviyeye dahil değilsen kayıt **aramada, panoda, gösterge panelinde (dashboard) hiç görünmez**. Adresiyle açmaya çalışırsan “bulunamadı” benzeri mesaj alırsın.
 - **Alt görev**, üst kaydın güvenlik seviyesini devralır.
-- Epic’in seviyesi altındaki Story’lere **geçmez**; ayrı ayrı ayarla.
+- Büyük işin (Epic) seviyesi altındaki hikâyelere (Story) **geçmez**; ayrı ayrı ayarla.
 - Alanı değiştirebilmek için **Set issue security** izni gerekir.
 
-!dikkat Seviyeyi yanlışlıkla kendini dışarıda bırakacak biçimde seçersen kaydı artık sen de göremezsin. Yönetici değiştirir. Her seviyeye **Reporter** veya proje yöneticisini ekle.
+!dikkat Seviyeyi yanlışlıkla kendini dışarıda bırakacak biçimde seçersen kaydı artık sen de göremezsin. Yönetici değiştirir. Her seviyeye **Bildiren kişi** (Reporter) veya proje yöneticisini ekle.
 
 !dikkat Gizli bilgiyi kaydı açtıktan **sonra** gizlemek geç olabilir: oluşturma e-postası çoktan gitmiştir. Varsayılan seviyeyi baştan belirle.
 
-Kurulum adımları için: [Issue Security yönetimi](#issue-security). Ücretli planlarda kullanılabilir.
-`, ['Epic’e verilen güvenlik seviyesi altındaki Story’leri gizler mi?', 'Hayır, her Story ayrıca ayarlanır', 'Evet, otomatik', 'Yalnızca Done olanları', 'Yalnızca yöneticiden', 'Devralma yalnızca alt görevlerde geçerlidir.']);
+Kurulum adımları için: [İş kaydı güvenliği (Issue Security) yönetimi](#issue-security). Ücretli planlarda kullanılabilir.
+`, ['Büyük işe verilen güvenlik seviyesi altındaki hikâyeleri gizler mi?', 'Hayır, her hikâye ayrıca ayarlanır', 'Evet, otomatik', 'Yalnızca Done olanları', 'Yalnızca yöneticiden', 'Devralma yalnızca alt görevlerde geçerlidir.']);
 
 t('advanced-roadmaps', 'Gelişmiş Yol Haritaları (Advanced Roadmaps)', 5, `
 Birden çok proje ve ekibin işini **tek zaman çizelgesinde** planlama özelliğidir. Cloud’da bugünkü adı **Plans**’tir; “Advanced Roadmaps” adı Data Center’da ve eski belgelerde yaşar. Premium ve Enterprise planlarında bulunur.
 
 ## Hangi zaman çizelgesi?
 | İhtiyaç | Araç |
-| Tek projenin Epic’leri | Proje içi **Timeline** (her planda) |
+| Tek projenin büyük işleri (Epic) | Proje içi **Timeline** (her planda) |
 | Birden çok proje, ekip kapasitesi, senaryo | **Plans / Advanced Roadmaps** |
 | Fikir ve fırsat önceliklendirme | Jira Product Discovery |
 
 ## Ne kazandırır?
-- **Ek hiyerarşi:** Epic’in üstüne Initiative, Theme gibi seviyeler
+- **Ek hiyerarşi:** Büyük işin üstüne Initiative, Theme gibi seviyeler
 - **Ekipler arası bağımlılık:** çakışmaları kırmızı çizgiyle gösterir
 - **Kapasite:** sprint başına planlanan ve alınabilen iş
 - **Senaryo:** “Bir kişi ayrılırsa ne olur?” sorusunu Jira’yı değiştirmeden dene
 - **Auto-schedule:** öncelik, bağımlılık ve kapasiteye göre taslak takvim
 
-:::tree Epic’in üstünde bir seviye
+:::tree Büyük işin üstünde bir seviye
 epic Initiative: Mobil gelirleri %20 artır
   epic ABC-10 Mobil ödeme deneyimi (Mobil ekibi)
     story ABC-11 Kayıtlı kartla ödeme
@@ -308,19 +308,19 @@ epic Initiative: Mobil gelirleri %20 artır
 ## Ek seviye tanımlama
 1. “Initiative” adında standart bir iş tipi oluştur, projelerin şemasına ekle.
 2. Settings → Work items → **Work type hierarchy**.
-3. Epic’in üstüne **Create level** → Initiative tipini eşle.
-4. Epic’lerin **Parent** alanında Initiative’i seç.
+3. Büyük işin üstüne **Create level** → Initiative tipini eşle.
+4. Büyük işlerin **Üst iş** (Parent) alanında Initiative’i seç.
 
-!dikkat Planlama aracı, altındaki veriden daha iyi olamaz. Epic’lerin tarihi, tahmini ve ekibi boşsa plan yalnızca güzel bir grafiktir. Önce iki sprint boyunca veriyi düzelt.
-`, ['Tek projenin Epic’lerini göstermek için ne yeterlidir?', 'Proje içi Timeline', 'Advanced Roadmaps', 'Control chart', 'Marketplace uygulaması', 'Plans, birden çok proje ve ekip söz konusu olduğunda gerekir.']);
+!dikkat Planlama aracı, altındaki veriden daha iyi olamaz. Büyük işlerin tarihi, tahmini ve ekibi boşsa plan yalnızca güzel bir grafiktir. Önce iki sprint boyunca veriyi düzelt.
+`, ['Tek projenin büyük işlerini göstermek için ne yeterlidir?', 'Proje içi zaman çizelgesi (Timeline)', 'Advanced Roadmaps', 'Kontrol grafiği (Control chart)', 'Marketplace uygulaması', 'Plans, birden çok proje ve ekip söz konusu olduğunda gerekir.']);
 
 t('plans', 'Planlar ile çok ekipli planlama (Plans)', 6, `
 ## Plan oluşturma
 1. Yan menü → **Plans** → **Create plan**.
 2. Ad ver: “2027 Q2 · Ödeme programı”.
-3. **Work sources:** pano, proje ya da filtre ekle. Pano seçersen sprintler ve velocity de gelir.
+3. **Work sources:** pano, proje ya da filtre ekle. Pano seçersen sprintler ve ekip hızı (velocity) de gelir.
 4. Kapsam dışı sürümleri ve tamamlanmış eski işleri çıkar.
-5. Zaman çizelgesinde Epic’leri sürükleyerek tarih ver.
+5. Zaman çizelgesinde büyük işleri (Epic) sürükleyerek tarih ver.
 
 :::flow Plan sırası
 Kaynak seç, Ekipleri tanımla, Tarih ver, Bağımlılık ekle, Kaydet
@@ -331,7 +331,7 @@ Plans’te yaptığın değişiklik Jira’ya **hemen yazılmaz**. **Review chan
 
 ## Ekip ve kapasite
 1. **Teams** sekmesinde ekip ekle; atlassian team’i kullanırsan diğer ürünlerde de geçerli olur.
-2. Scrum ekibine sprint uzunluğu ve velocity gir: Mobil ekibi, 2 hafta, 35 puan.
+2. Scrum ekibine sprint uzunluğu ve ekip hızı gir: Mobil ekibi, 2 hafta, 35 puan.
 3. Çizelgede **Capacity** görünümünü aç. Sprint çubuğu dolar; 35’i geçince uyarı rengine döner.
 
 ## Bağımlılıkları okuma
@@ -368,10 +368,10 @@ project = ABC AND fixVersion = "2.4.0" AND statusCategory != Done ORDER BY prior
 5. **Release** düğmesi. Açık iş kaldıysa Jira sorar: yok say ya da başka sürüme taşı.
 6. Otomasyon: **Version released** tetikleyicisiyle duyuru gönder.
 
-## Fix version ile Affects version
+## Düzeltme sürümü (Fix version) ile etkilenen sürüm (Affects version)
 | Alan | Anlamı |
-| **Affects version** | Hata hangi sürümde **görüldü**? |
-| **Fix version** | Hangi sürümde **düzeltilecek/çıkacak**? |
+| **Etkilenen sürüm** (Affects version) | Hata hangi sürümde **görüldü**? |
+| **Düzeltme sürümü** (Fix version) | Hangi sürümde **düzeltilecek/çıkacak**? |
 
 ## Sürüm adı
 Kısa ve sıralanabilir olsun: ^2.4.0^ ya da ^2027.03^. “Büyük Bahar Sürümü v2 FINAL” ile JQL yazmak zordur.
@@ -379,7 +379,7 @@ Kısa ve sıralanabilir olsun: ^2.4.0^ ya da ^2027.03^. “Büyük Bahar Sürüm
 !dikkat Çıkmış sürüme sonradan iş eklemek sürüm notlarını yanlışlar. Kaçırdığın düzeltme için **2.4.1** aç.
 
 !ipucu **Archive version**, eski sürümleri seçim listelerinden kaldırır ama geçmişi korur.
-`, ['Hatanın görüldüğü sürüm hangi alana yazılır?', 'Affects version', 'Fix version', 'Release date', 'Component', 'Fix version düzeltmenin çıkacağı sürümdür.']);
+`, ['Hatanın görüldüğü sürüm hangi alana yazılır?', 'Etkilenen sürüm (Affects version)', 'Düzeltme sürümü (Fix version)', 'Release date', 'Bileşen (Component)', 'Düzeltme sürümü düzeltmenin çıkacağı sürümdür.']);
 
 t('ileri-components', 'Bileşenler: ileri kullanım (Components)', 4, `
 Temel kurulum [Bileşenler](#bilesenler) sayfasında. Burada bileşeni **yönlendirme, raporlama ve ortak dil** için kullanmak var.
@@ -400,12 +400,12 @@ Birden çok bileşen seçilirse genellikle **ilk** bileşenin ayarı uygulanır.
 project = ABC AND issuetype = Bug AND component is not EMPTY ORDER BY component ASC, priority DESC
 :::
 
-Bu filtreyi **Two Dimensional** gadget’ında Component × Priority olarak göster: kod tabanının sıcak noktaları ortaya çıkar.
+Bu filtreyi **Two Dimensional** bilgi kutusunda (gadget) bileşen (Component) × öncelik (Priority) olarak göster: kod tabanının sıcak noktaları ortaya çıkar.
 
 ## 3. Proje bileşeni ile Compass bileşeni
 Cloud’da proje, **Compass components** kullanacak biçimde ayarlanabilir. Bu durumda bileşenler siteler arası ortak bir listeden gelir ve servis sahibi, depo, sağlık puanı gibi bilgilerle bağlanır.
 
-| | Jira components | Compass components |
+| | Jira bileşenler (components) | Compass components |
 | Kapsam | Tek proje | Bütün projeler |
 | Uygun | Küçük ekip | Çok servisli yapı |
 | Ek bilgi | Lider, varsayılan atama | Sahip ekip, bağımlılık, ölçümler |
@@ -415,7 +415,7 @@ Cloud’da proje, **Compass components** kullanacak biçimde ayarlanabilir. Bu d
 - Üç ayda hiç kullanılmayanı birleştir: silerken **hedef bileşeni** seçebilirsin.
 - Ad ekip değil **ürün parçası** olsun: “Ödeme”, “Mert’in ekibi” değil. Ekip değişir, ürün parçası kalır.
 
-!dikkat Component ile Label’ı karıştırma. Component denetimli listedir, yöneticisi vardır; Label serbesttir. Raporlayacaksan Component kullan.
+!dikkat Bileşen ile etiketi (Label) karıştırma. Bileşen denetimli listedir, yöneticisi vardır; etiket serbesttir. Raporlayacaksan bileşen kullan.
 `, ['Bileşen adı neyi anlatmalıdır?', 'Ürünün bir parçasını', 'O anki ekibi', 'Sprint adını', 'Önceliği', 'Ekip yapısı değişse de ürün parçası kalıcıdır.']);
 
 t('rest-api', 'Programla erişim (REST API)', 8, `
@@ -430,7 +430,7 @@ REST API, Jira’ya **programla** erişmeni sağlar: kayıt açmak, aramak, topl
 
 Token almak: id.atlassian.com → **Security** → **API tokens** → Create. Süre ve mümkünse kapsam (scope) belirle.
 
-!dikkat API token parolandır. Koda, ekran görüntüsüne ya da issue açıklamasına yazma; ortam değişkeni veya gizli anahtar kasası kullan. Sızdıysa hemen **Revoke** et.
+!dikkat API token parolandır. Koda, ekran görüntüsüne ya da iş kaydı (issue) açıklamasına yazma; ortam değişkeni veya gizli anahtar kasası kullan. Sızdıysa hemen **Revoke** et.
 
 ## Tek kaydı okuma
 :::bash
@@ -498,9 +498,9 @@ Statü doğrudan yazılamaz; **geçiş** çalıştırılır:
 | 429 | Çok istek | ^Retry-After^ kadar bekle |
 
 Resmî başvuru: [Jira Cloud REST API v3](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/).
-`, ['API ile statü nasıl değiştirilir?', 'Transitions ucuna geçiş kimliği gönderilerek', 'status alanına yazılarak', 'Issue silinip açılarak', 'Değiştirilemez', 'Workflow kuralları API için de geçerlidir.'],
+`, ['API ile statü nasıl değiştirilir?', 'Geçişler (Transitions) ucuna geçiş kimliği gönderilerek', 'Statü (status) alanına yazılarak', 'İş kaydı silinip açılarak', 'Değiştirilemez', 'İş akışı (Workflow) kuralları API için de geçerlidir.'],
 ['Yeni arama ucunda sonraki sayfa nasıl istenir?', 'nextPageToken ile', 'startAt ile', 'page=2 ile', 'total ile', 'search/jql ucu belirteç tabanlı sayfalama kullanır.'],
-['429 yanıtı alınca ne yapılır?', 'Retry-After süresi kadar beklenir', 'Hemen tekrar denenir', 'Yeni token alınır', 'Issue silinir', '429, istek sınırının aşıldığını belirtir.']);
+['429 yanıtı alınca ne yapılır?', 'Retry-After süresi kadar beklenir', 'Hemen tekrar denenir', 'Yeni token alınır', 'İş kaydı silinir', '429, istek sınırının aşıldığını belirtir.']);
 
 t('webhooks', 'Anlık olay bildirimleri (Webhooks)', 5, `
 API’de **sen sorarsın**: “Değişen var mı?” Webhook’ta **Jira haber verir**: “ABC-11 değişti.” Sürekli sorgulamaya gerek kalmaz.
@@ -513,7 +513,7 @@ Issue değişir, Jira POST gönderir, Sunucun 200 döner, İş kuyrukta işlenir
 1. Settings → System → **Webhooks** → **Create a webhook**.
 2. Ad ve **HTTPS** adres gir.
 3. **Secret** tanımla; gelen isteğin Jira’dan geldiğini bununla doğrularsın.
-4. Olayları seç: created, updated, deleted, comment, sprint, version…
+4. Olayları seç: created, updated, deleted, comment, sprint, sürüm (version)…
 5. **JQL filter** yaz: ^project = ABC AND issuetype = Bug^. Yalnızca gerekenler gelir.
 6. Kaydet, deneme kaydıyla sına.
 
@@ -547,31 +547,31 @@ Issue değişir, Jira POST gönderir, Sunucun 200 döner, İş kuyrukta işlenir
 | Her değişikliği sisteme aktarmak | Webhook |
 | Dışarıdan Jira’yı tetiklemek | Automation → **Incoming webhook** |
 | Tek seferlik aktarım | REST API |
-`, ['Webhook alıcısı ilk olarak ne yapmalıdır?', 'Hızla 200 dönüp işi arkada yapmak', 'Uzun işlemi bitirip yanıt vermek', 'Jira’yı güncellemek', 'Issue’yu silmek', 'Geç yanıt zaman aşımı ve tekrar gönderim doğurur.']);
+`, ['Webhook alıcısı ilk olarak ne yapmalıdır?', 'Hızla 200 dönüp işi arkada yapmak', 'Uzun işlemi bitirip yanıt vermek', 'Jira’yı güncellemek', 'İş kaydını (Issue) silmek', 'Geç yanıt zaman aşımı ve tekrar gönderim doğurur.']);
 
 t('integrations', 'Entegrasyonlar (Integrations)', 5, `
 Entegrasyonun amacı, aynı bilgiyi iki yere yazmamaktır.
 
 ## En sık kullanılanlar
 | Araç | Kazandırdığı |
-| **GitHub / GitLab / Bitbucket** | Issue’da dal, commit, PR, dağıtım bilgisi |
+| **GitHub / GitLab / Bitbucket** | İş kaydında (Issue) dal, commit, PR, dağıtım bilgisi |
 | **Confluence** | Gereksinim ↔ iş bağlantısı, canlı Jira listesi |
 | **Slack / Microsoft Teams** | Kanala bildirim, mesajdan kayıt açma |
-| **Figma** | Tasarımı issue içinde görme |
+| **Figma** | Tasarımı iş kaydı içinde görme |
 | **Google Sheets / Excel** | JQL sonucunu tabloya çekme |
 | **Opsgenie / JSM alarmları** | Alarmdan olay kaydı |
 
 ## Geliştirme aracı bağlama
 1. Settings → **Apps** → **Explore apps** → “GitHub for Atlassian” (ya da GitLab/Bitbucket) kur.
 2. Kuruluşu bağla, erişilecek depoları **tek tek** seç.
-3. Ekip, issue anahtarını dal adı ya da commit mesajına yazsın:
+3. Ekip, iş anahtarını dal adı ya da commit mesajına yazsın:
 
 :::bash
 git checkout -b ABC-11-kayitli-kart
 git commit -m "ABC-11 Kayıtlı kart listesini ekle"
 :::
 
-4. Issue’nun sağ panelinde **Development** bölümü dolmaya başlar.
+4. İş kaydının sağ panelinde **Development** bölümü dolmaya başlar.
 
 ## Smart Commits
 Commit mesajıyla Jira’yı güncellemek:
@@ -580,21 +580,21 @@ Commit mesajıyla Jira’yı güncellemek:
 ABC-11 #comment Kart listesi hazır #time 2h #in-review
 :::
 
-Yazarın commit e-postası Jira hesabıyla aynı olmalı ve ilgili geçiş workflow’da bulunmalıdır.
+Yazarın commit e-postası Jira hesabıyla aynı olmalı ve ilgili geçiş iş akışında (workflow) bulunmalıdır.
 
 !ornek Ekip, “Pull request merged” tetikleyicisiyle işi IN REVIEW’dan TESTING’e geçiren bir kural kurar. Mert’in kartı elle taşımasına gerek kalmaz; pano kodla eşzamanlı hareket eder.
 
 !dikkat Kanalı bildirimle boğma. Slack’e yalnızca **kanaldakilerin harekete geçeceği** olayları gönder; JQL ile süz. Gerisi Jira’da kalsın.
-`, ['Commit’in issue’da görünmesi için ne gerekir?', 'Dal veya commit mesajında issue anahtarı', 'Yönetici onayı', 'Sprint başlatmak', 'Yorum yazmak', 'Entegrasyon eşlemeyi ABC-11 gibi anahtarla yapar.']);
+`, ['Commit’in iş kaydında görünmesi için ne gerekir?', 'Dal veya commit mesajında iş anahtarı', 'Yönetici onayı', 'Sprint başlatmak', 'Yorum yazmak', 'Entegrasyon eşlemeyi ABC-11 gibi anahtarla yapar.']);
 
 t('marketplace', 'Mağaza Uygulamaları (Marketplace Apps)', 5, `
 Atlassian Marketplace, Jira’ya özellik ekleyen uygulamaların mağazasıdır: zaman takibi, test yönetimi, gelişmiş raporlama, form.
 
 ## Önce Jira’nın kendisine bak
 | İstek | Önce dene |
-| Otomatik iş | Jira Automation |
+| Otomatik iş | Jira otomasyon (Automation) |
 | Form | Jira Forms |
-| Zaman çizelgesi | Timeline, Plans |
+| Zaman çizelgesi | Zaman çizelgesi (Timeline), Plans |
 | Kontrol listesi | Alt görev, yapılacaklar listesi |
 | Ek JQL işlevleri | Kayıtlı filtre birleşimleri |
 
@@ -609,7 +609,7 @@ Atlassian Marketplace, Jira’ya özellik ekleyen uygulamaların mağazasıdır:
 ## Kurulum
 1. Settings → **Apps** → **Explore apps** → uygulamayı aç.
 2. **Try it free**. Deneme süresini ve otomatik ücretlendirmeyi not et.
-3. Varsa önce **sandbox** sitesinde kur.
+3. Varsa önce **deneme ortamı** (sandbox) sitesinde kur.
 4. İstenen izinleri oku, onayla.
 5. Küçük ekiple iki hafta dene; ölçütü baştan yaz.
 6. Karar ver. Almıyorsan **kaldır**; denemede bırakılmış uygulama güvenlik yüzeyidir.
@@ -619,7 +619,7 @@ Atlassian Marketplace, Jira’ya özellik ekleyen uygulamaların mağazasıdır:
 !dikkat Uygulama verisi Jira’nın yerleşik yedeğine her zaman girmez. Kritik veriyi uygulamada tutacaksan kendi dışa aktarımını planla.
 
 !dc Cloud ve Data Center sürümleri farklı ürünler gibidir; özellikleri ve veri yapısı aynı olmayabilir. Geçişte her uygulama için ayrı yol haritası gerekir.
-`, ['Cloud uygulamalarının ücreti genellikle neye göre hesaplanır?', 'Jira’daki toplam kullanıcı sayısına', 'Uygulamayı açan kişi sayısına', 'Proje sayısına', 'Issue sayısına', 'Az kişi kullansa bile lisans çoğunlukla bütün siteyi kapsar.']);
+`, ['Cloud uygulamalarının ücreti genellikle neye göre hesaplanır?', 'Jira’daki toplam kullanıcı sayısına', 'Uygulamayı açan kişi sayısına', 'Proje sayısına', 'İş kaydı (Issue) sayısına', 'Az kişi kullansa bile lisans çoğunlukla bütün siteyi kapsar.']);
 })();
 
 /* ===== Jira yöneticisi ===== */
@@ -634,7 +634,7 @@ Cloud’da kullanıcılar Jira’da değil, kuruluş düzeyinde **admin.atlassia
 | Rol | Yetkisi |
 | **Organization admin** | Kullanıcı, güvenlik, faturalama, bütün siteler |
 | **User access admin** | Belirli ürünlere erişim verme |
-| **Jira admin** | Şemalar, alanlar, workflow’lar, global izinler |
+| **Jira admin** | Şemalar, alanlar, iş akışları (workflow), global izinler |
 | **Project admin** | Tek projenin ayarları |
 
 İhtiyaç kadar yetki ver. En az iki, en çok birkaç Organization admin olmalı.
@@ -652,7 +652,7 @@ Cloud’da kullanıcılar Jira’da değil, kuruluş düzeyinde **admin.atlassia
 assignee = Mert AND resolution is EMPTY ORDER BY due ASC
 :::
 
-2. Filtre, dashboard ve otomasyon sahipliklerini aktar.
+2. Filtre, gösterge paneli (dashboard) ve otomasyon sahipliklerini aktar.
 3. Proje lideri ve bileşen sorumlusu olduğu yerleri değiştir.
 4. Erişimi **askıya al** (Suspend) ya da yönetilen hesapsa **Deactivate** et.
 5. Kişisel API token’larıyla çalışan entegrasyon var mı kontrol et.
@@ -667,7 +667,7 @@ Domain’i doğruladıktan sonra hesaplar **yönetilen hesap** olur. Atlassian G
 - Dış danışmanların erişimini gözden geçir.
 - Yönetici listesini tek tek onayla.
 `, ['Ayrılan çalışanın hesabına ne yapılmalıdır?', 'Devre dışı bırakılmalı', 'Hemen silinmeli', 'Parolası paylaşılmalı', 'Dokunulmamalı', 'Böylece erişim kapanır ama geçmişteki adı korunur.'],
-['Cloud’da kullanıcı daveti nereden yapılır?', 'admin.atlassian.com', 'Board settings', 'Workflow editörü', 'Dashboard', 'Kullanıcılar kuruluş düzeyinde yönetilir.']);
+['Cloud’da kullanıcı daveti nereden yapılır?', 'admin.atlassian.com', 'Board settings', 'İş akışı editörü', 'Gösterge paneli (Dashboard)', 'Kullanıcılar kuruluş düzeyinde yönetilir.']);
 
 t('group-management', 'Grup Yönetimi (Group Management)', 4, `
 Grup, kullanıcıları **bir arada** yönetmenin yoludur. Ürün erişimi, global izinler ve rollere toplu ekleme için kullanılır.
@@ -700,7 +700,7 @@ Kişi, Grup, Proje rolü, Permission scheme
 ## Varsayılan gruplar
 Yeni kullanıcı, ürün erişimiyle birlikte varsayılan gruba girer (ör. ^jira-users-site^). Bu gruba proje yetkisi verirsen **herkese** vermiş olursun.
 
-!dikkat Grubu silmeden önce kullanıldığı yerlere bak: permission scheme, rol, filtre paylaşımı, otomasyon, workflow koşulu. Silinen grup buralardan sessizce düşer ve kişiler erişimini kaybeder.
+!dikkat Grubu silmeden önce kullanıldığı yerlere bak: izin şeması (permission scheme), rol, filtre paylaşımı, otomasyon, iş akışı (workflow) koşulu. Silinen grup buralardan sessizce düşer ve kişiler erişimini kaybeder.
 
 !ornek Ekibe katılan Selin yalnızca ^mobil-gelistirici^ grubuna eklenir. Grup, ABC ve XYZ’de Developers rolündedir. Tek işlemle iki projeye, panolara ve filtrelere doğru yetkiyle erişir.
 `, ['Önerilen yetki zinciri hangisidir?', 'Kişi → Grup → Rol → Permission scheme', 'Kişi → Permission scheme', 'Issue → Grup → Kişi', 'Rol → Sprint → Kişi', 'Kişi değişince yalnızca grup üyeliği güncellenir.']);
@@ -714,13 +714,13 @@ Proje rolleri ve günlük kullanım [Roller](#roller) sayfasında. Yönetici ola
 | Testers | Zeynep | Zeynep |
 | Administrators | Deniz | Can |
 
-Aynı permission scheme iki projede çalışır; her projede farklı kişiler yetkilenir.
+Aynı izin şeması (permission scheme) iki projede çalışır; her projede farklı kişiler yetkilenir.
 
 ## Yeni rol oluşturma
 1. Settings → System → **Project roles** (Space roles).
 2. Ad ve açıklama yaz: “Dış danışman · yalnızca görür ve yorum yazar”.
 3. **Manage default members:** yeni projelerde otomatik eklenecek kişi/grup. Çoğunlukla boş kalmalı.
-4. Permission scheme’e rolün izinlerini ekle: Browse, Add comments.
+4. İzin şemasına rolün izinlerini ekle: Browse, Add comments.
 5. Projelerde **Access / People** sayfasından üyeleri ekle.
 
 ## Az rol, net rol
@@ -734,10 +734,10 @@ Aynı permission scheme iki projede çalışır; her projede farklı kişiler ye
 Beşin üstüne çıkıyorsan muhtemelen kişiye özel rol yaratıyorsundur.
 
 ## Rol silme
-Silmeden önce **Usage** bağlantısına bak: hangi şema, workflow ve filtre kullanıyor? Yerine geçecek rolü seç.
+Silmeden önce **Usage** bağlantısına bak: hangi şema, iş akışı (workflow) ve filtre kullanıyor? Yerine geçecek rolü seç.
 
 !dikkat “Default members” alanına geniş bir grup koymak, **bundan sonra açılan her projeye** o grubu ekler. Gizli proje açan kişi bunu fark etmeyebilir.
-`, ['Rolün default members ayarı neyi etkiler?', 'Yeni açılacak projeleri', 'Yalnızca arşiv projeleri', 'Bütün dashboard’ları', 'Hiçbir şeyi', 'Var olan projelerin üyeleri değişmez, yenilere otomatik eklenir.']);
+`, ['Rolün default members ayarı neyi etkiler?', 'Yeni açılacak projeleri', 'Yalnızca arşiv projeleri', 'Bütün gösterge panellerini (dashboard)', 'Hiçbir şeyi', 'Var olan projelerin üyeleri değişmez, yenilere otomatik eklenir.']);
 
 t('global-permissions', 'Genel İzinler (Global Permissions)', 4, `
 Projeye değil **siteye** ait yetkilerdir: Settings → System → **Global permissions**.
@@ -745,12 +745,12 @@ Projeye değil **siteye** ait yetkilerdir: Settings → System → **Global perm
 | İzin | Ne sağlar? | Kime? |
 | **Administer Jira** | Bütün Jira ayarları | Birkaç kişilik yönetici grubu |
 | **Browse users and groups** | Kişi seçme, anma (@) | Bütün iç kullanıcılar |
-| **Share dashboards and filters** | Filtre/dashboard paylaşma | Bütün iç kullanıcılar |
+| **Share dashboards and filters** | Filtre/gösterge paneli (dashboard) paylaşma | Bütün iç kullanıcılar |
 | **Manage group filter subscriptions** | Gruba e-posta aboneliği | Ekip liderleri |
 | **Make bulk changes** | Toplu değişiklik | Eğitim almış kullanıcılar |
 | **Create team-managed spaces** | Kendi projesini açma | Kararına bağlı |
 
-## Karar: herkes team-managed proje açabilsin mi?
+## Karar: herkes ekip yönetimli (team-managed) proje açabilsin mi?
 | Açık | Kapalı |
 | Ekipler hızlı başlar | Yönetici darboğaz olabilir |
 | Proje sayısı kontrolsüz artar | Standart korunur |
@@ -779,7 +779,7 @@ Onlarca projede izinleri tek tek yönetmek yerine **az sayıda şema** ile çal�
 | **Arşiv** | Bütün iç kullanıcılar | Hiç kimse | Bitmiş projeler |
 
 ## Sadeleştirme planı
-1. Permission schemes listesinde her şemayı kullanan projeleri gör.
+1. İzin şemaları (Permission schemes) listesinde her şemayı kullanan projeleri gör.
 2. Farkları karşılaştır; çoğu “bir kişiye özel izin” farkıdır.
 3. Kişi bazlı izinleri **role** çevir.
 4. Projeleri üç şemadan birine taşı.
@@ -788,9 +788,9 @@ Onlarca projede izinleri tek tek yönetmek yerine **az sayıda şema** ile çal�
 ## Şikâyetten nedene
 | Şikâyet | Bakılacak yer |
 | “Projeyi göremiyorum” | Ürün erişimi → rol → Browse projects |
-| “Tek kaydı göremiyorum” | [Issue security](#issue-security) |
+| “Tek kaydı göremiyorum” | [İş Kaydı Güvenliği yönetimi (Issue Security)](#issue-security) |
 | “Düzenle düğmesi yok” | Edit izni; statünün salt okunur özelliği |
-| “Geçiş görünmüyor” | Transition izni → workflow condition |
+| “Geçiş görünmüyor” | Geçiş (Transition) izni → iş akışı koşulu (workflow condition) |
 | “Atanamıyor” | Assignable user |
 | “Sprint başlatamıyorum” | Manage sprints, pano filtresindeki **bütün** projelerde |
 
@@ -801,20 +801,20 @@ Onlarca projede izinleri tek tek yönetmek yerine **az sayıda şema** ile çal�
 !ornek Scrum Master sprinti başlatamaz. Kendi projesinde yetkisi vardır, ama pano filtresi ^project in (ABC, XYZ)^ şeklindedir ve XYZ’de Manage sprints izni yoktur. İzin verilir ya da filtre daraltılır.
 
 !dikkat Sorunu hızlı çözmek için kişiyi yönetici yapma. Geçici verilen yetki neredeyse hiç geri alınmaz.
-`, ['İki projeli panoda sprint başlatmak için izin nerede gerekir?', 'Pano filtresindeki bütün projelerde', 'Yalnızca ilk projede', 'Hiçbirinde', 'Dashboard’da', 'Manage sprints izni filtredeki her proje için aranır.']);
+`, ['İki projeli panoda sprint başlatmak için izin nerede gerekir?', 'Pano filtresindeki bütün projelerde', 'Yalnızca ilk projede', 'Hiçbirinde', 'Gösterge panelinde (Dashboard)', 'Manage sprints izni filtredeki her proje için aranır.']);
 
 t('issue-security', 'İş Kaydı Güvenliği yönetimi (Issue Security)', 5, `
-Kavram: [Security Levels](#security-levels). Burada şemanın kurulumu var.
+Kavram: [Güvenlik Seviyeleri (Security Levels)](#security-levels). Burada şemanın kurulumu var.
 
 ## Kurulum
 1. Settings → Work items → **Issue security schemes** (Work item security) → **Add**.
 2. Ad: “IK Güvenliği”.
 3. **Security levels** → seviye ekle: “Yalnız İK”, “İK ve ilgili kişi”.
-4. Her seviyeye üye ekle: Project role (IK), Reporter, Assignee.
+4. Her seviyeye üye ekle: Project role (IK), bildiren kişi (Reporter), atanan kişi (Assignee).
 5. Hangi seviyenin **Default** olacağını seç.
 6. Space settings → **Work item security** → şemayı projeye ata.
-7. Permission scheme’de **Set issue security** iznini ilgili role ver.
-8. **Security Level** alanını Create/Edit ekranlarına ekle.
+7. İzin şemasında (Permission scheme) **Set issue security** iznini ilgili role ver.
+8. **Güvenlik seviyesi** (Security Level) alanını Create/Edit ekranlarına ekle.
 
 :::dialog Seviye tanımı
 Add security level
@@ -833,13 +833,13 @@ Default=Evet
 
 ## Doğrulama listesi
 - İK dışından bir kullanıcıyla ara: kayıt çıkıyor mu?
-- Aynı kullanıcı issue adresini doğrudan açabiliyor mu?
-- Dashboard sayıları kullanıcıya göre değişiyor mu?
+- Aynı kullanıcı iş kaydı (issue) adresini doğrudan açabiliyor mu?
+- Gösterge paneli (Dashboard) sayıları kullanıcıya göre değişiyor mu?
 - Oluşturma e-postası kime gitti?
 - Otomasyon kuralı gizli içeriği başka projeye kopyalıyor mu?
 
 !dikkat En sık sızıntı otomasyondandır: kuralın aktörü gizli kaydı görebilir ve özetini herkese açık Slack kanalına yazabilir. Gizli projeyi **global kuralların kapsamından çıkar**.
-`, ['Gizli bilgi en sık hangi dolaylı yolla sızar?', 'Otomasyonun içeriği açık kanala yazması', 'Burndown grafiği', 'Sprint adı', 'Board kolonu', 'Kural aktörü gizli kaydı okuyabilir; kapsamı sınırlandır.']);
+`, ['Gizli bilgi en sık hangi dolaylı yolla sızar?', 'Otomasyonun içeriği açık kanala yazması', 'Kalan iş grafiği (Burndown)', 'Sprint adı', 'Pano (Board) kolonu', 'Kural aktörü gizli kaydı okuyabilir; kapsamı sınırlandır.']);
 
 t('custom-field-admin', 'Özel Alan Yönetimi (Custom Field Administration)', 5, `
 Alan eklemek iki dakika, yanlış alanı temizlemek haftalar sürer. Yöneticinin işi **hayır diyebilmektir**.
@@ -854,7 +854,7 @@ Yeni alan isteyen şu beş soruyu yanıtlasın:
 5. Hangi proje ve iş tiplerinde gerekli?
 
 ## Temizlik
-1. **Custom fields** listesinde **Last used** ve proje sayısına göre sırala.
+1. **Özel alanlar (Custom fields)** listesinde **Last used** ve proje sayısına göre sırala.
 2. Aynı işi yapanları grupla: “Müşteri”, “Customer”, “Müşteri Adı”.
 3. Ana alanı seç. Eski değerleri **Bulk change** ya da otomasyonla aktar.
 4. Filtre, pano, otomasyon ve entegrasyon kullanımını kontrol et.
@@ -862,11 +862,11 @@ Yeni alan isteyen şu beş soruyu yanıtlasın:
 6. **Trash**’e taşı. Cloud’da alanlar çöp kutusunda 60 gün durur, geri alınabilir.
 
 ## Context sadeleştirme
-Alan her projede **global** ise formlar ve arama şişer. Yalnızca gereken projelerde göster. Yeni **Field Schemes** modelinde bunu şema, seçenek farkını context yönetir; ayrıntı: [Field Schemes](#field-configuration).
+Alan her projede **global** ise formlar ve arama şişer. Yalnızca gereken projelerde göster. Yeni **alan şemaları (Field Schemes)** modelinde bunu şema, seçenek farkını context yönetir; ayrıntı: [Alan Yapılandırması ve Alan Şemaları (Field Configuration / Field Schemes)](#field-configuration).
 
 ## Alan değişikliği etkileri
 | Değişiklik | Etki |
-| Adını değiştirme | Ad ile yazılmış JQL ve smart value bozulabilir |
+| Adını değiştirme | Ad ile yazılmış JQL ve akıllı değer (smart value) bozulabilir |
 | Seçeneği silme | O değerdeki kayıtlar boşalır; **Disable** daha güvenli |
 | Türünü değiştirme | Yapılamaz; yeni alan açılıp veri aktarılır |
 | Silme | Bütün kayıtlardaki değer gider |
@@ -878,20 +878,20 @@ Alan her projede **global** ise formlar ve arama şişer. Yalnızca gereken proj
 ['Alanın türünü değiştirmek gerekirse ne yapılır?', 'Yeni alan açılıp veri aktarılır', 'Ayardan tür değiştirilir', 'Context değiştirilir', 'Ekran değiştirilir', 'Oluşturulduktan sonra alan türü değişmez.']);
 
 t('workflow-admin', 'İş Akışı Yönetimi (Workflow Administration)', 5, `
-Workflow tasarımı [Workflow modülünde](#modul-workflow). Burada, onlarca projenin workflow’unu **işletmek** var.
+İş akışı (Workflow) tasarımı [İş akışı modülünde](#modul-workflow). Burada, onlarca projenin iş akışını **işletmek** var.
 
 ## Standartlaştır
-| Workflow | Kullanan |
-| Yazılım standart | Yazılım projeleri, Story ve Bug |
-| Basit iş | Task, İK, pazarlama |
+| İş akışı (Workflow) | Kullanan |
+| Yazılım standart | Yazılım projeleri, hikâye (Story) ve hata (Bug) |
+| Basit iş | Görev (Task), İK, pazarlama |
 | Onaylı süreç | Satın alma, izin |
 
 Statü adlarını da ortaklaştır: “In Test”, “Testing”, “QA”, “Testte” dört ayrı statü demektir ve ortak raporu imkânsız kılar.
 
 ## Değişiklik yönetimi
 1. İsteği kayda al; hangi proje ve tip etkilenecek?
-2. Workflow’u kopyala, kopyada çalış.
-3. Premium/Enterprise’da **sandbox**’ta dene.
+2. İş akışını kopyala, kopyada çalış.
+3. Premium/Enterprise’da **deneme ortamında** (sandbox) dene.
 4. Duyur: ne, ne zaman, kimi etkiler?
 5. Sakin saatte yayımla. Statü eşlemesi istenirse her birini bilinçli seç.
 6. Aynı gün otomasyon günlüğünü, pano kolonlarını ve filtreleri kontrol et.
@@ -899,25 +899,25 @@ Statü adlarını da ortaklaştır: “In Test”, “Testing”, “QA”, “T
 ## Kaldırılan statünün etkileri
 | Yer | Ne olur? |
 | Panolar | Kolon boşalır ya da kaybolur |
-| JQL filtreleri | Statü hiçbir workflow’da kalmazsa hata verir |
+| JQL filtreleri | Statü hiçbir iş akışında kalmazsa hata verir |
 | Otomasyon | Geçiş bulunamaz |
 | Raporlar | Eski dönemin verisi korunur, eşleme değişir |
 
 ## Yetkiyi kim taşır?
-Jira yöneticisi bütün workflow’ları düzenler. **Extended project administration** açıksa proje yöneticileri, yalnızca kendi projelerinde kullanılan workflow’larda sınırlı değişiklik yapabilir.
+Jira yöneticisi bütün iş akışlarını düzenler. **Extended project administration** açıksa proje yöneticileri, yalnızca kendi projelerinde kullanılan iş akışlarında sınırlı değişiklik yapabilir.
 
 ## Yıllık temizlik
-- **Inactive** workflow’ları sil.
-- Hiçbir workflow’da kullanılmayan statüleri sil.
+- **Inactive** iş akışlarını sil.
+- Hiçbir iş akışında kullanılmayan statüleri sil.
 - Tek projeye özel kopyaları standarda döndürmeyi dene.
 
-!dikkat Aynı workflow’u kullanan projeleri listelemeden **Update workflow** düğmesine basma. “ABC için küçük bir düzeltme” 14 projeyi birden değiştirebilir.
+!dikkat Aynı iş akışını kullanan projeleri listelemeden **Update workflow** düğmesine basma. “ABC için küçük bir düzeltme” 14 projeyi birden değiştirebilir.
 
 Tasarımını sınamak için: [Workflow Lab](#workflow-lab).
-`, ['Workflow’u yayımlamadan önce mutlaka neye bakılır?', 'Onu kullanan diğer projelere', 'Burndown’a', 'Kullanıcı sayısına', 'Dashboard rengine', 'Paylaşılan workflow değişikliği hepsini etkiler.']);
+`, ['İş akışını yayımlamadan önce mutlaka neye bakılır?', 'Onu kullanan diğer projelere', 'Kalan iş grafiğine (Burndown)', 'Kullanıcı sayısına', 'Gösterge paneli (Dashboard) rengine', 'Paylaşılan iş akışı değişikliği hepsini etkiler.']);
 
 t('scheme-management', 'Şema Yönetimi (Scheme Management)', 6, `
-Şema (scheme), ayarı projeden ayırıp **yeniden kullanılabilir** hâle getirir. Company-managed proje aslında şemaların birleşimidir.
+Şema (scheme), ayarı projeden ayırıp **yeniden kullanılabilir** hâle getirir. Şirket yönetimli (Company-managed) proje aslında şemaların birleşimidir.
 
 :::tree Bir projenin şemaları
 project ABC
@@ -938,22 +938,22 @@ project ABC
 | Kötü | İyi |
 | Copy of Default Scheme 2 | YAZILIM · Permission |
 | ABC: Scrum Issue Type Scheme | YAZILIM · Issue types |
-| test_yeni | IK · Kısıtlı permission |
+| test_yeni | IK · Kısıtlı izin (permission) |
 
 Kalıp: **KİTLE · Tür**. Alfabetik listede aynı ailenin şemaları yan yana gelir.
 
 ## Yeni proje her seferinde yeni şema açar
-Şablondan açılan company-managed proje, kendi adına şemalar üretir: 50 proje = 300’e yakın şema. Önlemek için proje açarken **Share settings with an existing project** seçeneğiyle örnek projenin şemalarını paylaş.
+Şablondan açılan şirket yönetimli proje, kendi adına şemalar üretir: 50 proje = 300’e yakın şema. Önlemek için proje açarken **Share settings with an existing project** seçeneğiyle örnek projenin şemalarını paylaş.
 
 ## Birleştirme planı
 1. Bir “örnek proje” tasarla ve şemalarını standart ilan et.
 2. Projeleri en çok benzeyenden başlayarak taşı.
-3. Issue type ve workflow şeması değişirken **eşleme sihirbazı** çıkar; önce az kayıtlı projeyle dene.
+3. İş tipi (Issue type) ve iş akışı (workflow) şeması değişirken **eşleme sihirbazı** çıkar; önce az kayıtlı projeyle dene.
 4. Boşta kalan şemaları sil.
 
-!dikkat Workflow scheme değiştirmek binlerce kaydın statüsünü eşler ve zaman alabilir. Mesai dışında yap; işlem sürerken projede çalışılmasın.
+!dikkat İş akışı şeması (Workflow scheme) değiştirmek binlerce kaydın statüsünü eşler ve zaman alabilir. Mesai dışında yap; işlem sürerken projede çalışılmasın.
 
-!not Team-managed projeler şema kullanmaz. Kurum genelinde ortak raporlama gerekiyorsa company-managed seç.
+!not Ekip yönetimli (Team-managed) projeler şema kullanmaz. Kurum genelinde ortak raporlama gerekiyorsa şirket yönetimli proje seç.
 `, ['Şemayı düzenlemeden önce sorulacak ilk soru nedir?', 'Başka hangi projeler kullanıyor?', 'Kim oluşturdu?', 'Kaç yaşında?', 'Hangi renkte?', 'Paylaşılan şema, kullanan bütün projeleri değiştirir.'],
 ['Şema kalabalığını önlemenin yolu nedir?', 'Yeni projede var olan projenin ayarlarını paylaşmak', 'Her projede şablon seçmek', 'Her ay yeni şema açmak', 'Şemaları adsız bırakmak', 'Share settings, yeni şema üretmek yerine mevcutları bağlar.']);
 
@@ -961,32 +961,32 @@ t('audit-log-admin', 'Denetim Kaydı (Audit Log)', 4, `
 Üç farklı geçmişi karıştırma:
 
 | Kayıt | Neyi tutar? | Nerede? |
-| **Issue history** | Alan değişiklikleri | Issue → Activity → History |
-| **Automation audit log** | Kural çalışmaları | Automation → Audit log |
-| **Jira audit log** | **Yönetim** değişiklikleri | Settings → System → Audit log |
+| **İş geçmişi** (Issue history) | Alan değişiklikleri | Issue → Activity → History |
+| **Otomasyon (Automation) denetim kaydı (audit log)** | Kural çalışmaları | Automation → Audit log |
+| **Jira denetim kaydı** | **Yönetim** değişiklikleri | Settings → System → Audit log |
 
 Kuruluş düzeyinde (admin.atlassian.com → Security → **Audit log**) ayrıca kullanıcı, erişim ve güvenlik olayları tutulur; kapsamı plana ve Atlassian Guard’a bağlıdır.
 
 ## Hangi soruları yanıtlar?
 - Bu kişiye yönetici yetkisini kim, ne zaman verdi?
-- Workflow’u dün kim değiştirdi?
+- İş akışını (Workflow) dün kim değiştirdi?
 - Özel alan ne zaman silindi?
-- Permission scheme hangi projeye atandı?
+- İzin şeması (Permission scheme) hangi projeye atandı?
 
 ## İnceleme adımları
 1. Sorunun **başladığı saati** öğren: “Dün 15.00’ten beri geçiş görünmüyor.”
-2. Audit log’da o saatten önceki iki saate süz.
+2. Denetim kaydında o saatten önceki iki saate süz.
 3. Değişikliği, yapan kişiyi ve eski/yeni değeri not et.
 4. Kişiyle **konuş**; geri almadan önce nedenini öğren.
 5. Düzelt ve öğrenileni yaz.
 
-!ornek Pazartesi 14 projede “Done” geçişi kaybolur. Audit log, 09.12’de paylaşılan workflow’un güncellendiğini gösterir. Önceki sürüm geri yüklenir; değişiklik isteğine “kullanan projeler” alanı eklenir.
+!ornek Pazartesi 14 projede “Done” geçişi kaybolur. Denetim kaydı, 09.12’de paylaşılan iş akışının güncellendiğini gösterir. Önceki sürüm geri yüklenir; değişiklik isteğine “kullanan projeler” alanı eklenir.
 
 ## Saklama
 Kayıtlar süresiz değildir. Denetim zorunluluğun varsa CSV dışa aktarımı ya da API ile düzenli olarak dışarı al.
 
-!not Jira audit log’u ücretli planlarda bulunur. Issue silme gibi bazı işlemler buraya düşmeyebilir; silme yetkisini baştan kısıtlamak daha güvenlidir.
-`, ['Workflow’u kimin değiştirdiği nerede görülür?', 'Jira audit log', 'Issue history', 'Automation audit log', 'Velocity raporu', 'Yönetim değişiklikleri sistem denetim kaydına düşer.']);
+!not Jira denetim kaydı ücretli planlarda bulunur. İş kaydı silme gibi bazı işlemler buraya düşmeyebilir; silme yetkisini baştan kısıtlamak daha güvenlidir.
+`, ['İş akışını kimin değiştirdiği nerede görülür?', 'Jira denetim kaydı', 'İş geçmişi (Issue history)', 'Otomasyon denetim kaydı', 'Ekip hızı (Velocity) raporu', 'Yönetim değişiklikleri sistem denetim kaydına düşer.']);
 
 t('backup', 'Yedekleme (Backup)', 6, `
 Atlassian Cloud altyapıyı yedekler; ama bu **felaket kurtarma** içindir, “yanlışlıkla sildiğim projeyi geri getir” hizmeti değildir. Kendi hatalarına karşı yedek senin sorumluluğundur.
@@ -994,9 +994,9 @@ Atlassian Cloud altyapıyı yedekler; ama bu **felaket kurtarma** içindir, “y
 ## Neye karşı?
 | Risk | İlk savunma |
 | Silinen proje | Çöp kutusu (60 gün) |
-| Silinen issue | Yetkiyi kısıtla; yedek |
+| Silinen iş kaydı (issue) | Yetkiyi kısıtla; yedek |
 | Hatalı toplu değişiklik | Önce dışa aktarım; yedek |
-| Bozulan workflow | Workflow sürüm geçmişi, kopya |
+| Bozulan iş akışı (workflow) | İş akışı sürüm geçmişi, kopya |
 | Uygulama verisi kaybı | Uygulamanın kendi dışa aktarımı |
 
 ## Yerleşik yedek
@@ -1009,20 +1009,20 @@ Atlassian Cloud altyapıyı yedekler; ama bu **felaket kurtarma** içindir, “y
 !degisti 22 Ocak 2026’dan beri geri yükleme, **30 günden eski olmayan** yedeklerle sınırlıdır. Eski dosya arşiv değeri taşır ama doğrudan geri yüklenemeyebilir. Düzenli yeni yedek al.
 
 ## Geri yükleme nasıl çalışır?
-Yedek, **boş bir siteye** bütün olarak yüklenir. Tek projeyi ya da tek issue’yu seçip geri almak bu yolla mümkün değildir.
+Yedek, **boş bir siteye** bütün olarak yüklenir. Tek projeyi ya da tek iş kaydını seçip geri almak bu yolla mümkün değildir.
 
 ## Ücretli seçenek
-Premium ve Enterprise için **Atlassian Backup and Restore** eklentisi günlük/haftalık zamanlama ve sandbox’a geri yükleme sunar. Marketplace’te üçüncü taraf yedekleme ürünleri de vardır.
+Premium ve Enterprise için **Atlassian Backup and Restore** eklentisi günlük/haftalık zamanlama ve deneme ortamına (sandbox) geri yükleme sunar. Marketplace’te üçüncü taraf yedekleme ürünleri de vardır.
 
 ## Denenmemiş yedek, yedek değildir
 Yılda iki kez:
 1. Deneme sitesi aç.
 2. Son yedeği geri yükle.
-3. Proje ve kayıt sayısını, rastgele 10 issue’yu ve eklerini karşılaştır.
+3. Proje ve kayıt sayısını, rastgele 10 iş kaydını ve eklerini karşılaştır.
 4. Kaç saat sürdüğünü yaz.
 
 !dc Data Center’da yedek tamamen sendedir: veritabanı yedeği, ^shared home^ ve ^attachments^ dizini birlikte ve tutarlı alınmalıdır. XML yedek, büyük sistemlerde önerilmez.
-`, ['Yerleşik yedekten tek bir issue geri yüklenebilir mi?', 'Hayır, yedek bütün olarak boş siteye yüklenir', 'Evet, seçerek', 'Evet, sürükleyerek', 'Yalnızca Epic’ler', 'Parça geri yükleme için başka araç gerekir.'],
+`, ['Yerleşik yedekten tek bir iş kaydı geri yüklenebilir mi?', 'Hayır, yedek bütün olarak boş siteye yüklenir', 'Evet, seçerek', 'Evet, sürükleyerek', 'Yalnızca büyük işler (Epic)', 'Parça geri yükleme için başka araç gerekir.'],
 ['Yedeğin işe yaradığını nasıl bilirsin?', 'Deneme sitesine geri yükleyerek', 'Dosya boyutuna bakarak', 'Tarihine bakarak', 'Bilinemez', 'Geri yükleme denenmeden yedek doğrulanmış sayılmaz.']);
 
 t('data-management', 'Veri Yönetimi (Data Management)', 5, `
@@ -1035,7 +1035,7 @@ Aktif, Kapanmış, Arşiv, Silinmiş
 
 | Aşama | Ölçüt | İşlem |
 | Aktif | Son 90 günde değişen | Dokunma |
-| Kapanmış | Resolution dolu | Filtrelerden hariç tut |
+| Kapanmış | Çözüm (Resolution) dolu | Filtrelerden hariç tut |
 | Arşiv | 1 yıldır dokunulmamış proje | Archive (Premium/Enterprise) ya da salt okunur şema |
 | Silinmiş | Saklama süresi bitmiş | Yetkili onayıyla sil |
 
@@ -1059,7 +1059,7 @@ resolution is EMPTY AND updated <= -180d ORDER BY updated ASC
 statusCategory = Done AND resolution is EMPTY
 :::
 
-İlki unutulmuş işleri, ikincisi bitmiş ama Resolution’ı boş kalanları bulur. İkinci liste raporları bozar; boş olmalıdır.
+İlki unutulmuş işleri, ikincisi bitmiş ama çözümü boş kalanları bulur. İkinci liste raporları bozar; boş olmalıdır.
 
 ## Kişisel veri (KVKK / GDPR)
 - Kimlik numarası, sağlık bilgisi gibi verileri Description’a **yazma**; gerekiyorsa kısıtlı projede tut.
@@ -1069,7 +1069,7 @@ statusCategory = Done AND resolution is EMPTY
 
 !dikkat Silme geri alınamaz olabilir. Toplu silmeden önce CSV al, sayıyı ikinci bir kişiye doğrulat, küçük bir parçayla başla.
 `, ['CSV aktarımında Türkçe karakterler bozulmasın diye ne yapılır?', 'Dosya UTF-8 kaydedilir', 'Sütun sayısı azaltılır', 'Büyük harf kullanılır', 'Excel’de renklendirilir', 'Farklı kodlama ğ, ş, İ gibi harfleri bozar.'],
-['“statusCategory = Done AND resolution is EMPTY” neyi bulur?', 'Bitmiş görünen ama çözülmüş sayılmayan işleri', 'Gizli kayıtları', 'Silinenleri', 'Yeni açılanları', 'Workflow Resolution atamadığında bu tutarsızlık oluşur.']);
+['“statusCategory = Done AND resolution is EMPTY” neyi bulur?', 'Bitmiş görünen ama çözülmüş sayılmayan işleri', 'Gizli kayıtları', 'Silinenleri', 'Yeni açılanları', 'İş akışı (Workflow) çözüm atamadığında bu tutarsızlık oluşur.']);
 })();
 
 /* ===== Pratik senaryolar ===== */
@@ -1084,7 +1084,7 @@ t('senaryo-proje', 'Senaryo 1: Yeni yazılım projesi kurmak', 10, `
 
 ## 1. Karar: hangi tür? (5 dk)
 | Soru | Cevap | Sonuç |
-| Başka ekiplerle ortak rapor gerekli mi? | Evet | Company-managed |
+| Başka ekiplerle ortak rapor gerekli mi? | Evet | Şirket yönetimli proje (Company-managed) |
 | İşler iki haftalık mı planlanacak? | Evet | Scrum |
 | İleride ikinci yazılım projesi açılacak mı? | Evet | Ortak şemalar |
 
@@ -1107,12 +1107,12 @@ Lead=Deniz Arslan
 2. Developers: ^mobil-gelistirici^ grubu. Testers: Zeynep. Administrators: Deniz ve yedek olarak Can.
 
 ## 4. Yapıyı kur (15 dk)
-1. **Components:** Ödeme (Elif), Giriş (Mert), Bildirim (Can).
-2. **Versions:** 2.4.0, tarih 31 Mart 2027.
-3. **Issue types:** Epic, Story, Task, Bug, Sub-task. Başka tip ekleme.
+1. **Bileşenler** (Components): Ödeme (Elif), Giriş (Mert), Bildirim (Can).
+2. **Sürümler (Versions):** 2.4.0, tarih 31 Mart 2027.
+3. **Issue types:** büyük iş (Epic), hikâye (Story), görev (Task), hata (Bug), alt görev (Sub-task). Başka tip ekleme.
 
-## 5. Workflow (15 dk)
-:::flow Başlangıç workflow’u
+## 5. İş akışı (15 dk)
+:::flow Başlangıç iş akışı
 To Do, In Progress, In Review, Testing, Done
 3>2 Düzeltme iste
 4>2 Test başarısız
@@ -1122,8 +1122,8 @@ To Do, In Progress, In Review, Testing, Done
 
 ## 6. Pano (10 dk)
 1. Kolonları statülerle bire bir eşle.
-2. Quick filter: “Benim işlerim” → ^assignee = currentUser()^; “Hatalar” → ^issuetype = Bug^.
-3. Estimation: **Story points**.
+2. Hızlı filtre (Quick filter): “Benim işlerim” → ^assignee = currentUser()^; “Hatalar” → ^issuetype = Bug^.
+3. Tahminleme (Estimation): **Hikâye puanı** (Story points).
 
 ## 7. İlk içerik (20 dk)
 :::tree Başlangıç iş listesi
@@ -1134,22 +1134,22 @@ epic Giriş güvenliği
   story Biyometrik giriş
 :::
 
-Her Story için kabul kriteri yaz. İlk sprintin işleri tahmin edilmiş olmalı; gerisi kaba kalabilir.
+Her hikâye için kabul kriteri yaz. İlk sprintin işleri tahmin edilmiş olmalı; gerisi kaba kalabilir.
 
 ## 8. Otomasyon ve görünürlük (10 dk)
 1. Kural: [Otomatik atama](#oto-atama).
 2. Filtre: “ABC · 2.4.0 açık işler”.
-3. Dashboard: bu filtre + Sprint Burndown.
+3. Gösterge paneli (Dashboard): bu filtre + Sprint kalan iş grafiği (Burndown).
 
 ## Bitti mi? Kontrol listesi
 - Zeynep giriş yapıp kayıt açabiliyor, **proje ayarlarını göremiyor**
 - Bir deneme işi To Do’dan Done’a kadar taşınabiliyor
-- Done işte **Resolution** dolu
+- Done işte **Çözüm** (Resolution) dolu
 - Panodaki bütün statüler bir kolona bağlı
 - Proje sayfasında “işi nasıl yapıyoruz” notu var
 
 !dikkat Bu aşamada özel alan ekleme. İlk iki sprintten sonra gerçekten eksik kalan bilgi kendini belli eder.
-`, ['Ortak şema ve ortak rapor gerekiyorsa hangi proje türü seçilir?', 'Company-managed', 'Team-managed', 'Kişisel proje', 'Fark etmez', 'Company-managed projeler şemaları paylaşabilir.'],
+`, ['Ortak şema ve ortak rapor gerekiyorsa hangi proje türü seçilir?', 'Şirket yönetimli proje (Company-managed)', 'Ekip yönetimli proje (Team-managed)', 'Kişisel proje', 'Fark etmez', 'Şirket yönetimli projeler şemaları paylaşabilir.'],
 ['Kurulumu doğrulamanın en iyi yolu nedir?', 'Deneme işini baştan sona taşımak', 'Ayarlara tekrar bakmak', 'Logo eklemek', 'Hemen sprint başlatmak', 'Uçtan uca deneme, eksik geçiş ve izinleri ortaya çıkarır.']);
 
 t('senaryo-bug', 'Senaryo 2: Bir hatayı (Bug) baştan sona yönetmek', 9, `
@@ -1190,7 +1190,7 @@ Attachment=ekran-kaydi.mp4
 | Dolaylı yol var | High | Medium |
 | Görsel kusur | Low | Lowest |
 
-Para kaybı ve herkesi etkileyebilir: **Highest**. Sprint içindeyse Product Owner karşılığında bir iş çıkarır.
+Para kaybı ve herkesi etkileyebilir: **Highest**. Sprint içindeyse ürün sahibi (Product Owner) karşılığında bir iş çıkarır.
 
 ## 4. Çözüm
 1. Elif **In Progress**’e alır. Dal: ^ABC-31-cift-cekim^.
@@ -1202,7 +1202,7 @@ Para kaybı ve herkesi etkileyebilir: **Highest**. Sprint içindeyse Product Own
 Zeynep **aynı adımları**, aynı sürümde dener. Sonra çevresini dener: yavaş internet, uygulamayı kapatıp açma, iade. Sonucu yoruma yazar.
 
 ## 6. Kapat ve öğren
-1. Statü **Done**, Resolution **Done**, Fix version **2.3.1**.
+1. Statü **Done**, çözüm (Resolution) **Done**, düzeltme sürümü (Fix version) **2.3.1**.
 2. Müşteriye bilgi ver, çift çekimleri iade et.
 3. “Bunu neden test yakalamadı?” sorusundan bir görev doğar: otomatik test.
 
@@ -1216,8 +1216,8 @@ task Çift dokunuş için otomatik test (relates to ABC-31)
 ## Yeniden açma mı, yeni kayıt mı?
 | Durum | Yapılacak |
 | Sürüm çıkmadan hata sürüyor | Aynı kaydı **Reopen** |
-| Çıkan sürümde haftalar sonra benzer hata | Yeni Bug + **relates to** |
-`, ['Çift çekim hatasının “görüldüğü” sürüm hangi alana yazılır?', 'Affects version: 2.3.0', 'Fix version: 2.3.0', 'Sprint: 2.3.0', 'Label: 2.3.0', 'Fix version, düzeltmenin çıktığı 2.3.1’dir.'],
+| Çıkan sürümde haftalar sonra benzer hata | Yeni hata (Bug) + **relates to** |
+`, ['Çift çekim hatasının “görüldüğü” sürüm hangi alana yazılır?', 'Etkilenen sürüm (Affects version): 2.3.0', 'Düzeltme sürümü: 2.3.0', 'Sprint: 2.3.0', 'Etiket (Label): 2.3.0', 'Düzeltme sürümü, düzeltmenin çıktığı 2.3.1’dir.'],
 ['Aynı hata daha önce açılmışsa ne yapılır?', 'Var olana bilgi eklenir, yeni kayıt Duplicate kapatılır', 'İkisi de açık kalır', 'Eskisi silinir', 'Yeni proje açılır', 'Bilgi tek yerde toplanır ve sayımlar bozulmaz.']);
 
 t('senaryo-sprint', 'Senaryo 3: İki haftalık sprint planlamak', 9, `
@@ -1230,7 +1230,7 @@ t('senaryo-sprint', 'Senaryo 3: İki haftalık sprint planlamak', 9, `
 | Can | 8 | 2 gün izin |
 | Zeynep | 10 | Test |
 
-Toplam 38/40 kişi-gün = %95. Son üç sprintin velocity’si 35, 36, 38; ortalama 36,3. Kapasiteye göre: 36,3 × 0,95 ≈ **34 puan**.
+Toplam 38/40 kişi-gün = %95. Son üç sprintin ekip hızı (velocity) 35, 36, 38; ortalama 36,3. Kapasiteye göre: 36,3 × 0,95 ≈ **34 puan**.
 
 ## 2. Hedef (10 dk)
 “Kullanıcı, kayıtlı kartıyla tek dokunuşta ve güvenle ödeme yapabilir.”
@@ -1279,13 +1279,13 @@ sprint in openSprints() AND project = ABC AND statusCategory != Done ORDER BY pr
 ## 8. Araya acil iş girerse
 1. Gerçekten sprint sonunu bekleyemez mi?
 2. Bekleyemezse aynı büyüklükte bir işi çıkar.
-3. Hedef artık anlamsızsa Product Owner sprinti iptal edebilir.
+3. Hedef artık anlamsızsa ürün sahibi (Product Owner) sprinti iptal edebilir.
 
 ## 9. Kapat
-**Complete sprint**: bitmeyen işler backlog’a mı, sonraki sprinte mi? Otomatik olarak sonrakine atmadan önce hâlâ değerli mi diye sor.
+**Complete sprint**: bitmeyen işler iş listesine mi, sonraki sprinte mi? Otomatik olarak sonrakine atmadan önce hâlâ değerli mi diye sor.
 
 !ornek Sprint 13 sonunda 29 puan biter; ABC-37 kalır. Hedef **tutturulmuştur**. Ekip, 2 puanlık payın banka kesintisine gittiğini görür ve payı 4’e çıkarır.
-`, ['Velocity 36,3 ve kapasite %95 ise planlanacak puan yaklaşık kaçtır?', '34', '40', '30', '38', '36,3 × 0,95 ≈ 34,5; aşağı yuvarlamak güvenlidir.'],
+`, ['Ekip hızı 36,3 ve kapasite %95 ise planlanacak puan yaklaşık kaçtır?', '34', '40', '30', '38', '36,3 × 0,95 ≈ 34,5; aşağı yuvarlamak güvenlidir.'],
 ['Sprint ortasında acil iş girerse ne yapılır?', 'Benzer büyüklükte iş çıkarılır', 'Herkes fazla mesai yapar', 'Hedef silinir', 'Sprint uzatılır', 'Kapasite sabittir; eklenen iş bir başkasının yerini alır.']);
 
 t('senaryo-gecikenler', 'Senaryo 4: Geciken görevleri JQL ile bulmak', 7, `
@@ -1339,7 +1339,7 @@ Acil ama tarihsiz iş hiçbir gecikme listesinde görünmez. Kör nokta budur.
 
 ## 7. Kalıcı hâle getir
 1. Sorguyu **Save as**: “ABC · Gecikenler”. Ekiple paylaş.
-2. Dashboard’a [Filter Results](#filter-results) ekle.
+2. Gösterge paneline (Dashboard) [Filtre Sonuçları (Filter Results)](#filter-results) ekle.
 3. Filtreye abonelik aç: hafta içi 08.45.
 4. Kişiye uyarı için [gecikme otomasyonunu](#oto-gecikme) kur.
 
@@ -1354,7 +1354,7 @@ t('senaryo-otomasyon', 'Senaryo 5: Yüksek öncelikli işi yöneticiye bildirmek
 
 ## 1. Gereksinimi netleştir
 | Soru | Karar |
-| Hangi kayıtlar? | Bug ve öncelik High/Highest |
+| Hangi kayıtlar? | Hata (Bug) ve öncelik High/Highest |
 | Ne zaman? | Açıldığında ve öncelik yükseltildiğinde |
 | Kime? | “Administrators” rolü |
 | Nasıl? | Highest: Slack + e-posta; High: e-posta |
@@ -1374,9 +1374,9 @@ A: Edit work item|Labels: bildirildi ekle
 
 ## 3. Adım adım
 1. Space settings → **Automation** → **Create rule**.
-2. Trigger: **Field value changed** → Priority → Create, Edit.
-3. **JQL condition** ekle (ilk koşul). Ekleme ekranında **Validate query** ile sına.
-4. İkinci JQL condition: etiket kontrolü.
+2. Tetikleyici (Trigger): **Field value changed** → Priority → Create, Edit.
+3. **JQL koşulu** (JQL condition) ekle (ilk koşul). Ekleme ekranında **Validate query** ile sına.
+4. İkinci JQL koşulu: etiket kontrolü.
 5. **If/else block:** Priority equals Highest → **Send Slack message**.
 6. Bloğun **dışına** Send email ekle; iki öncelikte de çalışsın.
 7. **Edit work item** → Labels → **Add** “bildirildi”.
@@ -1416,7 +1416,7 @@ AND assignee is EMPTY AND created <= -2h AND resolution is EMPTY
 | Aynı kaydı Highest yap | Yeni bildirim yok (etiket var) |
 | Highest Story aç | Hiçbir şey |
 
-Her satırdan sonra **Audit log**’a bak. Slack denemelerini gerçek kanal yerine deneme kanalında yap.
+Her satırdan sonra **Denetim kaydına** (Audit log) bak. Slack denemelerini gerçek kanal yerine deneme kanalında yap.
 
 !dikkat Beşinci satır bir tasarım kararıdır: High’dan Highest’a çıkan işte Slack gitmez. Gitmesini istiyorsan iki ayrı etiket kullan: ^bildirildi-high^ ve ^bildirildi-highest^.
 

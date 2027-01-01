@@ -1,6 +1,6 @@
 # Jira Academy
 
-Türkçe, etkileşimli Jira eğitim platformu. 13 modül, 199 konu, mini testler, modül sınavları, JQL Playground ve Workflow Lab.
+Türkçe, etkileşimli Jira eğitim platformu. 13 modül, 199 konu, mini testler, modül sınavları, JQL Playground ve İş Akışı Laboratuvarı (Workflow Lab). Ders metinlerinde Türkçe terim kullanılır, İngilizcesi ilk geçişte parantez içinde verilir; menü ve düğme adları ekrandaki gibi İngilizcedir.
 
 Kurulum ya da derleme gerekmez: `index.html` dosyasını tarayıcıda aç veya klasörü herhangi bir statik sunucuya koy (`/jira-academy/`).
 

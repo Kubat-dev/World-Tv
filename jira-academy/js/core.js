@@ -3,8 +3,8 @@
 window.JA = (() => {
   const LEVELS = [
     { n: 1, id: 'beginner', name: 'Başlangıç (Beginner)', desc: 'Jira’yı hiç görmemiş biri için: arayüz, kavramlar ve ilk proje.' },
-    { n: 2, id: 'intermediate', name: 'Orta Seviye (Intermediate)', desc: 'Günlük işi yürütmek: proje, issue, sprint ve Kanban panosu yönetimi.' },
-    { n: 3, id: 'advanced', name: 'İleri Seviye (Advanced)', desc: 'Sistemi kendine çalıştırmak: workflow, JQL, dashboard ve otomasyon.' },
+    { n: 2, id: 'intermediate', name: 'Orta Seviye (Intermediate)', desc: 'Günlük işi yürütmek: proje, iş kaydı (issue), sprint ve Kanban panosu yönetimi.' },
+    { n: 3, id: 'advanced', name: 'İleri Seviye (Advanced)', desc: 'Sistemi kendine çalıştırmak: iş akışı (workflow), JQL, gösterge paneli (dashboard) ve otomasyon.' },
     { n: 4, id: 'expert', name: 'Uzman (Expert)', desc: 'Jira’yı kuran kişi olmak: şemalar, API, güvenlik ve yönetim.' }
   ];
   const modules = [], topics = [], byId = {};

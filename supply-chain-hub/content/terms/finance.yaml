@@ -16,6 +16,8 @@ items:
     ind:
       - cross-industry
     rel:
+      usedIn:
+        - transportation-process
       related:
         - transportation-cost
         - warehousing-cost
@@ -89,6 +91,8 @@ items:
     ind:
       - cross-industry
     rel:
+      usedIn:
+        - sales-operations-planning-process
       similar:
         - holding-cost
       confused:
@@ -123,6 +127,7 @@ items:
         - inventory-carrying-cost
         - warehousing-cost
       usedIn:
+        - demand-planning-process
         - economic-order-quantity
       measuredBy:
         - eoq-level

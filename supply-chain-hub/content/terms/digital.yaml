@@ -624,6 +624,8 @@ items:
     ind:
       - cross-industry
     rel:
+      usedIn:
+        - order-to-cash-process
       confused:
         - robotics
       related:
@@ -678,6 +680,8 @@ items:
       - retail
       - 3pl
     rel:
+      usedIn:
+        - warehouse-operations-process
       related:
         - as-rs
         - robotics
@@ -704,6 +708,8 @@ items:
       - 3pl
       - retail
     rel:
+      usedIn:
+        - warehouse-operations-process
       related:
         - forklift-truck
         - conveyor-system

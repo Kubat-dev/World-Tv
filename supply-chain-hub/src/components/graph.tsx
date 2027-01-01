@@ -55,8 +55,8 @@ export function KnowledgeGraph({ locale, initial }: { locale: Locale; initial: s
     const used = new Set([focus, ...edges.flatMap((e) => [e.from, e.to])]);
     const nodes = data.nodes.filter((n) => !type || used.has(n.slug)).map((n) => ({ ...n, ...(n.slug === focus && { fx: 0, fy: 0 }) })) as Node[];
     forceSimulation(nodes)
-      .force("link", forceLink<Node, SimulationLinkDatum<Node>>(edges).id((n) => n.slug).distance(95).strength(0.35))
-      .force("charge", forceManyBody().strength(-420)).force("collide", forceCollide(34)).force("x", forceX(0).strength(0.05)).force("y", forceY(0).strength(0.09))
+      .force("link", forceLink<Node, SimulationLinkDatum<Node>>(edges).id((n) => n.slug).distance(140).strength(0.3))
+      .force("charge", forceManyBody().strength(-900)).force("collide", forceCollide(52)).force("x", forceX(0).strength(0.06)).force("y", forceY(0).strength(0.13))
       .stop().tick(260);
     return { nodes, edges: edges as unknown as Edge[] };
   }, [data, type, focus]);

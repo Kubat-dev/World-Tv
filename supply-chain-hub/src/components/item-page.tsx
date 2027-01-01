@@ -1,5 +1,5 @@
 /** The detail page of every kind of entry: shared frame, kind-specific middle. */
-import { ArrowRight, Calculator as CalcIcon, Network } from "lucide-react";
+import { Calculator as CalcIcon, Network } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -91,7 +91,7 @@ async function Frame({ item, locale, links, children }: { item: FullItem; locale
               {["TERM", "KPI", "METHOD"].includes(item.kind) && <>{fact(tr("abbreviation"), item.abbreviation ?? <span className="text-soft">{tr("noAbbr")}</span>)}{fact(tr("synonyms"), item.synonyms.length ? item.synonyms.join(", ") : <span className="text-soft">{tr("noSynonyms")}</span>)}</>}
               {fact(tr("category"), <Link className="link" href={`/${locale}/categories/${item.categoryId}`}>{cat}</Link>)}
               {item.subcategory && fact(tr("subcategory"), <Link className="link" href={`/${locale}/terms?category=${item.categoryId}&sub=${item.subcategoryId}`}>{sub}</Link>)}
-              {item.kpi && <>{fact(tr("group"), <Link className="link" href={`/${locale}/kpis?group=${item.kpi.group}`}>{KPI_GROUP_NAMES[item.kpi.group]![locale]}</Link>)}{fact(tr("unit"), UNIT_NAMES[item.kpi.unit]![locale])}{fact(tr("target"), tr(item.kpi.direction === "higher" ? "higherBetter" : item.kpi.direction === "lower" ? "lowerBetter" : "targetBetter"))}</>}
+              {item.kpi && <>{fact(tr("group"), <Link className="link" href={`/${locale}/kpis?group=${item.kpi.group}`}>{KPI_GROUP_NAMES[item.kpi.group]![locale]}</Link>)}{fact(tr("unit"), UNIT_NAMES[item.kpi.unit]![locale])}{fact(tr("direction"), tr(item.kpi.direction === "higher" ? "higherBetter" : item.kpi.direction === "lower" ? "lowerBetter" : "targetBetter"))}</>}
               {item.industries.length > 0 && fact(tr("industries"), item.industries.map((i, n) => <Fragment key={i}>{n > 0 && ", "}<Link className="link" href={`/${locale}/terms?industry=${i}`}>{INDUSTRY_NAMES[i]?.[locale] ?? i}</Link></Fragment>))}
               {fact(tr("updated"), formatDate(locale, item.updatedAt))}
               {fact(tr("version"), item.version)}
@@ -129,7 +129,7 @@ async function Relations({ item, locale, links }: { item: FullItem; locale: Loca
   };
   return (
     <Section title={tr("links")}>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="gap-3 sm:columns-2 [&>*]:mb-3 [&>*]:break-inside-avoid">
         {(item.kind === "TERM" || confused.length > 0) && <div className="card p-4"><h3 className="font-medium">{tr("confusedWith")}</h3>{confused.length ? <div className="mt-1">{confused.map((l) => <ItemRow key={l.slug} item={l} locale={locale} />)}</div> : <p className="mt-1 text-sm text-soft">{tr("noConfused")}</p>}</div>}
         {group(tr("relatedTerms"), direct.terms)}{group(tr("relatedProcesses"), direct.processes, processes)}{group(tr("relatedEquipment"), direct.equipment, equipment)}
         {group(tr("relatedKpis"), direct.kpis, kpis)}{group(tr("relatedMethods"), direct.methods)}{group(tr("relatedCompare"), direct.comparisons)}{group(tr("relatedCourses"), direct.courses)}
@@ -242,6 +242,6 @@ async function CourseBody({ item, locale }: { item: FullItem; locale: Locale }) 
   const cards = await getCards([...d.cards, ...d.lessons.flatMap((l) => l.refs)]);
   const link = (slug: string) => { const c = cards.get(slug); return c ? [{ href: href(locale, c), name: c.nameEn, tr: c.nameTr, text: locale === "tr" ? c.definitionTr : c.definitionEn, slug }] : []; };
   const tr = translator(locale);
-  return <><p className="-mt-4 flex items-center gap-2 text-soft">{LEVEL_NAMES[d.level]![locale]} <ArrowRight className="size-3.5" aria-hidden /> {d.minutes} {tr("minutes")}</p>
+  return <><p className="-mt-4 text-soft">{LEVEL_NAMES[d.level]![locale]}, {d.minutes} {tr("minutes")}</p>
     <Course slug={item.slug} locale={locale} lessons={d.lessons.map((l) => ({ title: l.title, body: l.body, links: l.refs.flatMap(link) }))} cards={d.cards.flatMap(link)} quiz={d.quiz} /></>;
 }

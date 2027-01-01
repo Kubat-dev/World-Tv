@@ -106,6 +106,8 @@ items:
     ind:
       - cross-industry
     rel:
+      usedIn:
+        - capa-process
       similar:
         - iso-9001
         - iso-45001

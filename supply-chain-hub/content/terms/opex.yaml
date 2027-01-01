@@ -213,6 +213,8 @@ items:
       - automotive
       - ecommerce
     rel:
+      usedIn:
+        - operational-excellence-process
       confused:
         - cycle-time
         - lead-time
@@ -470,6 +472,8 @@ items:
     ind:
       - cross-industry
     rel:
+      usedIn:
+        - operational-excellence-process
       related:
         - governance
         - hoshin-kanri

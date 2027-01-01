@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 export default {
-  output: "standalone",
   turbopack: { root: import.meta.dirname },
   poweredByHeader: false,
   headers: async () => [{

@@ -273,6 +273,8 @@ items:
     ind:
       - cross-industry
     rel:
+      usedIn:
+        - order-to-cash-process
       related:
         - supplier-lead-time
         - lead-time
@@ -298,6 +300,8 @@ items:
       - fashion
       - retail
     rel:
+      usedIn:
+        - procure-to-pay-process
       opposite:
         - maximum-order-quantity
       partOf:

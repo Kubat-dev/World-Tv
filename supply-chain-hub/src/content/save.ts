@@ -10,10 +10,12 @@ function searchDoc(i: Item, category: string) {
   const flat = (v: unknown): string =>
     typeof v === "string" ? v : Array.isArray(v) ? v.map(flat).join(" ") : v && typeof v === "object" ? Object.values(v).map(flat).join(" ") : "";
   const body = i.kind === "TERM" ? [i.detail.operation, i.detail.purpose] : i.kind === "PROCESS" ? i.detail.steps.map((s) => s.name) : [];
+  // People look for machines by what they are, not only by name.
+  const syn = i.equipment ? [...i.syn, "Warehouse Equipment", "Depo Ekipmanı"] : i.syn;
   return {
     abbr: fold(i.abbr ?? ""),
     names: `|${fold(i.name.en)}|${fold(i.name.tr)}|`,
-    keywords: `|${i.syn.map(fold).join("|")}|${fold(category)}|`,
+    keywords: `|${syn.map(fold).join("|")}|${fold(category)}|`,
     body: fold(flat([i.def, body, i.syn, category, i.name])),
   };
 }
@@ -129,6 +131,22 @@ export function withoutRef(i: Item, slug: string): Item | null {
   return { ...i, rel };
 }
 
+export async function markRemoved(tx: Tx, key: string): Promise<void> {
+  await tx.removed.upsert({ where: { key }, create: { key }, update: {} });
+}
+
+/** Rewrites the search rows of a category after its name or a subcategory name changed. */
+export async function reindexCategory(tx: Tx, id: string): Promise<void> {
+  const rows = await tx.knowledgeItem.findMany({
+    where: { categoryId: id },
+    select: { id: true, category: true, subcategory: true, versions: { orderBy: { version: "desc" }, take: 1 } },
+  });
+  for (const r of rows) {
+    const names = `${r.category.nameEn} ${r.category.nameTr} ${r.subcategory?.nameEn ?? ""} ${r.subcategory?.nameTr ?? ""}`;
+    await tx.searchDoc.update({ where: { itemId: r.id }, data: searchDoc(itemSchema.parse(r.versions[0]!.snapshot), names) });
+  }
+}
+
 /** Deletes an item and removes links to it from everything that pointed there. */
 export async function deleteItem(tx: Tx, slug: string): Promise<void> {
   const row = await tx.knowledgeItem.findUnique({
@@ -148,4 +166,5 @@ export async function deleteItem(tx: Tx, slug: string): Promise<void> {
     await saveLinks(tx, i);
   }
   await tx.knowledgeItem.delete({ where: { slug } });
+  await markRemoved(tx, `item:${slug}`);
 }

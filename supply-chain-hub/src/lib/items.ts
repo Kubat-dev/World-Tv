@@ -145,10 +145,10 @@ export async function graph(focus: string, depth: number, max = 90): Promise<Gra
   if (!start) return null;
   // Courses and comparisons touch many terms and would pull unrelated ones together, so they are end points only.
   const rows = await db.$queryRaw<{ id: string }[]>`
-    WITH RECURSIVE edge AS (SELECT "fromId" AS a, "toId" AS b FROM "Relation" UNION SELECT "toId", "fromId" FROM "Relation"),
-    walk AS (
+    WITH RECURSIVE walk AS (
       SELECT ${start.id}::text AS id, 0 AS d
-      UNION SELECT e.b, w.d + 1 FROM walk w JOIN edge e ON e.a = w.id JOIN "KnowledgeItem" v ON v.id = w.id
+      UNION SELECT e.b, w.d + 1 FROM walk w JOIN "KnowledgeItem" v ON v.id = w.id
+        CROSS JOIN LATERAL (SELECT "toId" AS b FROM "Relation" WHERE "fromId" = w.id UNION ALL SELECT "fromId" FROM "Relation" WHERE "toId" = w.id) e
       WHERE w.d < ${depth} AND (w.d = 0 OR v.kind NOT IN ('COURSE', 'COMPARISON')))
     SELECT w.id FROM walk w JOIN "KnowledgeItem" i ON i.id = w.id WHERE i."publishState" = 'PUBLISHED'
     GROUP BY w.id ORDER BY min(w.d), count(*) DESC, w.id LIMIT ${max + 1}`;

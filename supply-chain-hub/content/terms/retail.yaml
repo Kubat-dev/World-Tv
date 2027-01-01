@@ -295,6 +295,8 @@ items:
       - retail
       - grocery
     rel:
+      usedIn:
+        - product-listing-process
       partOf:
         - merchandising
       related:
@@ -370,6 +372,8 @@ items:
     ind:
       - retail
     rel:
+      usedIn:
+        - retail-replenishment-process
       partOf:
         - retail-operations
       related:

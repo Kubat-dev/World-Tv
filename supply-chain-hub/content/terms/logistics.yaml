@@ -679,6 +679,8 @@ items:
       - Lead logistics provider
       - Lider lojistik sağlayıcı
     rel:
+      usedIn:
+        - outbound-logistics-process
       similar:
         - third-party-logistics
       confused:
@@ -738,6 +740,8 @@ items:
     syn:
       - Kombine taşımacılık
     rel:
+      usedIn:
+        - transportation-process
       similar:
         - multimodal-transportation
       confused:

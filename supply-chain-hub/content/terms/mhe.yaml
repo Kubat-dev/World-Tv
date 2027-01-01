@@ -24,7 +24,6 @@ items:
       - fmcg
       - manufacturing
     syn:
-      - Reach stacker truck
       - Dar koridor istifleme aracı
       - Depo istifleme aracı
       - Retrak
@@ -194,7 +193,6 @@ items:
     syn:
       - Turret truck
       - Swing mast truck
-      - Dar koridor istifleme aracı
       - Üç yönlü istif aracı
     rel:
       similar:
@@ -579,6 +577,7 @@ items:
         - milk-run
         - agv
       usedIn:
+        - warehouse-operations-process
         - material-handling
       similar:
         - electric-pallet-truck
@@ -627,6 +626,7 @@ items:
       confused:
         - amr
       usedIn:
+        - warehouse-operations-process
         - material-handling
       partOf:
         - warehouse-automation

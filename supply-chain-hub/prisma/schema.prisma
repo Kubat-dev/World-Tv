@@ -309,6 +309,13 @@ model SearchCount {
   lastSeen DateTime @default(now())
 }
 
+/// Content removed in the admin panel ("item:slug", "source:id", "category:id"),
+/// so loading the content files again does not bring it back.
+model Removed {
+  key       String   @id
+  removedAt DateTime @default(now())
+}
+
 model LoginAttempt {
   id        String   @id @default(uuid())
   ip        String

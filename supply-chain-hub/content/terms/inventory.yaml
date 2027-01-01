@@ -206,6 +206,8 @@ items:
       - retail
       - food
     rel:
+      usedIn:
+        - retail-replenishment-process
       opposite:
         - minimum-stock
       related:
@@ -258,6 +260,8 @@ items:
     ind:
       - cross-industry
     rel:
+      usedIn:
+        - retail-replenishment-process
       related:
         - reorder-point
         - economic-order-quantity
@@ -283,6 +287,8 @@ items:
       - manufacturing
       - retail
     rel:
+      usedIn:
+        - procure-to-pay-process
       related:
         - reorder-quantity
         - ordering-cost
@@ -339,6 +345,8 @@ items:
       - Slow mover
       - Yavaş dönen stok
     rel:
+      usedIn:
+        - promotion-process
       opposite:
         - fast-moving-stock
       confused:
@@ -393,6 +401,8 @@ items:
       - aviation
       - retail
     rel:
+      usedIn:
+        - cycle-counting-process
       related:
         - dead-stock
         - fsn-analysis
@@ -720,6 +730,8 @@ items:
       - construction
       - manufacturing
     rel:
+      usedIn:
+        - wave-picking-process
       opposite:
         - fifo
       related:

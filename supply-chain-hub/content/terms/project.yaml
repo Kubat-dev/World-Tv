@@ -1,0 +1,264 @@
+category: project
+items:
+  - slug: project-management
+    name: Project Management || Proje yönetimi
+    sub: prj-planning
+    def: Planning and leading temporary work to reach a defined goal within time, cost and quality limits. || Geçici bir işi süre, maliyet ve kalite sınırları içinde belirli hedefe ulaştırmak için planlama ve yönetme.
+    operation: Typical logistics projects are warehouse moves, system changes and new routes. || Depo taşıma, sistem değişimi ve yeni hatlar tipik lojistik projeleridir.
+    principle: Work is divided into packages with owners and dates, and deviations are corrected early. || İş, sorumlusu ve tarihi olan paketlere ayrılır, sapma erken düzeltilir.
+    purpose: Deliver change without losing control of daily work. || Günlük işin kontrolünü kaybetmeden değişimi gerçekleştirmek.
+    example: A depot move is planned backwards from the quietest weekend of the year. || Depo taşıması, yılın en sakin hafta sonundan geriye doğru planlanır.
+    pros:
+      - Clear responsibility and progress || Net sorumluluk ve ilerleme
+    cons:
+      - Small tasks can drown in formality || Küçük işler formalitede boğulabilir
+    sentence: Project management reports every Monday. || Proje yönetimi her pazartesi raporlar.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - project-charter
+        - project-timeline
+        - change-management
+      measuredBy:
+        - schedule-adherence
+    src:
+      - pmi-standards
+  - slug: project-charter
+    name: Project Charter || Proje başlatma belgesi
+    sub: prj-planning
+    def: A short document that officially starts a project and names its goal, scope, leader and budget. || Projeyi resmen başlatan; hedef, kapsam, lider ve bütçeyi belirten kısa belge.
+    operation: The sponsor signs it and so gives the leader authority. || Sponsor imzalar ve böylece lidere yetki verir.
+    principle: It fits on one or two pages and says also what is out of scope. || Bir iki sayfaya sığar ve kapsam dışını da belirtir.
+    purpose: Agree before money is spent. || Para harcanmadan uzlaşmak.
+    example: The charter states that returns are out of scope, which avoids a dispute three months later. || Belge iadenin kapsam dışı olduğunu belirtir, üç ay sonraki tartışmayı önler.
+    pros:
+      - Shared understanding || Ortak anlayış
+    cons:
+      - Forgotten if never looked at again || Bir daha bakılmazsa unutulur
+    sentence: The sponsor signed the project charter. || Sponsor proje başlatma belgesini imzaladı.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - project-management
+      related:
+        - governance
+        - dmaic
+      measuredBy:
+        - schedule-adherence
+    src:
+      - pmi-standards
+  - slug: project-timeline
+    name: Project Timeline || Proje zaman planı
+    sub: prj-planning
+    def: The dated order of tasks and milestones of a project. || Projedeki görev ve kilometre taşlarının tarihli sırası.
+    operation: It is often drawn as a Gantt chart with dependencies. || Çoğunlukla bağımlılıklarla birlikte Gantt şeması olarak çizilir.
+    principle: The longest chain of dependent tasks, the critical path, sets the earliest end. || Birbirine bağlı en uzun görev zinciri olan kritik yol, en erken bitişi belirler.
+    purpose: See what must start now. || Neyin şimdi başlaması gerektiğini görmek.
+    example: Racks take 14 weeks to arrive, so they are ordered before the floor is finished. || Rafların gelmesi 14 hafta sürer; zemin bitmeden sipariş edilir.
+    pros:
+      - Delays become visible early || Gecikme erken görünür
+    cons:
+      - False precision for distant tasks || Uzak görevlerde sahte kesinlik
+    sentence: The project timeline has five milestones. || Proje zaman planında beş kilometre taşı var.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - project-management
+      related:
+        - go-live
+      measuredBy:
+        - schedule-adherence
+    src:
+      - pmi-standards
+  - slug: stakeholder-management
+    name: Stakeholder Management || Paydaş yönetimi
+    sub: prj-planning
+    def: Identifying the people affected by a project and keeping them informed and involved. || Projeden etkilenen kişileri belirleme, bilgilendirme ve sürece katma.
+    operation: Groups include managers, users, customers, suppliers and worker representatives. || Yöneticiler, kullanıcılar, müşteriler, tedarikçiler ve çalışan temsilcileri bu gruplardandır.
+    principle: Influence and interest decide how closely each group is involved. || Her grubun ne kadar katılacağını etki ve ilgi düzeyi belirler.
+    purpose: Win support and hear objections early. || Destek kazanmak ve itirazı erken duymak.
+    example: Night shift staff are asked first, because the new layout changes their work most. || Yeni yerleşim en çok onların işini değiştirdiği için önce gece vardiyasına sorulur.
+    pros:
+      - Fewer surprises || Daha az sürpriz
+    cons:
+      - Takes time from the project || Projeden zaman alır
+    sentence: Stakeholder management includes the store managers. || Paydaş yönetimi mağaza müdürlerini de kapsar.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - project-management
+      related:
+        - change-management
+      measuredBy:
+        - training-completion
+    src:
+      - pmi-standards
+  - slug: governance
+    name: Project Governance || Proje yönetişimi
+    sub: prj-planning
+    def: The structure that sets who decides, who is informed and how a project is controlled. || Kimin karar vereceğini, kimin bilgilendirileceğini ve projenin nasıl kontrol edileceğini belirleyen yapı.
+    operation: It usually consists of a sponsor, a steering group, limits for decisions and fixed reports. || Genellikle sponsor, yönlendirme grubu, karar sınırları ve sabit raporlardan oluşur.
+    principle: Decisions stay with the team inside agreed limits and go up when limits are exceeded. || Karar, sınırlar içinde ekipte kalır; sınır aşılınca üste taşınır.
+    purpose: Decide quickly and with responsibility. || Hızlı ve sorumlu karar vermek.
+    example: The leader may approve changes up to 20,000. Larger ones go to the monthly steering group. || Lider 20.000'e kadar değişikliği onaylar. Daha büyüğü aylık yönlendirme grubuna gider.
+    pros:
+      - Clear paths for decisions || Net karar yolları
+    cons:
+      - Slow if the group meets rarely || Grup seyrek toplanırsa yavaşlar
+    sentence: Governance requires a monthly report. || Yönetişim aylık rapor ister.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - operational-governance
+      related:
+        - project-charter
+        - compliance
+      measuredBy:
+        - schedule-adherence
+  - slug: risk-register
+    name: Risk Register || Risk kaydı
+    sub: prj-planning
+    def: A living list of a project's risks with rating, owner and response. || Projenin risklerini puan, sorumlu ve önlemle gösteren yaşayan liste.
+    operation: The team reviews it regularly, adds new risks and closes old ones. || Ekip düzenli gözden geçirir, yeni riskleri ekler, eskileri kapatır.
+    principle: A risk may happen; an issue has already happened. Only risks belong here. || Risk olabilecek, sorun ise olmuş şeydir. Buraya yalnızca riskler yazılır.
+    purpose: Think about problems while there is time. || Zaman varken sorunları düşünmek.
+    example: The register lists late racks as high risk, so a rental option is arranged. || Kayıt, rafların gecikmesini yüksek risk gösterir; kiralama seçeneği hazırlanır.
+    pros:
+      - Common view of dangers || Tehlikelere ortak bakış
+    cons:
+      - Worthless without actions || Aksiyon olmadan değersizdir
+    sentence: Add this to the risk register. || Bunu risk kaydına ekleyin.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - risk-assessment
+        - supply-chain-risk-management
+      partOf:
+        - project-management
+      measuredBy:
+        - schedule-adherence
+    src:
+      - pmi-standards
+  - slug: change-management
+    name: Change Management || Değişim yönetimi
+    sub: prj-delivery
+    def: Helping people move from the old way of working to the new one. || İnsanların eski çalışma biçiminden yenisine geçmesine destek olma.
+    operation: It includes explanation, training, support on the floor and listening to concerns. || Açıklama, eğitim, sahada destek ve kaygıları dinlemeyi kapsar.
+    principle: People accept change when they know why, can take part and see first success. || İnsan; nedenini bildiğinde, katılabildiğinde ve ilk başarıyı gördüğünde değişimi kabul eder.
+    purpose: Make the new way last. || Yeni yöntemi kalıcı kılmak.
+    example: Experienced pickers test the new scanners and then teach their colleagues. || Deneyimli toplayıcılar yeni terminali dener, sonra arkadaşlarına öğretir.
+    pros:
+      - Faster acceptance || Daha hızlı kabul
+    cons:
+      - Often cut first when budgets shrink || Bütçe daralınca çoğu zaman ilk kesilen kalemdir
+    sentence: Change management starts before the go-live. || Değişim yönetimi canlıya geçişten önce başlar.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - stakeholder-management
+        - rollout
+      measuredBy:
+        - training-completion
+  - slug: pilot-implementation
+    name: Pilot Implementation || Pilot uygulama
+    sub: prj-delivery
+    def: Trying a solution in a small, real area before using it everywhere. || Bir çözümü her yerde kullanmadan önce küçük ve gerçek bir alanda deneme.
+    operation: A typical store, aisle or route is chosen, with fixed goals and an end date. || Tipik bir mağaza, koridor ya da rota; sabit hedef ve bitiş tarihiyle seçilir.
+    principle: Results are compared with a similar area that has not changed. || Sonuç, değişmeyen benzer bir alanla karşılaştırılır.
+    purpose: Learn cheaply and lower risk. || Ucuza öğrenmek ve riski azaltmak.
+    example: Three stores test new ordering for eight weeks. Two rule changes follow before the other 90 start. || Üç mağaza yeni siparişi sekiz hafta dener. Diğer 90 mağazadan önce iki kural değişir.
+    pros:
+      - Real evidence || Gerçek kanıt
+    cons:
+      - Pilot sites get extra attention, so results look better || Pilot alan fazla ilgi görür, sonuç olduğundan iyi görünür
+    sentence: The pilot implementation ends in May. || Pilot uygulama mayısta bitiyor.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - rollout
+        - pdca
+      usedIn:
+        - wms-implementation-process
+      measuredBy:
+        - return-on-investment-kpi
+  - slug: rollout
+    name: Rollout || Yaygınlaştırma
+    sub: prj-delivery
+    def: Introducing a proven solution step by step at all sites. || Kanıtlanmış çözümü tüm tesislere adım adım uygulama.
+    operation: Sites are grouped into waves with a standard package of training, data and support. || Tesisler; standart eğitim, veri ve destek paketiyle dalgalara ayrılır.
+    principle: Each wave teaches the next. The speed depends on the support team. || Her dalga sonrakine öğretir. Hızı destek ekibi belirler.
+    purpose: Bring the benefit everywhere at the same quality. || Faydayı her yere aynı kaliteyle taşımak.
+    example: Ten stores a week are changed, with a pause in December. || Haftada on mağaza geçirilir, aralıkta ara verilir.
+    pros:
+      - Controlled risk || Kontrollü risk
+    cons:
+      - Two ways of working exist for months || Aylarca iki çalışma biçimi bir arada yürür
+    sentence: The rollout reaches 90 stores. || Yaygınlaştırma 90 mağazayı kapsıyor.
+    ind:
+      - retail
+      - 3pl
+      - cross-industry
+    rel:
+      related:
+        - pilot-implementation
+        - change-management
+      confused:
+        - go-live
+      measuredBy:
+        - schedule-adherence
+  - slug: go-live
+    name: Go-Live || Canlıya geçiş
+    sub: prj-delivery
+    def: The moment a new system or process starts to be used for real work. || Yeni sistem ya da sürecin gerçek işte kullanılmaya başladığı an.
+    operation: A checklist covers data, tests, training, support and a way back. || Kontrol listesi veri, test, eğitim, destek ve geri dönüş yolunu kapsar.
+    principle: A go or no-go decision is made against conditions that were written down earlier. || Önceden yazılmış koşullara göre geç ya da geçme kararı verilir.
+    purpose: Start safely and with known risks. || Güvenli ve bilinen risklerle başlamak.
+    example: The team starts on a Tuesday in a quiet month, with twice the usual support. || Ekip, sakin bir ayın salı günü, normalin iki katı destekle başlar.
+    pros:
+      - Clear common date || Net ortak tarih
+    cons:
+      - Productivity falls for some weeks || Verim birkaç hafta düşer
+    sentence: Go-live is on 3 March. || Canlıya geçiş 3 Mart'ta.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - rollout
+      usedIn:
+        - wms-implementation-process
+      related:
+        - post-implementation-review
+      measuredBy:
+        - schedule-adherence
+  - slug: post-implementation-review
+    name: Post-Implementation Review || Uygulama sonrası değerlendirme
+    abbr: PIR
+    sub: prj-delivery
+    def: A review some months after the start that compares results with the original plan. || Başlangıçtan birkaç ay sonra sonuçları ilk planla karşılaştıran değerlendirme.
+    operation: It looks at benefits, costs, problems and lessons. || Fayda, maliyet, sorun ve dersleri inceler.
+    principle: The expected figures come from the business case, and the real ones from the same source. || Beklenen değer iş gerekçesinden, gerçek değer aynı kaynaktan alınır.
+    purpose: Prove the benefit and learn for the next project. || Faydayı kanıtlamak ve sonraki projeye ders çıkarmak.
+    example: Picking reached only half of the planned gain. The review finds that slotting was never updated. || Toplama planlanan kazancın yarısına ulaşır. Değerlendirme, yerleşimin hiç güncellenmediğini bulur.
+    pros:
+      - Honest learning || Dürüst öğrenme
+    cons:
+      - Teams have already moved on || Ekipler çoktan dağılmış olur
+    sentence: The post-implementation review is planned for June. || Uygulama sonrası değerlendirme haziranda.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - project-management
+      related:
+        - go-live
+        - continuous-improvement
+      measuredBy:
+        - return-on-investment-kpi

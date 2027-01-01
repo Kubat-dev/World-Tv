@@ -1,0 +1,394 @@
+items:
+  - slug: warehouse-operations-process
+    name: Warehouse Operations Process || Depo Operasyonları Süreci
+    category: warehouse
+    sub: wh-design
+    def: The full path of goods through a warehouse, from arrival at the dock to dispatch to the customer or store. || Ürünün depodaki tüm yolculuğu; rampaya gelişinden müşteri ya da mağazaya sevkine kadar.
+    owner: Warehouse manager || Depo müdürü
+    inputs:
+      - Advance shipping notices || Ön sevkiyat bildirimleri
+      - Customer and store orders || Müşteri ve mağaza siparişleri
+      - Labour and equipment plan || İş gücü ve ekipman planı
+    outputs:
+      - Loaded vehicles with correct documents || Doğru belgelerle yüklenmiş araçlar
+      - Accurate stock records || Doğru stok kayıtları
+    steps:
+      - name: Receiving || Mal kabul
+        text: Check the vehicle, seal and appointment, and match the delivery to the purchase order. || Aracı, mührü ve randevuyu kontrol edin; teslimatı satın alma siparişiyle eşleştirin.
+        ref: receiving
+      - name: Unloading || Boşaltma
+        text: Move goods to the receiving area and secure the vehicle before a truck enters it. || Ürünleri kabul alanına alın; forklift girmeden önce aracı sabitleyin.
+        ref: unloading
+      - name: Goods inspection || Ürün kontrolü
+        text: Check quantity, damage, batch and expiry. Hold anything that fails. || Miktar, hasar, parti ve son kullanma tarihini kontrol edin. Uygun olmayanı bloke edin.
+        ref: quality-control
+      - name: Putaway || Yerleştirme
+        text: Move each pallet to the location chosen by the system and confirm by scanning. || Her paleti sistemin seçtiği lokasyona götürüp okutarak onaylayın.
+        ref: putaway
+      - name: Storage || Depolama
+        text: Keep goods in suitable conditions, with rotation by date or arrival. || Ürünü uygun koşullarda, tarih ya da giriş sırasına göre saklayın.
+        ref: storage
+      - name: Replenishment || İkmal
+        text: Refill pick locations from reserve before they run empty. || Toplama gözlerini boşalmadan yedek stoktan doldurun.
+        ref: replenishment
+      - name: Picking || Toplama
+        text: Collect ordered items by the chosen picking method. || Siparişteki ürünleri seçilen toplama yöntemiyle toplayın.
+        ref: picking
+      - name: Packing || Paketleme
+        text: Verify, protect, label and close the order. || Siparişi doğrulayın, koruyun, etiketleyin ve kapatın.
+        ref: packing
+      - name: Sorting || Ayrıştırma
+        text: Divide packed goods by route, store or carrier. || Paketlenen ürünleri rota, mağaza ya da taşıyıcıya göre ayırın.
+        ref: sorting
+      - name: Staging || Sevk hazırlık
+        text: Place complete loads in front of the door in reverse delivery order. || Tamamlanan yükleri, teslimat sırasının tersine göre kapı önüne dizin.
+        ref: staging
+      - name: Loading || Yükleme
+        text: Load with balanced weight, secure it and scan every unit. || Ağırlığı dengeli yükleyin, sabitleyin ve her birimi okutun.
+        ref: loading
+      - name: Dispatch || Sevk
+        text: Close documents, seal the vehicle and send the shipping notice. || Belgeleri kapatın, aracı mühürleyin ve sevk bildirimini gönderin.
+        ref: dispatch
+    systems:
+      - WMS || WMS
+      - Yard management system || Saha yönetim sistemi
+      - Handheld scanners || El terminalleri
+    controls:
+      - Match to order at receiving || Kabulde siparişle eşleştirme
+      - Scan at every stock move || Her stok hareketinde okutma
+      - Final count at loading || Yüklemede son sayım
+    risks:
+      - Putaway backlog blocks the dock || Yerleştirme birikmesi rampayı kilitler
+      - Trucks and pedestrians in the same aisle || Aynı koridorda araç ve yaya
+      - Late replenishment stops pickers || Geç ikmal toplayıcıyı durdurur
+    opportunities:
+      - Cross dock fast flows || Hızlı akışlarda çapraz sevkiyat
+      - Level work through the day || İşi güne dengeli yaymak
+      - Re-slot every season || Her sezon yeniden yerleşim
+    scenario: A grocery distribution centre receives in the morning and ships at night. By moving replenishment to the afternoon gap, it stops pickers from waiting at empty slots in the first two hours of the night shift. || Bir gıda dağıtım merkezi sabah mal kabul eder, gece sevk eder. İkmali öğleden sonraki boşluğa alarak, gece vardiyasının ilk iki saatinde boş gözlerin önünde beklemeyi bitirir.
+    rel:
+      measuredBy:
+        - dock-to-stock-time
+        - inventory-accuracy
+        - picking-productivity
+        - on-time-shipping
+      related:
+        - inbound-logistics-process
+        - outbound-logistics-process
+  - slug: inbound-logistics-process
+    name: Inbound Logistics Process || Giriş Lojistiği Süreci
+    category: logistics
+    sub: log-flows
+    def: Moving goods from the supplier into available stock, including transport, receiving and quality checks. || Ürünün tedarikçiden kullanılabilir stoğa alınması; taşıma, mal kabul ve kalite kontrolü kapsar.
+    owner: Inbound logistics manager || Giriş lojistiği yöneticisi
+    inputs:
+      - Purchase orders || Satın alma siparişleri
+      - Supplier shipping plan || Tedarikçi sevk planı
+    outputs:
+      - Goods available for picking || Toplanabilir stok
+      - Receipt confirmation for payment || Ödeme için kabul onayı
+    steps:
+      - name: Supplier confirmation || Tedarikçi onayı
+        text: The supplier confirms quantity and date for the order. || Tedarikçi siparişin miktarını ve tarihini onaylar.
+        ref: supplier-management
+      - name: Shipment preparation || Sevkiyat hazırlığı
+        text: Goods are packed, labelled and announced with a shipping notice. || Ürünler paketlenir, etiketlenir ve ön bildirimle duyurulur.
+        ref: advance-shipping-notice
+      - name: Transportation || Taşıma
+        text: The carrier moves the load and shares its expected arrival. || Taşıyıcı yükü taşır ve tahmini varışı paylaşır.
+        ref: transportation-management
+      - name: Arrival || Varış
+        text: The vehicle checks in and is sent to a door or waiting bay. || Araç giriş yapar, kapıya ya da bekleme alanına yönlendirilir.
+        ref: dock-scheduling
+      - name: Receiving || Mal kabul
+        text: Units are counted or scanned against the notice. || Birimler bildirimle karşılaştırılarak sayılır ya da okutulur.
+        ref: receiving
+      - name: Quality control || Kalite kontrol
+        text: Samples are checked, and the lot is released or blocked. || Numune kontrol edilir, parti serbest bırakılır ya da bloke edilir.
+        ref: quality-control
+      - name: System entry || Sistem girişi
+        text: Batch, expiry and quantity are recorded and the receipt is posted. || Parti, tarih ve miktar kaydedilir, kabul fişi işlenir.
+        ref: wms
+      - name: Putaway || Yerleştirme
+        text: Goods move to storage or straight to outbound. || Ürün depolamaya ya da doğrudan çıkışa gider.
+        ref: putaway
+    systems:
+      - ERP || ERP
+      - WMS || WMS
+      - TMS || TMS
+      - EDI || EDI
+    controls:
+      - Three-way match of order, receipt and invoice || Sipariş, kabul ve fatura üçlü eşleşmesi
+      - Seal and temperature check at the door || Kapıda mühür ve sıcaklık kontrolü
+    risks:
+      - Goods arrive without notice || Bildirimsiz gelen ürün
+      - Blocked stock forgotten in quarantine || Karantinada unutulan bloke stok
+    opportunities:
+      - Supplier labels that need no relabelling || Yeniden etiketleme gerektirmeyen tedarikçi etiketi
+      - Risk-based inspection || Riske dayalı muayene
+    scenario: After its twenty largest suppliers start sending shipping notices, a retailer receives pallets with one scan each and releases two dock doors for outbound use. || En büyük yirmi tedarikçisi ön bildirim göndermeye başlayınca bir perakendeci paletleri tek okutmayla kabul eder ve iki kapıyı çıkışa ayırır.
+    rel:
+      partOf:
+        - warehouse-operations-process
+      measuredBy:
+        - dock-to-stock-time
+        - supplier-on-time-delivery
+        - receiving-productivity
+      related:
+        - inbound-logistics
+  - slug: outbound-logistics-process
+    name: Outbound Logistics Process || Çıkış Lojistiği Süreci
+    category: logistics
+    sub: log-flows
+    def: Turning a confirmed order into a delivery that the customer has signed for. || Onaylı siparişi, müşterinin teslim aldığı bir teslimata dönüştürme.
+    owner: Outbound logistics manager || Çıkış lojistiği yöneticisi
+    inputs:
+      - Released orders || Serbest bırakılan siparişler
+      - Available stock || Kullanılabilir stok
+      - Carrier capacity || Taşıyıcı kapasitesi
+    outputs:
+      - Delivered orders || Teslim edilen siparişler
+      - Proof of delivery || Teslimat kanıtı
+    steps:
+      - name: Order processing || Sipariş işleme
+        text: Check credit, stock and delivery date, then release. || Kredi, stok ve teslim tarihini kontrol edip serbest bırakın.
+        ref: order-management
+      - name: Picking || Toplama
+        text: Pick by wave, zone or batch, depending on the order profile. || Sipariş profiline göre dalga, bölge ya da toplu toplama yapın.
+        ref: picking
+      - name: Packing || Paketleme
+        text: Choose the package, check the content and add labels. || Ambalajı seçin, içeriği kontrol edin, etiketleyin.
+        ref: packing
+      - name: Consolidation || Birleştirme
+        text: Bring together items from different zones for one customer. || Aynı müşterinin farklı bölgelerden gelen ürünlerini birleştirin.
+        ref: consolidation
+      - name: Staging || Sevk hazırlık
+        text: Line up complete loads for each departure. || Her çıkış için tamamlanan yükleri sıralayın.
+        ref: staging
+      - name: Loading || Yükleme
+        text: Load last stop first and secure the cargo. || Son durağı önce yükleyin ve yükü sabitleyin.
+        ref: loading
+      - name: Transportation || Taşıma
+        text: Drive the planned route and share progress. || Planlanan rotayı izleyin, ilerlemeyi paylaşın.
+        ref: transportation-management
+      - name: Delivery || Teslimat
+        text: Hand over within the window and record exceptions. || Zaman aralığında teslim edin, istisnaları kaydedin.
+        ref: delivery
+      - name: Proof of delivery || Teslimat kanıtı
+        text: Capture signature, photo or scan to close the order. || Siparişi kapatmak için imza, fotoğraf ya da okutma alın.
+        ref: proof-of-delivery
+    systems:
+      - OMS || OMS
+      - WMS || WMS
+      - TMS || TMS
+    controls:
+      - Order complete before staging || Hazırlık öncesi sipariş tamlığı
+      - Load scan against the manifest || Manifestoya karşı yükleme okutması
+    risks:
+      - Missed carrier cut-off || Kaçırılan taşıyıcı saati
+      - Short shipment found only at the customer || Eksiğin ancak müşteride fark edilmesi
+    opportunities:
+      - Release orders by departure time || Siparişleri çıkış saatine göre açmak
+      - Electronic proof of delivery || Elektronik teslimat kanıtı
+    scenario: A spare parts distributor promises next-day delivery. It sets the picking order from the 19:00 linehaul backwards, and late orders stop missing the truck. || Ertesi gün teslimat sözü veren bir yedek parça dağıtıcısı, toplama sırasını 19:00 hat seferinden geriye doğru kurar; geç siparişler aracı kaçırmaz olur.
+    rel:
+      partOf:
+        - warehouse-operations-process
+      measuredBy:
+        - otif
+        - order-accuracy
+        - order-cycle-time
+        - on-time-delivery
+      related:
+        - outbound-logistics
+  - slug: retail-replenishment-process
+    name: Retail Replenishment Process || Perakende İkmal Süreci
+    category: ordering
+    sub: ord-replenish
+    def: Keeping products on the shelf by turning demand forecasts into store orders, deliveries and shelf filling. || Talep tahminini mağaza siparişine, sevkiyata ve raf dolumuna dönüştürerek ürünü rafta bulundurma.
+    owner: Replenishment manager || İkmal yöneticisi
+    inputs:
+      - Sales history and promotions || Satış geçmişi ve promosyonlar
+      - Store stock || Mağaza stoğu
+      - Order parameters || Sipariş parametreleri
+    outputs:
+      - Approved orders || Onaylı siparişler
+      - Filled shelves || Dolu raflar
+    steps:
+      - name: Demand forecast || Talep tahmini
+        text: Estimate sales per item, store and day. || Ürün, mağaza ve gün bazında satışı tahmin edin.
+        ref: demand-forecasting
+      - name: Inventory analysis || Stok analizi
+        text: Check stock on hand, on order and in transit. || Eldeki, siparişteki ve yoldaki stoğu kontrol edin.
+        ref: stock-visibility
+      - name: Replenishment calculation || İhtiyaç hesaplama
+        text: Compare expected need until the next delivery with stock. || Sonraki teslimata kadarki ihtiyacı stokla karşılaştırın.
+        ref: safety-stock
+      - name: Order proposal || Sipariş önerisi
+        text: Round to case, layer and minimum order rules. || Koli, kat ve asgari sipariş kurallarına yuvarlayın.
+        ref: order-proposal
+      - name: Order approval || Sipariş onayı
+        text: Review only the exceptions, such as unusual quantities. || Yalnızca olağan dışı miktar gibi istisnaları inceleyin.
+        ref: exception-management
+      - name: Order transmission || Sipariş iletimi
+        text: Send orders to the distribution centre or supplier before cut-off. || Siparişi son saatten önce dağıtım merkezine ya da tedarikçiye gönderin.
+        ref: edi
+      - name: Distribution center || Dağıtım merkezi
+        text: Pick and load per store. || Mağaza bazında toplayıp yükleyin.
+        ref: distribution-center
+      - name: Store delivery || Mağaza teslimatı
+        text: Receive at the store and record differences. || Mağazada teslim alın, farkları kaydedin.
+        ref: store-operations
+      - name: Shelf replenishment || Raf dolumu
+        text: Fill by priority and rotate by date. || Öncelik sırasına göre doldurun, tarihe göre rotasyon yapın.
+        ref: shelf-replenishment
+      - name: On-shelf availability || Raf bulunurluğu
+        text: Measure gaps and feed the causes back to the forecast. || Boşlukları ölçün, nedenlerini tahmine geri besleyin.
+        ref: on-shelf-availability
+    systems:
+      - Automatic ordering system || Otomatik sipariş sistemi
+      - POS || POS
+      - ERP || ERP
+      - WMS || WMS
+    controls:
+      - Stock accuracy on key items || Kritik ürünlerde stok doğruluğu
+      - Limits for automatic orders || Otomatik sipariş sınırları
+    risks:
+      - Phantom stock blocks the order || Hayalet stok siparişi engeller
+      - Promotions missing from the forecast || Tahmine girilmeyen promosyon
+    opportunities:
+      - Automatic approval for stable items || İstikrarlı üründe otomatik onay
+      - Delivery days matched to sales pattern || Satış düzenine uygun teslimat günleri
+    scenario: A dairy product sells out every Saturday although stock looks fine. The system shows eight units that do not exist. A daily check of items with stock but no sales finds such cases and orders start again. || Stok yeterli görünmesine rağmen bir süt ürünü her cumartesi tükenir. Sistemde aslında var olmayan sekiz adet görünmektedir. Stoğu olup satışı olmayan ürünlerin günlük kontrolü bu durumları bulur ve sipariş yeniden başlar.
+    rel:
+      measuredBy:
+        - on-shelf-availability
+        - forecast-accuracy
+        - stockout-rate
+      related:
+        - automated-replenishment
+        - shelf-replenishment
+  - slug: transportation-process
+    name: Transportation Process || Taşıma Süreci
+    category: transport
+    sub: trn-planning
+    def: Planning and carrying out deliveries, from collecting orders to analysing performance. || Siparişlerin toplanmasından performans analizine kadar teslimatların planlanması ve yürütülmesi.
+    owner: Transport planner || Taşıma planlama uzmanı
+    inputs:
+      - Orders with weight, volume and window || Ağırlık, hacim ve zaman aralığıyla siparişler
+      - Vehicle and driver availability || Araç ve sürücü durumu
+    outputs:
+      - Completed deliveries || Tamamlanan teslimatlar
+      - Cost and performance data || Maliyet ve performans verisi
+    steps:
+      - name: Order collection || Sipariş toplama
+        text: Gather all orders for the planning period. || Planlama dönemindeki tüm siparişleri toplayın.
+        ref: order-management
+      - name: Route planning || Rota planlama
+        text: Group stops by area, window and capacity. || Durakları bölge, zaman aralığı ve kapasiteye göre gruplayın.
+        ref: route-planning
+      - name: Vehicle assignment || Araç atama
+        text: Match vehicle type and driver hours to the route. || Araç tipini ve sürücü saatlerini rotayla eşleştirin.
+        ref: fleet-management
+      - name: Loading || Yükleme
+        text: Load in reverse stop order. || Durak sırasının tersine yükleyin.
+        ref: loading
+      - name: Dispatch || Sevk
+        text: Release the vehicle with documents. || Aracı belgeleriyle yola çıkarın.
+        ref: dispatch
+      - name: Tracking || Takip
+        text: Follow position and warn customers of delays. || Konumu izleyin, gecikmede müşteriyi uyarın.
+        ref: gps-tracking
+      - name: Delivery || Teslimat
+        text: Unload, check and hand over. || Boşaltın, kontrol edin, teslim edin.
+        ref: delivery
+      - name: POD || Teslimat kanıtı
+        text: Record proof and any refused goods. || Kanıtı ve reddedilen ürünleri kaydedin.
+        ref: proof-of-delivery
+      - name: Performance analysis || Performans analizi
+        text: Compare planned and actual time, distance and cost. || Planlanan ve gerçekleşen süre, mesafe ve maliyeti karşılaştırın.
+        ref: performance-management
+    systems:
+      - TMS || TMS
+      - Telematics || Telematik
+      - Mobile driver app || Sürücü mobil uygulaması
+    controls:
+      - Weight and axle limits || Ağırlık ve dingil sınırları
+      - Driving and rest times || Sürüş ve dinlenme süreleri
+    risks:
+      - Unrealistic stop times || Gerçekçi olmayan durak süreleri
+      - Empty return trips || Boş dönüş seferleri
+    opportunities:
+      - Backhaul from suppliers || Tedarikçiden dönüş yükü
+      - Dynamic routing for late orders || Geç siparişler için dinamik rotalama
+    scenario: Actual stop times show that city stores take 38 minutes instead of the planned 20. With honest times the plan uses one more vehicle but far fewer deliveries arrive late. || Gerçek durak süreleri şehir mağazalarının planlanan 20 yerine 38 dakika sürdüğünü gösterir. Gerçekçi sürelerle plan bir araç fazla kullanır ama çok daha az teslimat gecikir.
+    rel:
+      measuredBy:
+        - on-time-delivery
+        - vehicle-fill-rate
+        - cost-per-km
+        - empty-miles-rate
+      related:
+        - route-optimization
+        - transportation-management
+  - slug: operational-excellence-process
+    name: Operational Excellence Process || Operasyonel Mükemmellik Süreci
+    category: opex
+    sub: opx-process
+    def: The repeating path from noticing a problem to making the better way the new normal. || Sorunu fark etmekten, daha iyi yolu yeni normal yapmaya uzanan tekrarlı yol.
+    owner: Continuous improvement lead || Sürekli iyileştirme lideri
+    inputs:
+      - KPI deviations || KPI sapmaları
+      - Employee ideas || Çalışan önerileri
+      - Customer complaints || Müşteri şikâyetleri
+    outputs:
+      - Updated standards || Güncellenmiş standartlar
+      - Measured benefit || Ölçülmüş fayda
+    steps:
+      - name: Problem identification || Problem tanımlama
+        text: State the gap with a number, place and period. || Farkı sayı, yer ve dönemle ifade edin.
+        ref: kpi-management
+      - name: Current state analysis || Mevcut durum analizi
+        text: Watch the work and map the process. || İşi gözlemleyip süreci haritalayın.
+        ref: process-mapping
+      - name: Root cause analysis || Kök neden analizi
+        text: Prove the cause with data. || Nedeni veriyle kanıtlayın.
+        ref: root-cause-analysis
+      - name: Improvement design || İyileştirme tasarımı
+        text: Choose the simplest solution that removes the cause. || Nedeni ortadan kaldıran en basit çözümü seçin.
+        ref: process-optimization
+      - name: Pilot || Pilot
+        text: Test in one area with a clear success measure. || Net bir başarı ölçütüyle tek alanda deneyin.
+        ref: pilot-implementation
+      - name: Implementation || Uygulama
+        text: Extend to other areas with training. || Eğitimle diğer alanlara yayın.
+        ref: rollout
+      - name: Standardization || Standartlaştırma
+        text: Write the new way into the work standard. || Yeni yolu iş standardına yazın.
+        ref: process-standardization
+      - name: Performance monitoring || Performans izleme
+        text: Watch the KPI long enough to see that it holds. || KPI'ın kalıcı olduğunu görecek kadar izleyin.
+        ref: performance-management
+      - name: Continuous improvement || Sürekli iyileştirme
+        text: Choose the next problem. || Sonraki sorunu seçin.
+        ref: continuous-improvement
+    systems:
+      - KPI dashboard || KPI panosu
+      - Action tracker || Aksiyon takip listesi
+    controls:
+      - Baseline recorded before the change || Değişiklikten önce kaydedilen başlangıç değeri
+      - Owner for the new standard || Yeni standardın sorumlusu
+    risks:
+      - Solution chosen before the cause is known || Neden bilinmeden seçilen çözüm
+      - Gains lost after the project team leaves || Proje ekibi ayrılınca kaybolan kazanım
+    opportunities:
+      - Reuse solutions between sites || Çözümleri tesisler arasında paylaşmak
+    scenario: Picking errors rise in one depot. The cause is a new pack design that looks like another product. Separating the two locations is piloted, proven in three weeks and then added to the slotting rules of all depots. || Bir depoda toplama hatası artar. Neden, başka bir ürüne benzeyen yeni ambalajdır. İki lokasyonun ayrılması denenir, üç haftada kanıtlanır ve tüm depoların yerleşim kurallarına eklenir.
+    rel:
+      related:
+        - pdca
+        - dmaic
+        - operational-excellence
+      measuredBy:
+        - kaizen-implementation-rate
+        - process-cycle-efficiency

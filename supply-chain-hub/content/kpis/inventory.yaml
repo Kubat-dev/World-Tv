@@ -1,0 +1,338 @@
+items:
+  - slug: inventory-accuracy
+    name: Inventory Accuracy || Stok doğruluğu
+    category: performance
+    sub: kpi-service
+    group: inventory
+    unit: "%"
+    direction: higher
+    target: 98
+    def: Share of counted locations or items where the system quantity matches the physical count within tolerance. || Sayılan lokasyon ya da ürünlerde sistem miktarının fiziksel sayımla, tolerans içinde eşleşme oranı.
+    expression: matching / counted * 100
+    variables:
+      - id: counted
+        name: Locations counted || Sayılan lokasyon
+        value: 1200
+      - id: matching
+        name: Locations that match || Eşleşen lokasyon
+        value: 1164
+    constraints:
+      - test: matching <= counted
+        message: Matching locations cannot exceed counted locations. || Eşleşen lokasyon, sayılanı aşamaz.
+    reading: Count records, not net value. In value terms, surpluses and shortages cancel out and hide errors. || Net değeri değil, kayıt sayısını ölçün. Değer bazında fazla ve eksikler birbirini götürüp hatayı gizler.
+    improve:
+      - Count by cycle, with A items more often || Döngüsel sayım yapın, A ürünlerini daha sık sayın
+      - Trace each difference to its cause || Her farkın nedenini bulun
+      - Record moves at the moment they happen || Hareketleri gerçekleştiği anda kaydedin
+    syn:
+      - Inventory record accuracy
+      - Stok kayıt doğruluğu
+      - Envanter doğruluğu
+    rel:
+      related:
+        - stock-accuracy
+        - shrinkage-rate
+        - phantom-inventory
+      dependsOn:
+        - cycle-counting
+    src:
+      - ascm-dictionary
+  - slug: inventory-turnover
+    name: Inventory Turnover || Stok devir hızı
+    category: inventory
+    sub: inv-levels
+    group: inventory
+    unit: ratio
+    direction: higher
+    target: 8
+    def: Number of times average inventory is sold or used in a period, usually a year. || Ortalama stoğun bir dönemde, genellikle bir yılda, kaç kez satıldığı ya da kullanıldığı.
+    expression: cogs / averageInventory
+    variables:
+      - id: cogs
+        name: Cost of goods sold || Satılan malın maliyeti
+        value: 24000000
+      - id: averageInventory
+        name: Average inventory at cost || Maliyetle ortalama stok
+        value: 3000000
+    reading: Use cost in both parts of the fraction. Sales value on top inflates the result by the margin. || Pay ve paydada maliyet kullanın. Satış değeri kullanmak sonucu kâr marjı kadar şişirir.
+    improve:
+      - Reduce order quantities where lead time allows || Tedarik süresi izin veriyorsa sipariş miktarını düşürün
+      - Delist or clear slow movers || Yavaş ürünleri listeden çıkarın ya da eritin
+    syn:
+      - Stock turn
+      - Inventory turns
+      - Stok dönüş hızı
+    rel:
+      related:
+        - days-of-inventory
+        - slow-moving-stock
+        - working-capital
+    src:
+      - ascm-dictionary
+  - slug: days-of-inventory
+    name: Days of Inventory || Stok gün sayısı
+    abbr: DOI
+    category: inventory
+    sub: inv-levels
+    group: inventory
+    unit: days
+    direction: lower
+    target: 45
+    def: Number of days current inventory would last at the current rate of cost of goods sold. || Mevcut stoğun, güncel satılan mal maliyeti hızında kaç gün yeteceği.
+    expression: averageInventory / cogs * days
+    variables:
+      - id: averageInventory
+        name: Average inventory at cost || Maliyetle ortalama stok
+        value: 3000000
+      - id: cogs
+        name: Cost of goods sold in the period || Dönemin satılan mal maliyeti
+        value: 24000000
+      - id: days
+        name: Days in the period || Dönemdeki gün sayısı
+        value: 365
+    reading: It is the inverse of turnover expressed in days, so the two always move in opposite directions. || Devir hızının gün cinsinden tersidir; ikisi her zaman ters yönde hareket eder.
+    improve:
+      - Set cover targets per product class || Ürün sınıfına göre stok gün hedefi koyun
+      - Shorten supplier lead time || Tedarikçi teslim süresini kısaltın
+    syn:
+      - Days inventory outstanding
+      - DIO
+      - Days of supply
+      - Stokta kalma süresi
+    rel:
+      related:
+        - inventory-turnover
+        - cash-conversion-cycle
+  - slug: stock-availability
+    name: Stock Availability || Stok bulunurluğu
+    category: inventory
+    sub: inv-levels
+    group: inventory
+    unit: "%"
+    direction: higher
+    target: 97
+    def: Share of active items that have sellable stock at the moment of measurement. || Ölçüm anında satılabilir stoğu bulunan aktif ürünlerin oranı.
+    expression: inStock / active * 100
+    variables:
+      - id: active
+        name: Active items || Aktif ürün
+        value: 8500
+      - id: inStock
+        name: Items in stock || Stokta olan ürün
+        value: 8245
+    constraints:
+      - test: inStock <= active
+        message: Items in stock cannot exceed active items. || Stoktaki ürün, aktif ürünü aşamaz.
+    reading: Every item counts equally here. Weight by sales to see the effect on customers. || Burada her ürün eşit sayılır. Müşteri etkisini görmek için satışla ağırlıklandırın.
+    improve:
+      - Review safety stock for frequent stockouts || Sık yok satan ürünlerde emniyet stoğunu gözden geçirin
+      - Clean up the active item list || Aktif ürün listesini temizleyin
+    rel:
+      related:
+        - on-shelf-availability
+        - fill-rate
+      opposite:
+        - stockout-rate
+      dependsOn:
+        - safety-stock
+  - slug: stockout-rate
+    name: Stockout Rate || Yok satma oranı
+    category: inventory
+    sub: inv-levels
+    group: inventory
+    unit: "%"
+    direction: lower
+    target: 2
+    def: Share of item-location combinations that had no stock when checked. || Kontrol anında stoğu bulunmayan ürün-lokasyon çiftlerinin oranı.
+    expression: outOfStock / checked * 100
+    variables:
+      - id: checked
+        name: Item-location checks || Ürün-lokasyon kontrolü
+        value: 50000
+      - id: outOfStock
+        name: Checks with no stock || Stoksuz bulunan kontrol
+        value: 1400
+    constraints:
+      - test: outOfStock <= checked
+        message: Stockouts cannot exceed checks. || Yokluk, kontrol sayısını aşamaz.
+    reading: Lost sales are not visible in sales history, so a stockout also damages the next forecast. || Kayıp satış, satış geçmişinde görünmez; bu yüzden yokluk sonraki tahmini de bozar.
+    improve:
+      - Separate causes into forecast, order, delivery and shelf || Nedenleri tahmin, sipariş, teslimat ve raf olarak ayırın
+      - Alert on low cover before zero || Sıfıra düşmeden düşük stok uyarısı verin
+    rel:
+      related:
+        - stockout
+        - out-of-stock
+      opposite:
+        - stock-availability
+  - slug: shrinkage-rate
+    name: Shrinkage Rate || Fire ve kayıp oranı
+    category: performance
+    sub: kpi-service
+    group: inventory
+    unit: "%"
+    direction: lower
+    target: 1
+    def: Inventory lost to theft, damage, expiry or error, as a share of sales. || Hırsızlık, hasar, son kullanma tarihi ya da hata nedeniyle kaybolan stoğun satışa oranı.
+    expression: (book - physical) / sales * 100
+    variables:
+      - id: book
+        name: Book inventory || Kayıtlı stok değeri
+        value: 1250000
+      - id: physical
+        name: Counted inventory || Sayılan stok değeri
+        value: 1238000
+      - id: sales
+        name: Sales in the period || Dönem satışı
+        value: 1500000
+    reading: A negative result means more stock was found than recorded. That is a record error too, not a gain. || Negatif sonuç kayıttan fazla stok bulunduğunu gösterir. Bu da kazanç değil, kayıt hatasıdır.
+    improve:
+      - Split known loss from unknown loss || Bilinen kaybı bilinmeyenden ayırın
+      - Count high-risk items often || Riskli ürünleri sık sayın
+    rel:
+      related:
+        - shrinkage
+        - loss-prevention
+        - inventory-accuracy
+  - slug: slow-moving-ratio
+    name: Slow-Moving Stock Ratio || Yavaş dönen stok oranı
+    category: inventory
+    sub: inv-analysis
+    group: inventory
+    unit: "%"
+    direction: lower
+    target: 10
+    def: Share of inventory value held in items whose sales fall below a set threshold. || Satışı belirlenen eşiğin altında kalan ürünlerin stok değeri içindeki payı.
+    expression: slow / total * 100
+    variables:
+      - id: total
+        name: Total inventory value || Toplam stok değeri
+        value: 3000000
+      - id: slow
+        name: Slow-moving inventory value || Yavaş dönen stok değeri
+        value: 390000
+    constraints:
+      - test: slow <= total
+        message: Slow stock cannot exceed total stock. || Yavaş stok, toplam stoğu aşamaz.
+    reading: The result depends on the threshold, such as no sale in 90 days. Publish the rule with the figure. || Sonuç, 90 gündür satış yok gibi seçilen eşiğe bağlıdır. Kuralı rakamla birlikte yayımlayın.
+    improve:
+      - Review the list monthly with purchasing || Listeyi her ay satın almayla gözden geçirin
+      - Transfer stock to sites that still sell it || Ürünü hâlâ satan noktalara transfer edin
+    rel:
+      related:
+        - slow-moving-stock
+        - dead-stock
+        - inventory-turnover
+  - slug: obsolete-stock-ratio
+    name: Obsolete Stock Ratio || Atıl stok oranı
+    category: inventory
+    sub: inv-analysis
+    group: inventory
+    unit: "%"
+    direction: lower
+    target: 2
+    def: Share of inventory value that can no longer be sold or used at normal value. || Artık normal değeriyle satılamayan ya da kullanılamayan stoğun toplam stok değeri içindeki payı.
+    expression: obsolete / total * 100
+    variables:
+      - id: total
+        name: Total inventory value || Toplam stok değeri
+        value: 3000000
+      - id: obsolete
+        name: Obsolete inventory value || Atıl stok değeri
+        value: 75000
+    constraints:
+      - test: obsolete <= total
+        message: Obsolete stock cannot exceed total stock. || Atıl stok, toplam stoğu aşamaz.
+    reading: Write-offs lower the ratio without fixing the cause, so follow write-offs as well. || Stoktan silmek nedeni çözmeden oranı düşürür; silinen tutarı da izleyin.
+    improve:
+      - Plan run-out before a product change || Ürün değişiminden önce stok eritmeyi planlayın
+      - Agree on return rights with suppliers || Tedarikçilerle iade hakkı üzerinde anlaşın
+    rel:
+      related:
+        - dead-stock
+        - slow-moving-ratio
+  - slug: gmroi
+    name: Gross Margin Return on Inventory || Stok yatırımının brüt kâr getirisi
+    abbr: GMROI
+    category: finance
+    sub: fin-capital
+    group: inventory
+    unit: ratio
+    direction: higher
+    target: 2.5
+    def: Gross margin earned for each unit of money invested in average inventory. || Ortalama stoğa yatırılan her birim paraya karşılık kazanılan brüt kâr.
+    expression: grossMargin / averageInventory
+    variables:
+      - id: grossMargin
+        name: Gross margin || Brüt kâr
+        value: 9000000
+      - id: averageInventory
+        name: Average inventory at cost || Maliyetle ortalama stok
+        value: 3000000
+    reading: A low-margin item can beat a high-margin one if it turns fast enough. || Düşük kârlı bir ürün, yeterince hızlı dönerse yüksek kârlı olandan iyi olabilir.
+    improve:
+      - Shift space and budget toward items with high return || Alanı ve bütçeyi getirisi yüksek ürünlere kaydırın
+      - Cut depth on poor performers || Zayıf ürünlerde stok derinliğini azaltın
+    rel:
+      related:
+        - gross-margin
+        - inventory-turnover
+      usedIn:
+        - category-management
+  - slug: expiry-loss-rate
+    name: Expiry Loss Rate || Tarihi geçen ürün kaybı oranı
+    category: inventory
+    sub: inv-rotation
+    group: inventory
+    unit: "%"
+    direction: lower
+    target: 1
+    def: Value of goods written off because they passed their date, as a share of sales. || Tarihi geçtiği için stoktan silinen ürün değerinin satışa oranı.
+    expression: expired / sales * 100
+    variables:
+      - id: expired
+        name: Expired goods value || Tarihi geçen ürün değeri
+        value: 18000
+      - id: sales
+        name: Sales in the period || Dönem satışı
+        value: 1500000
+    reading: Include markdown losses separately, or price cuts will make expiry look solved. || İndirim kaybını ayrıca gösterin; yoksa fiyat indirimi sorunu çözülmüş gibi gösterir.
+    improve:
+      - Enforce FEFO in storage and on shelf || Depoda ve rafta FEFO uygulayın
+      - Lower order quantity for short-life items || Kısa ömürlü üründe sipariş miktarını düşürün
+    rel:
+      related:
+        - fefo
+        - shelf-life
+        - shrinkage-rate
+      usedIn:
+        - expiry-date-management
+  - slug: backorder-rate
+    name: Backorder Rate || Bekleyen sipariş oranı
+    category: ordering
+    sub: ord-replenish
+    group: inventory
+    unit: "%"
+    direction: lower
+    target: 3
+    def: Share of orders that could not be filled at once and are waiting for stock. || Hemen karşılanamayan ve stok bekleyen siparişlerin oranı.
+    expression: backorders / orders * 100
+    variables:
+      - id: orders
+        name: Orders received || Alınan sipariş
+        value: 4000
+      - id: backorders
+        name: Orders on backorder || Stok bekleyen sipariş
+        value: 140
+    constraints:
+      - test: backorders <= orders
+        message: Backorders cannot exceed orders. || Bekleyen sipariş, toplamı aşamaz.
+    reading: Customers who cancel do not appear as backorders, so check cancellations too. || İptal eden müşteri bekleyenlerde görünmez; iptallere de bakın.
+    improve:
+      - Raise safety stock on key items || Kritik üründe emniyet stoğunu artırın
+      - Offer a substitute at order entry || Sipariş girişinde muadil önerin
+    rel:
+      related:
+        - fill-rate
+        - stockout-rate
+        - cancellation-rate

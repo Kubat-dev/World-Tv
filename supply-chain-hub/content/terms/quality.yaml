@@ -1,0 +1,543 @@
+category: quality
+items:
+  - slug: quality-assurance
+    name: Quality Assurance || Kalite güvence
+    abbr: QA
+    sub: qua-quality
+    def: Planned activities that make sure processes are able to deliver the required quality. || Süreçlerin istenen kaliteyi sağlayabilmesini güvence altına alan planlı faaliyetler.
+    operation: "It works before errors occur: standards, training, audits and supplier approval. || Hata oluşmadan önce çalışır: standart, eğitim, denetim ve tedarikçi onayı."
+    principle: If the process is right, the result will be right. || Süreç doğruysa sonuç da doğru olur.
+    purpose: Prevent defects and give customers confidence. || Hatayı önlemek ve müşteriye güven vermek.
+    example: Pickers are trained and certified before they handle medicines. || Toplayıcılar ilaçla çalışmadan önce eğitim ve belge alır.
+    pros:
+      - Cheaper than repairing errors || Hatayı düzeltmekten ucuzdur
+    cons:
+      - Effect is not visible at once || Etkisi hemen görülmez
+    sentence: Quality assurance approved the new supplier. || Kalite güvence yeni tedarikçiyi onayladı.
+    ind:
+      - pharma
+      - food
+      - manufacturing
+    rel:
+      confused:
+        - quality-control
+      similar:
+        - quality-control
+      related:
+        - iso-9001
+        - audit
+      measuredBy:
+        - first-pass-yield
+        - audit-score
+    src:
+      - iso-9001
+      - asq-resources
+  - slug: quality-control
+    name: Quality Control || Kalite kontrol
+    abbr: QC
+    sub: qua-quality
+    def: Checking products or results to find those that do not meet requirements. || Gereksinimi karşılamayanları bulmak için ürün ya da sonuçları kontrol etme.
+    operation: Typical checks are goods-in samples, temperature, weight and order checks before shipping. || Giriş numunesi, sıcaklık, ağırlık ve sevk öncesi sipariş kontrolü tipiktir.
+    principle: Results are compared with limits, and failures are blocked and reported. || Sonuç sınırlarla karşılaştırılır, uygun olmayan bloke edilir ve bildirilir.
+    purpose: Stop defects from reaching the customer. || Hatanın müşteriye ulaşmasını önlemek.
+    example: A scale at the end of packing finds parcels with a missing item by their weight. || Paketleme sonundaki terazi, eksik ürünlü paketi ağırlığından bulur.
+    pros:
+      - Immediate protection || Anında koruma
+    cons:
+      - Finds errors, does not prevent them || Hatayı bulur, önlemez
+    sentence: Quality control rejected the batch. || Kalite kontrol partiyi reddetti.
+    ind:
+      - manufacturing
+      - food
+      - pharma
+    rel:
+      confused:
+        - quality-assurance
+      similar:
+        - quality-assurance
+      related:
+        - non-conformance
+        - receiving
+      measuredBy:
+        - damage-rate
+        - supplier-defect-rate
+    src:
+      - asq-resources
+  - slug: iso-9001
+    name: ISO 9001 Quality Management || ISO 9001 kalite yönetimi
+    abbr: ISO 9001
+    sub: qua-standards
+    def: The international standard with requirements for a quality management system. || Kalite yönetim sistemi için gereksinimleri belirleyen uluslararası standart.
+    operation: Independent bodies certify companies that meet it. Customers often require the certificate. || Şartları karşılayan şirketleri bağımsız kuruluşlar belgelendirir. Müşteriler çoğu zaman belge ister.
+    principle: It builds on process thinking, risk-based planning and the plan-do-check-act cycle. || Süreç yaklaşımı, risk temelli planlama ve PUKÖ döngüsüne dayanır.
+    purpose: Deliver consistent results and improve steadily. || Tutarlı sonuç vermek ve düzenli gelişmek.
+    example: A warehouse documents its complaint process for certification and then cuts repeated complaints. || Bir depo belgelendirme için şikâyet sürecini yazar, ardından tekrarlayan şikâyeti azaltır.
+    pros:
+      - Recognised worldwide || Dünyada tanınır
+    cons:
+      - Can become paperwork || Evrak işine dönüşebilir
+    sentence: We are certified to ISO 9001. || ISO 9001 belgemiz var.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - quality-assurance
+        - pdca
+      similar:
+        - iso-14001
+      measuredBy:
+        - audit-score
+    src:
+      - iso-9001
+  - slug: iso-14001
+    name: ISO 14001 Environmental Management || ISO 14001 çevre yönetimi
+    abbr: ISO 14001
+    sub: qua-standards
+    def: The international standard with requirements for an environmental management system. || Çevre yönetim sistemi için gereksinimleri belirleyen uluslararası standart.
+    operation: Companies identify their environmental effects, legal duties and goals. || Şirketler çevresel etkilerini, yasal yükümlülüklerini ve hedeflerini belirler.
+    principle: It requires a system for improvement, not fixed limits for emissions. || Sabit emisyon sınırı değil, iyileştirme sistemi ister.
+    purpose: Reduce environmental harm in a controlled way. || Çevresel zararı sistemli biçimde azaltmak.
+    example: A depot finds that lighting is its largest energy user and changes to LED with sensors. || Bir depo en büyük enerji tüketiminin aydınlatma olduğunu görür ve sensörlü LED'e geçer.
+    pros:
+      - Order in legal duties || Yasal yükümlülüklerde düzen
+    cons:
+      - A certificate alone saves nothing || Tek başına belge tasarruf sağlamaz
+    sentence: ISO 14001 covers our waste handling. || ISO 14001 atık yönetimimizi kapsar.
+    ind:
+      - cross-industry
+    rel:
+      similar:
+        - iso-9001
+        - iso-45001
+      related:
+        - sustainable-supply-chain
+      measuredBy:
+        - co2-per-tonne-km
+    src:
+      - iso-14001
+  - slug: iso-45001
+    name: ISO 45001 Occupational Health and Safety || ISO 45001 iş sağlığı ve güvenliği
+    abbr: ISO 45001
+    sub: qua-standards
+    def: The international standard with requirements for an occupational health and safety management system. || İş sağlığı ve güvenliği yönetim sistemi için gereksinimleri belirleyen uluslararası standart.
+    operation: It asks for leadership, participation of workers and systematic control of hazards. || Liderlik, çalışan katılımı ve tehlikelerin sistemli kontrolünü ister.
+    principle: Hazards are identified, risks judged, measures taken and results reviewed. It replaced OHSAS 18001. || Tehlike belirlenir, risk değerlendirilir, önlem alınır, sonuç gözden geçirilir. OHSAS 18001'in yerini almıştır.
+    purpose: Prevent injuries and ill health. || Yaralanma ve sağlık bozulmasını önlemek.
+    example: Workers in the cold store take part in risk reviews and suggest shorter shifts with warm breaks. || Soğuk depo çalışanları risk değerlendirmesine katılır, ısınma molalı kısa vardiya önerir.
+    pros:
+      - Same structure as other ISO systems || Diğer ISO sistemleriyle aynı yapı
+    cons:
+      - Needs daily practice, not files || Dosya değil, günlük uygulama ister
+    sentence: The site was audited against ISO 45001. || Tesis ISO 45001'e göre denetlendi.
+    ind:
+      - cross-industry
+    rel:
+      similar:
+        - iso-14001
+      related:
+        - occupational-health-safety
+        - risk-assessment
+      measuredBy:
+        - incident-rate
+    src:
+      - iso-45001
+  - slug: occupational-health-safety
+    name: Occupational Health and Safety || İş sağlığı ve güvenliği
+    abbr: OHS
+    sub: qua-safety
+    def: Protecting people from injury and illness caused by work. || İnsanları işten kaynaklanan yaralanma ve hastalıktan koruma.
+    operation: In warehouses the main topics are vehicles, lifting, falls, racks and loading docks. || Depoda başlıca konular araç, kaldırma, düşme, raf ve yükleme rampasıdır.
+    principle: Remove the hazard first. If that is impossible, separate, organise, and only then rely on protective equipment. || Önce tehlikeyi yok edin. Mümkün değilse ayırın, düzenleyin; koruyucu donanıma en son güvenin.
+    purpose: Send everyone home healthy. || Herkesi evine sağlıklı göndermek.
+    example: Painted lines failed to separate walkers and forklifts. A barrier with gates ended the near misses. || Yerdeki çizgiler yayayla forklifti ayırmaya yetmedi. Kapılı bariyer ramak kala olayları bitirdi.
+    pros:
+      - Protects people and the business || İnsanı ve işi korur
+    cons:
+      - Time pressure works against it || Zaman baskısı aleyhine çalışır
+    sentence: Occupational health and safety comes first. || İş sağlığı ve güvenliği önce gelir.
+    ind:
+      - cross-industry
+    syn:
+      - OSH
+      - HSE
+      - İSG
+    rel:
+      related:
+        - risk-assessment
+        - near-miss
+        - iso-45001
+      measuredBy:
+        - incident-rate
+        - near-miss-reporting-rate
+    src:
+      - iso-45001
+      - osha-pit
+  - slug: risk-assessment
+    name: Risk Assessment || Risk değerlendirmesi
+    sub: qua-safety
+    def: Identifying hazards, judging how likely and serious harm is, and deciding on measures. || Tehlikeyi belirleme, zararın olasılığını ve ciddiyetini değerlendirme, önleme karar verme.
+    operation: It is done for each task and repeated after changes or incidents. || Her iş için yapılır, değişiklik ya da olay sonrası tekrarlanır.
+    principle: Likelihood multiplied by severity gives a rank. Measures start with the highest. || Olasılık ile şiddetin çarpımı bir sıra verir. Önlemler en yüksekten başlar.
+    purpose: Act before someone is hurt. || Biri zarar görmeden harekete geçmek.
+    example: A new baler is assessed before its first use, and a second emergency stop is added. || Yeni balya makinesi ilk kullanımdan önce değerlendirilir, ikinci acil durdurma eklenir.
+    pros:
+      - Systematic priorities || Sistemli öncelik
+    cons:
+      - Scores are estimates || Puanlar tahmindir
+    sentence: Update the risk assessment after the move. || Taşınmadan sonra risk değerlendirmesini güncelleyin.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - risk-register
+        - occupational-health-safety
+      usedIn:
+        - incident-management-process
+      measuredBy:
+        - incident-rate
+    src:
+      - iso-45001
+  - slug: near-miss
+    name: Near Miss || Ramak kala
+    sub: qua-safety
+    def: An unplanned event that caused no harm but could have done so. || Zarar vermeyen ama verebilecek olan plansız olay.
+    operation: Staff report it with a simple card or app, without fear of blame. || Çalışan, suçlanma korkusu olmadan basit kart ya da uygulamayla bildirir.
+    principle: The cause of a near miss is often the same as that of a later accident. || Ramak kalanın nedeni çoğu zaman sonraki kazanın nedeniyle aynıdır.
+    purpose: Learn for free, before someone is injured. || Biri yaralanmadan, bedelsiz öğrenmek.
+    example: A carton falls beside a picker. The check finds 30 more badly stacked pallets. || Bir koli toplayıcının yanına düşer. Kontrolde kötü istiflenmiş 30 palet daha bulunur.
+    pros:
+      - Many learning chances || Çok sayıda öğrenme fırsatı
+    cons:
+      - Rises at first when reporting improves || Bildirim iyileşince önce artar
+    sentence: Report every near miss. || Her ramak kala olayı bildirin.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - incident
+      related:
+        - accident
+        - risk-assessment
+      measuredBy:
+        - near-miss-reporting-rate
+  - slug: incident
+    name: Incident || Olay
+    sub: qua-safety
+    def: A work-related event in which harm occurred or could have occurred. || Zararın oluştuğu ya da oluşabileceği, işle ilgili olay.
+    operation: The word covers both accidents and near misses. In IT it means an interruption of a service. || Hem kazayı hem ramak kalayı kapsar. Bilişimde hizmet kesintisi anlamına gelir.
+    principle: Secure the place, help people, record the facts, find causes and take action. || Alanı güvene al, insana yardım et, olguları kaydet, nedeni bul, aksiyon al.
+    purpose: Treat all warning events in one way. || Tüm uyarı niteliğindeki olayları tek yöntemle ele almak.
+    example: A forklift hits a rack leg and nobody is hurt. The bay is emptied and inspected. || Forklift raf ayağına çarpar, kimse yaralanmaz. Bölüm boşaltılıp incelenir.
+    pros:
+      - One clear reporting path || Tek ve net bildirim yolu
+    cons:
+      - Definitions differ between companies || Tanımlar şirkete göre değişir
+    sentence: The incident was reported within an hour. || Olay bir saat içinde bildirildi.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - accident
+        - near-miss
+      related:
+        - root-cause-analysis
+      usedIn:
+        - incident-management-process
+      measuredBy:
+        - incident-rate
+    src:
+      - iso-45001
+  - slug: accident
+    name: Accident || İş kazası
+    sub: qua-safety
+    def: An unplanned event at work that causes injury, illness or damage. || İşte yaralanma, hastalık ya da hasara yol açan plansız olay.
+    operation: The law requires many accidents to be reported within a set time. || Yasa birçok kazanın belirli sürede bildirilmesini zorunlu kılar.
+    principle: It usually needs several failures together, which is why one cause is rarely the full answer. || Genellikle birden çok aksaklık birleşir; tek neden nadiren tam yanıttır.
+    purpose: A clear definition ensures care, reporting and prevention. || Net tanım; bakım, bildirim ve önlemeyi güvence altına alır.
+    example: A picker slips on a wet floor. Causes include a leaking roof, no sign and a late report. || Toplayıcı ıslak zeminde kayar. Nedenler arasında akan çatı, eksik levha ve geç bildirim vardır.
+    pros:
+      - Full investigation prevents repetition || Tam inceleme tekrarı önler
+    cons:
+      - Counting accidents only looks back || Kaza saymak yalnızca geriye bakar
+    sentence: The accident happened at dock five. || Kaza beşinci rampada oldu.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - incident
+      confused:
+        - incident
+      opposite:
+        - near-miss
+      related:
+        - occupational-health-safety
+      measuredBy:
+        - incident-rate
+  - slug: non-conformance
+    name: Non-Conformance || Uygunsuzluk
+    abbr: NC
+    sub: qua-quality
+    def: A result, product or process that does not meet a stated requirement. || Belirtilen gereksinimi karşılamayan sonuç, ürün ya da süreç.
+    operation: "It is recorded, separated and decided on: rework, return, accept or scrap. || Kaydedilir, ayrılır ve karara bağlanır: yeniden işle, iade et, kabul et ya da hurdaya ayır."
+    principle: Requirement, evidence and difference must each be stated. || Gereksinim, kanıt ve fark ayrı ayrı yazılmalıdır.
+    purpose: Handle deviations openly and learn from them. || Sapmayı açıkça ele almak ve ondan öğrenmek.
+    example: Labels lack the expiry date. The pallet is blocked until the supplier sends new ones. || Etikette son kullanma tarihi yoktur. Tedarikçi yenisini gönderene kadar palet bloke edilir.
+    pros:
+      - Clear record || Net kayıt
+    cons:
+      - Too many small entries hide the serious ones || Çok sayıda küçük kayıt ciddi olanı gizler
+    sentence: The auditor found two non-conformances. || Denetçi iki uygunsuzluk buldu.
+    ind:
+      - manufacturing
+      - pharma
+      - food
+    syn:
+      - Nonconformity
+      - Uygun olmama
+    rel:
+      related:
+        - capa
+        - corrective-action
+        - quality-control
+      measuredBy:
+        - first-pass-yield
+    src:
+      - iso-9001
+  - slug: corrective-action
+    name: Corrective Action || Düzeltici faaliyet
+    sub: qua-quality
+    def: Action that removes the cause of a problem so that it does not happen again. || Sorunun nedenini ortadan kaldırarak tekrarını önleyen faaliyet.
+    operation: It is different from a correction, which repairs only the present case. || Yalnızca mevcut durumu gideren düzeltmeden farklıdır.
+    principle: Find the root cause, act, and check later whether the problem stayed away. || Kök nedeni bul, uygula ve sorunun dönüp dönmediğini sonra kontrol et.
+    purpose: Solve a problem once. || Sorunu bir kez çözmek.
+    example: Replacing a wrong label is a correction. Changing the template that printed it is a corrective action. || Hatalı etiketi değiştirmek düzeltmedir. Onu basan şablonu değiştirmek düzeltici faaliyettir.
+    pros:
+      - Lasting effect || Kalıcı etki
+    cons:
+      - Needs patience after the crisis || Kriz sonrası sabır ister
+    sentence: The corrective action is due on Friday. || Düzeltici faaliyetin son tarihi cuma.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - capa
+      confused:
+        - preventive-action
+      related:
+        - root-cause-analysis
+      measuredBy:
+        - complaint-rate
+    src:
+      - iso-9001
+  - slug: preventive-action
+    name: Preventive Action || Önleyici faaliyet
+    sub: qua-quality
+    def: Action that removes the cause of a problem that has not yet happened. || Henüz oluşmamış bir sorunun nedenini ortadan kaldıran faaliyet.
+    operation: Ideas come from risk reviews, trends and lessons from other sites. || Fikirler risk değerlendirmesi, eğilim ve diğer tesislerin deneyiminden gelir.
+    principle: Newer ISO 9001 versions express the same idea as risk-based thinking. || ISO 9001'in yeni sürümleri aynı fikri risk temelli düşünme olarak ifade eder.
+    purpose: Stay ahead of problems. || Sorunun önünde olmak.
+    example: After a rack accident in one depot, all others check their racks the same week. || Bir depodaki raf kazasından sonra diğerlerinin tümü aynı hafta raflarını kontrol eder.
+    pros:
+      - Cheapest form of problem solving || Sorun çözmenin en ucuz yolu
+    cons:
+      - Hard to prove its benefit || Faydasını kanıtlamak zordur
+    sentence: We took preventive action at all sites. || Tüm tesislerde önleyici faaliyet uyguladık.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - capa
+      confused:
+        - corrective-action
+      related:
+        - poka-yoke
+        - risk-assessment
+      measuredBy:
+        - near-miss-reporting-rate
+    src:
+      - iso-9001
+  - slug: capa
+    name: Corrective and Preventive Action || Düzeltici ve önleyici faaliyet
+    abbr: CAPA
+    sub: qua-quality
+    def: A documented system for removing causes of problems and preventing new ones. || Sorunların nedenlerini gideren ve yenilerini önleyen belgelenmiş sistem.
+    operation: Each case has a number, owner, cause, actions, dates and an effect check. || Her kaydın numarası, sorumlusu, nedeni, aksiyonu, tarihi ve etkinlik kontrolü vardır.
+    principle: A case closes only when data shows that the action worked. || Kayıt, yalnızca veri aksiyonun işe yaradığını gösterince kapanır.
+    purpose: Make learning a traceable routine. || Öğrenmeyi izlenebilir bir rutine dönüştürmek.
+    example: A temperature break opens a CAPA. Three months of clean data close it. || Sıcaklık kırılması bir CAPA açar. Üç aylık temiz veri kaydı kapatır.
+    pros:
+      - Nothing is forgotten || Hiçbir şey unutulmaz
+    cons:
+      - Overload if every trifle is a case || Her ufak konu kayıt olursa aşırı yük
+    sentence: Open a CAPA for this complaint. || Bu şikâyet için CAPA açın.
+    ind:
+      - pharma
+      - food
+      - manufacturing
+    syn:
+      - DÖF
+    rel:
+      related:
+        - non-conformance
+        - root-cause-analysis
+      usedIn:
+        - capa-process
+      measuredBy:
+        - complaint-rate
+  - slug: audit
+    name: Audit || Denetim
+    sub: qua-quality
+    def: A systematic, independent check of whether practice follows agreed requirements. || Uygulamanın kararlaştırılan gereksinimlere uyup uymadığının sistemli ve bağımsız kontrolü.
+    operation: Internal audits come from the company, supplier audits from a customer, and certification audits from a third body. || İç denetimi şirket, tedarikçi denetimini müşteri, belgelendirme denetimini üçüncü kuruluş yapar.
+    principle: Evidence is collected by looking, asking and reading records, then compared with each requirement. || Gözlem, soru ve kayıtla kanıt toplanır, her gereksinimle karşılaştırılır.
+    purpose: See honestly where the system works. || Sistemin nerede çalıştığını dürüstçe görmek.
+    example: The auditor asks a picker, not the manager, what to do with a broken bottle. || Denetçi kırık şişede ne yapılacağını müdüre değil toplayıcıya sorar.
+    pros:
+      - Independent view || Bağımsız bakış
+    cons:
+      - Shows a sample, not everything || Her şeyi değil örneği gösterir
+    sentence: The audit takes two days. || Denetim iki gün sürer.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - quality-control
+      related:
+        - compliance
+        - iso-9001
+      measuredBy:
+        - audit-score
+    src:
+      - iso-9001
+  - slug: compliance
+    name: Compliance || Uyum
+    sub: qua-standards
+    def: Following laws, standards, contracts and internal rules. || Yasa, standart, sözleşme ve iç kurallara uyma.
+    operation: In supply chains it concerns customs, working time, food safety, dangerous goods and data. || Tedarik zincirinde gümrük, çalışma süresi, gıda güvenliği, tehlikeli madde ve veriyle ilgilidir.
+    principle: Know the duties, assign owners, build checks into the process and keep proof. || Yükümlülüğü bil, sorumlu ata, kontrolü sürece yerleştir, kanıtı sakla.
+    purpose: Avoid penalties and protect trust. || Cezayı önlemek ve güveni korumak.
+    example: The system refuses to assign a driver whose rest time is too short. || Sistem dinlenme süresi yetersiz sürücüyü atamayı reddeder.
+    pros:
+      - Lower legal risk || Daha düşük yasal risk
+    cons:
+      - Rules differ by country || Kurallar ülkeye göre değişir
+    sentence: Compliance checks run automatically. || Uyum kontrolleri otomatik çalışır.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - audit
+        - governance
+        - supplier-compliance
+      measuredBy:
+        - audit-score
+  - slug: haccp
+    name: Hazard Analysis and Critical Control Points || Tehlike analizi ve kritik kontrol noktaları
+    abbr: HACCP
+    sub: qua-standards
+    def: A preventive food safety system that controls hazards at the decisive steps. || Tehlikeleri belirleyici adımlarda kontrol eden önleyici gıda güvenliği sistemi.
+    operation: For logistics the critical points are usually temperature at receiving, storage and transport. || Lojistikte kritik noktalar genellikle kabul, depolama ve taşıma sıcaklığıdır.
+    principle: Its seven principles go from hazard analysis through limits and monitoring to corrective action, verification and records. || Yedi ilkesi tehlike analizinden sınır ve izlemeye, düzeltici faaliyet, doğrulama ve kayda uzanır.
+    purpose: Prevent unsafe food instead of testing it at the end. || Güvensiz gıdayı sonda test etmek yerine önlemek.
+    example: Chicken above its limit at receiving is refused, and the temperature is recorded. || Kabulde sınırın üzerindeki tavuk reddedilir ve sıcaklık kaydedilir.
+    pros:
+      - Accepted worldwide || Dünyada kabul görür
+    cons:
+      - Useless if records are filled in later || Kayıtlar sonradan doldurulursa işe yaramaz
+    sentence: The HACCP plan names three critical points. || HACCP planı üç kritik nokta belirtir.
+    ind:
+      - food
+      - grocery
+      - cold-chain
+    rel:
+      related:
+        - cold-chain-compliance
+        - gmp
+      measuredBy:
+        - temperature-compliance
+    src:
+      - codex-haccp
+  - slug: cold-chain-compliance
+    name: Cold Chain Compliance || Soğuk zincir uyumu
+    sub: qua-standards
+    def: Proof that goods stayed within the required temperature during storage and transport. || Ürünün depolama ve taşıma boyunca istenen sıcaklıkta kaldığının kanıtı.
+    operation: Loggers record the curve, and deviations are reported and judged. || Kayıt cihazları eğriyi kaydeder, sapmalar bildirilir ve değerlendirilir.
+    principle: Limits, calibrated devices, trained staff and complete records belong together. || Sınırlar, kalibre cihaz, eğitimli personel ve tam kayıt bir bütündür.
+    purpose: Protect patients and consumers and satisfy authorities. || Hastayı ve tüketiciyi korumak, yetkilileri karşılamak.
+    example: The curve shows nine minutes above the limit at loading. The quality team decides on release using stability data. || Eğri yüklemede sınırın dokuz dakika aşıldığını gösterir. Kalite ekibi kararlılık verisiyle karar verir.
+    pros:
+      - Trustworthy evidence || Güvenilir kanıt
+    cons:
+      - Air temperature is not product temperature || Hava sıcaklığı ürün sıcaklığı değildir
+    sentence: Cold chain compliance was 99.2 percent. || Soğuk zincir uyumu yüzde 99,2 oldu.
+    ind:
+      - pharma
+      - food
+      - cold-chain
+    rel:
+      partOf:
+        - cold-chain-management
+      related:
+        - haccp
+        - gmp
+      usedIn:
+        - cold-chain-process
+      measuredBy:
+        - temperature-compliance
+    src:
+      - ec-gdp
+      - codex-haccp
+  - slug: gmp
+    name: Good Manufacturing Practice || İyi üretim uygulamaları
+    abbr: GMP
+    sub: qua-standards
+    def: Rules that make sure medicines, food or cosmetics are produced consistently and safely. || İlaç, gıda ya da kozmetiğin tutarlı ve güvenli üretilmesini sağlayan kurallar.
+    operation: It covers premises, hygiene, staff, equipment, documents and complaints. Good Distribution Practice continues it after production. || Tesis, hijyen, personel, ekipman, belge ve şikâyeti kapsar. Üretim sonrasını İyi Dağıtım Uygulamaları sürdürür.
+    principle: Every step is defined, carried out as defined and recorded. || Her adım tanımlanır, tanımlandığı gibi yapılır ve kaydedilir.
+    purpose: Build quality in, because testing cannot find everything. || Test her şeyi bulamayacağı için kaliteyi sürecin içine yerleştirmek.
+    example: A raw material without an approved label cannot enter production, even if the line waits. || Onaylı etiketi olmayan ham madde, hat beklese bile üretime giremez.
+    pros:
+      - High product safety || Yüksek ürün güvenliği
+    cons:
+      - Much documentation || Çok belge
+    sentence: The plant works under GMP. || Fabrika GMP'ye göre çalışır.
+    ind:
+      - pharma
+      - food
+      - chemicals
+    rel:
+      related:
+        - haccp
+        - standard-operating-procedure
+        - cold-chain-compliance
+      measuredBy:
+        - audit-score
+  - slug: traceability
+    name: Traceability || İzlenebilirlik
+    sub: qua-standards
+    def: The ability to follow a product and its parts back to the source and forward to the customer. || Ürünü ve bileşenlerini kaynağa doğru geriye, müşteriye doğru ileriye izleyebilme.
+    operation: Food law in many countries requires at least one step back and one step forward. || Birçok ülkede gıda mevzuatı en az bir adım geri ve bir adım ileri izlemeyi ister.
+    principle: Each unit or lot has an identity, and every event is recorded with place and time. || Her birim ya da lotun kimliği vardır; her olay yer ve zamanla kaydedilir.
+    purpose: Recall precisely and prove origin. || Kesin geri çağırma yapmak ve kaynağı kanıtlamak.
+    example: Within an hour a bakery knows which 300 cakes contain the affected milk. || Bir fırın, sorunlu sütün hangi 300 pastada olduğunu bir saatte bilir.
+    pros:
+      - Limits damage || Zararı sınırlar
+    cons:
+      - Only as strong as the weakest partner || En zayıf ortak kadar güçlüdür
+    sentence: Traceability is required by law. || İzlenebilirlik yasal zorunluluktur.
+    ind:
+      - food
+      - pharma
+      - automotive
+    rel:
+      confused:
+        - supply-chain-visibility
+      related:
+        - lot-tracking
+        - sscc
+      usedIn:
+        - recall-process
+      measuredBy:
+        - inventory-accuracy
+    src:
+      - gs1-standards

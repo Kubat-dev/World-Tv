@@ -1,0 +1,714 @@
+category: retail
+items:
+  - slug: retail-operations
+    name: Retail Operations || Perakende operasyonları
+    sub: ret-store
+    def: All daily activities that let stores and online shops sell to consumers. || Mağaza ve online kanalların tüketiciye satış yapmasını sağlayan tüm günlük faaliyetler.
+    operation: Head office sets standards, and stores carry out delivery, display, service and cash handling. || Merkez standartları belirler; mağazalar teslimat, teşhir, hizmet ve kasa işlerini yürütür.
+    principle: Work follows customer traffic, so staffing and tasks are planned by hour. || İş müşteri trafiğini izler; kadro ve görevler saat bazında planlanır.
+    purpose: Offer the same good experience in every store. || Her mağazada aynı iyi deneyimi sunmak.
+    example: Moving shelf filling to early morning frees aisles and staff for customers in the afternoon. || Raf dolumunu sabaha almak, öğleden sonra koridorları ve çalışanları müşteriye bırakır.
+    pros:
+      - Direct feedback from customers || Müşteriden doğrudan geri bildirim
+    cons:
+      - Many small tasks compete for time || Çok sayıda küçük görev zaman için yarışır
+    sentence: Retail operations visit each store monthly. || Perakende operasyon ekibi her mağazayı ayda bir ziyaret eder.
+    ind:
+      - retail
+      - grocery
+      - fashion
+    rel:
+      related:
+        - store-operations
+        - category-management
+      measuredBy:
+        - sales-per-square-metre
+        - on-shelf-availability
+  - slug: store-operations
+    name: Store Operations || Mağaza operasyonları
+    sub: ret-store
+    def: The work inside a single store, from opening to closing. || Tek bir mağazanın açılıştan kapanışa kadar tüm işleri.
+    operation: It includes receiving, shelf filling, price changes, cleaning, checkout and customer help. || Mal kabul, raf dolumu, fiyat değişimi, temizlik, kasa ve müşteri desteğini kapsar.
+    principle: A daily task list with owners and times keeps routine work visible. || Sorumlusu ve saati belli günlük görev listesi rutin işi görünür tutar.
+    purpose: Keep the store ready for customers at all times. || Mağazayı her an müşteriye hazır tutmak.
+    example: A store manager finds that staff answer the same stock question 80 times a day and adds price checkers. || Mağaza müdürü aynı stok sorusunun günde 80 kez sorulduğunu görür ve fiyat görme cihazı koyar.
+    pros:
+      - Small changes show results within days || Küçük değişiklik günler içinde sonuç verir
+    cons:
+      - Quality depends on the local team || Kalite yerel ekibe bağlıdır
+    sentence: Store operations start at six. || Mağaza operasyonları altıda başlar.
+    ind:
+      - retail
+      - grocery
+    rel:
+      partOf:
+        - retail-operations
+      related:
+        - shelf-replenishment
+        - store-compliance
+      measuredBy:
+        - conversion-rate
+  - slug: shelf-management
+    name: Shelf Management || Raf yönetimi (mağaza)
+    sub: ret-shelf
+    def: Planning and maintaining what stands on the shelf, where, and in what quantity. || Rafta neyin, nerede ve ne kadar duracağını planlama ve sürdürme.
+    operation: It links the planogram, replenishment, pricing and cleanliness of each shelf. || Her rafın planogramını, dolumunu, fiyatını ve düzenini birbirine bağlar.
+    principle: Eye level sells best, so position is given by sales, margin and shopper logic. || Göz hizası en çok satar; konum satış, marj ve alışveriş mantığına göre verilir.
+    purpose: Turn limited space into sales. || Sınırlı alanı satışa dönüştürmek.
+    example: Placing children's cereal at children's eye level raises its sales without extra space. || Çocuk gevreğini çocukların göz hizasına koymak, ek alan olmadan satışı artırır.
+    pros:
+      - Better sales per metre || Metre başına daha iyi satış
+    cons:
+      - Needs daily upkeep || Günlük bakım ister
+    sentence: Shelf management reviews the category twice a year. || Raf yönetimi kategoriyi yılda iki kez inceler.
+    ind:
+      - retail
+      - grocery
+    rel:
+      related:
+        - planogram
+        - space-management
+      confused:
+        - rack-management
+      measuredBy:
+        - on-shelf-availability
+        - planogram-compliance
+  - slug: planogram
+    name: Planogram || Planogram (raf yerleşim planı)
+    sub: ret-shelf
+    def: A drawing that shows the exact place, facings and order of products on a shelf. || Ürünlerin raftaki tam yerini, önyüz sayısını ve sırasını gösteren çizim.
+    operation: Stores receive one for each fixture and set up the shelf from it. || Mağazalar her raf ünitesi için bir plan alır ve rafı buna göre kurar.
+    principle: Software uses product dimensions, sales and shelf sizes to build it. || Yazılım ürün ölçüsü, satış ve raf boyutunu kullanarak oluşturur.
+    purpose: Make stores consistent and match space to demand. || Mağazaları tutarlı kılmak ve alanı talebe uydurmak.
+    example: A new planogram gives the best-selling coffee four facings instead of two, and evening gaps disappear. || Yeni planogram en çok satan kahveye iki yerine dört önyüz verir, akşam boşlukları kaybolur.
+    pros:
+      - Same look everywhere || Her yerde aynı görünüm
+      - Easier shelf filling || Daha kolay raf dolumu
+    cons:
+      - Small stores may not fit the plan || Küçük mağazalar plana uymayabilir
+    sentence: Follow the planogram for shelf three. || Üçüncü raf için planogramı uygulayın.
+    ind:
+      - retail
+      - grocery
+    syn:
+      - POG
+      - Plan-o-gram
+    rel:
+      partOf:
+        - shelf-management
+      related:
+        - facing
+        - space-management
+      measuredBy:
+        - planogram-compliance
+  - slug: space-management
+    name: Space Management || Alan yönetimi
+    sub: ret-shelf
+    def: Dividing store space among categories and products according to their contribution. || Mağaza alanını katkılarına göre kategori ve ürünler arasında paylaştırma.
+    operation: "It works at two levels: floor space per category and shelf space per product. || İki düzeyde çalışır: kategori başına zemin alanı ve ürün başına raf alanı."
+    principle: Extra space brings less extra sales each time, so space moves until the last metre earns the same everywhere. || Ek alanın getirisi giderek azalır; son metre her yerde aynı kazandırana dek alan kaydırılır.
+    purpose: Earn more from the same store. || Aynı mağazadan daha çok kazanmak.
+    example: Halving the greeting card section makes room for pet food, which earns three times as much per metre. || Kartpostal bölümünün yarıya inmesi, metre başına üç kat kazandıran evcil hayvan mamasına yer açar.
+    pros:
+      - Growth without new stores || Yeni mağaza olmadan büyüme
+    cons:
+      - Data by metre is not always available || Metre bazında veri her zaman yoktur
+    sentence: Space management added two metres for fresh juice. || Alan yönetimi taze meyve suyuna iki metre ekledi.
+    ind:
+      - retail
+      - grocery
+      - fashion
+    rel:
+      related:
+        - planogram
+        - store-layout
+        - category-management
+      measuredBy:
+        - sales-per-square-metre
+        - gmroi
+  - slug: category-management
+    name: Category Management || Kategori yönetimi
+    sub: ret-commercial
+    def: Running each product group as its own business with goals for sales, margin and role. || Her ürün grubunu satış, marj ve rol hedefi olan ayrı bir iş gibi yönetme.
+    operation: One manager decides on range, price, promotion and space, often with a leading supplier. || Tek yönetici çeşit, fiyat, promosyon ve alana, çoğu zaman öncü bir tedarikçiyle birlikte karar verir.
+    principle: Steps run from category definition and role through strategy and tactics to review. || Adımlar kategori tanımı ve rolünden strateji, taktik ve değerlendirmeye ilerler.
+    purpose: Serve the shopper's need, not the supplier's list. || Tedarikçinin listesine değil, müşterinin ihtiyacına hizmet etmek.
+    example: Breakfast is managed as one category, so jam, cereal and tea are promoted together. || Kahvaltı tek kategori olarak yönetilir; reçel, gevrek ve çay birlikte tanıtılır.
+    pros:
+      - Clear responsibility for results || Sonuç için net sorumluluk
+    cons:
+      - Suppliers may influence choices || Tedarikçi kararları etkileyebilir
+    sentence: Category management removed 40 slow items. || Kategori yönetimi 40 yavaş ürünü çıkardı.
+    ind:
+      - retail
+      - grocery
+      - fmcg
+    rel:
+      related:
+        - assortment-planning
+        - space-management
+        - promotion-management
+      measuredBy:
+        - gmroi
+        - gross-margin
+  - slug: merchandising
+    name: Merchandising || Ürün sunumu ve satış planlama (merchandising)
+    sub: ret-commercial
+    def: Presenting the right products at the right place, price and time so that they sell. || Ürünleri satılacak şekilde doğru yer, fiyat ve zamanda sunma.
+    operation: In fashion it also covers buying budgets and allocation. In groceries it mostly means display. || Modada alım bütçesi ve dağıtımı da kapsar. Gıdada çoğunlukla teşhiri ifade eder.
+    principle: Products are grouped by how customers shop, and the best places go to items with a goal. || Ürünler müşterinin alışveriş biçimine göre gruplanır, en iyi yerler amacı olan ürüne verilir.
+    purpose: Increase sales without more visitors. || Ziyaretçi artmadan satışı artırmak.
+    example: Pasta sauce placed next to pasta sells more than in its own aisle. || Makarnanın yanına konan sos, kendi koridorundakinden çok satar.
+    pros:
+      - Quick effect || Hızlı etki
+    cons:
+      - Effect is hard to isolate || Etkisini ayırmak zordur
+    sentence: Merchandising changes the front table weekly. || Merchandising ön masayı her hafta değiştirir.
+    ind:
+      - retail
+      - fashion
+      - fmcg
+    rel:
+      related:
+        - visual-merchandising
+        - product-placement
+      measuredBy:
+        - units-per-transaction
+        - sell-through-rate
+  - slug: visual-merchandising
+    name: Visual Merchandising || Görsel mağazacılık
+    abbr: VM
+    sub: ret-commercial
+    def: Using display, light, colour and signs to attract customers and guide them. || Müşteriyi çekmek ve yönlendirmek için teşhir, ışık, renk ve işaret kullanma.
+    operation: Teams design windows, mannequins and focal points and give stores photo guides. || Ekipler vitrin, manken ve odak noktalarını tasarlar, mağazalara fotoğraflı kılavuz verir.
+    principle: The eye follows contrast and light, so one strong focal point works better than many. || Göz kontrast ve ışığı izler; tek güçlü odak, çok sayıda odaktan etkilidir.
+    purpose: Make the offer clear within seconds. || Teklifi saniyeler içinde anlaşılır kılmak.
+    example: A window with one complete outfit brings in more visitors than twelve separate items. || Tek tam kombin sunan vitrin, on iki ayrı üründen çok ziyaretçi çeker.
+    pros:
+      - Strengthens the brand || Markayı güçlendirir
+    cons:
+      - Costs time and material || Zaman ve malzeme ister
+    sentence: Visual merchandising sent the autumn guide. || Görsel mağazacılık sonbahar kılavuzunu gönderdi.
+    ind:
+      - fashion
+      - retail
+    rel:
+      partOf:
+        - merchandising
+      related:
+        - store-layout
+      measuredBy:
+        - conversion-rate
+  - slug: shelf-replenishment
+    name: Shelf Replenishment || Raf dolumu
+    sub: ret-shelf
+    def: Moving goods from the back room or delivery to the store shelf. || Ürünü arka depodan ya da sevkiyattan mağaza rafına taşıma.
+    operation: Staff fill gaps in priority order, bring older dates to the front and remove packaging. || Çalışanlar boşlukları öncelik sırasıyla doldurur, eski tarihi öne alır, ambalajı kaldırır.
+    principle: Shelf-ready packaging and deliveries sorted by aisle cut the time needed. || Rafa hazır ambalaj ve koridora göre ayrılmış sevkiyat süreyi kısaltır.
+    purpose: Keep products available to buy. || Ürünü satın alınabilir tutmak.
+    example: Roll cages sorted by aisle at the depot save each store two hours per delivery. || Depoda koridora göre ayrılan kafesler, mağaza başına teslimatta iki saat kazandırır.
+    pros:
+      - Immediate effect on sales || Satışa anında etki
+    cons:
+      - Blocks aisles in busy hours || Yoğun saatte koridoru kapatır
+    sentence: Shelf replenishment ends before opening. || Raf dolumu açılıştan önce biter.
+    ind:
+      - retail
+      - grocery
+    syn:
+      - Shelf stocking
+      - Raf ikmali
+    rel:
+      partOf:
+        - store-operations
+      confused:
+        - replenishment
+      related:
+        - out-of-stock
+        - planogram
+      measuredBy:
+        - on-shelf-availability
+  - slug: facing
+    name: Facing || Önyüz (facing)
+    sub: ret-shelf
+    def: One unit of a product visible at the front of the shelf. || Ürünün rafın önünde görünen tek bir birimi.
+    operation: Three facings means three units side by side, whatever stands behind them. Facing is also used for pulling goods to the front. || Üç facing, arkasında ne olursa olsun yan yana üç ürün demektir. Ürünleri öne çekme işi için de kullanılır.
+    principle: Facings multiplied by depth and stacking height give shelf capacity. || Önyüz sayısı, derinlik ve üst üste adetle çarpılınca raf kapasitesi bulunur.
+    purpose: Control visibility and capacity. || Görünürlüğü ve kapasiteyi kontrol etmek.
+    example: A brand pays for two more facings during its campaign. || Bir marka kampanya süresince iki ek önyüz için ödeme yapar.
+    pros:
+      - Easy to measure || Ölçmesi kolay
+    cons:
+      - More facings for one item mean fewer for others || Birine verilen ek önyüz diğerinden eksilir
+    sentence: This yoghurt has four facings. || Bu yoğurdun dört önyüzü var.
+    ind:
+      - retail
+      - fmcg
+    syn:
+      - Facings
+      - Cephe
+    rel:
+      partOf:
+        - planogram
+      related:
+        - shelf-capacity
+      measuredBy:
+        - planogram-compliance
+  - slug: shelf-capacity
+    name: Shelf Capacity || Raf kapasitesi
+    sub: ret-shelf
+    def: The number of units of a product that fit in its shelf place. || Ürünün raftaki yerine sığan adet sayısı.
+    operation: It is compared with sales between two fillings and with the case size. || İki dolum arasındaki satışla ve koli içi adetle karşılaştırılır.
+    principle: Facings × depth × stacked units. A good value holds at least one case plus the remaining stock. || Önyüz × derinlik × üst üste adet. İyi bir değer en az bir koli artı kalan stoğu alır.
+    purpose: Avoid both empty shelves and leftovers in the back room. || Hem boş rafı hem arka depoda artanı önlemek.
+    example: A case of 24 does not fit a shelf for 18, so six units always go back. A smaller case solves it. || 24'lük koli 18 adetlik rafa sığmaz, her seferinde altı adet geri döner. Daha küçük koli sorunu çözer.
+    pros:
+      - Links space to delivery frequency || Alanı teslimat sıklığına bağlar
+    cons:
+      - Changes with every new pack size || Her yeni ambalajda değişir
+    sentence: Shelf capacity is 36 units. || Raf kapasitesi 36 adet.
+    ind:
+      - retail
+      - grocery
+    rel:
+      related:
+        - facing
+        - shelf-replenishment
+      dependsOn:
+        - planogram
+      measuredBy:
+        - on-shelf-availability
+  - slug: product-placement
+    name: Product Placement || Ürün konumlandırma
+    sub: ret-shelf
+    def: Choosing where in the store a product stands. || Ürünün mağazada nerede duracağını seçme.
+    operation: Besides the home shelf there are aisle ends, checkout zones and displays. || Ana raf dışında koridor başı, kasa önü ve teşhir alanları vardır.
+    principle: Places with much traffic suit impulse goods, while planned purchases can stand deeper in the store. || Yoğun geçişli yerler anlık alıma uygundur; planlı alım ürünü mağazanın içinde durabilir.
+    purpose: Show products when the customer is likely to want them. || Ürünü müşterinin isteyebileceği anda göstermek.
+    example: Umbrellas move to the entrance when rain is forecast. || Yağmur beklenince şemsiyeler girişe alınır.
+    pros:
+      - Low-cost sales lift || Düşük maliyetli satış artışı
+    cons:
+      - Duplicate places need double filling || İkinci yer ek dolum ister
+    sentence: Product placement near the till works for snacks. || Kasa önü konumlandırma atıştırmalıkta işe yarar.
+    ind:
+      - retail
+      - grocery
+    rel:
+      partOf:
+        - merchandising
+      related:
+        - store-layout
+      measuredBy:
+        - units-per-transaction
+  - slug: assortment-planning
+    name: Assortment Planning || Ürün çeşidi planlama
+    sub: ret-commercial
+    def: Deciding which products each store or channel will offer. || Her mağaza ya da kanalın hangi ürünleri sunacağına karar verme.
+    operation: Stores are grouped by size and customers, and each group receives a core and a local range. || Mağazalar büyüklük ve müşteriye göre gruplanır; her grup temel ve yerel çeşit alır.
+    principle: Breadth is the number of groups, depth the choice within one. Substitutes are tested before removal. || Genişlik grup sayısı, derinlik grup içi seçenektir. Çıkarmadan önce muadiller sınanır.
+    purpose: Offer enough choice without slow stock. || Yavaş stok yaratmadan yeterli seçenek sunmak.
+    example: Cutting jam from 40 to 24 types raises sales, because customers find their jam faster. || Reçel çeşidi 40'tan 24'e iner ve satış artar; müşteri aradığını daha çabuk bulur.
+    pros:
+      - Less stock and clearer shelves || Daha az stok, daha net raf
+    cons:
+      - Removing a loyal item can lose customers || Sadık müşterisi olan ürünü çıkarmak müşteri kaybettirebilir
+    sentence: Assortment planning is done twice a year. || Çeşit planlama yılda iki kez yapılır.
+    ind:
+      - retail
+      - fashion
+      - grocery
+    syn:
+      - Product assortment
+      - Range planning
+      - Ürün gamı planlama
+    rel:
+      partOf:
+        - category-management
+      related:
+        - space-management
+      usedIn:
+        - product-listing-process
+      measuredBy:
+        - sell-through-rate
+  - slug: store-layout
+    name: Store Layout || Mağaza yerleşim planı
+    sub: ret-store
+    def: The arrangement of departments, aisles, shelves and checkouts in a store. || Mağazadaki reyon, koridor, raf ve kasaların düzeni.
+    operation: Grid layouts suit supermarkets, free-flow layouts suit fashion, and loops lead customers past most areas. || Izgara düzen süpermarkete, serbest düzen modaya uygundur; döngü düzeni müşteriyi çoğu alandan geçirir.
+    principle: Daily needs are spread out so that customers pass other goods on the way. || Günlük ihtiyaçlar, müşteri diğer ürünlerin yanından geçsin diye dağıtılır.
+    purpose: Combine easy shopping, sales and efficient filling. || Kolay alışverişi, satışı ve verimli dolumu birleştirmek.
+    example: Widening the first aisle reduces crowding at the entrance, and baskets grow. || İlk koridorun genişletilmesi girişteki kalabalığı azaltır ve sepet büyür.
+    pros:
+      - Guides customers naturally || Müşteriyi doğal biçimde yönlendirir
+    cons:
+      - Rebuilding is costly || Yeniden düzenleme pahalıdır
+    sentence: The new store layout puts bakery at the front. || Yeni yerleşim fırını öne alıyor.
+    ind:
+      - retail
+      - grocery
+      - fashion
+    rel:
+      related:
+        - space-management
+        - product-placement
+      measuredBy:
+        - sales-per-square-metre
+  - slug: store-productivity
+    name: Store Productivity || Mağaza verimliliği
+    sub: ret-store
+    def: What a store achieves from its space, staff and stock. || Mağazanın alanı, personeli ve stoğuyla elde ettiği sonuç.
+    operation: It is shown as sales per square metre, per labour hour or per unit of stock. || Metrekare, çalışma saati ya da stok başına satışla gösterilir.
+    principle: Comparing similar stores reveals gaps that averages hide. || Benzer mağazaların karşılaştırılması ortalamanın gizlediği farkları gösterir.
+    purpose: Find where a store can improve. || Mağazanın nerede gelişebileceğini bulmak.
+    example: Two equal stores differ by a fifth in sales per hour. The better one fills shelves at night. || Eşdeğer iki mağaza saat başı satışta beşte bir farklıdır. İyi olan rafları gece doldurur.
+    pros:
+      - Fair comparison across sizes || Farklı büyüklükleri adil karşılaştırır
+    cons:
+      - Cutting staff raises it briefly and harms service || Personel azaltmak kısa süre yükseltir ama hizmeti bozar
+    sentence: Store productivity rose after the refit. || Yenileme sonrası mağaza verimliliği arttı.
+    ind:
+      - retail
+    rel:
+      partOf:
+        - retail-operations
+      related:
+        - productivity
+      measuredBy:
+        - sales-per-square-metre
+        - labor-productivity
+  - slug: store-compliance
+    name: Store Compliance || Mağaza standartlarına uyum
+    sub: ret-store
+    def: How far a store follows agreed standards for display, price, hygiene and safety. || Mağazanın teşhir, fiyat, hijyen ve güvenlik standartlarına ne ölçüde uyduğu.
+    operation: Checked through visits, photos and checklists. || Ziyaret, fotoğraf ve kontrol listeleriyle denetlenir.
+    principle: Each point has a weight, and critical points fail the whole check. || Her maddenin ağırlığı vardır, kritik maddeler tüm kontrolü başarısız kılar.
+    purpose: Make sure that plans from head office really reach the customer. || Merkez planlarının gerçekten müşteriye ulaşmasını sağlamak.
+    example: Photo checks show that 30 percent of stores set up the promotion a day late. || Fotoğraf kontrolü, mağazaların yüzde 30'unun promosyonu bir gün geç kurduğunu gösterir.
+    pros:
+      - Comparable stores || Karşılaştırılabilir mağazalar
+    cons:
+      - Too many checks take time from customers || Fazla kontrol müşteriden zaman çalar
+    sentence: Store compliance reached 94 percent. || Mağaza uyumu yüzde 94'e ulaştı.
+    ind:
+      - retail
+      - grocery
+      - fashion
+    rel:
+      related:
+        - compliance
+        - planogram
+      measuredBy:
+        - planogram-compliance
+        - audit-score
+  - slug: price-integrity
+    name: Price Integrity || Fiyat bütünlüğü
+    sub: ret-store
+    def: The same correct price on the shelf, at the till, online and in advertising. || Raf, kasa, online ve reklamda aynı doğru fiyat.
+    operation: Staff check labels after each price change and correct them before opening. || Çalışanlar her fiyat değişiminden sonra etiketi kontrol eder, açılıştan önce düzeltir.
+    principle: One price record feeds all channels at the same moment. || Tek fiyat kaydı tüm kanalları aynı anda besler.
+    purpose: Keep customers' trust and obey the law. || Müşteri güvenini korumak ve yasaya uymak.
+    example: A promotion ends on Sunday night, but labels stay until Monday noon. Electronic labels remove the gap. || Promosyon pazar gecesi biter, etiketler pazartesi öğlene kadar kalır. Elektronik etiket bu boşluğu kapatır.
+    pros:
+      - Fewer disputes at the till || Kasada daha az tartışma
+    cons:
+      - Paper labels need many hours || Kâğıt etiket çok saat ister
+    sentence: Price integrity is checked every morning. || Fiyat bütünlüğü her sabah kontrol edilir.
+    ind:
+      - retail
+      - grocery
+    rel:
+      related:
+        - promotion-management
+        - store-compliance
+      measuredBy:
+        - price-accuracy
+  - slug: promotion-management
+    name: Promotion Management || Promosyon yönetimi
+    sub: ret-commercial
+    def: Planning, carrying out and evaluating temporary offers. || Geçici teklifleri planlama, uygulama ve değerlendirme.
+    operation: It joins buying, pricing, supply, marketing and stores around fixed dates. || Satın alma, fiyat, tedarik, pazarlama ve mağazaları sabit tarihler etrafında birleştirir.
+    principle: True uplift equals promotion sales minus normal sales, minus sales taken from other items or weeks. || Gerçek artış; promosyon satışından normal satışın ve başka ürün ya da haftalardan alınan satışın çıkarılmasıdır.
+    purpose: Create extra profit, not only extra volume. || Yalnızca hacim değil, ek kâr yaratmak.
+    example: "A detergent promotion doubles sales, but the next three weeks are weak: customers only stocked up. || Deterjan promosyonu satışı ikiye katlar ama sonraki üç hafta zayıftır; müşteri yalnızca stok yapmıştır."
+    pros:
+      - Attracts customers quickly || Müşteriyi hızla çeker
+    cons:
+      - Trains customers to wait for offers || Müşteriyi indirim beklemeye alıştırır
+    sentence: Promotion management plans 26 cycles a year. || Promosyon yönetimi yılda 26 dönem planlar.
+    ind:
+      - retail
+      - grocery
+      - fmcg
+    rel:
+      related:
+        - campaign-management
+        - markdown
+      confused:
+        - markdown
+      usedIn:
+        - promotion-process
+      measuredBy:
+        - gross-margin
+        - sell-through-rate
+  - slug: campaign-management
+    name: Campaign Management || Kampanya yönetimi
+    sub: ret-commercial
+    def: Coordinating messages, offers and channels around one theme for a limited time. || Sınırlı süre için mesaj, teklif ve kanalları tek tema etrafında koordine etme.
+    operation: A campaign, such as back to school, can contain many promotions. || Okula dönüş gibi bir kampanya birçok promosyon içerebilir.
+    principle: Goal, audience and budget are fixed first, and results are measured against a comparison group. || Önce hedef, kitle ve bütçe belirlenir; sonuç bir karşılaştırma grubuyla ölçülür.
+    purpose: Reach more people with one clear message. || Tek net mesajla daha çok kişiye ulaşmak.
+    example: Stores, app and mail all show the same school list, and supply is ready two weeks earlier. || Mağaza, uygulama ve broşür aynı okul listesini gösterir; tedarik iki hafta önce hazırdır.
+    pros:
+      - Channels strengthen each other || Kanallar birbirini güçlendirir
+    cons:
+      - Late changes affect many teams || Geç değişiklik birçok ekibi etkiler
+    sentence: Campaign management starts eight weeks ahead. || Kampanya yönetimi sekiz hafta önce başlar.
+    ind:
+      - retail
+      - fashion
+      - ecommerce
+    rel:
+      related:
+        - promotion-management
+      usedIn:
+        - promotion-process
+      measuredBy:
+        - conversion-rate
+  - slug: markdown
+    name: Markdown || Fiyat indirimi (tasfiye)
+    sub: ret-commercial
+    def: A lasting price cut to sell goods that will otherwise lose their value. || Aksi hâlde değerini yitirecek ürünü satmak için yapılan kalıcı fiyat indirimi.
+    operation: Used for end of season, short dates and discontinued items. || Sezon sonu, yakın tarihli ve üretimden kalkan ürünlerde kullanılır.
+    principle: Small early steps often recover more money than one large late cut. || Erken ve küçük adımlar, çoğu zaman geç ve büyük tek indirimden fazla kazandırır.
+    purpose: Recover cash and free space. || Nakdi geri kazanmak ve yer açmak.
+    example: Bread gets 30 percent off at 19:00 and is sold by closing instead of thrown away. || Ekmek 19:00'da yüzde 30 indirime girer, atılmak yerine kapanışa kadar satılır.
+    pros:
+      - Less waste || Daha az israf
+    cons:
+      - Lowers margin || Marjı düşürür
+    sentence: The second markdown starts on Friday. || İkinci indirim cuma başlıyor.
+    ind:
+      - fashion
+      - grocery
+      - retail
+    rel:
+      confused:
+        - promotion-management
+      related:
+        - expiry-date-management
+        - overstock
+      measuredBy:
+        - markdown-rate
+  - slug: point-of-sale
+    name: Point of Sale || Satış noktası (kasa)
+    abbr: POS
+    sub: ret-store
+    def: The place and system where a sale is completed and paid. || Satışın tamamlanıp ödendiği yer ve sistem.
+    operation: It records each item, price and payment, and reduces store stock. || Her ürünü, fiyatı ve ödemeyi kaydeder, mağaza stoğunu düşürür.
+    principle: The barcode calls the price from a database, and sales data moves to head office during the day. || Barkod fiyatı veri tabanından çağırır, satış verisi gün içinde merkeze akar.
+    purpose: Serve customers and supply data for ordering. || Müşteriye hizmet vermek ve sipariş için veri sağlamak.
+    example: Scanning one flavour six times for a mixed six-pack makes the stock of all six wrong. || Altı farklı aromalı ürünü tek barkodla altı kez okutmak, altısının da stoğunu bozar.
+    pros:
+      - Exact sales data || Kesin satış verisi
+    cons:
+      - Wrong scanning damages stock records || Hatalı okutma stok kaydını bozar
+    sentence: POS data arrives every 15 minutes. || POS verisi 15 dakikada bir gelir.
+    ind:
+      - retail
+      - grocery
+    syn:
+      - Checkout
+      - Kasa sistemi
+    rel:
+      related:
+        - automated-replenishment
+        - barcode
+      usedIn:
+        - store-operations
+      measuredBy:
+        - average-basket-value
+  - slug: loss-prevention
+    name: Loss Prevention || Kayıp önleme
+    sub: ret-store
+    def: Measures that reduce theft, fraud, damage and waste in stores and warehouses. || Mağaza ve depoda hırsızlık, sahtecilik, hasar ve fireyi azaltan önlemler.
+    operation: It combines store design, staff awareness, technology and data analysis. || Mağaza tasarımı, personel farkındalığı, teknoloji ve veri analizini birleştirir.
+    principle: High-risk items are identified by loss data and protected first. || Riskli ürünler kayıp verisiyle belirlenir ve önce korunur.
+    purpose: Keep earned margin. || Kazanılan marjı korumak.
+    example: Moving razor blades within sight of the till cuts losses without locking them away. || Tıraş bıçaklarını kasanın görüş alanına almak, kilitlemeden kaybı azaltır.
+    pros:
+      - Pays back quickly on key items || Kritik üründe hızlı geri döner
+    cons:
+      - Too much security annoys customers || Aşırı güvenlik müşteriyi rahatsız eder
+    sentence: Loss prevention checks voided receipts. || Kayıp önleme, iptal fişlerini kontrol eder.
+    ind:
+      - retail
+      - fashion
+      - electronics
+    rel:
+      related:
+        - shrinkage
+        - stock-adjustment
+      measuredBy:
+        - shrinkage-rate
+  - slug: omnichannel-retail
+    name: Omnichannel Retail || Çok kanallı bütünleşik perakende
+    sub: ret-omni
+    def: Retail in which store, website, app and service work as one for the customer. || Mağaza, web, uygulama ve müşteri hizmetinin müşteri için tek bütün olarak çalıştığı perakende.
+    operation: A customer can buy online, collect in store and return by mail. || Müşteri online alıp mağazadan teslim alabilir, kargoyla iade edebilir.
+    principle: It needs shared stock, prices and customer data. Multichannel offers the same channels without joining them. || Ortak stok, fiyat ve müşteri verisi ister. Çoklu kanal aynı kanalları birleştirmeden sunar.
+    purpose: Let customers choose freely and use all stock. || Müşteriye özgür seçim sunmak ve tüm stoğu kullanmak.
+    example: A store assistant orders a missing size online at the till, so the sale is not lost. || Mağaza çalışanı eksik bedeni kasadan online sipariş eder, satış kaybedilmez.
+    pros:
+      - Higher loyalty || Daha yüksek bağlılık
+      - Better use of stock || Stoğu daha iyi kullanma
+    cons:
+      - Complex systems and cost allocation || Karmaşık sistem ve maliyet paylaşımı
+    sentence: Omnichannel retail needs one stock record. || Bütünleşik perakende tek stok kaydı ister.
+    ind:
+      - retail
+      - fashion
+      - electronics
+    rel:
+      related:
+        - click-and-collect
+        - ship-from-store
+        - stock-visibility
+      measuredBy:
+        - order-cycle-time
+  - slug: click-and-collect
+    name: Click and Collect || Online al, mağazadan teslim al
+    abbr: C&C
+    sub: ret-omni
+    def: Buying online and picking up the order at a store or pickup point. || Online satın alıp siparişi mağaza ya da teslim noktasından alma.
+    operation: Goods come from the store's shelf or from a central warehouse. || Ürün mağaza rafından ya da merkez depodan gelir.
+    principle: Stock is reserved, staff pick the order, and a code releases it to the customer. || Stok ayrılır, çalışan siparişi toplar, müşteri kodla teslim alır.
+    purpose: Combine quick availability with no delivery cost. || Hızlı erişimi teslimat maliyeti olmadan sunmak.
+    example: Pickup shelves near the entrance cut waiting from six minutes to one. || Girişe konan teslim rafı beklemeyi altı dakikadan bire indirir.
+    pros:
+      - No last mile cost || Son kilometre maliyeti yok
+      - Customers often buy more on site || Müşteri çoğu zaman mağazada ek alım yapar
+    cons:
+      - Extra work in the store || Mağazada ek iş
+    sentence: Click and collect orders are ready in two hours. || Mağazadan teslim siparişleri iki saatte hazır.
+    ind:
+      - retail
+      - grocery
+      - fashion
+    syn:
+      - BOPIS
+      - Gel-al
+    rel:
+      partOf:
+        - omnichannel-retail
+      similar:
+        - ship-from-store
+      measuredBy:
+        - click-and-collect-ready-time
+  - slug: ship-from-store
+    name: Ship from Store || Mağazadan gönderim
+    abbr: SFS
+    sub: ret-omni
+    def: Using store stock to fulfil online orders that are sent to customers. || Müşteriye gönderilen online siparişleri mağaza stoğundan karşılama.
+    operation: Stores become small shipping points close to customers. || Mağazalar müşteriye yakın küçük sevk noktalarına dönüşür.
+    principle: Order routing selects the store by stock, distance and workload. || Sipariş yönlendirme, mağazayı stok, mesafe ve iş yüküne göre seçer.
+    purpose: Sell stock that would otherwise be marked down. || İndirime girecek stoğu satmak.
+    example: A winter coat left in a warm city is sold online to a customer in Erzurum. || Sıcak bir şehirde kalan kışlık mont, online olarak Erzurum'daki müşteriye satılır.
+    pros:
+      - Faster local delivery || Daha hızlı yerel teslimat
+    cons:
+      - Picking in a store is slower than in a warehouse || Mağazada toplama depodan yavaştır
+    sentence: We ship from store on weekends. || Hafta sonu mağazadan gönderim yapıyoruz.
+    ind:
+      - fashion
+      - retail
+      - electronics
+    rel:
+      partOf:
+        - omnichannel-retail
+      similar:
+        - click-and-collect
+      related:
+        - oms
+      measuredBy:
+        - cost-per-order
+  - slug: ecommerce-fulfillment
+    name: E-Commerce Fulfillment || E-ticaret sipariş karşılama
+    sub: ret-omni
+    def: Storing, picking, packing and shipping goods for online orders. || Online siparişler için ürünü depolama, toplama, paketleme ve gönderme.
+    operation: Orders are many, small and urgent, and they peak on campaign days. || Siparişler çok, küçük ve acildir; kampanya günlerinde zirve yapar.
+    principle: Work runs from the carrier's collection time backwards, in short waves or continuously. || İş, taşıyıcının alım saatinden geriye doğru, kısa dalgalarla ya da sürekli yürür.
+    purpose: Deliver online promises at a cost the basket can carry. || Online sözü sepetin karşılayabileceği maliyetle tutmak.
+    example: A seller prepares gift sets in October, so on campaign day each one is a single pick. || Bir satıcı hediye setlerini ekimde hazırlar; kampanya günü her biri tek toplamadır.
+    pros:
+      - Access to a wide market || Geniş pazara erişim
+    cons:
+      - High cost per order || Sipariş başına yüksek maliyet
+      - Many returns || Çok iade
+    sentence: E-commerce fulfillment runs seven days a week. || E-ticaret karşılama haftada yedi gün çalışır.
+    ind:
+      - ecommerce
+      - 3pl
+    rel:
+      related:
+        - dark-store
+        - piece-picking
+        - last-mile-delivery
+      measuredBy:
+        - cost-per-order
+        - order-cycle-time
+  - slug: dark-store
+    name: Dark Store || Karanlık mağaza (dark store)
+    sub: ret-omni
+    def: A store-like site closed to shoppers and used only to prepare online orders. || Müşteriye kapalı, yalnızca online sipariş hazırlamak için kullanılan mağaza benzeri tesis.
+    operation: It stands inside the city and serves a small area, often within an hour. || Şehir içinde bulunur, küçük bir bölgeye çoğunlukla bir saat içinde hizmet verir.
+    principle: "Shelves are arranged for pickers, not shoppers: fast items near packing and little decoration. || Raflar müşteriye değil toplayıcıya göre düzenlenir: hızlı ürünler paketlemeye yakın, süs yok."
+    purpose: Deliver quickly with efficient picking. || Verimli toplamayla hızlı teslim etmek.
+    example: A quick-delivery grocer picks a 12-item basket in under three minutes. || Hızlı teslimat yapan bir market, 12 ürünlük sepeti üç dakikadan kısa sürede toplar.
+    pros:
+      - Faster picking than in open stores || Açık mağazadan hızlı toplama
+    cons:
+      - City rents || Şehir içi kira
+      - Limited range || Sınırlı çeşit
+    sentence: The dark store covers two districts. || Karanlık mağaza iki ilçeye hizmet veriyor.
+    ind:
+      - grocery
+      - ecommerce
+    rel:
+      similar:
+        - micro-fulfillment-center
+      confused:
+        - micro-fulfillment-center
+      related:
+        - ecommerce-fulfillment
+      measuredBy:
+        - order-cycle-time
+  - slug: micro-fulfillment-center
+    name: Micro Fulfillment Center || Mikro sipariş karşılama merkezi
+    abbr: MFC
+    sub: ret-omni
+    def: A small, usually automated facility near customers, often inside or beside a store. || Müşteriye yakın, genellikle otomasyonlu ve çoğu zaman mağaza içinde ya da yanında küçük tesis.
+    operation: Robots or shuttles bring totes to a few workstations. || Robotlar ya da mekikler kasaları birkaç iş istasyonuna getirir.
+    principle: Automation handles the fast items, and staff add fresh and bulky ones from the store. || Otomasyon hızlı ürünleri, çalışan ise taze ve hacimli ürünleri mağazadan tamamlar.
+    purpose: Combine nearness with low picking cost. || Yakınlığı düşük toplama maliyetiyle birleştirmek.
+    example: A supermarket gives up part of its back room for automation that prepares 600 orders a day. || Bir süpermarket arka deposunun bir kısmını günde 600 sipariş hazırlayan otomasyona ayırır.
+    pros:
+      - Little space || Az alan
+      - High speed || Yüksek hız
+    cons:
+      - High investment || Yüksek yatırım
+      - Needs constant volume || Sürekli hacim ister
+    sentence: The MFC opens next spring. || Mikro karşılama merkezi gelecek bahar açılıyor.
+    ind:
+      - grocery
+      - ecommerce
+    rel:
+      similar:
+        - dark-store
+      confused:
+        - dark-store
+      related:
+        - shuttle-system
+        - warehouse-automation
+      measuredBy:
+        - cost-per-order

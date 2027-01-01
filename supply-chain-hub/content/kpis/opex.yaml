@@ -1,0 +1,304 @@
+items:
+  - slug: oee
+    name: Overall Equipment Effectiveness || Toplam ekipman etkinliği
+    abbr: OEE
+    category: opex
+    sub: opx-flow
+    group: opex
+    unit: "%"
+    direction: higher
+    target: 85
+    def: Share of planned production time that is truly productive, combining availability, performance and quality. || Planlı üretim süresinin gerçekten verimli geçen kısmı; kullanılabilirlik, performans ve kaliteyi birleştirir.
+    expression: (planned - downtime) / planned * (idealCycle * total / (planned - downtime)) * (good / total) * 100
+    variables:
+      - id: planned
+        name: Planned time (min) || Planlı süre (dk)
+        value: 480
+      - id: downtime
+        name: Downtime (min) || Duruş (dk)
+        value: 60
+      - id: idealCycle
+        name: Ideal cycle time (min/unit) || İdeal çevrim süresi (dk/adet)
+        value: 0.5
+      - id: total
+        name: Total units || Toplam adet
+        value: 756
+      - id: good
+        name: Good units || Sağlam adet
+        value: 733
+    constraints:
+      - test: downtime < planned
+        message: Downtime must be shorter than planned time. || Duruş, planlı süreden kısa olmalıdır.
+      - test: good <= total
+        message: Good units cannot exceed total units. || Sağlam adet, toplamı aşamaz.
+      - test: idealCycle * total <= planned - downtime
+        message: Output is above the ideal rate. Check the ideal cycle time. || Üretim ideal hızın üzerinde. İdeal çevrim süresini kontrol edin.
+    reading: Always show the three factors too. Equal OEE values can have completely different causes. || Üç bileşeni de mutlaka gösterin. Aynı OEE değerinin nedenleri tamamen farklı olabilir.
+    improve:
+      - Attack the largest of the three losses || Üç kayıptan en büyüğüne odaklanın
+      - Shorten changeovers with SMED || Ayar sürelerini SMED ile kısaltın
+    rel:
+      related:
+        - mtbf
+        - mttr
+        - equipment-utilization
+      partOf:
+        - tpm
+    src:
+      - iso-22400
+  - slug: takt-time-kpi
+    name: Takt Time Calculation || Takt süresi hesaplaması
+    category: opex
+    sub: opx-flow
+    group: opex
+    unit: seconds
+    direction: target
+    def: Pace at which one unit must be finished to meet customer demand. || Müşteri talebini karşılamak için bir birimin tamamlanması gereken tempo.
+    expression: available * 60 / demand
+    variables:
+      - id: available
+        name: Available work time (min) || Kullanılabilir çalışma süresi (dk)
+        value: 450
+      - id: demand
+        name: Customer demand (units) || Müşteri talebi (adet)
+        value: 900
+    reading: Takt comes from demand, not from the line. Compare cycle time with it to see who is overloaded. || Takt hattan değil, talepten gelir. Aşırı yüklenen istasyonu görmek için çevrim süresiyle karşılaştırın.
+    improve:
+      - Balance work so each station stays just below takt || İşi, her istasyon taktın biraz altında kalacak şekilde dengeleyin
+    rel:
+      related:
+        - takt-time
+        - cycle-time
+        - standard-work
+    src:
+      - lean-lexicon
+  - slug: process-cycle-efficiency
+    name: Process Cycle Efficiency || Süreç çevrim etkinliği
+    abbr: PCE
+    category: opex
+    sub: opx-flow
+    group: opex
+    unit: "%"
+    direction: higher
+    target: 25
+    def: Value-adding time as a share of total lead time. || Değer katan sürenin toplam akış süresine oranı.
+    expression: valueAdded / leadTime * 100
+    variables:
+      - id: valueAdded
+        name: Value-adding time (min) || Değer katan süre (dk)
+        value: 45
+      - id: leadTime
+        name: Total lead time (min) || Toplam akış süresi (dk)
+        value: 960
+    constraints:
+      - test: valueAdded <= leadTime
+        message: Value-adding time cannot exceed lead time. || Değer katan süre, akış süresini aşamaz.
+    reading: Very low results are normal before improvement, because most of the time goods are waiting. || İyileştirme öncesinde çok düşük değer normaldir; çünkü ürün zamanın çoğunda bekler.
+    improve:
+      - Cut waiting between steps before speeding up the work || İşi hızlandırmadan önce adımlar arası beklemeyi azaltın
+    rel:
+      related:
+        - value-stream-mapping
+        - lead-time
+        - waste-elimination
+  - slug: capacity-utilization
+    name: Capacity Utilization || Kapasite kullanım oranı
+    category: performance
+    sub: kpi-productivity
+    group: opex
+    unit: "%"
+    direction: target
+    target: 85
+    def: Actual output as a share of the output the resource could deliver. || Gerçekleşen çıktının, kaynağın verebileceği çıktıya oranı.
+    expression: actual / capacity * 100
+    variables:
+      - id: actual
+        name: Actual output || Gerçekleşen çıktı
+        value: 17000
+      - id: capacity
+        name: Available capacity || Mevcut kapasite
+        value: 20000
+    reading: Queues grow sharply as utilization nears 100 percent, above all when work arrives unevenly. || Kullanım yüzde 100'e yaklaştıkça kuyruklar hızla büyür; özellikle iş düzensiz geliyorsa.
+    improve:
+      - Smooth the arrival of work || İşin geliş hızını dengeleyin
+      - Add capacity only at the bottleneck || Kapasiteyi yalnızca darboğaza ekleyin
+    rel:
+      related:
+        - bottleneck-analysis
+        - throughput
+        - equipment-utilization
+  - slug: throughput
+    name: Throughput || İş çıkış hızı
+    category: performance
+    sub: kpi-productivity
+    group: opex
+    unit: per-hour
+    direction: higher
+    def: Number of units a process completes per hour. || Bir sürecin saatte tamamladığı birim sayısı.
+    expression: units / hours
+    variables:
+      - id: units
+        name: Units completed || Tamamlanan birim
+        value: 36000
+      - id: hours
+        name: Hours || Saat
+        value: 24
+    reading: The slowest step sets it. Speeding up any other step adds stock between steps, not output. || Hızı en yavaş adım belirler. Başka bir adımı hızlandırmak çıktı değil, ara stok yaratır.
+    improve:
+      - Find and relieve the bottleneck || Darboğazı bulun ve rahatlatın
+    syn:
+      - Output rate
+      - Çıktı hızı
+    rel:
+      related:
+        - capacity-utilization
+        - bottleneck-analysis
+        - cycle-time
+    src:
+      - lean-lexicon
+  - slug: schedule-adherence
+    name: Schedule Adherence || Plana uyum oranı
+    category: opex
+    sub: opx-process
+    group: opex
+    unit: "%"
+    direction: higher
+    target: 95
+    def: Share of planned tasks completed in the planned time slot. || Planlanan işlerin planlanan zaman diliminde tamamlanan kısmı.
+    expression: onPlan / planned * 100
+    variables:
+      - id: planned
+        name: Planned tasks || Planlanan iş
+        value: 400
+      - id: onPlan
+        name: Tasks done on plan || Planına uygun yapılan iş
+        value: 372
+    constraints:
+      - test: onPlan <= planned
+        message: Tasks on plan cannot exceed planned tasks. || Plana uyan iş, planlananı aşamaz.
+    reading: Extra unplanned work does not compensate for planned work that was missed. || Plan dışı yapılan fazla iş, kaçırılan planlı işi telafi etmez.
+    improve:
+      - Plan to proven capacity, not to hope || Planı kanıtlanmış kapasiteye göre yapın
+    rel:
+      related:
+        - production-planning
+        - service-level
+  - slug: mtbf
+    name: Mean Time Between Failures || Arızalar arası ortalama süre
+    abbr: MTBF
+    category: transport
+    sub: trn-fleet
+    group: opex
+    unit: hours
+    direction: higher
+    target: 200
+    def: Average operating time of repairable equipment between two failures. || Onarılabilir ekipmanın iki arıza arasındaki ortalama çalışma süresi.
+    expression: operating / failures
+    variables:
+      - id: operating
+        name: Operating hours || Çalışma saati
+        value: 4800
+      - id: failures
+        name: Failures || Arıza sayısı
+        value: 16
+    reading: With only a few failures the figure jumps around. Use a long enough period. || Arıza sayısı azsa değer çok oynar. Yeterince uzun bir dönem kullanın.
+    improve:
+      - Service before the typical failure interval || Bakımı tipik arıza aralığından önce yapın
+      - Remove repeat failures at the root || Tekrarlayan arızanın kök nedenini giderin
+    rel:
+      related:
+        - mttr
+        - preventive-maintenance
+        - predictive-maintenance
+      usedIn:
+        - tpm
+    src:
+      - iso-22400
+  - slug: mttr
+    name: Mean Time To Repair || Ortalama onarım süresi
+    abbr: MTTR
+    category: transport
+    sub: trn-fleet
+    group: opex
+    unit: hours
+    direction: lower
+    target: 2
+    def: Average time needed to bring failed equipment back into use. || Arızalı ekipmanın yeniden çalışır hâle gelmesi için geçen ortalama süre.
+    expression: repair / failures
+    variables:
+      - id: repair
+        name: Total repair hours || Toplam onarım saati
+        value: 40
+      - id: failures
+        name: Failures || Arıza sayısı
+        value: 16
+    reading: Say whether waiting for a technician or a part is included. Users feel the whole downtime. || Teknisyen ya da parça beklemenin dahil olup olmadığını belirtin. Kullanıcı duruşun tamamını hisseder.
+    improve:
+      - Stock the parts that fail most || En çok arızalanan parçaları stoklayın
+      - Write short repair guides || Kısa onarım kılavuzları hazırlayın
+    rel:
+      related:
+        - mtbf
+        - fleet-availability
+    src:
+      - iso-22400
+  - slug: kaizen-implementation-rate
+    name: Suggestion Implementation Rate || Öneri uygulama oranı
+    category: opex
+    sub: opx-methods
+    group: opex
+    unit: "%"
+    direction: higher
+    target: 50
+    def: Share of employee improvement ideas that were put into practice. || Çalışanların iyileştirme önerilerinden hayata geçirilenlerin oranı.
+    expression: implemented / submitted * 100
+    variables:
+      - id: submitted
+        name: Ideas submitted || Verilen öneri
+        value: 120
+      - id: implemented
+        name: Ideas implemented || Uygulanan öneri
+        value: 66
+    constraints:
+      - test: implemented <= submitted
+        message: Implemented ideas cannot exceed submitted ideas. || Uygulanan, verilen öneriyi aşamaz.
+    reading: Fast answers matter more than the rate. People stop suggesting when nobody replies. || Hızlı yanıt, orandan daha önemlidir. Yanıt alamayan çalışan öneri vermeyi bırakır.
+    improve:
+      - Answer every idea within a week || Her öneriye bir hafta içinde yanıt verin
+      - Let teams implement small ideas themselves || Küçük önerileri ekiplerin kendisine uygulatın
+    rel:
+      related:
+        - kaizen
+        - continuous-improvement
+  - slug: sigma-dpmo
+    name: Defects per Million Opportunities || Milyon fırsatta hata sayısı
+    abbr: DPMO
+    category: opex
+    sub: opx-methods
+    group: opex
+    unit: count
+    direction: lower
+    target: 3000
+    def: Number of defects scaled to one million chances to make a defect. || Hata sayısının bir milyon hata fırsatına oranlanmış hâli.
+    expression: defects / (units * opportunities) * 1000000
+    variables:
+      - id: defects
+        name: Defects found || Bulunan hata
+        value: 72
+      - id: units
+        name: Units checked || Kontrol edilen birim
+        value: 8000
+      - id: opportunities
+        name: Opportunities per unit || Birim başına hata fırsatı
+        value: 5
+    reading: Counting more opportunities lowers DPMO without better work. Keep that number fixed. || Fırsat sayısını artırmak, iş iyileşmeden DPMO'yu düşürür. Bu sayıyı sabit tutun.
+    improve:
+      - Use a Pareto of defect types to choose the next project || Sonraki projeyi hata türlerinin Pareto'suna göre seçin
+    rel:
+      usedIn:
+        - six-sigma
+        - dmaic
+      related:
+        - supplier-defect-rate
+    src:
+      - asq-resources

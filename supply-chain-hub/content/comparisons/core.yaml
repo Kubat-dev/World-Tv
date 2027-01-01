@@ -1,0 +1,298 @@
+items:
+  - slug: logistics-vs-supply-chain
+    name: Logistics vs Supply Chain || Logistics ve Supply Chain farkı
+    category: scm
+    sub: scm-foundations
+    left: logistics
+    right: supply-chain-management
+    def: Logistics moves and stores goods. Supply chain management also covers sourcing, production, planning and cooperation between companies. || Lojistik ürünü taşır ve depolar. Tedarik zinciri yönetimi ayrıca kaynak bulma, üretim, planlama ve şirketler arası iş birliğini kapsar.
+    rows:
+      - aspect: Scope || Kapsam
+        left: Transport, storage, handling, delivery || Taşıma, depolama, elleçleme, teslimat
+        right: All steps from raw material to end customer || Ham maddeden son müşteriye tüm adımlar
+      - aspect: Main question || Temel soru
+        left: How do goods get there? || Ürün oraya nasıl ulaşır?
+        right: What should be made, bought, held and moved, and with whom? || Ne, kiminle üretilmeli, alınmalı, tutulmalı ve taşınmalı?
+      - aspect: Typical KPI || Tipik KPI
+        left: On-time delivery, cost per delivery || Zamanında teslimat, teslimat başı maliyet
+        right: OTIF, cash conversion cycle || OTIF, nakit dönüşüm süresi
+    example: A carrier that delivers on time has good logistics. If it delivers goods nobody ordered, the supply chain has failed. || Zamanında teslim eden taşıyıcının lojistiği iyidir. Kimsenin istemediği ürünü teslim ediyorsa tedarik zinciri başarısızdır.
+    guidance: Say logistics for physical flow. Say supply chain when planning, suppliers or production are involved. || Fiziksel akış için logistics, planlama, tedarikçi ya da üretim işin içindeyse supply chain deyin.
+    src:
+      - cscmp-glossary
+  - slug: efficiency-vs-effectiveness
+    name: Efficiency vs Effectiveness || Efficiency ve Effectiveness farkı
+    category: opex
+    sub: opx-flow
+    left: efficiency
+    right: effectiveness
+    def: Efficiency is doing things with few resources. Effectiveness is doing the things that reach the goal. || Efficiency işi az kaynakla yapmaktır. Effectiveness hedefe ulaştıran işi yapmaktır.
+    rows:
+      - aspect: Question || Soru
+        left: Are we doing it right? || İşi doğru mu yapıyoruz?
+        right: Are we doing the right thing? || Doğru işi mi yapıyoruz?
+      - aspect: Compares || Karşılaştırdığı
+        left: Resources used with a standard || Kullanılan kaynağı standartla
+        right: Result with the goal || Sonucu hedefle
+      - aspect: Risk if seen alone || Tek başına riski
+        left: Perfect work with no value || Değeri olmayan kusursuz iş
+        right: Goal reached at any price || Ne pahasına olursa olsun hedef
+    example: A full truck on the cheapest route is efficient. If it arrives after the store has closed, it is not effective. || En ucuz rotadaki dolu araç efficient'tır. Mağaza kapandıktan sonra varırsa effective değildir.
+    guidance: Check effectiveness first, then improve efficiency. || Önce effectiveness'ı kontrol edin, sonra efficiency'yi artırın.
+  - slug: productivity-vs-performance
+    name: Productivity vs Performance || Productivity ve Performance farkı
+    category: opex
+    sub: opx-flow
+    left: productivity
+    right: performance
+    def: Productivity is one ratio of output to input. Performance is the overall result against several goals. || Productivity çıktının girdiye tek bir oranıdır. Performance birden çok hedefe göre genel sonuçtur.
+    rows:
+      - aspect: Form || Biçim
+        left: One number, such as cases per hour || Saatte koli gibi tek sayı
+        right: "A set of results: quality, safety, time, cost || Sonuç kümesi: kalite, güvenlik, süre, maliyet"
+      - aspect: Strength || Gücü
+        left: Easy to compare over time || Zaman içinde kolay karşılaştırılır
+        right: Gives a fair, complete picture || Adil ve bütün bir görünüm verir
+      - aspect: Weakness || Zayıflığı
+        left: Blind to errors || Hatayı görmez
+        right: Needs agreed goals and weights || Uzlaşılmış hedef ve ağırlık ister
+    example: A picker with 180 lines an hour and many errors has high productivity and weak performance. || Saatte 180 satır toplayan ama çok hata yapan çalışanın productivity'si yüksek, performance'ı zayıftır.
+    guidance: Use productivity to plan capacity and performance to judge results. || Kapasite planında productivity, sonuç değerlendirmede performance kullanın.
+  - slug: fifo-vs-fefo
+    name: FIFO vs FEFO || FIFO ve FEFO farkı
+    category: inventory
+    sub: inv-rotation
+    left: fifo
+    right: fefo
+    def: FIFO ships by arrival date, FEFO by expiry date. || FIFO geliş tarihine, FEFO son kullanma tarihine göre sevk eder.
+    rows:
+      - aspect: Rule || Kural
+        left: Oldest receipt first || En eski kabul önce
+        right: Nearest expiry first || En yakın tarih önce
+      - aspect: Data needed || Gerekli veri
+        left: Receipt date || Kabul tarihi
+        right: Expiry date of every batch || Her partinin son kullanma tarihi
+      - aspect: Suits || Uygun ürün
+        left: Goods without expiry dates || Son kullanma tarihi olmayan ürün
+        right: Food, medicine, cosmetics || Gıda, ilaç, kozmetik
+    example: Batch A arrived on Monday and expires in June. Batch B arrived on Friday and expires in April. FIFO ships A, FEFO ships B. || A partisi pazartesi geldi, haziranda bitiyor. B partisi cuma geldi, nisanda bitiyor. FIFO A'yı, FEFO B'yi sevk eder.
+    guidance: If goods have an expiry date, use FEFO. || Üründe son kullanma tarihi varsa FEFO kullanın.
+  - slug: wms-vs-tms
+    name: WMS vs TMS || WMS ve TMS farkı
+    category: digital
+    sub: dig-systems
+    left: wms
+    right: tms
+    def: A WMS controls work inside the warehouse. A TMS controls transport outside it. || WMS depo içindeki işi, TMS depo dışındaki taşımayı yönetir.
+    rows:
+      - aspect: Controls || Yönettiği
+        left: Locations, stock, tasks || Lokasyon, stok, görev
+        right: Loads, routes, carriers, freight invoices || Yük, rota, taşıyıcı, navlun faturası
+      - aspect: Users || Kullanıcılar
+        left: Warehouse operators and supervisors || Depo çalışanı ve amirleri
+        right: Planners and dispatchers || Planlama ve sevk ekibi
+      - aspect: Typical result || Tipik sonuç
+        left: Accurate picking and stock || Doğru toplama ve stok
+        right: Lower freight cost, on-time arrival || Düşük navlun, zamanında varış
+    example: The TMS plans the truck for 15:00. The WMS releases picking so that the goods stand at the dock at 14:30. || TMS aracı 15:00'e planlar. WMS toplamayı, ürün 14:30'da rampada olacak şekilde açar.
+    guidance: Start with the area where errors or cost are larger. Connect both when shipping times matter. || Hatanın ya da maliyetin büyük olduğu alandan başlayın. Sevk saati önemliyse ikisini bağlayın.
+  - slug: agv-vs-amr
+    name: AGV vs AMR || AGV ve AMR farkı
+    category: mhe
+    sub: mhe-automation
+    left: agv
+    right: amr
+    def: An AGV follows a fixed path. An AMR finds its own way on a map and drives around obstacles. || AGV sabit yolu izler. AMR haritada kendi yolunu bulur ve engelin çevresinden dolaşır.
+    rows:
+      - aspect: Navigation || Yön bulma
+        left: Wire, tape, reflectors or fixed virtual lines || Tel, bant, yansıtıcı ya da sabit sanal hat
+        right: Map and sensors || Harita ve sensörler
+      - aspect: Obstacle || Engel
+        left: Stops and waits || Durur ve bekler
+        right: Plans a way around || Çevresinden yol planlar
+      - aspect: Changes || Değişiklik
+        left: Path must be rebuilt || Yol yeniden kurulur
+        right: Map is edited || Harita düzenlenir
+    example: A pallet left in the aisle stops the AGV until someone moves it. The AMR takes the next aisle. || Koridorda kalan palet, biri çekene kadar AGV'yi durdurur. AMR yan koridoru kullanır.
+    guidance: AGV for constant heavy flows on one path. AMR for changing layouts and mixed traffic. Some products mix both ideas. || Tek hatta sürekli ağır akış için AGV, değişen yerleşim ve karışık trafik için AMR. Bazı ürünler iki yaklaşımı birleştirir.
+    src:
+      - mhi-glossary
+  - slug: reach-truck-vs-forklift
+    name: Reach Truck vs Forklift || Reach Truck ve Forklift farkı
+    category: mhe
+    sub: mhe-trucks
+    left: reach-truck
+    right: counterbalance-forklift
+    def: A reach truck works in narrower aisles and lifts higher. A counterbalance forklift carries loads over ramps and outdoors. || Reach truck dar koridorda çalışır ve yükseğe kaldırır. Denge ağırlıklı forklift rampada ve dış alanda yük taşır.
+    rows:
+      - aspect: Stability || Denge
+        left: Support legs in front || Öndeki destek ayakları
+        right: Weight at the rear || Arkadaki denge ağırlığı
+      - aspect: Best place || En uygun yer
+        left: Racking on a flat indoor floor || Düz iç zeminde raf arası
+        right: Dock, yard, production || Rampa, saha, üretim
+      - aspect: Limits || Sınırlar
+        left: Poor on rough floors || Bozuk zeminde zayıf
+        right: Needs a wide aisle || Geniş koridor ister
+    example: A forklift unloads the truck and sets pallets down. A reach truck stores them at nine metres. || Forklift aracı boşaltıp paletleri bırakır. Reach truck bunları dokuz metreye yerleştirir.
+    guidance: Many warehouses use both. Check aisle width, lift height and floor in the maker's data sheet. || Birçok depo ikisini de kullanır. Koridor genişliği, kaldırma yüksekliği ve zemini üretici belgesinden kontrol edin.
+  - slug: otif-vs-fill-rate
+    name: OTIF vs Fill Rate || OTIF ve Fill Rate farkı
+    category: performance
+    sub: kpi-service
+    left: otif
+    right: fill-rate
+    def: OTIF counts orders that were both on time and complete. Fill rate counts the share of quantity delivered. || OTIF hem zamanında hem tam olan siparişi sayar. Fill rate teslim edilen miktarın payını ölçer.
+    rows:
+      - aspect: Unit || Birim
+        left: Whole order || Siparişin tamamı
+        right: Units or lines || Adet ya da satır
+      - aspect: Time || Zaman
+        left: Included || Dahil
+        right: Not included || Dahil değil
+      - aspect: Strictness || Katılık
+        left: One missing unit fails the order || Tek eksik adet siparişi başarısız kılar
+        right: One missing unit lowers the rate slightly || Tek eksik adet oranı az düşürür
+    example: 10 orders of 100 units each miss one unit. Fill rate is 99 percent and OTIF is 0. || Her biri 100 adetlik 10 siparişte birer adet eksiktir. Fill rate yüzde 99, OTIF 0'dır.
+    guidance: Use fill rate to steer stock, OTIF to see what the customer experiences. || Stoğu yönetmek için fill rate, müşterinin yaşadığını görmek için OTIF kullanın.
+  - slug: lead-time-vs-cycle-time
+    name: Lead Time vs Cycle Time || Lead Time ve Cycle Time farkı
+    category: opex
+    sub: opx-flow
+    left: lead-time
+    right: cycle-time
+    def: Lead time runs from request to delivery with all waiting. Cycle time covers one unit at one step. || Lead time talepten teslimata tüm beklemeyi içerir. Cycle time tek adımda tek birimi kapsar.
+    rows:
+      - aspect: Viewpoint || Bakış
+        left: Customer || Müşteri
+        right: Workplace || İş istasyonu
+      - aspect: Waiting || Bekleme
+        left: Included || Dahil
+        right: Not included || Dahil değil
+      - aspect: Used for || Kullanımı
+        left: Promises and stock || Söz ve stok
+        right: Capacity and balancing || Kapasite ve dengeleme
+    example: Packing takes two minutes, but the order arrives after three days. Two minutes is cycle time, three days is lead time. || Paketleme iki dakika sürer ama sipariş üç günde ulaşır. İki dakika cycle time, üç gün lead time'dır.
+    guidance: To please customers, cut the waiting in lead time first. || Müşteriyi memnun etmek için önce lead time içindeki beklemeyi azaltın.
+    src:
+      - lean-lexicon
+  - slug: procurement-vs-purchasing
+    name: Procurement vs Purchasing || Procurement ve Purchasing farkı
+    category: procurement
+    sub: prc-sourcing
+    left: procurement
+    right: purchasing
+    def: Procurement is the whole process from need to supplier management. Purchasing is the ordering part of it. || Procurement ihtiyaçtan tedarikçi yönetimine tüm süreçtir. Purchasing bunun sipariş kısmıdır.
+    rows:
+      - aspect: Nature || Yapısı
+        left: Strategic || Stratejik
+        right: Transactional || İşlemsel
+      - aspect: Horizon || Ufuk
+        left: Years || Yıllar
+        right: Days and weeks || Gün ve hafta
+      - aspect: Goal || Hedef
+        left: Best total value and low risk || En iyi toplam değer, düşük risk
+        right: Right order, on time || Doğru ve zamanında sipariş
+    example: Procurement signs a two-year film contract. Purchasing orders ten pallets from it every month. || Procurement iki yıllık film sözleşmesi yapar. Purchasing her ay bu sözleşmeden on palet sipariş eder.
+    guidance: Many companies use both words for one team. Ask which tasks are meant. || Birçok şirket iki kelimeyi tek ekip için kullanır. Hangi görevlerin kastedildiğini sorun.
+    src:
+      - cips-knowledge
+  - slug: safety-stock-vs-buffer-stock
+    name: Safety Stock vs Buffer Stock || Safety Stock ve Buffer Stock farkı
+    category: inventory
+    sub: inv-levels
+    left: safety-stock
+    right: buffer-stock
+    def: Safety stock covers uncertainty of demand and supply. Buffer stock separates process steps. In daily use the words are often mixed. || Safety stock talep ve tedarik belirsizliğini karşılar. Buffer stock süreç adımlarını ayırır. Günlük dilde çoğu zaman karıştırılır.
+    rows:
+      - aspect: Protects against || Koruduğu durum
+        left: Higher demand, late supply || Yüksek talep, geç tedarik
+        right: Stops and different speeds between steps || Adımlar arası duruş ve hız farkı
+      - aspect: Place || Yeri
+        left: Warehouse or store || Depo ya da mağaza
+        right: Between two steps of a process || Sürecin iki adımı arasında
+      - aspect: Size from || Büyüklüğü
+        left: Variation, lead time, service level || Değişkenlik, tedarik süresi, hizmet seviyesi
+        right: Length of typical stops || Tipik duruşun süresi
+    example: 200 extra bottles in the store are safety stock. 30 minutes of cartons before the packing line are buffer stock. || Mağazadaki 200 ek şişe safety stock'tur. Paketleme hattı önündeki 30 dakikalık koli buffer stock'tur.
+    guidance: Agree on the meaning in your company before you compare figures. || Rakamları karşılaştırmadan önce şirketinizde anlamı kararlaştırın.
+    src:
+      - ascm-dictionary
+  - slug: stock-accuracy-vs-inventory-accuracy
+    name: Stock Accuracy vs Inventory Accuracy || Stock Accuracy ve Inventory Accuracy farkı
+    category: inventory
+    sub: inv-control
+    left: stock-accuracy
+    right: inventory-accuracy
+    def: No standard separates them strictly. In many retailers stock accuracy is checked per item and store, while inventory accuracy is the measured KPI of the whole site. || İkisini kesin ayıran bir standart yoktur. Birçok perakendecide stock accuracy ürün ve mağaza bazında kontrol, inventory accuracy tüm tesisin ölçülen KPI'ıdır.
+    rows:
+      - aspect: Typical use || Tipik kullanım
+        left: Daily talk in stores || Mağazada günlük dil
+        right: Reports and audits || Rapor ve denetim
+      - aspect: Level || Düzey
+        left: Single item and place || Tek ürün ve yer
+        right: Warehouse or company || Depo ya da şirket
+      - aspect: Includes || İçeriği
+        left: Mostly quantity || Çoğunlukla miktar
+        right: Quantity and often location and batch || Miktar, çoğu zaman lokasyon ve parti
+    example: "The shampoo record is wrong: low stock accuracy for that item. 970 of 1,000 checked locations are right: inventory accuracy of 97 percent. || Şampuan kaydı yanlıştır: o üründe düşük stock accuracy. Kontrol edilen 1.000 gözün 970'i doğrudur: yüzde 97 inventory accuracy."
+    guidance: Write the definition and tolerance next to the figure, whichever word you use. || Hangi kelimeyi kullanırsanız kullanın, rakamın yanına tanımı ve toleransı yazın.
+  - slug: cross-docking-vs-direct-shipping
+    name: Cross Docking vs Direct Shipping || Cross Docking ve Direct Shipping farkı
+    category: logistics
+    sub: log-flows
+    left: cross-docking
+    right: direct-shipping
+    def: Cross docking passes goods through a hub without storing them. Direct shipping goes from supplier to receiver without a hub. || Cross docking ürünü depolamadan merkezden geçirir. Direct shipping merkez olmadan tedarikçiden alıcıya gider.
+    rows:
+      - aspect: Hub || Merkez
+        left: Yes, for hours || Var, birkaç saat
+        right: None || Yok
+      - aspect: Needs || Gereği
+        left: Exact timing and pre-sorted goods || Tam zamanlama ve önceden ayrılmış ürün
+        right: Large orders per receiver || Alıcı başına büyük sipariş
+      - aspect: Strength || Gücü
+        left: Joins many suppliers in one delivery || Birçok tedarikçiyi tek teslimatta birleştirir
+        right: Least handling and shortest path || En az elleçleme, en kısa yol
+    example: Water in full trucks goes directly to large stores. Fresh food from 20 farms is joined at a cross dock. || Tam araç su doğrudan büyük mağazaya gider. 20 çiftliğin taze ürünü cross dock'ta birleşir.
+    guidance: Ship directly when one receiver fills a vehicle. Cross dock when many small flows go to the same places. || Alıcı tek başına aracı dolduruyorsa direct shipping, çok sayıda küçük akış aynı yerlere gidiyorsa cross docking seçin.
+  - slug: picking-vs-putaway
+    name: Picking vs Putaway || Picking ve Putaway farkı
+    category: warehouse
+    sub: wh-picking
+    left: picking
+    right: putaway
+    def: Putaway brings received goods to storage. Picking takes goods out for an order. || Putaway gelen ürünü depolama gözüne götürür. Picking sipariş için ürünü çıkarır.
+    rows:
+      - aspect: Direction || Yön
+        left: Out of storage || Depodan dışarı
+        right: Into storage || Depoya içeri
+      - aspect: Trigger || Tetikleyen
+        left: Customer order || Müşteri siparişi
+        right: Goods receipt || Mal kabul
+      - aspect: Typical unit || Tipik birim
+        left: Pieces and cases || Adet ve koli
+        right: Mostly pallets || Çoğunlukla palet
+    example: A pallet is put away in ten minutes in the morning and then picked in 48 small parts over three days. || Palet sabah on dakikada yerleştirilir, sonra üç günde 48 küçük parça hâlinde toplanır.
+    guidance: Good putaway makes picking short. Plan locations with picking in mind. || İyi putaway toplamayı kısaltır. Lokasyonu toplamayı düşünerek planlayın.
+  - slug: forecast-accuracy-vs-forecast-bias
+    name: Forecast Accuracy vs Forecast Bias || Forecast Accuracy ve Forecast Bias farkı
+    category: ordering
+    sub: ord-forecast
+    left: forecast-accuracy
+    right: forecast-bias
+    def: Accuracy shows how large the errors are. Bias shows whether they lean to one side. || Accuracy hatanın ne kadar büyük olduğunu, bias sürekli tek yöne kayıp kaymadığını gösterir.
+    rows:
+      - aspect: Sign of errors || Hatanın işareti
+        left: Ignored || Dikkate alınmaz
+        right: Kept, so errors can cancel out || Korunur, hatalar birbirini götürebilir
+      - aspect: Good value || İyi değer
+        left: Close to 100 percent || Yüzde 100'e yakın
+        right: Close to zero || Sıfıra yakın
+      - aspect: Cause || Neden
+        left: Random variation || Rastgele değişkenlik
+        right: Optimism, old parameters, wrong model || İyimserlik, eski parametre, yanlış model
+    example: Forecast 100 each week, sales 50 and 150. Bias is zero, but accuracy is poor. || Her hafta 100 tahmin edilir, satış 50 ve 150 olur. Bias sıfırdır ama accuracy kötüdür.
+    guidance: Remove bias first, because it has a cause you can find. Then work on accuracy. || Önce bias'ı giderin; bulunabilir bir nedeni vardır. Sonra accuracy üzerinde çalışın.
+    src:
+      - ascm-dictionary

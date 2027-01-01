@@ -1,0 +1,314 @@
+// One KnowledgeItem row per thing a reader can open, plus a 1:1 detail table per
+// kind. Graph edges, citations, versions and search all key on KnowledgeItem, so
+// adding a new kind never means touching them.
+// Json columns hold { en, tr } text or lists of it; src/content/schema.ts is
+// their contract and every write goes through it.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ItemKind {
+  TERM
+  KPI
+  PROCESS
+  METHOD
+  COMPARISON
+  COURSE
+}
+
+enum PublishState {
+  DRAFT
+  PUBLISHED
+}
+
+/// DRAFT: incomplete. SOURCE_PENDING: written in full, not yet checked against a
+/// source. VERIFIED: checked against at least one cited source (enforced in code).
+enum Verification {
+  DRAFT
+  SOURCE_PENDING
+  VERIFIED
+}
+
+enum RelationType {
+  RELATED_TO
+  PART_OF
+  USED_IN
+  MEASURED_BY
+  DEPENDS_ON
+  SIMILAR_TO
+  OPPOSITE_OF
+  PROCESS_STEP
+  EQUIPMENT_USED_IN
+  CONFUSED_WITH
+}
+
+model Category {
+  id            String          @id
+  nameEn        String
+  nameTr        String
+  descriptionEn String
+  descriptionTr String
+  icon          String
+  position      Int
+  subcategories Subcategory[]
+  items         KnowledgeItem[]
+}
+
+model Subcategory {
+  id         String          @id
+  categoryId String
+  category   Category        @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  nameEn     String
+  nameTr     String
+  position   Int
+  items      KnowledgeItem[]
+
+  @@index([categoryId])
+}
+
+model KnowledgeItem {
+  id               String       @id @default(uuid())
+  kind             ItemKind
+  /// Unique across kinds, so content files can refer to anything by slug alone.
+  slug             String       @unique
+  nameEn           String
+  nameTr           String
+  abbreviation     String?
+  categoryId       String
+  category         Category     @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  subcategoryId    String?
+  subcategory      Subcategory? @relation(fields: [subcategoryId], references: [id], onDelete: SetNull)
+  definitionEn     String
+  definitionTr     String
+  synonyms         String[]
+  industries       String[]
+  publishState     PublishState @default(DRAFT)
+  verification     Verification @default(SOURCE_PENDING)
+  verificationNote String?
+  verifiedAt       DateTime?
+  /// Set when an admin edits the item, so re-seeding never overwrites that work.
+  editedInAdmin    Boolean      @default(false)
+  version          Int          @default(1)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @default(now())
+
+  term       TermDetail?
+  equipment  EquipmentDetail?
+  kpi        KpiDetail?
+  process    ProcessDetail?
+  method     MethodDetail?
+  comparison ComparisonDetail?
+  course     CourseDetail?
+
+  outgoing  Relation[]    @relation("from")
+  incoming  Relation[]    @relation("to")
+  citations Citation[]
+  versions  ItemVersion[]
+  search    SearchDoc?
+
+  comparedLeft  ComparisonDetail[] @relation("comparedLeft")
+  comparedRight ComparisonDetail[] @relation("comparedRight")
+
+  @@index([categoryId, kind, publishState])
+  @@index([subcategoryId])
+  @@index([kind, publishState, nameEn])
+  @@index([updatedAt])
+}
+
+model TermDetail {
+  itemId    String        @id
+  item      KnowledgeItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  operation Json?
+  principle Json?
+  purpose   Json?
+  example   Json?
+  pros      Json?
+  cons      Json?
+  sentence  Json?
+}
+
+model EquipmentDetail {
+  itemId  String        @id
+  item    KnowledgeItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  group   String
+  drawing String
+  safety  Json
+  specs   Json
+
+  @@index([group])
+}
+
+model KpiDetail {
+  itemId      String        @id
+  item        KnowledgeItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  group       String
+  unit        String
+  direction   String
+  expression  String
+  variables   Json
+  constraints Json
+  target      Float?
+  reading     Json
+  improve     Json
+
+  @@index([group])
+}
+
+model ProcessDetail {
+  itemId        String        @id
+  item          KnowledgeItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  owner         Json
+  inputs        Json
+  outputs       Json
+  steps         Json
+  systems       Json
+  controls      Json
+  risks         Json
+  opportunities Json
+  scenario      Json
+}
+
+model MethodDetail {
+  itemId     String        @id
+  item       KnowledgeItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  history    Json
+  purpose    Json
+  principles Json
+  steps      Json
+  scenario   Json
+  pros       Json
+  limits     Json
+  tools      Json
+  outcomes   Json
+}
+
+model ComparisonDetail {
+  itemId   String        @id
+  item     KnowledgeItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  leftId   String
+  left     KnowledgeItem @relation("comparedLeft", fields: [leftId], references: [id], onDelete: Restrict)
+  rightId  String
+  right    KnowledgeItem @relation("comparedRight", fields: [rightId], references: [id], onDelete: Restrict)
+  rows     Json
+  example  Json
+  guidance Json
+
+  @@index([leftId])
+  @@index([rightId])
+}
+
+model CourseDetail {
+  itemId  String        @id
+  item    KnowledgeItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  level   String
+  minutes Int
+  lessons Json
+  cards   Json
+  quiz    Json
+}
+
+model Relation {
+  id     String        @id @default(uuid())
+  fromId String
+  from   KnowledgeItem @relation("from", fields: [fromId], references: [id], onDelete: Cascade)
+  toId   String
+  to     KnowledgeItem @relation("to", fields: [toId], references: [id], onDelete: Cascade)
+  type   RelationType
+
+  @@unique([fromId, toId, type])
+  @@index([toId])
+}
+
+model Source {
+  id         String     @id
+  title      String
+  publisher  String
+  url        String
+  published  String?
+  kind       String
+  supportsEn String
+  supportsTr String
+  citations  Citation[]
+}
+
+model Citation {
+  itemId   String
+  item     KnowledgeItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  sourceId String
+  source   Source        @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@id([itemId, sourceId])
+  @@index([sourceId])
+}
+
+model Organization {
+  id         String @id
+  name       String
+  nameTr     String
+  url        String
+  aboutEn    String
+  aboutTr    String
+  frameworks Json
+  position   Int
+}
+
+/// What an abbreviation means in each sector (RT: reach truck, radiographic testing...).
+model AbbreviationSense {
+  id          String  @id @default(uuid())
+  abbr        String
+  expansionEn String
+  expansionTr String
+  sectorEn    String
+  sectorTr    String
+  termSlug    String?
+
+  @@unique([abbr, expansionEn])
+}
+
+model ItemVersion {
+  id        String        @id @default(uuid())
+  itemId    String
+  item      KnowledgeItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  version   Int
+  snapshot  Json
+  note      String?
+  createdAt DateTime      @default(now())
+
+  @@unique([itemId, version])
+}
+
+/// Denormalised, accent-folded search row. The full-text index on
+/// body lives in the migration because Prisma cannot express it.
+model SearchDoc {
+  itemId   String        @id
+  item     KnowledgeItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  abbr     String
+  names    String
+  keywords String
+  body     String
+
+  @@index([abbr])
+  @@index([names(ops: raw("gin_trgm_ops"))], type: Gin)
+  @@index([keywords(ops: raw("gin_trgm_ops"))], type: Gin)
+}
+
+model SearchCount {
+  query    String   @id
+  label    String
+  count    Int      @default(1)
+  lastSeen DateTime @default(now())
+}
+
+model LoginAttempt {
+  id        String   @id @default(uuid())
+  ip        String
+  createdAt DateTime @default(now())
+
+  @@index([ip, createdAt])
+}

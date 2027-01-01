@@ -1,0 +1,297 @@
+category: finance
+items:
+  - slug: logistics-cost
+    name: Logistics Cost || Lojistik maliyeti
+    sub: fin-cost
+    def: The sum of all costs of moving, storing and managing goods. || Ürünü taşıma, depolama ve yönetme maliyetlerinin toplamı.
+    operation: Main parts are transport, warehousing, stock holding, packaging and administration. || Ana kalemler taşıma, depolama, stok tutma, ambalaj ve yönetimdir.
+    principle: The parts influence each other, so the total matters more than any single part. || Kalemler birbirini etkiler; toplam, tek tek kalemlerden önemlidir.
+    purpose: Compare solutions and price products correctly. || Çözümleri karşılaştırmak ve ürünü doğru fiyatlamak.
+    example: Cheaper sea freight raises stock in transit, and the total is higher than by rail. || Daha ucuz deniz navlunu yoldaki stoğu artırır, toplam demiryolundan yüksek çıkar.
+    pros:
+      - Shows trade-offs || Dengeleri gösterir
+    cons:
+      - Some costs hide in other budgets || Bazı maliyetler başka bütçelerde gizlidir
+    sentence: Logistics cost is 7 percent of sales. || Lojistik maliyeti satışın yüzde 7'si.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - transportation-cost
+        - warehousing-cost
+        - inventory-carrying-cost
+      measuredBy:
+        - supply-chain-cost-ratio
+  - slug: transportation-cost
+    name: Transportation Cost || Taşıma maliyeti
+    sub: fin-cost
+    def: All costs of moving goods between places, by own vehicles or carriers. || Ürünü kendi aracıyla ya da taşıyıcıyla noktalar arasında taşımanın tüm maliyeti.
+    operation: It includes freight, fuel, tolls, drivers, waiting and returns. || Navlun, yakıt, geçiş ücreti, sürücü, bekleme ve iadeyi içerir.
+    principle: Cost per unit falls with distance and weight used, because fixed trip costs are shared. || Sefer sabit maliyeti paylaşıldığı için birim maliyet, dolulukla ve mesafeyle düşer.
+    purpose: Find savings in load, route and mode. || Yük, rota ve modda tasarruf bulmak.
+    example: Filling trucks to 90 instead of 70 percent cuts cost per pallet by more than a fifth. || Araç doluluğunun yüzde 70'ten 90'a çıkması palet başı maliyeti beşte birden fazla düşürür.
+    pros:
+      - Easy to read from invoices || Faturadan kolay okunur
+    cons:
+      - Changes with fuel prices || Yakıt fiyatıyla değişir
+    sentence: Transportation cost rose in winter. || Taşıma maliyeti kışın arttı.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - logistics-cost
+      related:
+        - route-optimization
+        - consolidation
+      measuredBy:
+        - cost-per-km
+        - cost-per-delivery
+  - slug: warehousing-cost
+    name: Warehousing Cost || Depolama maliyeti
+    sub: fin-cost
+    def: "All costs of running a warehouse: space, labour, equipment, energy and systems. || Deponun işletilmesine ait tüm maliyetler: alan, iş gücü, ekipman, enerji ve sistem."
+    operation: It is split into storage cost, which depends on space and time, and handling cost, which depends on volume. || Alan ve zamana bağlı saklama maliyeti ile hacme bağlı elleçleme maliyetine ayrılır.
+    principle: Space is mostly fixed, so unit cost rises when the warehouse is half empty. || Alan çoğunlukla sabittir; depo yarı boşken birim maliyet artar.
+    purpose: Price services and compare own against outside storage. || Hizmeti fiyatlamak, kendi deposunu dış depoyla karşılaştırmak.
+    example: Splitting storage and handling shows that customer B fills the racks but orders little. || Saklama ve elleçlemeyi ayırmak, B müşterisinin rafları doldurduğunu ama az sipariş verdiğini gösterir.
+    pros:
+      - Basis for fair tariffs || Adil tarifenin temeli
+    cons:
+      - Shared costs need a key || Ortak maliyet dağıtım anahtarı ister
+    sentence: Warehousing cost per pallet is stable. || Palet başı depolama maliyeti sabit.
+    ind:
+      - 3pl
+      - retail
+      - manufacturing
+    rel:
+      partOf:
+        - logistics-cost
+      confused:
+        - holding-cost
+      related:
+        - warehouse-capacity
+      measuredBy:
+        - cost-per-pallet
+        - cost-per-case
+  - slug: inventory-carrying-cost
+    name: Inventory Carrying Cost || Stok bulundurma maliyeti
+    sub: fin-cost
+    def: "The yearly cost of owning stock: capital, space, insurance, ageing and loss. || Stok sahibi olmanın yıllık maliyeti: sermaye, alan, sigorta, eskime ve kayıp."
+    operation: It is normally given as a percentage of average stock value. || Genellikle ortalama stok değerinin yüzdesi olarak verilir.
+    principle: Each part is estimated per year and added. Capital is usually the largest. || Her kalem yıllık tahmin edilip toplanır. En büyüğü çoğunlukla sermayedir.
+    purpose: Show that stock is not free. || Stoğun bedava olmadığını göstermek.
+    example: At 25 percent, extra stock worth 2 million costs 500,000 a year. || Yüzde 25 oranla 2 milyon değerindeki ek stok yılda 500.000 maliyet getirir.
+    pros:
+      - Makes stock decisions comparable || Stok kararlarını karşılaştırılabilir kılar
+    cons:
+      - Based on estimates || Tahmine dayanır
+    sentence: Inventory carrying cost is 25 percent. || Stok bulundurma maliyeti yüzde 25.
+    ind:
+      - cross-industry
+    rel:
+      similar:
+        - holding-cost
+      confused:
+        - holding-cost
+      opposite:
+        - ordering-cost
+      related:
+        - economic-order-quantity
+      measuredBy:
+        - inventory-carrying-cost-rate
+    src:
+      - ascm-dictionary
+  - slug: holding-cost
+    name: Holding Cost || Elde tutma maliyeti
+    sub: fin-cost
+    def: The cost of keeping one unit in stock for a period, as used in order formulas. || Sipariş formüllerinde kullanılan, bir birimi bir dönem stokta tutma maliyeti.
+    operation: Many companies treat it as the same as carrying cost. In formulas it is the amount per unit and year. || Birçok şirket bulundurma maliyetiyle aynı sayar. Formülde birim ve yıl başına tutardır.
+    principle: Unit cost multiplied by the carrying cost rate. || Birim maliyetin stok bulundurma oranıyla çarpımıdır.
+    purpose: Feed the economic order quantity. || Ekonomik sipariş miktarına girdi sağlamak.
+    example: An item costs 80 and the rate is 25 percent, so the holding cost is 20 a year. || Ürün 80, oran yüzde 25 ise elde tutma maliyeti yılda 20'dir.
+    pros:
+      - Simple to calculate || Hesabı basittir
+    cons:
+      - The same rate does not fit all goods || Aynı oran her ürüne uymaz
+    sentence: The holding cost is 20 per unit. || Elde tutma maliyeti birim başına 20.
+    ind:
+      - cross-industry
+    rel:
+      similar:
+        - inventory-carrying-cost
+      confused:
+        - inventory-carrying-cost
+        - warehousing-cost
+      usedIn:
+        - economic-order-quantity
+      measuredBy:
+        - eoq-level
+    src:
+      - ascm-dictionary
+  - slug: ordering-cost
+    name: Ordering Cost || Sipariş verme maliyeti
+    sub: fin-cost
+    def: The cost caused by each order, regardless of its size. || Miktarından bağımsız olarak her siparişin yarattığı maliyet.
+    operation: It covers preparing, sending, receiving, checking and paying. || Hazırlama, gönderme, teslim alma, kontrol ve ödemeyi kapsar.
+    principle: Total yearly effort divided by the number of orders gives an average. || Yıllık toplam emeğin sipariş sayısına bölümü ortalamayı verir.
+    purpose: Decide how often to order. || Ne sıklıkta sipariş verileceğini belirlemek.
+    example: Electronic ordering cuts the cost from 150 to 40, so smaller, more frequent orders make sense. || Elektronik sipariş maliyeti 150'den 40'a iner; küçük ve sık sipariş mantıklı hâle gelir.
+    pros:
+      - Shows the value of automation || Otomasyonun değerini gösterir
+    cons:
+      - Saved minutes do not always save money || Kazanılan dakika her zaman para kazandırmaz
+    sentence: The ordering cost is 40 per order. || Sipariş verme maliyeti sipariş başına 40.
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - inventory-carrying-cost
+      usedIn:
+        - economic-order-quantity
+      related:
+        - purchase-order
+      measuredBy:
+        - eoq-level
+    src:
+      - ascm-dictionary
+  - slug: cost-to-serve
+    name: Cost to Serve || Hizmet etme maliyeti
+    abbr: CTS
+    sub: fin-cost
+    def: The full cost of serving one customer, channel or product. || Bir müşteriye, kanala ya da ürüne hizmet etmenin tam maliyeti.
+    operation: It adds order handling, picking, delivery, returns and service to product cost. || Ürün maliyetine sipariş işleme, toplama, teslimat, iade ve hizmeti ekler.
+    principle: "Costs are assigned by activity: who orders often and little costs more. || Maliyet faaliyete göre dağıtılır; sık ve az sipariş veren daha pahalıdır."
+    purpose: See which customers really earn money. || Hangi müşterinin gerçekten kazandırdığını görmek.
+    example: A large customer with daily small orders turns out to lose money. A weekly order day fixes it. || Her gün küçük sipariş veren büyük bir müşterinin zarar ettirdiği görülür. Haftalık sipariş günü sorunu çözer.
+    pros:
+      - Basis for terms and prices || Şart ve fiyat için temel
+    cons:
+      - Needs activity data || Faaliyet verisi ister
+    sentence: Cost to serve is highest online. || Hizmet etme maliyeti online'da en yüksektir.
+    ind:
+      - fmcg
+      - 3pl
+      - ecommerce
+    rel:
+      related:
+        - logistics-cost
+        - cost-optimization
+      measuredBy:
+        - cost-per-order
+        - contribution-margin
+  - slug: cost-optimization
+    name: Cost Optimization || Maliyet optimizasyonu
+    sub: fin-cost
+    def: Finding the best balance of cost, service and risk rather than the lowest cost. || En düşük maliyeti değil; maliyet, hizmet ve risk arasında en iyi dengeyi bulma.
+    operation: It may even raise one cost to lower the total. || Toplamı düşürmek için tek bir maliyeti artırabilir bile.
+    principle: Options are compared by total cost at an equal service level. || Seçenekler eşit hizmet seviyesinde toplam maliyete göre karşılaştırılır.
+    purpose: Achieve savings that last. || Kalıcı tasarruf sağlamak.
+    example: Better packaging costs 1 more per order and saves 3 in damage and returns. || Daha iyi ambalaj sipariş başına 1 pahalıdır, hasar ve iadede 3 kazandırır.
+    pros:
+      - Protects service || Hizmeti korur
+    cons:
+      - Slower than simple cuts || Basit kesintiden yavaştır
+    sentence: Cost optimization looks at the whole chain. || Maliyet optimizasyonu tüm zincire bakar.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - cost-reduction
+      related:
+        - cost-to-serve
+        - total-cost-of-ownership
+      measuredBy:
+        - supply-chain-cost-ratio
+  - slug: working-capital
+    name: Working Capital || İşletme sermayesi
+    sub: fin-capital
+    def: "Money tied up in daily business: current assets minus current liabilities. || Günlük işte bağlı para: dönen varlıklar eksi kısa vadeli borçlar."
+    operation: In operations the focus is on stock and receivables minus payables. || Operasyonda odak, stok ve alacaklardan borçların çıkarılmasıdır.
+    principle: Less stock, faster collection or later payment frees cash. || Az stok, hızlı tahsilat ya da geç ödeme nakit açar.
+    purpose: Keep the company able to pay. || Şirketin ödeme gücünü korumak.
+    example: Ten days less stock frees 4 million for a company with daily cost of goods of 400,000. || Günlük satılan mal maliyeti 400.000 olan şirkette on gün az stok 4 milyon açar.
+    pros:
+      - Links logistics to cash || Lojistiği nakde bağlar
+    cons:
+      - Cutting too far harms service and suppliers || Aşırı kesinti hizmete ve tedarikçiye zarar verir
+    sentence: Working capital fell by 4 million. || İşletme sermayesi 4 milyon azaldı.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - inventory-management
+        - overstock
+      measuredBy:
+        - working-capital-ratio
+        - cash-conversion-cycle
+  - slug: return-on-investment
+    name: Return on Investment || Yatırım getirisi
+    abbr: ROI
+    sub: fin-capital
+    def: The gain from an investment compared with its cost. || Bir yatırımın kazancının maliyetine oranı.
+    operation: It is used to rank projects such as automation, software or training. || Otomasyon, yazılım ya da eğitim gibi projeleri sıralamak için kullanılır.
+    principle: Net gain divided by cost. The period must always be named, because a longer one looks better. || Net kazancın maliyete bölümüdür. Dönem mutlaka belirtilmelidir; uzun dönem daha iyi görünür.
+    purpose: Put money where it returns most. || Parayı en çok getiri sağlayan yere koymak.
+    example: "Scanners cost 100,000 and save 160,000 in two years: 60 percent over that period. || Tarayıcı 100.000 tutar ve iki yılda 160.000 kazandırır: o dönem için yüzde 60."
+    pros:
+      - Widely understood || Yaygın olarak bilinir
+    cons:
+      - Ignores timing and risk || Zamanlamayı ve riski göz ardı eder
+    sentence: What is the ROI over three years? || Üç yıllık yatırım getirisi ne kadar?
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - return-on-assets
+      related:
+        - total-cost-of-ownership
+        - project-charter
+      measuredBy:
+        - return-on-investment-kpi
+        - payback-period
+  - slug: return-on-assets
+    name: Return on Assets || Varlık getirisi
+    abbr: ROA
+    sub: fin-capital
+    def: Profit compared with all assets a company uses. || Kârın, şirketin kullandığı tüm varlıklara oranı.
+    operation: Warehouses, trucks and stock are assets, so logistics influences it strongly. || Depo, araç ve stok birer varlıktır; lojistik bu oranı güçlü etkiler.
+    principle: It is margin multiplied by asset turnover, so both higher profit and fewer assets help. || Kâr marjı ile varlık devrinin çarpımıdır; hem kâr artışı hem varlık azalışı yardımcı olur.
+    purpose: Judge how well assets are used. || Varlığın ne kadar iyi kullanıldığını değerlendirmek.
+    example: Two companies earn the same, but one rents its trucks and shows a higher ROA. || İki şirket aynı kârı eder; araçlarını kiralayanın varlık getirisi daha yüksek görünür.
+    pros:
+      - Includes the balance sheet || Bilançoyu da hesaba katar
+    cons:
+      - Hard to compare across industries || Sektörler arası karşılaştırması zor
+    sentence: Lower stock improved our ROA. || Düşen stok varlık getirimizi iyileştirdi.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - return-on-investment
+      related:
+        - working-capital
+        - profitability
+      measuredBy:
+        - return-on-assets-kpi
+  - slug: profitability
+    name: Profitability || Kârlılık
+    sub: fin-capital
+    def: The ability to earn more than is spent, usually seen as profit in relation to sales. || Harcanandan fazlasını kazanma yeteneği; genellikle kârın satışa oranıyla görülür.
+    operation: It is examined per product, customer, channel and site. || Ürün, müşteri, kanal ve tesis bazında incelenir.
+    principle: Sales minus product cost gives gross margin. Minus costs caused directly it gives contribution. || Satıştan ürün maliyeti çıkınca brüt marj, doğrudan maliyet de çıkınca katkı payı bulunur.
+    purpose: Decide what to grow, change or stop. || Neyin büyütüleceğine, değiştirileceğine ya da durdurulacağına karar vermek.
+    example: The best-selling item has high sales but, after returns and delivery, the lowest contribution. || En çok satan ürünün satışı yüksektir ama iade ve teslimat sonrası katkısı en düşüktür.
+    pros:
+      - Directs attention to value || Dikkati değere yöneltir
+    cons:
+      - Depends on how shared costs are divided || Ortak maliyetin dağıtımına bağlıdır
+    sentence: Profitability differs widely by channel. || Kârlılık kanala göre çok değişiyor.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - cost-to-serve
+        - return-on-assets
+      measuredBy:
+        - gross-margin
+        - contribution-margin

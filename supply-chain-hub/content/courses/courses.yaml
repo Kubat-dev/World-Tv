@@ -1,0 +1,749 @@
+items:
+  - slug: course-supply-chain-fundamentals
+    name: Supply Chain Fundamentals || Tedarik Zinciri Temelleri
+    category: scm
+    sub: scm-foundations
+    level: beginner
+    minutes: 35
+    def: What a supply chain is, how goods, information and money flow, and how planning connects them. || Tedarik zinciri nedir; ürün, bilgi ve para nasıl akar; planlama bunları nasıl birleştirir.
+    lessons:
+      - title: Three flows || Üç akış
+        body: "Goods flow from suppliers to customers. Money flows the other way. Information must flow both ways: demand to the suppliers, and availability to the customer. Most costly surprises come from late information, not from slow trucks. || Ürün tedarikçiden müşteriye, para ters yöne akar. Bilgi iki yönlü akmalıdır: talep tedarikçiye, bulunurluk müşteriye. Pahalı sürprizlerin çoğu yavaş araçtan değil, geciken bilgiden doğar."
+        refs:
+          - supply-chain-management
+          - end-to-end-supply-chain
+          - logistics
+      - title: From forecast to plan || Tahminden plana
+        body: A forecast says what customers will probably want. Demand planning adds human knowledge. Supply planning checks what is possible. The S&OP meeting settles the gap and gives the company one plan. || Tahmin, müşterinin büyük olasılıkla ne isteyeceğini söyler. Talep planlama insan bilgisini ekler. Arz planlama neyin mümkün olduğunu kontrol eder. S&OP toplantısı farkı karara bağlar ve şirkete tek plan verir.
+        refs:
+          - demand-forecasting
+          - demand-planning
+          - supply-planning
+          - sales-and-operations-planning
+      - title: Measuring the chain || Zinciri ölçmek
+        body: "OTIF shows whether the customer got the full order on time. Inventory turnover and the cash conversion cycle show what this service cost in stock and money. Look at them together: high service bought with too much stock is not success. || OTIF, müşterinin siparişi tam ve zamanında alıp almadığını gösterir. Stok devir hızı ve nakit dönüşüm süresi bu hizmetin stok ve para bedelini gösterir. Birlikte bakın: aşırı stokla satın alınan yüksek hizmet başarı değildir."
+        refs:
+          - otif
+          - inventory-turnover
+          - cash-conversion-cycle
+    cards:
+      - supply-chain-management
+      - logistics
+      - demand-planning
+      - supply-planning
+      - sales-and-operations-planning
+      - otif
+      - lead-time
+      - safety-stock
+    quiz:
+      - question: Which statement about logistics is right? || Lojistikle ilgili hangi ifade doğrudur?
+        options:
+          - It is another word for supply chain || Tedarik zincirinin başka adıdır
+          - It is a part of supply chain management || Tedarik zinciri yönetiminin parçasıdır
+          - It only means road transport || Yalnızca karayolu taşımasıdır
+        answer: 1
+        why: Supply chain management is the wider term. It includes logistics but also sourcing, production and planning. || Tedarik zinciri yönetimi daha geniş terimdir. Lojistiği, ayrıca kaynak bulma, üretim ve planlamayı kapsar.
+      - question: Ten orders are sent. Eight arrive on time, and seven arrive complete. Six are both. What is OTIF? || On sipariş gönderilir. Sekizi zamanında, yedisi eksiksiz ulaşır. Altısı ikisini de sağlar. OTIF kaçtır?
+        options:
+          - 75% || %75
+          - 56% || %56
+          - 60% || %60
+        answer: 2
+        why: "Only orders that meet both conditions count: 6 of 10. The two separate rates must not be averaged or multiplied. || Yalnızca iki koşulu birlikte sağlayan siparişler sayılır: 10'da 6. Ayrı oranların ortalaması ya da çarpımı alınmaz."
+      - question: What does S&OP produce? || S&OP'nin çıktısı nedir?
+        options:
+          - One agreed plan for demand and supply || Talep ve arz için uzlaşılan tek plan
+          - The daily route list || Günlük rota listesi
+          - Supplier invoices || Tedarikçi faturaları
+        answer: 0
+        why: S&OP balances demand and supply and ends with one agreed plan. Daily routes and invoices belong to execution. || S&OP talep ve arzı dengeler, uzlaşılan tek planla biter. Günlük rota ve fatura yürütmenin işidir.
+      - question: Which flow mainly runs from customer to supplier? || Hangi akış ağırlıklı olarak müşteriden tedarikçiye gider?
+        options:
+          - Goods || Ürün
+          - Money || Para
+          - Pallets || Palet
+        answer: 1
+        why: Customers pay, and the money moves back up the chain. Goods mostly go the other way. || Müşteri öder, para zincirde geriye akar. Ürün çoğunlukla ters yöne gider.
+      - question: A company doubles its stock and OTIF rises by one point. What should be checked? || Şirket stoğunu ikiye katlar, OTIF bir puan artar. Ne kontrol edilmelidir?
+        options:
+          - Nothing, OTIF is better || Hiçbir şey, OTIF iyileşti
+          - Only the forecast model || Yalnızca tahmin modeli
+          - Whether the gain is worth the cash tied up || Kazancın bağlanan nakde değip değmediği
+        answer: 2
+        why: Service and its cost belong together. Doubling stock for one point may be poor value. || Hizmet ve bedeli birlikte değerlendirilir. Bir puan için stoğu ikiye katlamak kötü bir takas olabilir.
+  - slug: course-warehouse-operations
+    name: Warehouse Operations || Depo Operasyonları
+    category: warehouse
+    sub: wh-design
+    level: beginner
+    minutes: 40
+    def: "The path of goods through a warehouse: receiving, putaway, replenishment, picking, packing and shipping. || Ürünün depodaki yolu: mal kabul, yerleştirme, ikmal, toplama, paketleme ve sevkiyat."
+    lessons:
+      - title: "Inbound: errors start here || Giriş: hatalar burada başlar"
+        body: Receiving compares the delivery with the order and the shipping notice. A wrong quantity accepted here appears later as a stockout or a count difference. Putaway then moves goods to a location that fits size, weight and speed of sale. || Mal kabul, teslimatı sipariş ve sevk bildirimiyle karşılaştırır. Burada kabul edilen hatalı miktar sonradan yokluk ya da sayım farkı olarak çıkar. Putaway ürünü ölçüsüne, ağırlığına ve satış hızına uyan göze taşır.
+        refs:
+          - receiving
+          - advance-shipping-notice
+          - putaway
+          - dock-to-stock-time
+      - title: "Picking: where the hours go || Toplama: saatlerin gittiği yer"
+        body: In many manual warehouses picking takes the largest part of the labour, and much of it is walking. Good slotting puts fast items close. Batch, wave, zone and cluster picking each cut a different kind of waiting or walking. || Birçok manuel depoda iş gücünün en büyük bölümü toplamaya, onun da çoğu yürümeye gider. İyi slotting hızlı ürünü yakına koyar. Batch, wave, zone ve cluster picking farklı bekleme ya da yürüme türlerini azaltır.
+        refs:
+          - picking
+          - slotting
+          - batch-picking
+          - wave-picking
+          - zone-picking
+          - cluster-picking
+      - title: "Outbound: one last chance || Çıkış: son fırsat"
+        body: Packing is the last place to find a mistake cheaply. Staging brings the goods of one vehicle together before it arrives. Loading follows the reverse order of the stops. || Paketleme, hatayı ucuza yakalamanın son yeridir. Staging, bir aracın ürünlerini araç gelmeden bir araya getirir. Yükleme, durakların ters sırasıyla yapılır.
+        refs:
+          - packing
+          - staging
+          - loading
+          - shipping
+    cards:
+      - receiving
+      - putaway
+      - replenishment
+      - slotting
+      - picking
+      - packing
+      - staging
+      - cycle-counting
+      - wms
+    quiz:
+      - question: What is putaway? || Putaway nedir?
+        options:
+          - Moving received goods to a storage location || Kabul edilen ürünü depolama gözüne taşımak
+          - Taking goods for an order || Sipariş için ürün almak
+          - Loading a truck || Aracı yüklemek
+        answer: 0
+        why: Putaway is the move from receiving to storage. Taking goods out for an order is picking. || Putaway, mal kabulden depolama gözüne taşımadır. Siparişe ürün çıkarmak picking'dir.
+      - question: Which action most directly cuts walking in picking? || Toplamada yürümeyi en doğrudan hangisi azaltır?
+        options:
+          - Larger labels || Daha büyük etiket
+          - More scanners || Daha çok terminal
+          - Slotting fast items near packing || Hızlı ürünü paketlemeye yakın yerleştirmek
+        answer: 2
+        why: Distance falls when often-picked items stand close together and near packing. Extra scanners or labels do not shorten the way. || Sık toplanan ürün birbirine ve paketlemeye yakın olunca mesafe azalır. Ek terminal ya da etiket yolu kısaltmaz.
+      - question: A truck visits stores A, B and C in this order. Which goods are loaded first? || Araç sırayla A, B ve C mağazasına gider. Önce hangisinin ürünü yüklenir?
+        options:
+          - A || A
+          - B || B
+          - C || C
+        answer: 2
+        why: The last stop goes in first, so that the goods for the first stop stand at the door. || Son durak önce yüklenir; ilk durağın ürünü kapıda kalır.
+      - question: Why count some locations every day? || Neden her gün bazı gözler sayılır?
+        options:
+          - To replace receiving || Mal kabulün yerine geçmek için
+          - To find causes of errors early || Hata nedenini erken bulmak için
+          - To raise stock levels || Stok seviyesini artırmak için
+        answer: 1
+        why: Errors are found while their cause can still be traced. The yearly legal count may still be required. || Hata, nedeni hâlâ izlenebilirken bulunur. Yasal yıllık sayım yine de gerekebilir.
+      - question: Which system tells an operator which location to go to? || Operatöre hangi göze gideceğini hangi sistem söyler?
+        options:
+          - TMS || TMS
+          - WMS || WMS
+          - POS || POS
+        answer: 1
+        why: The WMS manages locations and tasks. An ERP normally knows only the quantity per site. || WMS gözleri ve görevleri yönetir. ERP genellikle yalnızca tesis bazında miktarı bilir.
+  - slug: course-logistics-management
+    name: Logistics Management || Lojistik Yönetimi
+    category: logistics
+    sub: log-flows
+    level: intermediate
+    minutes: 40
+    def: Choosing modes, partners and documents, and controlling the cost and reliability of deliveries. || Taşıma modu, iş ortağı ve belge seçimi; teslimat maliyeti ve güvenilirliğinin kontrolü.
+    lessons:
+      - title: Full or shared || Tam ya da paylaşımlı
+        body: FTL and FCL give one shipper the whole unit. LTL and LCL share it. The choice depends on volume, time and risk of damage. Around half a load, ask for both prices. || FTL ve FCL'de birimin tamamı tek göndericinindir. LTL ve LCL'de paylaşılır. Seçim hacme, süreye ve hasar riskine bağlıdır. Yaklaşık yarım yükte iki fiyatı da isteyin.
+        refs:
+          - ftl
+          - ltl
+          - fcl
+          - lcl
+          - consolidation
+      - title: Who carries cost and risk || Maliyet ve riski kim taşır
+        body: Incoterms rules state where delivery takes place and who pays for which part. They do not say when ownership passes or how payment is made. Always name the rule, the exact place and the edition year. || Incoterms kuralları teslimin nerede gerçekleştiğini ve hangi bölümü kimin ödediğini belirtir. Mülkiyetin ne zaman geçtiğini ya da ödeme biçimini söylemez. Her zaman kuralı, tam yeri ve sürüm yılını yazın.
+        refs:
+          - incoterms
+          - bill-of-lading
+          - cmr-consignment-note
+          - customs-clearance
+      - title: The last mile || Son kilometre
+        body: The last mile brings one small parcel to one address, so cost per delivery is high. Success at the first attempt, more stops per route and good time windows lower it most. || Son kilometre tek küçük paketi tek adrese götürür; bu yüzden teslimat başı maliyet yüksektir. En çok; ilk denemede başarı, rota başına daha çok durak ve iyi zaman aralıkları düşürür.
+        refs:
+          - last-mile-delivery
+          - first-attempt-delivery
+          - stops-per-route
+          - delivery-window
+    cards:
+      - ftl
+      - ltl
+      - incoterms
+      - third-party-logistics
+      - cross-docking
+      - milk-run
+      - proof-of-delivery
+      - eta
+      - etd
+    quiz:
+      - question: What do Incoterms rules NOT regulate? || Incoterms kuralları neyi düzenlemez?
+        options:
+          - Who pays for main transport || Ana taşımayı kimin ödediği
+          - When ownership passes || Mülkiyetin ne zaman geçtiği
+          - Where risk passes || Riskin nerede geçtiği
+        answer: 1
+        why: They cover delivery, cost and risk. Ownership must be agreed in the sales contract. || Teslim, maliyet ve riski kapsar. Mülkiyet satış sözleşmesinde kararlaştırılmalıdır.
+      - question: Four pallets go to one customer 600 km away, with no hurry. What fits best? || Dört palet 600 km uzaktaki tek müşteriye, acelesiz gidecek. En uygunu hangisi?
+        options:
+          - LTL || LTL
+          - FTL || FTL
+          - FCL || FCL
+        answer: 0
+        why: Four pallets fill only a small part of a truck, so sharing is normally cheaper. || Dört palet aracın küçük bölümünü doldurur; paylaşım genellikle daha ucuzdur.
+      - question: What does a cross dock avoid? || Cross dock neyi ortadan kaldırır?
+        options:
+          - Receiving || Mal kabulü
+          - Sorting || Ayrıştırmayı
+          - Long storage || Uzun depolamayı
+        answer: 2
+        why: Goods are moved from inbound to outbound within hours. Receiving and sorting are still needed. || Ürün birkaç saatte girişten çıkışa geçer. Kabul ve ayrıştırma yine gerekir.
+      - question: What is the difference between ETD and ETA? || ETD ile ETA farkı nedir?
+        options:
+          - Departure and arrival time || Kalkış ve varış zamanı
+          - Sea and road transport || Deniz ve kara taşıması
+          - Planned and paid freight || Planlanan ve ödenen navlun
+        answer: 0
+        why: D stands for departure and A for arrival. Both are estimates. || D departure (kalkış), A arrival (varış) demektir. İkisi de tahmindir.
+      - question: Which change lowers last mile cost most directly? || Son kilometre maliyetini en doğrudan hangisi düşürür?
+        options:
+          - A larger central warehouse || Daha büyük merkez depo
+          - More stops per route || Rota başına daha çok durak
+          - More paper documents || Daha çok basılı belge
+        answer: 1
+        why: The cost of a route is shared by its deliveries, so more stops lower the cost of each. || Rota maliyeti teslimatlara bölünür; çok durak her birinin maliyetini düşürür.
+  - slug: course-inventory-management
+    name: Inventory Management || Stok Yönetimi
+    category: inventory
+    sub: inv-levels
+    level: intermediate
+    minutes: 45
+    def: How much to hold, when to order, and how to keep records, rotation and cash under control. || Ne kadar tutmalı, ne zaman sipariş vermeli; kayıt, rotasyon ve nakit nasıl kontrol edilmeli.
+    lessons:
+      - title: Cycle stock and safety stock || Çevrim stoğu ve emniyet stoğu
+        body: "Cycle stock comes from ordering in lots and averages about half the order quantity. Safety stock covers uncertainty. They have different levers: order more often to cut the first, reduce variation to cut the second. || Çevrim stoğu parti hâlinde siparişten doğar ve ortalama sipariş miktarının yaklaşık yarısıdır. Emniyet stoğu belirsizliği karşılar. Kaldıraçları farklıdır: ilki için daha sık sipariş verin, ikincisi için değişkenliği azaltın."
+        refs:
+          - order-cycle
+          - safety-stock
+          - economic-order-quantity
+      - title: When to order || Ne zaman sipariş vermeli
+        body: Reorder point = daily demand × lead time + safety stock. With 10 a day, 5 days and 15 safety units it is 65. If lead time grows to 8 days without an update, stock runs out although the formula is right. || Sipariş noktası = günlük talep × tedarik süresi + emniyet stoğu. Günde 10, 5 gün ve 15 emniyet stoğuyla 65'tir. Süre 8 güne çıkar ve güncellenmezse, formül doğru olsa da stok biter.
+        refs:
+          - reorder-point
+          - order-lead-time
+          - reorder-point-level
+      - title: Classify and rotate || Sınıflandır ve döndür
+        body: ABC shows what matters, XYZ what can be predicted. FEFO protects goods with an expiry date, and FIFO is enough for the rest. Slow stock needs action while it still has a value. || ABC neyin önemli, XYZ neyin öngörülebilir olduğunu gösterir. FEFO son kullanma tarihli ürünü korur, diğerlerinde FIFO yeter. Yavaş stok, değeri varken aksiyon ister.
+        refs:
+          - abc-analysis
+          - xyz-analysis
+          - fefo
+          - fifo
+          - slow-moving-stock
+    cards:
+      - safety-stock
+      - reorder-point
+      - economic-order-quantity
+      - abc-analysis
+      - xyz-analysis
+      - fefo
+      - phantom-inventory
+      - days-of-inventory
+      - dead-stock
+    quiz:
+      - question: Daily demand is 20, lead time 4 days, safety stock 30. What is the reorder point? || Günlük talep 20, tedarik süresi 4 gün, emniyet stoğu 30. Sipariş noktası kaçtır?
+        options:
+          - 50 || 50
+          - 80 || 80
+          - 110 || 110
+        answer: 2
+        why: 20 × 4 = 80 units are needed during lead time. Adding 30 gives 110. || Tedarik süresinde 20 × 4 = 80 adet gerekir. 30 eklenince 110 olur.
+      - question: Which action lowers safety stock without lowering service? || Hizmeti düşürmeden emniyet stoğunu hangisi azaltır?
+        options:
+          - More reliable supplier delivery times || Daha güvenilir tedarikçi süreleri
+          - Larger orders || Daha büyük siparişler
+          - Fewer counts || Daha az sayım
+        answer: 0
+        why: Safety stock covers variation. Less variation needs less cover. || Emniyet stoğu değişkenliği karşılar. Değişkenlik azalınca daha az koruma yeter.
+      - question: Milk arrives today with a shorter life than the milk in stock. What ships first under FEFO? || Bugün gelen sütün ömrü stoktakinden kısadır. FEFO'da önce hangisi sevk edilir?
+        options:
+          - The milk already in stock || Stoktaki süt
+          - The milk that arrived today || Bugün gelen süt
+          - Whichever is closer || Yakında duran
+        answer: 1
+        why: FEFO looks at expiry date, not at arrival date. || FEFO geliş tarihine değil, son kullanma tarihine bakar.
+      - question: The system shows 12 units, the shelf is empty and nothing sold for a week. What is likely? || Sistem 12 adet gösterir, raf boştur ve bir haftadır satış yoktur. Olası neden nedir?
+        options:
+          - Overstock || Fazla stok
+          - Phantom inventory || Hayalet stok
+          - Seasonal demand || Mevsimsel talep
+        answer: 1
+        why: Positive stock with no sales is the classic sign of phantom inventory. Automatic ordering waits because it trusts the record. || Stok varken satış olmaması hayalet stoğun klasik belirtisidir. Otomatik sipariş kayda güvendiği için bekler.
+      - question: At the economic order quantity, which costs are equal? || Ekonomik sipariş miktarında hangi maliyetler eşittir?
+        options:
+          - Ordering and holding cost || Sipariş ve elde tutma
+          - Purchase and sales price || Alış ve satış fiyatı
+          - Transport and labour || Taşıma ve iş gücü
+        answer: 0
+        why: The minimum of the total lies where yearly ordering and holding cost meet. || Toplamın en düşük noktası, yıllık sipariş ve elde tutma maliyetinin buluştuğu yerdir.
+  - slug: course-retail-operations
+    name: Retail Operations || Perakende Operasyonları
+    category: retail
+    sub: ret-store
+    level: beginner
+    minutes: 35
+    def: How shelves stay full, prices stay right and space turns into sales. || Raflar nasıl dolu, fiyatlar nasıl doğru kalır ve alan nasıl satışa dönüşür.
+    lessons:
+      - title: Availability on the shelf || Raftaki bulunurluk
+        body: A product can be in the building and still be missing for the customer. On-shelf availability measures the shelf, stock availability the record. The gap between them is a task for the store, not for the supplier. || Ürün binada olduğu hâlde müşteri için yok olabilir. On-shelf availability rafı, stock availability kaydı ölçer. Aradaki fark tedarikçinin değil mağazanın işidir.
+        refs:
+          - on-shelf-availability
+          - stock-availability
+          - shelf-replenishment
+          - out-of-stock
+      - title: Planogram and space || Planogram ve alan
+        body: The planogram gives each product its place and number of facings. Shelf capacity should hold at least one case plus the rest of the old stock. Otherwise part of every case returns to the back room. || Planogram her ürüne yerini ve önyüz sayısını verir. Raf kapasitesi en az bir koli artı kalan eski stoğu almalıdır. Yoksa her kolinin bir kısmı arka depoya döner.
+        refs:
+          - planogram
+          - facing
+          - shelf-capacity
+          - space-management
+      - title: Promotions and markdowns || Promosyon ve indirim
+        body: A promotion is temporary and should bring extra sales. A markdown is lasting and clears goods that lose value. Judge a promotion by extra margin after weaker weeks are counted. || Promosyon geçicidir ve ek satış getirmelidir. Markdown kalıcıdır ve değer yitiren ürünü eritir. Promosyonu, sonraki zayıf haftalar da sayıldıktan sonraki ek marjla değerlendirin.
+        refs:
+          - promotion-management
+          - markdown
+          - sell-through-rate
+          - gross-margin
+    cards:
+      - planogram
+      - facing
+      - on-shelf-availability
+      - markdown
+      - assortment-planning
+      - click-and-collect
+      - omnichannel-retail
+      - shrinkage
+      - price-integrity
+    quiz:
+      - question: Milk is in the cold room but the shelf is empty. Which KPI falls? || Süt soğuk odada ama raf boş. Hangi KPI düşer?
+        options:
+          - Stock availability || Stock availability
+          - On-shelf availability || On-shelf availability
+          - Supplier fill rate || Supplier fill rate
+        answer: 1
+        why: The record still shows stock, so stock availability stays. The shelf measure falls. || Kayıtta stok vardır, stock availability değişmez. Raf ölçüsü düşer.
+      - question: What does four facings mean? || Dört facing ne demektir?
+        options:
+          - Four units visible side by side || Yan yana görünen dört ürün
+          - Four shelves || Dört raf
+          - Four cases in stock || Stokta dört koli
+        answer: 0
+        why: Facings count what is visible side by side. Units behind them belong to depth. || Facing yan yana görüneni sayar. Arkadaki ürünler derinliktir.
+      - question: Which goods suit a markdown best? || Markdown en çok hangi ürüne uygundur?
+        options:
+          - A new best seller || Yeni çok satan ürün
+          - An item that is out of stock || Stokta olmayan ürün
+          - Winter coats at the end of winter || Kış sonunda kışlık mont
+        answer: 2
+        why: Goods that soon lose their value should be sold at a lower price rather than thrown away. || Kısa sürede değerini yitirecek ürün atılmak yerine düşük fiyatla satılmalıdır.
+      - question: A promotion doubled sales, and the next three weeks fell by the same amount. What happened? || Promosyon satışı ikiye katladı, sonraki üç hafta aynı miktarda düştü. Ne oldu?
+        options:
+          - Real growth || Gerçek büyüme
+          - Sales were only moved forward || Satış yalnızca öne çekildi
+          - The stock record was wrong || Stok kaydı hatalıydı
+        answer: 1
+        why: Customers bought earlier, not more. Margin was given away for no extra volume. || Müşteri daha çok değil, daha erken aldı. Ek hacim olmadan marj verildi.
+      - question: What does omnichannel need first? || Omnichannel önce neye ihtiyaç duyar?
+        options:
+          - One shared, correct stock record || Ortak ve doğru tek stok kaydı
+          - Larger stores || Daha büyük mağazalar
+          - More price labels || Daha çok fiyat etiketi
+        answer: 0
+        why: Without one reliable stock record the web shop sells goods that are not there. || Güvenilir tek stok kaydı olmadan web mağazası olmayan ürünü satar.
+  - slug: course-operational-excellence
+    name: Operational Excellence || Operasyonel Mükemmellik
+    category: opex
+    sub: opx-process
+    level: intermediate
+    minutes: 40
+    def: Seeing waste, solving causes and keeping the better way. || İsrafı görmek, nedeni çözmek ve daha iyi yolu kalıcı kılmak.
+    lessons:
+      - title: See the waste || İsrafı görmek
+        body: Go to the place and watch. Waiting, walking, searching, double handling and correcting are work without value for the customer. A value stream map shows how little of the total time really adds value. || Sahaya gidin ve izleyin. Bekleme, yürüme, arama, çift elleçleme ve düzeltme müşteri için değersiz iştir. Değer akışı haritası toplam sürenin ne kadar azının değer kattığını gösterir.
+        refs:
+          - gemba-walk
+          - waste-elimination
+          - value-stream-mapping
+          - process-cycle-efficiency
+      - title: Solve the cause || Nedeni çözmek
+        body: Write the problem with a number and a place. Collect possible causes with a fishbone, check them with data and go deeper with 5 Why. Stop when removing the cause would prevent the problem. || Sorunu rakam ve yerle yazın. Olası nedenleri balık kılçığıyla toplayın, veriyle sınayın ve 5 Why ile derinleşin. Nedeni kaldırmak sorunu önleyecekse durun.
+        refs:
+          - root-cause-analysis
+          - fishbone-diagram
+          - five-why
+          - a3-problem-solving
+      - title: Keep the gain || Kazancı korumak
+        body: Test on a small scale with PDCA. Put the better way into standard work, make deviations visible and check them at a short daily meeting. Without this step results fade within months. || PDCA ile küçük ölçekte deneyin. Daha iyi yolu standart işe koyun, sapmayı görünür kılın ve kısa günlük toplantıda kontrol edin. Bu adım olmadan sonuç aylar içinde kaybolur.
+        refs:
+          - pdca
+          - standard-work
+          - visual-management
+          - kaizen
+    cards:
+      - kaizen
+      - five-s
+      - pdca
+      - gemba-walk
+      - value-stream-mapping
+      - poka-yoke
+      - bottleneck-analysis
+      - takt-time
+      - standard-work
+    quiz:
+      - question: Picking can do 900 lines an hour, packing 700, loading 1,200. Where should you invest? || Toplama saatte 900, paketleme 700, yükleme 1.200 satır yapar. Nereye yatırım yapılmalı?
+        options:
+          - Picking || Toplama
+          - Packing || Paketleme
+          - Loading || Yükleme
+        answer: 1
+        why: Output is limited by the slowest step. Improving the others only creates queues. || Çıktıyı en yavaş adım sınırlar. Diğerlerini iyileştirmek yalnızca kuyruk yaratır.
+      - question: There are 27,000 seconds and 900 orders a day. What is takt time? || Günde 27.000 saniye ve 900 sipariş var. Takt süresi kaçtır?
+        options:
+          - 30 seconds || 30 saniye
+          - 300 seconds || 300 saniye
+          - 3 seconds || 3 saniye
+        answer: 0
+        why: "Available time divided by demand: 27,000 ÷ 900 = 30 seconds. || Kullanılabilir süre ÷ talep: 27.000 ÷ 900 = 30 saniye."
+      - question: What comes after a successful test in PDCA? || PDCA'da başarılı denemeden sonra ne gelir?
+        options:
+          - Looking for someone to blame || Suçlu aramak
+          - Ending improvement || İyileştirmeyi bitirmek
+          - Making it the standard || Standart hâline getirmek
+        answer: 2
+        why: Act means making the proven way the new standard. A new cycle then starts from there. || Act, kanıtlanan yolu yeni standart yapmaktır. Yeni döngü buradan başlar.
+      - question: Which is an example of poka-yoke? || Hangisi poka-yoke örneğidir?
+        options:
+          - A poster that says be careful || Dikkatli ol yazan afiş
+          - A terminal that refuses the wrong location || Yanlış gözü kabul etmeyen terminal
+          - A yearly training || Yıllık eğitim
+        answer: 1
+        why: The system makes the mistake impossible. Posters and training only ask people to be careful. || Sistem hatayı imkânsız kılar. Afiş ve eğitim yalnızca dikkat ister.
+      - question: A step takes 84 seconds and takt time is 30. How many stations are needed? || Bir adım 84 saniye sürer, takt 30 saniyedir. Kaç istasyon gerekir?
+        options:
+          - 1 || 1
+          - 2 || 2
+          - 3 || 3
+        answer: 2
+        why: 84 ÷ 30 = 2.8, rounded up to 3. Two stations would need 42 seconds per order. || 84 ÷ 30 = 2,8; yukarı yuvarlanınca 3. İki istasyon sipariş başına 42 saniye demektir.
+  - slug: course-lean-six-sigma
+    name: Lean Six Sigma || Yalın Altı Sigma
+    category: opex
+    sub: opx-methods
+    level: advanced
+    minutes: 50
+    def: "Running a DMAIC project: definition, measurement, analysis, improvement and control. || DMAIC projesi yürütmek: tanımlama, ölçme, analiz, iyileştirme ve kontrol."
+    lessons:
+      - title: Define and measure || Tanımla ve ölç
+        body: "A good problem statement gives size, place and time, but no cause and no solution. Before you analyse data, check the measurement itself: two people counting the same errors should reach the same number. || İyi bir sorun tanımı büyüklük, yer ve zaman verir; neden ve çözüm vermez. Veriyi incelemeden önce ölçümün kendisini kontrol edin: aynı hatayı sayan iki kişi aynı sonuca varmalıdır."
+        refs:
+          - dmaic
+          - six-sigma
+          - sigma-dpmo
+      - title: Analyse and improve || Analiz et ve iyileştir
+        body: Use Pareto to find the few causes that matter and test them with data. Things that happen together are not always cause and effect. Try the solution in a pilot before the full change. || Önemli birkaç nedeni Pareto ile bulun ve veriyle sınayın. Birlikte görülen şeyler her zaman neden-sonuç değildir. Çözümü tam uygulamadan önce pilotta deneyin.
+        refs:
+          - pareto-analysis
+          - root-cause-analysis
+          - pilot-implementation
+      - title: Control and capability || Kontrol ve yeterlilik
+        body: "DPMO compares processes of different complexity: defects ÷ (units × opportunities) × 1,000,000. A control plan names the measure, the limit, the person and the reaction. || DPMO farklı karmaşıklıktaki süreçleri karşılaştırır: hata ÷ (birim × fırsat) × 1.000.000. Kontrol planı ölçüyü, sınırı, kişiyi ve tepkiyi belirtir."
+        refs:
+          - sigma-dpmo
+          - first-pass-yield
+          - standard-work
+    cards:
+      - six-sigma
+      - dmaic
+      - lean-six-sigma
+      - pareto-analysis
+      - fishbone-diagram
+      - five-why
+      - sigma-dpmo
+      - first-pass-yield
+    quiz:
+      - question: Which is the best problem statement? || En iyi sorun tanımı hangisidir?
+        options:
+          - We need new scanners || Yeni terminale ihtiyacımız var
+          - Pickers are careless || Toplayıcılar dikkatsiz
+          - Picking errors in zone B were 1.8% in March, target 0.5% || B bölgesinde toplama hatası martta %1,8, hedef %0,5
+        answer: 2
+        why: It states size, place and period without assuming a cause or solution. || Neden ya da çözüm varsaymadan büyüklük, yer ve dönem belirtir.
+      - question: 1,000 orders with 5 opportunities each contain 25 defects. What is DPMO? || Her birinde 5 fırsat olan 1.000 siparişte 25 hata var. DPMO kaçtır?
+        options:
+          - 5,000 || 5.000
+          - 25,000 || 25.000
+          - 2,500 || 2.500
+        answer: 0
+        why: 25 ÷ (1,000 × 5) × 1,000,000 = 5,000. Leaving out the opportunities would give 25,000. || 25 ÷ (1.000 × 5) × 1.000.000 = 5.000. Fırsatlar atlanırsa 25.000 çıkar.
+      - question: Errors are higher on rainy days. What follows? || Yağmurlu günlerde hata daha çok. Buradan ne çıkar?
+        options:
+          - Rain causes the errors || Hataya yağmur yol açar
+          - A link to test, not yet a cause || Neden değil, sınanacak bir bağ
+          - The data is wrong || Veri hatalıdır
+        answer: 1
+        why: The two occur together, but a third factor such as late trucks may cause both. It must be tested. || İkisi birlikte görülür ama geciken araç gibi üçüncü etken ikisine de yol açabilir. Sınanmalıdır.
+      - question: Which DMAIC phase prevents a return to the old state? || DMAIC'in hangi aşaması eski duruma dönüşü önler?
+        options:
+          - Define || Define
+          - Analyze || Analyze
+          - Control || Control
+        answer: 2
+        why: Control sets limits, responsibility and reaction so that the gain stays. || Control; sınır, sorumluluk ve tepkiyi belirleyerek kazancı korur.
+      - question: When is DMAIC the wrong choice? || DMAIC ne zaman yanlış seçimdir?
+        options:
+          - Cause and solution are already known || Neden ve çözüm zaten biliniyorsa
+          - The cause is unknown || Neden bilinmiyorsa
+          - The cost of errors is high || Hata maliyeti yüksekse
+        answer: 0
+        why: If the cause and the fix are known, just do it with a short PDCA cycle. || Neden ve çözüm biliniyorsa kısa PDCA döngüsüyle hemen uygulayın.
+  - slug: course-kpi-management
+    name: KPI Management || KPI Yönetimi
+    category: performance
+    sub: kpi-service
+    level: advanced
+    minutes: 40
+    def: Defining, calculating and reading KPIs without being misled. || KPI'ları yanılmadan tanımlama, hesaplama ve okuma.
+    lessons:
+      - title: A definition before a number || Rakamdan önce tanım
+        body: Two departments can report different OTIF values from the same data if one uses the requested date and the other the confirmed date. Write formula, data source, period, exclusions and owner before you publish. || Biri istenen, diğeri onaylanan tarihi kullanırsa iki birim aynı veriden farklı OTIF bulur. Yayımlamadan önce formül, kaynak, dönem, hariç tutulan ve sorumluyu yazın.
+        refs:
+          - kpi-management
+          - otif
+          - on-time-delivery
+      - title: Results and drivers || Sonuçlar ve etkenler
+        body: OTIF is a result that arrives late. Picking accuracy, stock accuracy and on-time shipping are drivers you can influence today. Put them on the same board. || OTIF geç gelen bir sonuçtur. Toplama doğruluğu, stok doğruluğu ve zamanında sevk bugün etkileyebileceğiniz etkenlerdir. Aynı panoda gösterin.
+        refs:
+          - picking-accuracy
+          - inventory-accuracy
+          - on-time-shipping
+          - performance-management
+      - title: How numbers mislead || Rakamlar nasıl yanıltır
+        body: "Averages hide extremes. Averages of percentages are wrong when the groups differ in size. A single target changes behaviour: pickers paid by speed make more errors. Always pair speed with quality. || Ortalama uç değerleri gizler. Gruplar farklı büyüklükteyse yüzdelerin ortalaması yanlış olur. Tek hedef davranışı değiştirir: hızla ödüllendirilen toplayıcı daha çok hata yapar. Hızı her zaman kaliteyle eşleştirin."
+        refs:
+          - picking-productivity
+          - benchmarking
+          - productivity
+    cards:
+      - otif
+      - fill-rate
+      - perfect-order-rate
+      - inventory-turnover
+      - picking-accuracy
+      - labor-productivity
+      - oee
+      - forecast-bias
+      - gmroi
+    quiz:
+      - question: Site A has 90% OTIF with 100 orders, site B 50% with 900. What is the total? || A tesisi 100 siparişte %90, B 900 siparişte %50 OTIF yapar. Toplam kaçtır?
+        options:
+          - 70% || %70
+          - 54% || %54
+          - 90% || %90
+        answer: 1
+        why: 90 + 450 = 540 good orders of 1,000. Averaging the two rates ignores that B is nine times larger. || 90 + 450 = 1.000 siparişte 540 başarılı. İki oranın ortalaması B'nin dokuz kat büyük olduğunu göz ardı eder.
+      - question: Which KPI is a driver rather than a result of OTIF? || Hangisi OTIF'in sonucu değil etkenidir?
+        options:
+          - Picking accuracy || Toplama doğruluğu
+          - Customer complaints || Müşteri şikâyeti
+          - Lost customers || Kaybedilen müşteri
+        answer: 0
+        why: Picking errors make orders incomplete, so the accuracy of picking influences OTIF. || Toplama hatası siparişi eksik kılar; toplama doğruluğu OTIF'i etkiler.
+      - question: Availability is 90%, performance 95%, quality 99%. What is OEE? || Kullanılabilirlik %90, performans %95, kalite %99. OEE kaçtır?
+        options:
+          - 94.7% || %94,7
+          - 90% || %90
+          - 84.6% || %84,6
+        answer: 2
+        why: "OEE multiplies the three: 0.90 × 0.95 × 0.99 = 0.846. It is always lower than each part. || OEE üçünü çarpar: 0,90 × 0,95 × 0,99 = 0,846. Her zaman tek tek değerlerden düşüktür."
+      - question: Pickers are paid only for lines per hour. What is likely? || Toplayıcı yalnızca saatlik satıra göre ödüllendirilir. Olası sonuç nedir?
+        options:
+          - Fewer errors || Daha az hata
+          - More errors || Daha çok hata
+          - No change || Değişmez
+        answer: 1
+        why: People follow the measure that is rewarded. Accuracy needs to be part of the goal. || İnsan ödüllendirilen ölçüyü izler. Doğruluk da hedefin parçası olmalıdır.
+      - question: What must be written next to every published KPI? || Yayımlanan her KPI'ın yanında ne yazmalıdır?
+        options:
+          - The name of the best employee || En iyi çalışanın adı
+          - A forecast for next year || Gelecek yılın tahmini
+          - Its definition and data source || Tanımı ve veri kaynağı
+        answer: 2
+        why: Without a definition and source the same name can mean different things. || Tanım ve kaynak olmadan aynı ad farklı anlamlara gelebilir.
+  - slug: course-digital-supply-chain
+    name: Digital Supply Chain || Dijital Tedarik Zinciri
+    category: digital
+    sub: dig-systems
+    level: advanced
+    minutes: 45
+    def: How ERP, WMS, TMS, identification and analytics work together. || ERP, WMS, TMS, tanımlama ve analitik birlikte nasıl çalışır.
+    lessons:
+      - title: Who owns which data || Hangi veri kimindir
+        body: The ERP holds orders and finance, the WMS holds locations and tasks, the TMS holds loads and trips. Each field needs one owner. Problems start when two systems may both change the same value. || ERP sipariş ve finansı, WMS gözleri ve görevleri, TMS yük ve seferi tutar. Her alanın tek sahibi olmalıdır. İki sistem aynı değeri değiştirebiliyorsa sorun başlar.
+        refs:
+          - erp
+          - wms
+          - tms
+          - oms
+          - master-data
+      - title: Identify and exchange || Tanımla ve paylaş
+        body: GTIN names the product, SSCC the single pallet. The shipping notice sent by EDI tells the receiver what each SSCC contains. One scan then books a whole pallet. || GTIN ürünü, SSCC tek paleti tanımlar. EDI ile gelen sevk bildirimi her SSCC'nin içeriğini söyler. Tek okutma paletin tamamını kaydeder.
+        refs:
+          - gtin
+          - sscc
+          - edi
+          - advance-shipping-notice
+          - api
+      - title: From data to decision || Veriden karara
+        body: Business intelligence shows what happened. Predictive analytics estimates what will happen. A control tower acts on it. Without clean master data all three only produce faster errors. || İş zekâsı ne olduğunu gösterir. Tahmine dayalı analitik ne olacağını tahmin eder. Kontrol kulesi buna göre harekete geçer. Temiz ana veri yoksa üçü de yalnızca daha hızlı hata üretir.
+        refs:
+          - business-intelligence
+          - predictive-analytics
+          - control-tower
+          - machine-learning
+    cards:
+      - erp
+      - wms
+      - tms
+      - oms
+      - edi
+      - api
+      - gtin
+      - sscc
+      - rfid
+      - digital-twin
+    quiz:
+      - question: Which system decides the best warehouse location for a pallet? || Palet için en iyi gözü hangi sistem belirler?
+        options:
+          - WMS || WMS
+          - TMS || TMS
+          - ERP || ERP
+        answer: 0
+        why: Locations and tasks belong to the WMS. || Gözler ve görevler WMS'in alanıdır.
+      - question: What identifies one single pallet? || Tek bir paleti ne tanımlar?
+        options:
+          - GTIN || GTIN
+          - SKU || SKU
+          - SSCC || SSCC
+        answer: 2
+        why: The SSCC is different on each unit. GTIN and SKU name the type of product. || SSCC her birimde farklıdır. GTIN ve SKU ürün çeşidini belirtir.
+      - question: The web shop needs a live delivery date at checkout. What fits? || Web mağazası ödeme anında canlı teslim tarihi ister. Hangisi uygundur?
+        options:
+          - EDI || EDI
+          - API || API
+          - Paper list || Basılı liste
+        answer: 1
+        why: An API answers a single question at once. EDI is made for planned document exchange. || API tek soruyu anında yanıtlar. EDI planlı belge değişimi içindir.
+      - question: Item weights are wrong in master data. Which result is likely? || Ana veride ürün ağırlıkları yanlış. Olası sonuç nedir?
+        options:
+          - Overloaded or half-empty trucks || Aşırı yüklü ya da yarı boş araç
+          - Better forecasts || Daha iyi tahmin
+          - Faster picking || Daha hızlı toplama
+        answer: 0
+        why: Load planning calculates with the stored weight. Wrong input gives wrong plans, however good the software. || Yük planlama kayıtlı ağırlıkla hesap yapar. Yazılım ne kadar iyi olsa da yanlış girdi yanlış plan verir.
+      - question: How does a digital twin differ from a one-off simulation? || Dijital ikiz tek seferlik simülasyondan nasıl ayrılır?
+        options:
+          - It needs no data || Veri istemez
+          - It is kept up to date with live data || Canlı veriyle güncel tutulur
+          - It is always in 3D || Her zaman 3 boyutludur
+        answer: 1
+        why: The twin is connected to the real object and stays up to date. || İkiz gerçek nesneye bağlıdır ve güncel kalır.
+  - slug: course-warehouse-automation
+    name: Warehouse Automation || Depo Otomasyonu
+    category: mhe
+    sub: mhe-automation
+    level: expert
+    minutes: 50
+    def: Choosing between AGV, AMR, AS/RS, shuttles, VLM and conveyors, and checking whether the investment pays. || AGV, AMR, AS/RS, mekik, VLM ve konveyör arasında seçim yapmak ve yatırımın karşılığını kontrol etmek.
+    lessons:
+      - title: Start with the process || Süreçle başlayın
+        body: "Automation repeats a process exactly, including its mistakes. First remove unnecessary steps, correct master data and collect order profiles: lines per order, units per line, peak against average. || Otomasyon süreci hatalarıyla birlikte aynen tekrarlar. Önce gereksiz adımları kaldırın, ana veriyi düzeltin ve sipariş profilini çıkarın: sipariş başı satır, satır başı adet, ortalamaya göre zirve."
+        refs:
+          - process-standardization
+          - master-data
+          - warehouse-automation
+      - title: Match technology to flow || Teknolojiyi akışa uydurmak
+        body: Conveyors suit one busy path. AGVs suit constant pallet routes, AMRs changing ones. Shuttles give very high tote output, a mini load less for less money. A VLM brings small parts to a person in little floor space. || Konveyör tek yoğun hatta uygundur. AGV sabit palet rotasına, AMR değişen rotaya uyar. Mekik çok yüksek kasa çıktısı verir; mini load daha az paraya daha azını. VLM küçük parçayı az alanda çalışana getirir.
+        refs:
+          - conveyor-system
+          - agv
+          - amr
+          - shuttle-system
+          - mini-load-system
+          - vertical-lift-module
+      - title: Does it pay || Kendini öder mi
+        body: Count investment, maintenance, software, energy and change of the building. Savings only count if hours really leave the budget or growth is handled with the same team. Test the case with 20 percent less volume. || Yatırım, bakım, yazılım, enerji ve bina değişikliğini hesaba katın. Tasarruf, yalnızca saatler bütçeden gerçekten düşerse ya da büyüme aynı ekiple karşılanırsa geçerlidir. Hesabı yüzde 20 düşük hacimle sınayın.
+        refs:
+          - payback-period
+          - return-on-investment-kpi
+          - throughput
+          - total-cost-of-ownership
+    cards:
+      - agv
+      - amr
+      - as-rs
+      - shuttle-system
+      - mini-load-system
+      - vertical-lift-module
+      - conveyor-system
+      - sortation-system
+      - wes
+      - wcs
+    quiz:
+      - question: Layout changes often and loads are single totes. What fits best? || Yerleşim sık değişir ve tekil kasa taşınır. En uygunu hangisi?
+        options:
+          - Conveyor || Konveyör
+          - AMR || AMR
+          - Pallet crane || Palet vinci
+        answer: 1
+        why: AMRs work with a map that can be edited. Conveyors and guided AGVs need rebuilding. || AMR düzenlenebilen haritayla çalışır. Konveyör ve kılavuzlu AGV yeniden kurulum ister.
+      - question: An investment of 600,000 saves 200,000 a year. What is the simple payback? || 600.000'lik yatırım yılda 200.000 kazandırır. Basit geri ödeme süresi nedir?
+        options:
+          - 0.3 years || 0,3 yıl
+          - 2 years || 2 yıl
+          - 3 years || 3 yıl
+        answer: 2
+        why: 600,000 ÷ 200,000 = 3 years. It ignores the time value of money and savings after that point. || 600.000 ÷ 200.000 = 3 yıl. Paranın zaman değerini ve sonraki kazancı göz ardı eder.
+      - question: Which software sends commands to the conveyor in real time? || Konveyöre gerçek zamanlı komutu hangi yazılım gönderir?
+        options:
+          - WCS || WCS
+          - ERP || ERP
+          - TMS || TMS
+        answer: 0
+        why: The WCS controls machines. The WES balances work, and the ERP handles business data. || WCS makineyi yönetir. WES işi dengeler, ERP iş verisini tutar.
+      - question: What should happen before automating? || Otomasyondan önce ne yapılmalı?
+        options:
+          - Hire more staff || Daha çok çalışan almak
+          - Simplify and standardise the process || Süreci sadeleştirip standartlaştırmak
+          - Raise stock || Stoğu artırmak
+        answer: 1
+        why: Automation makes a bad process run faster, not better. || Otomasyon kötü süreci iyileştirmez, yalnızca hızlandırır.
+      - question: Why does a shuttle system keep working when one shuttle fails? || Bir mekik arızalanınca sistem neden çalışmaya devam eder?
+        options:
+          - It has no motors || Motoru yoktur
+          - People take over all levels || Tüm katları çalışanlar üstlenir
+          - Other levels have their own shuttles || Diğer katların kendi mekikleri vardır
+        answer: 2
+        why: Shuttles work independently per level, while a mini load aisle depends on one crane. || Mekikler her katta bağımsız çalışır; mini load koridoru tek vince bağlıdır.

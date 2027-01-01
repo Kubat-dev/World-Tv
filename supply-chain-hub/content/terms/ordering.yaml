@@ -1,0 +1,452 @@
+category: ordering
+items:
+  - slug: automatic-ordering-system
+    name: Automatic Ordering System || Otomatik sipariş sistemi
+    abbr: AOS
+    sub: ord-replenish
+    def: Software that calculates and creates orders from sales, stock and rules. || Satış, stok ve kurallardan siparişi hesaplayıp oluşturan yazılım.
+    operation: Staff check only unusual proposals instead of every item. || Çalışan her ürünü değil, yalnızca olağan dışı önerileri kontrol eder.
+    principle: Each night it forecasts demand to the next delivery, subtracts stock and rounds to packs. || Her gece sonraki teslimata kadarki talebi tahmin eder, stoğu düşer ve koliye yuvarlar.
+    purpose: Make ordering consistent and save time. || Siparişi tutarlı kılmak ve zaman kazanmak.
+    example: Order time in a store drops from two hours to 15 minutes, and staff use it for shelf checks. || Mağazada sipariş süresi iki saatten 15 dakikaya iner; çalışan zamanı raf kontrolüne ayırır.
+    pros:
+      - Less dependence on individual experience || Kişisel deneyime daha az bağımlılık
+    cons:
+      - Repeats errors in stock data at scale || Stok hatasını büyük ölçekte çoğaltır
+    sentence: The automatic ordering system sent 800 lines. || Otomatik sipariş sistemi 800 satır gönderdi.
+    ind:
+      - retail
+      - grocery
+      - pharma
+    rel:
+      similar:
+        - automated-replenishment
+      dependsOn:
+        - stock-accuracy
+        - demand-forecasting
+      related:
+        - exception-management
+      measuredBy:
+        - on-shelf-availability
+        - stockout-rate
+  - slug: automated-replenishment
+    name: Automated Replenishment || Otomatik ikmal
+    sub: ord-replenish
+    def: Refilling stock across stores or warehouses by system rules with little manual work. || Mağaza ya da depo stoğunu az manuel işle, sistem kurallarıyla tamamlama.
+    operation: It covers the full loop of forecast, order, delivery and feedback, while an ordering system covers the order step. || Tahmin, sipariş, teslimat ve geri bildirim döngüsünün tamamını kapsar; sipariş sistemi ise yalnızca sipariş adımını.
+    principle: Parameters per item control when and how much is moved. || Ürün bazlı parametreler ne zaman ve ne kadar taşınacağını belirler.
+    purpose: Hold availability steady with less stock. || Daha az stokla bulunurluğu sabit tutmak.
+    example: After automation a chain holds four days less stock with the same availability. || Otomasyon sonrası bir zincir aynı bulunurlukla dört gün daha az stok tutar.
+    pros:
+      - Works the same way every day || Her gün aynı şekilde çalışır
+    cons:
+      - Promotions and events need human input || Promosyon ve olaylar insan katkısı ister
+    sentence: Automated replenishment covers dry goods first. || Otomatik ikmal önce kuru gıdayı kapsıyor.
+    ind:
+      - retail
+      - grocery
+      - fmcg
+    syn:
+      - Auto-replenishment
+      - Otomatik sipariş
+    rel:
+      similar:
+        - automatic-ordering-system
+      related:
+        - dynamic-replenishment
+        - retail-replenishment-process
+      measuredBy:
+        - on-shelf-availability
+        - days-of-inventory
+  - slug: demand-forecasting
+    name: Demand Forecasting || Talep tahmini
+    sub: ord-forecast
+    def: Estimating future demand from past data and known influences. || Geçmiş veri ve bilinen etkenlerden gelecekteki talebi tahmin etme.
+    operation: Forecasts are made per item and place, then added up, or made in total and split. || Tahmin ürün ve yer bazında yapılıp toplanır ya da toplam yapılıp dağıtılır.
+    principle: Models separate level, trend, season and random noise. Only the first three can be forecast. || Modeller seviye, eğilim, mevsim ve rastgele gürültüyü ayırır. Yalnızca ilk üçü tahmin edilebilir.
+    purpose: Prepare supply before customers order. || Müşteri sipariş vermeden tedariki hazırlamak.
+    example: Ice cream demand follows temperature more than the calendar, so the weather forecast enters the model. || Dondurma talebi takvimden çok sıcaklığı izler; hava tahmini modele eklenir.
+    pros:
+      - Less stock and fewer stockouts || Daha az stok ve yokluk
+    cons:
+      - Always wrong to some degree || Her zaman bir ölçüde yanılır
+    sentence: Demand forecasting uses three years of sales. || Talep tahmini üç yıllık satışı kullanır.
+    ind:
+      - retail
+      - fmcg
+      - manufacturing
+    rel:
+      confused:
+        - demand-planning
+      related:
+        - statistical-forecast
+        - sales-forecast
+      usedIn:
+        - demand-planning-process
+      measuredBy:
+        - forecast-accuracy
+        - forecast-bias
+    src:
+      - ascm-dictionary
+  - slug: order-forecasting
+    name: Order Forecasting || Sipariş tahmini
+    sub: ord-forecast
+    def: Estimating future orders that stores or customers will place, rather than consumer demand. || Tüketici talebi yerine, mağaza ya da müşterinin vereceği siparişleri tahmin etme.
+    operation: Warehouses and suppliers use it to plan staff, transport and production. || Depo ve tedarikçiler kadro, taşıma ve üretimi bununla planlar.
+    principle: It simulates coming orders from demand, stock, delivery days and pack sizes. || Gelecek siparişi talep, stok, teslimat günü ve koli içi adetten simüle eder.
+    purpose: Give the supply side a view of its real workload. || Tedarik tarafına gerçek iş yükünü göstermek.
+    example: Consumers buy evenly, but stores order on Mondays. The order forecast shows the depot its Monday peak. || Tüketici dengeli alır ama mağazalar pazartesi sipariş verir. Sipariş tahmini depoya pazartesi yoğunluğunu gösterir.
+    pros:
+      - Better staffing || Daha iyi kadro planı
+    cons:
+      - Changes whenever parameters change || Parametre değişince değişir
+    sentence: The order forecast shows 9,000 cases on Monday. || Sipariş tahmini pazartesi 9.000 koli gösteriyor.
+    ind:
+      - retail
+      - 3pl
+      - fmcg
+    rel:
+      confused:
+        - demand-forecasting
+      related:
+        - order-cycle
+        - labor-productivity
+      measuredBy:
+        - forecast-accuracy
+  - slug: sales-forecast
+    name: Sales Forecast || Satış tahmini
+    sub: ord-forecast
+    def: An estimate of what the company expects to sell, in units or money. || Şirketin satmayı beklediği miktarın adet ya da parayla tahmini.
+    operation: Sales teams build it from customers and projects, and finance uses it for the budget. || Satış ekipleri müşteri ve projelerden oluşturur, finans bütçede kullanır.
+    principle: It is limited by supply and price decisions, while a demand forecast shows what customers would want. || Arz ve fiyat kararlarıyla sınırlıdır; talep tahmini ise müşterinin ne isteyeceğini gösterir.
+    purpose: Plan revenue and resources. || Geliri ve kaynakları planlamak.
+    example: Demand is 1,000 but only 700 can be produced, so the sales forecast is 700. || Talep 1.000'dir ama yalnızca 700 üretilebilir; satış tahmini 700 olur.
+    pros:
+      - Connects operations with finance || Operasyonu finansa bağlar
+    cons:
+      - Easily mixed up with targets || Hedeflerle kolayca karışır
+    sentence: The sales forecast for May is 4 million. || Mayıs satış tahmini 4 milyon.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - demand-forecasting
+      related:
+        - sales-and-operations-planning
+      usedIn:
+        - promotion-process
+      measuredBy:
+        - forecast-accuracy
+  - slug: statistical-forecast
+    name: Statistical Forecast || İstatistiksel tahmin
+    sub: ord-forecast
+    def: A forecast calculated by a mathematical model from historical data. || Geçmiş veriden matematiksel modelle hesaplanan tahmin.
+    operation: It serves as the baseline that planners adjust only when they know something the data does not. || Planlamacıların yalnızca verinin bilmediği bir bilgi olduğunda değiştirdiği başlangıç değeridir.
+    principle: Common models are moving average, exponential smoothing and regression. The model is tested on past periods it has not seen. || Yaygın modeller hareketli ortalama, üstel düzeltme ve regresyondur. Model, görmediği geçmiş dönemlerde sınanır.
+    purpose: Forecast thousands of items objectively. || Binlerce ürünü nesnel biçimde tahmin etmek.
+    example: Simple smoothing beats a complex model for 70 percent of items, so only the rest use the complex one. || Basit düzeltme ürünlerin yüzde 70'inde karmaşık modelden iyidir; karmaşık model yalnızca kalanında kullanılır.
+    pros:
+      - Fast and repeatable || Hızlı ve tekrarlanabilir
+    cons:
+      - Cannot foresee new events || Yeni olayları öngöremez
+    sentence: The statistical forecast is updated weekly. || İstatistiksel tahmin her hafta güncellenir.
+    ind:
+      - retail
+      - manufacturing
+      - fmcg
+    rel:
+      partOf:
+        - demand-forecasting
+      related:
+        - machine-learning
+        - predictive-analytics
+      measuredBy:
+        - forecast-accuracy
+  - slug: order-proposal
+    name: Order Proposal || Sipariş önerisi
+    sub: ord-replenish
+    def: A suggested order that a system calculates and a person can accept or change. || Sistemin hesapladığı, çalışanın kabul edebildiği ya da değiştirebildiği sipariş.
+    operation: "It shows quantity with the reasons: stock, forecast, open orders and limits. || Miktarı stok, tahmin, açık sipariş ve sınırlar gibi nedenleriyle gösterir."
+    principle: Need until next delivery plus safety stock minus available and ordered stock, rounded to packs. || Sonraki teslimata kadarki ihtiyaç artı emniyet stoğu eksi mevcut ve yoldaki stok; koliye yuvarlanır.
+    purpose: Combine calculation with local knowledge. || Hesaplamayı yerel bilgiyle birleştirmek.
+    example: The manager raises the water order because of a street festival that the system does not know about. || Müdür, sistemin bilmediği sokak şenliği nedeniyle su siparişini artırır.
+    pros:
+      - Saves time and keeps control || Zaman kazandırır, kontrolü korur
+    cons:
+      - Habitual changes make it worse || Alışkanlıkla yapılan değişiklik kötüleştirir
+    sentence: Accept the order proposal before noon. || Sipariş önerisini öğleden önce onaylayın.
+    ind:
+      - retail
+      - grocery
+    syn:
+      - Suggested order
+      - Öneri sipariş
+    rel:
+      related:
+        - automatic-ordering-system
+        - order-constraints
+        - order-optimization
+      measuredBy:
+        - stockout-rate
+  - slug: order-optimization
+    name: Order Optimization || Sipariş optimizasyonu
+    sub: ord-replenish
+    def: Adjusting orders so that total cost, space and transport are used best. || Siparişi toplam maliyet, alan ve taşımayı en iyi kullanacak şekilde ayarlama.
+    operation: It adds or removes items to fill a truck, reach a price level or stay within storage limits. || Aracı doldurmak, fiyat kademesine ulaşmak ya da depo sınırında kalmak için ürün ekler ya da çıkarır.
+    principle: The system first covers urgent need, then fills remaining capacity with items that will sell soonest. || Sistem önce acil ihtiyacı karşılar, kalan kapasiteyi en çabuk satılacak ürünle doldurur.
+    purpose: Lower cost without risking availability. || Bulunurluğu riske atmadan maliyeti düşürmek.
+    example: An order for 28 pallets is topped up to 33 with fast drinks, and freight per pallet falls. || 28 paletlik sipariş hızlı satan içeceklerle 33'e tamamlanır, palet başı navlun düşer.
+    pros:
+      - Full vehicles || Dolu araçlar
+    cons:
+      - Brings purchases forward || Alımı öne çeker
+    sentence: Order optimization filled the last five pallet places. || Sipariş optimizasyonu son beş palet yerini doldurdu.
+    ind:
+      - retail
+      - fmcg
+    rel:
+      related:
+        - economic-order-quantity
+        - order-constraints
+      measuredBy:
+        - vehicle-fill-rate
+  - slug: order-frequency
+    name: Order Frequency || Sipariş sıklığı
+    sub: ord-params
+    def: How often orders are placed or deliveries arrive in a period. || Bir dönemde ne sıklıkta sipariş verildiği ya da teslimat geldiği.
+    operation: Fresh goods may come daily, dry goods weekly. || Taze ürün her gün, kuru ürün haftada bir gelebilir.
+    principle: Higher frequency lowers stock but raises ordering, transport and receiving work. || Sıklık artınca stok düşer; sipariş, taşıma ve kabul işi artar.
+    purpose: Match supply rhythm to sales and space. || Tedarik ritmini satış ve alana uydurmak.
+    example: Two deliveries a week instead of one let a small shop halve its back room. || Haftada bir yerine iki teslimat, küçük bir mağazanın arka deposunu yarıya indirmesini sağlar.
+    pros:
+      - Fresher goods || Daha taze ürün
+    cons:
+      - Smaller, costlier deliveries || Daha küçük ve pahalı teslimatlar
+    sentence: Order frequency is three times a week. || Sipariş sıklığı haftada üçtür.
+    ind:
+      - retail
+      - grocery
+    rel:
+      related:
+        - order-cycle
+        - reorder-quantity
+      confused:
+        - order-cycle
+      measuredBy:
+        - cost-per-delivery
+  - slug: order-cycle
+    name: Order Cycle || Sipariş çevrimi
+    sub: ord-params
+    def: The repeating period from one order for an item to the next. || Bir ürünün bir siparişinden sonrakine kadar geçen tekrarlı dönem.
+    operation: Average cycle stock is about half of the quantity ordered each time. || Ortalama çevrim stoğu, her seferinde sipariş edilen miktarın yaklaşık yarısıdır.
+    principle: Stock falls with sales, the order arrives, and the pattern repeats. || Stok satışla azalır, sipariş gelir ve düzen tekrarlanır.
+    purpose: Calculate normal stock apart from safety stock. || Normal stoğu emniyet stoğundan ayrı hesaplamak.
+    example: Ordering 200 units every ten days gives a cycle stock of about 100. || On günde bir 200 adet sipariş, yaklaşık 100 adet çevrim stoğu demektir.
+    pros:
+      - Simple basis for planning || Planlama için basit temel
+    cons:
+      - Irregular demand breaks the pattern || Düzensiz talep düzeni bozar
+    sentence: The order cycle is ten days. || Sipariş çevrimi on gündür.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - order-cycle-time
+        - order-frequency
+      related:
+        - reorder-quantity
+      measuredBy:
+        - days-of-inventory
+  - slug: order-lead-time
+    name: Order Lead Time || Sipariş tedarik süresi
+    sub: ord-params
+    def: The time from placing an order until the goods are available. || Sipariş verilmesinden ürünün kullanılabilir olmasına kadar geçen süre.
+    operation: It includes processing, production or picking, transport and receiving. || İşleme, üretim ya da toplama, taşıma ve mal kabulü içerir.
+    principle: Every part is measured from real orders. Planning uses average and variation together. || Her bölüm gerçek siparişlerden ölçülür. Planlama ortalama ve değişkenliği birlikte kullanır.
+    purpose: Order early enough. || Yeterince erken sipariş vermek.
+    example: The supplier says five days. Real orders show seven, because orders wait for approval over the weekend. || Tedarikçi beş gün der. Gerçek veriler yedi gösterir; siparişler hafta sonu onay bekler.
+    pros:
+      - Shorter times cut stock || Kısa süre stoğu azaltır
+    cons:
+      - Often set once and never updated || Çoğu zaman bir kez girilip güncellenmez
+    sentence: The order lead time is nine days. || Sipariş tedarik süresi dokuz gün.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - supplier-lead-time
+        - lead-time
+        - reorder-point
+      measuredBy:
+        - supplier-lead-time-variability
+  - slug: minimum-order-quantity
+    name: Minimum Order Quantity || Minimum sipariş miktarı
+    abbr: MOQ
+    sub: ord-params
+    def: The smallest quantity a supplier accepts in one order. || Tedarikçinin tek siparişte kabul ettiği en küçük miktar.
+    operation: It may apply per item, per order or as a value. || Ürün, sipariş ya da tutar bazında olabilir.
+    principle: Suppliers set it to cover setup, handling and transport cost. || Tedarikçi; hazırlık, elleçleme ve taşıma maliyetini karşılamak için belirler.
+    purpose: Keep small orders economical for the supplier. || Küçük siparişi tedarikçi için ekonomik kılmak.
+    example: An MOQ of 1,000 covers a year of sales. The buyer shares the lot with a sister company. || 1.000 adetlik alt sınır bir yıllık satıştır. Alıcı partiyi kardeş şirketle paylaşır.
+    pros:
+      - Lower unit price || Daha düşük birim fiyat
+    cons:
+      - Forces overstock for small buyers || Küçük alıcıyı fazla stoğa zorlar
+    sentence: The MOQ is 500 units. || Minimum sipariş miktarı 500 adet.
+    ind:
+      - manufacturing
+      - fashion
+      - retail
+    rel:
+      opposite:
+        - maximum-order-quantity
+      partOf:
+        - order-constraints
+      related:
+        - reorder-quantity
+      confused:
+        - minimum-stock
+      measuredBy:
+        - days-of-inventory
+  - slug: maximum-order-quantity
+    name: Maximum Order Quantity || Maksimum sipariş miktarı
+    sub: ord-params
+    def: The largest quantity allowed in one order. || Tek siparişte izin verilen en büyük miktar.
+    operation: It protects against typing errors, limited storage and unfair allocation in shortages. || Yazım hatasına, sınırlı alana ve kıtlıkta adaletsiz dağıtıma karşı korur.
+    principle: The system blocks or asks for approval when an order is above the limit. || Sınır aşılınca sistem engeller ya da onay ister.
+    purpose: Stop harmful orders before they ship. || Zararlı siparişi sevk edilmeden durdurmak.
+    example: A clerk types 1200 instead of 12, and the limit catches it. || Çalışan 12 yerine 1200 yazar, sınır hatayı yakalar.
+    pros:
+      - Cheap protection || Ucuz koruma
+    cons:
+      - Needs exceptions for real peaks || Gerçek yoğunlukta istisna gerekir
+    sentence: The maximum order quantity is four pallets. || Maksimum sipariş miktarı dört palettir.
+    ind:
+      - retail
+      - pharma
+    rel:
+      opposite:
+        - minimum-order-quantity
+      partOf:
+        - order-constraints
+      related:
+        - maximum-stock
+      measuredBy:
+        - stockout-rate
+  - slug: order-constraints
+    name: Order Constraints || Sipariş kısıtları
+    sub: ord-params
+    def: All limits an order must respect, such as pack size, minimums, days, space and budget. || Siparişin uyması gereken koli, asgari miktar, gün, alan ve bütçe gibi tüm sınırlar.
+    operation: They turn a calculated need into an order that can really be delivered. || Hesaplanan ihtiyacı gerçekten teslim edilebilir siparişe dönüştürür.
+    principle: "Limits are applied in order: pack rounding, item minimum, order minimum, then capacity. || Sınırlar sırayla uygulanır: koli yuvarlama, ürün asgarisi, sipariş asgarisi, kapasite."
+    purpose: Avoid refused or costly orders. || Reddedilen ya da pahalı siparişi önlemek.
+    example: Questioning an old rule of full pallets only cuts spice stock by half. || Yalnızca tam palet şeklindeki eski kuralın sorgulanması baharat stoğunu yarıya indirir.
+    pros:
+      - Realistic orders || Gerçekçi sipariş
+    cons:
+      - Old limits stay without reason || Eski sınırlar nedensiz kalır
+    sentence: Check the order constraints with the supplier. || Sipariş kısıtlarını tedarikçiyle kontrol edin.
+    ind:
+      - retail
+      - manufacturing
+    rel:
+      related:
+        - order-proposal
+        - replenishment-parameters
+      measuredBy:
+        - vehicle-fill-rate
+  - slug: replenishment-parameters
+    name: Replenishment Parameters || İkmal parametreleri
+    sub: ord-params
+    def: The settings that control automatic ordering for each item and place. || Her ürün ve yer için otomatik siparişi yöneten ayarlar.
+    operation: Examples are lead time, review days, safety stock, pack size and target service. || Tedarik süresi, sipariş günü, emniyet stoğu, koli içi adet ve hedef hizmet buna örnektir.
+    principle: The formula is the same for all items. The settings make the result fit each one. || Formül tüm ürünlerde aynıdır. Sonucu her ürüne uyduran ayarlardır.
+    purpose: Steer stock without touching single orders. || Tek tek siparişe dokunmadan stoğu yönlendirmek.
+    example: Correcting the lead time of one supplier removes more stockouts than a week of manual orders. || Tek bir tedarikçinin süresini düzeltmek, bir haftalık manuel siparişten çok yokluğu giderir.
+    pros:
+      - Large effect from small changes || Küçük değişiklikten büyük etki
+    cons:
+      - Nobody notices outdated values || Eskiyen değerleri kimse fark etmez
+    sentence: Review replenishment parameters every quarter. || İkmal parametrelerini üç ayda bir gözden geçirin.
+    ind:
+      - retail
+      - grocery
+    rel:
+      related:
+        - automated-replenishment
+        - safety-stock
+        - order-lead-time
+      measuredBy:
+        - stockout-rate
+        - days-of-inventory
+  - slug: dynamic-replenishment
+    name: Dynamic Replenishment || Dinamik ikmal
+    sub: ord-replenish
+    def: Replenishment in which stock targets adjust on their own as demand changes. || Talep değiştikçe stok hedeflerinin kendiliğinden ayarlandığı ikmal yöntemi.
+    operation: Fixed minimum and maximum values are replaced by values recalculated daily or weekly. || Sabit asgari ve azami değerlerin yerini günlük ya da haftalık hesaplanan değerler alır.
+    principle: Recent sales, season and weather update the forecast, and targets follow. || Son satışlar, mevsim ve hava tahmini günceller, hedefler de buna uyar.
+    purpose: Follow demand without manual settings. || Elle ayar yapmadan talebi izlemek.
+    example: The target for cold drinks doubles by itself in the first hot week. || İlk sıcak haftada soğuk içecek hedefi kendiliğinden ikiye katlanır.
+    pros:
+      - Reacts to seasons || Mevsime tepki verir
+    cons:
+      - Can overreact to one unusual day || Tek olağan dışı güne aşırı tepki verebilir
+    sentence: Dynamic replenishment lowered stock after the season. || Dinamik ikmal sezon sonrası stoğu düşürdü.
+    ind:
+      - retail
+      - grocery
+      - fashion
+    rel:
+      similar:
+        - automated-replenishment
+      related:
+        - algorithm-based-ordering
+      measuredBy:
+        - inventory-turnover
+  - slug: algorithm-based-ordering
+    name: Algorithm-Based Ordering || Algoritma tabanlı sipariş
+    sub: ord-replenish
+    def: Ordering in which a model chooses the quantity by weighing the cost of too much against too little. || Modelin fazla ve az siparişin maliyetini tartarak miktarı seçtiği sipariş yöntemi.
+    operation: It is most useful for fresh food, where both waste and empty shelves cost money. || Hem firenin hem boş rafın maliyet yarattığı taze gıdada en yararlıdır.
+    principle: It works with a range of possible demand instead of one number and learns from results. || Tek rakam yerine olası talep aralığıyla çalışır ve sonuçlardan öğrenir.
+    purpose: Make better decisions under uncertainty. || Belirsizlikte daha iyi karar vermek.
+    example: The model orders 46 breads, not the average 40, because an empty shelf costs more than six leftovers. || Model ortalama 40 yerine 46 ekmek sipariş eder; boş raf, artan altı ekmekten pahalıdır.
+    pros:
+      - Considers waste and sales together || Fire ve satışı birlikte değerlendirir
+    cons:
+      - Hard to explain to users || Kullanıcıya açıklaması zordur
+    sentence: Algorithm-based ordering started with bakery. || Algoritma tabanlı sipariş fırın ürünleriyle başladı.
+    ind:
+      - grocery
+      - food
+      - retail
+    rel:
+      related:
+        - machine-learning
+        - dynamic-replenishment
+      measuredBy:
+        - expiry-loss-rate
+        - on-shelf-availability
+  - slug: exception-management
+    name: Exception Management || İstisna yönetimi
+    sub: ord-replenish
+    def: Letting normal cases run automatically and showing people only the unusual ones. || Normal durumları otomatik yürütüp yalnızca olağan dışı olanları çalışana gösterme.
+    operation: Lists may show very large orders, sudden sales jumps or late shipments. || Listeler çok büyük siparişleri, ani satış artışlarını ya da geciken sevkiyatı gösterebilir.
+    principle: Limits define what is unusual. They must produce a list short enough to finish every day. || Neyin olağan dışı olduğunu sınırlar belirler. Liste her gün bitirilebilecek kadar kısa olmalıdır.
+    purpose: Use human attention where it adds value. || İnsan ilgisini değer kattığı yerde kullanmak.
+    example: Reducing 900 daily alerts to 60 makes planners actually read them. || Günlük 900 uyarının 60'a inmesi, planlamacıların gerçekten okumasını sağlar.
+    pros:
+      - Scales to many items || Çok sayıda üründe uygulanabilir
+    cons:
+      - Wrong limits hide problems || Hatalı sınırlar sorunu gizler
+    sentence: Exception management shows 60 items today. || İstisna yönetimi bugün 60 ürün gösteriyor.
+    ind:
+      - retail
+      - 3pl
+      - manufacturing
+    rel:
+      related:
+        - automatic-ordering-system
+        - control-tower
+      measuredBy:
+        - stockout-rate

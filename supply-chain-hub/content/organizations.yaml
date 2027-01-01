@@ -1,0 +1,88 @@
+- id: ascm
+  name: ASCM / APICS || ASCM / APICS (Tedarik Zinciri Yönetimi Derneği)
+  url: https://www.ascm.org/
+  about: The Association for Supply Chain Management, formerly APICS. It maintains a widely used dictionary, the SCOR model and professional certifications. || Eski adı APICS olan tedarik zinciri yönetimi derneği. Yaygın kullanılan bir sözlüğü, SCOR modelini ve mesleki sertifikaları yürütür.
+  frameworks:
+    - {name: SCOR Digital Standard, type: framework, text: "Reference model of supply chain processes with matching metrics. || Tedarik zinciri süreçlerini ölçütleriyle eşleştiren referans model."}
+    - {name: CPIM, type: certification, text: "Certification in planning and inventory management. || Planlama ve stok yönetimi sertifikası."}
+    - {name: CSCP, type: certification, text: "Certification covering the end-to-end supply chain. || Uçtan uca tedarik zincirini kapsayan sertifika."}
+- id: cscmp
+  name: CSCMP || CSCMP (Tedarik Zinciri Yönetimi Profesyonelleri Konseyi)
+  url: https://cscmp.org/
+  about: The Council of Supply Chain Management Professionals publishes research and a public glossary of supply chain terms. || Tedarik zinciri profesyonelleri konseyi; araştırmalar ve herkese açık bir terimler sözlüğü yayımlar.
+  frameworks:
+    - {name: SCM Definitions and Glossary, type: publication, text: "Public definitions of supply chain management and logistics. || Tedarik zinciri yönetimi ve lojistiğin herkese açık tanımları."}
+    - {name: SCPro, type: certification, text: "Multi-level supply chain certification. || Çok seviyeli tedarik zinciri sertifikası."}
+- id: gs1
+  name: GS1 || GS1
+  url: https://www.gs1.org/
+  about: Not-for-profit body behind the product and logistics identifiers used in barcodes, RFID and electronic messages. || Barkod, RFID ve elektronik mesajlarda kullanılan ürün ve lojistik tanımlayıcılarını yöneten, kâr amacı gütmeyen kuruluş.
+  frameworks:
+    - {name: GTIN, type: standard, text: "Number that identifies a trade item. || Ticari ürünü tanımlayan numara."}
+    - {name: SSCC, type: standard, text: "18-digit number that identifies one logistic unit, such as a pallet. || Palet gibi tek bir lojistik birimi tanımlayan 18 haneli numara."}
+    - {name: GS1-128, type: standard, text: "Barcode that carries batch, expiry and other attributes in a structured way. || Parti, son kullanma tarihi gibi bilgileri yapılandırılmış biçimde taşıyan barkod."}
+    - {name: EPCIS, type: standard, text: "Standard for sharing visibility events between companies. || Şirketler arasında izlenebilirlik olaylarının paylaşımı için standart."}
+- id: iso
+  name: ISO || ISO (Uluslararası Standardizasyon Örgütü)
+  url: https://www.iso.org/
+  about: Develops international standards. ISO writes the standards; independent bodies carry out certification. || Uluslararası standartları geliştirir. ISO standardı yazar; belgelendirmeyi bağımsız kuruluşlar yapar.
+  frameworks:
+    - {name: ISO 9001, type: standard, text: "Quality management systems. || Kalite yönetim sistemleri."}
+    - {name: ISO 14001, type: standard, text: "Environmental management systems. || Çevre yönetim sistemleri."}
+    - {name: ISO 45001, type: standard, text: "Occupational health and safety management systems. || İş sağlığı ve güvenliği yönetim sistemleri."}
+    - {name: ISO 28000, type: standard, text: "Security management, including supply chain security. || Tedarik zinciri güvenliği dahil güvenlik yönetimi."}
+    - {name: ISO 22000, type: standard, text: "Food safety management systems. || Gıda güvenliği yönetim sistemleri."}
+- id: cips
+  name: CIPS || CIPS (Satın Alma ve Tedarik Enstitüsü)
+  url: https://www.cips.org/
+  about: The Chartered Institute of Procurement & Supply sets professional standards and qualifications for buyers. || Satın alma profesyonelleri için mesleki standartlar ve yeterlilikler belirleyen enstitü.
+  frameworks:
+    - {name: MCIPS, type: certification, text: "Chartered membership status for procurement professionals. || Satın alma profesyonelleri için üyelik unvanı."}
+    - {name: Global Standard for Procurement and Supply, type: framework, text: "Skills expected at each level of a procurement career. || Satın alma kariyerinin her düzeyinde beklenen yetkinlikler."}
+- id: fiata
+  name: FIATA || FIATA (Uluslararası Taşıma İşleri Komisyoncuları Federasyonu)
+  url: https://fiata.org/
+  about: International federation of freight forwarders' associations, known for its standard transport documents. || Taşıma işleri organizatörü derneklerinin uluslararası federasyonu; standart taşıma belgeleriyle bilinir.
+  frameworks:
+    - {name: FIATA Multimodal Transport Bill of Lading (FBL), type: standard, text: "Negotiable document for multimodal transport. || Çok modlu taşıma için ciro edilebilir belge."}
+    - {name: FIATA Diploma in Freight Forwarding, type: certification, text: "Vocational qualification for forwarders. || Taşıma organizatörleri için mesleki yeterlilik."}
+- id: iata
+  name: IATA || IATA (Uluslararası Hava Taşımacılığı Birliği)
+  url: https://www.iata.org/
+  about: Airline trade association whose manuals set out how air cargo is accepted, labelled and handled. || Hava kargonun kabulü, etiketlenmesi ve elleçlenmesine ilişkin kılavuzları yayımlayan hava yolu birliği.
+  frameworks:
+    - {name: Dangerous Goods Regulations (DGR), type: standard, text: "Rules for shipping dangerous goods by air. || Tehlikeli maddelerin hava yoluyla taşınma kuralları."}
+    - {name: CEIV Pharma, type: certification, text: "Certification for handling pharmaceutical air cargo. || İlaç hava kargosu elleçleme sertifikası."}
+- id: mhi
+  name: MHI || MHI (Malzeme Taşıma Sektörü Birliği)
+  url: https://www.mhi.org/
+  about: US trade association for material handling, logistics and supply chain suppliers, with industry groups for racks, conveyors and automation. || ABD merkezli malzeme taşıma ve lojistik tedarikçileri birliği; raf, konveyör ve otomasyon alanında sektör grupları vardır.
+  frameworks:
+    - {name: MHI Annual Industry Report, type: publication, text: "Yearly survey of technology adoption in supply chains. || Tedarik zincirinde teknoloji kullanımına dair yıllık anket."}
+    - {name: RMI rack specifications, type: standard, text: "Design and use of industrial steel storage racks. || Çelik depo raflarının tasarımı ve kullanımı."}
+- id: lei
+  name: Lean Enterprise Institute || Yalın Girişim Enstitüsü (LEI)
+  url: https://www.lean.org/
+  about: Non-profit that researches and teaches lean thinking and publishes the Lean Lexicon. || Yalın düşünceyi araştıran ve öğreten, Lean Lexicon'u yayımlayan kâr amacı gütmeyen kuruluş.
+  frameworks:
+    - {name: Lean Lexicon, type: publication, text: "Illustrated glossary of lean terms. || Yalın terimlerin resimli sözlüğü."}
+- id: gartner
+  name: Gartner || Gartner
+  url: https://www.gartner.com/en/supply-chain
+  about: Commercial research firm. Its rankings and market reports are opinions based on its own methods, not standards. || Ticari araştırma şirketi. Sıralamaları ve pazar raporları standart değil, kendi yöntemine dayanan değerlendirmelerdir.
+  frameworks:
+    - {name: "Magic Quadrant (WMS, TMS)", type: publication, text: "Vendor comparison reports. || Yazılım sağlayıcılarını karşılaştıran raporlar."}
+    - {name: Supply Chain Top 25, type: publication, text: "Annual ranking of large companies. || Büyük şirketlerin yıllık sıralaması."}
+- id: world-bank
+  name: World Bank || Dünya Bankası
+  url: https://www.worldbank.org/
+  about: Publishes the Logistics Performance Index, which compares countries on trade logistics. || Ülkeleri ticaret lojistiği açısından karşılaştıran Lojistik Performans Endeksi'ni yayımlar.
+  frameworks:
+    - {name: Logistics Performance Index (LPI), type: publication, text: "Compares customs, infrastructure, shipments, competence, tracking and timeliness. || Gümrük, altyapı, sevkiyat, yetkinlik, takip ve zamanındalığı karşılaştırır."}
+- id: european-commission
+  name: European Commission || Avrupa Komisyonu
+  url: https://transport.ec.europa.eu/
+  about: Proposes and enforces EU rules on transport, product safety, customs and sustainability. || Ulaştırma, ürün güvenliği, gümrük ve sürdürülebilirlik alanında AB kurallarını önerir ve uygulatır.
+  frameworks:
+    - {name: Good Distribution Practice (GDP), type: standard, text: "Guidelines for wholesale distribution of medicines. || İlaçların toptan dağıtımı için kılavuz."}
+    - {name: Authorised Economic Operator (AEO), type: certification, text: "Customs status for trusted traders. || Güvenilir ticaret erbabı için gümrük statüsü."}

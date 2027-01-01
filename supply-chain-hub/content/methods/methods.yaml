@@ -1,0 +1,907 @@
+category: opex
+sub: opx-methods
+items:
+  - slug: lean-management
+    name: Lean Management || Yalın Yönetim
+    def: A management approach that delivers what the customer values with the least waste of time, movement and stock. || Müşterinin değer verdiği şeyi en az zaman, hareket ve stok israfıyla sunan yönetim yaklaşımı.
+    history: Grew out of the Toyota Production System developed after the Second World War. The word lean was popularised by MIT research published around 1990. || İkinci Dünya Savaşı sonrasında geliştirilen Toyota Üretim Sistemi'nden doğdu. Yalın sözcüğü, 1990 civarında yayımlanan MIT araştırmasıyla yaygınlaştı.
+    purpose: Shorten the time from order to delivery by removing steps the customer would not pay for. || Müşterinin bedelini ödemeyeceği adımları kaldırarak siparişten teslimata geçen süreyi kısaltmak.
+    principles:
+      - Define value from the customer's view || Değeri müşterinin gözünden tanımlayın
+      - Map the value stream || Değer akışını haritalayın
+      - Make work flow without stops || İşi duraksamadan akıtın
+      - Let demand pull the work || İşi talebin çekmesini sağlayın
+      - Keep improving || Sürekli iyileştirin
+    steps:
+      - Choose one product family or order type || Tek bir ürün ailesi ya da sipariş tipi seçin
+      - Walk and map the current flow || Mevcut akışı sahada yürüyerek haritalayın
+      - Mark waiting, double handling and errors || Bekleme, çift elleçleme ve hataları işaretleyin
+      - Design and test a future flow in one area || Gelecek akışı tasarlayıp tek alanda deneyin
+      - Standardise what works and move to the next area || İşe yarayanı standartlaştırıp sonraki alana geçin
+    scenario: A distribution centre finds that store orders wait six hours between picking and loading. It releases waves by truck departure time instead of by store number, and the waiting pallets in staging fall sharply. || Bir dağıtım merkezi, mağaza siparişlerinin toplama ile yükleme arasında altı saat beklediğini görür. Dalgaları mağaza numarasına göre değil, araç çıkış saatine göre açınca hazırlık alanında bekleyen paletler belirgin biçimde azalır.
+    pros:
+      - Shorter lead time with little investment || Az yatırımla daha kısa akış süresi
+      - Problems become visible early || Sorunlar erken görünür olur
+    limits:
+      - Very low buffers are risky when supply is unstable || Tedarik dengesizse çok düşük tampon risklidir
+      - Fails when used only to cut jobs || Yalnızca kadro azaltmak için kullanılırsa başarısız olur
+    tools:
+      - Value stream mapping || Değer akışı haritalama
+      - 5S || 5S
+      - Kanban || Kanban
+    outcomes:
+      - Order lead time || Sipariş akış süresi
+      - Stock between steps || Adımlar arası stok
+      - Distance walked per order || Sipariş başına yürünen mesafe
+    rel:
+      related:
+        - six-sigma
+        - waste-elimination
+        - kaizen
+        - value-stream-mapping
+      measuredBy:
+        - process-cycle-efficiency
+        - order-cycle-time
+    src:
+      - lean-lexicon
+  - slug: six-sigma
+    name: Six Sigma || Altı Sigma
+    def: A data-driven method for reducing variation and defects in a process. || Bir süreçteki değişkenliği ve hataları azaltan, veriye dayalı yöntem.
+    history: Developed at Motorola in the 1980s and made widely known by General Electric in the 1990s. || 1980'lerde Motorola'da geliştirildi, 1990'larda General Electric ile geniş kitlelerce tanındı.
+    purpose: Make results predictable so that almost every output meets the customer's limits. || Neredeyse her çıktının müşteri sınırlarını karşılaması için sonuçları öngörülebilir kılmak.
+    principles:
+      - Start from what is critical to the customer || Müşteri için kritik olandan başlayın
+      - Decide with data, not opinion || Görüşle değil, veriyle karar verin
+      - Reduce variation before shifting the average || Ortalamayı kaydırmadan önce değişkenliği azaltın
+    steps:
+      - Define the defect and why it matters || Hatayı ve önemini tanımlayın
+      - Check that the measurement can be trusted || Ölçümün güvenilir olduğunu kontrol edin
+      - Measure the current defect level || Mevcut hata düzeyini ölçün
+      - Find the inputs that explain the variation || Değişkenliği açıklayan girdileri bulun
+      - Change them, then control them || Bu girdileri değiştirin, ardından kontrol altında tutun
+    scenario: A pharmacy distributor studies mispicks and finds that most come from ten look-alike packs. It separates their locations and adds a scan step, then follows the error rate on a control chart. || Bir ilaç deposu hatalı toplamaları inceler ve çoğunun birbirine benzeyen on kutudan kaynaklandığını bulur. Lokasyonlarını ayırıp okutma adımı ekler, ardından hata oranını kontrol grafiğinde izler.
+    pros:
+      - Works well on complex, repeated problems || Karmaşık ve tekrarlayan sorunlarda etkilidir
+      - Results can be proven with numbers || Sonuçlar sayılarla kanıtlanabilir
+    limits:
+      - Needs enough reliable data || Yeterli ve güvenilir veri gerektirir
+      - Too heavy for simple problems || Basit sorunlar için fazla ağırdır
+    tools:
+      - DMAIC || DMAIC
+      - Control charts || Kontrol grafikleri
+      - Process capability analysis || Süreç yeterlilik analizi
+    outcomes:
+      - Defects per million opportunities || Milyon fırsatta hata
+      - Process capability || Süreç yeterliliği
+    rel:
+      related:
+        - dmaic
+        - lean-six-sigma
+        - lean-management
+      measuredBy:
+        - sigma-dpmo
+        - first-pass-yield
+    src:
+      - asq-resources
+  - slug: lean-six-sigma
+    name: Lean Six Sigma || Yalın Altı Sigma
+    def: A combined approach that uses lean to speed up flow and Six Sigma to remove variation. || Akışı hızlandırmak için yalını, değişkenliği gidermek için Altı Sigma'yı birlikte kullanan yaklaşım.
+    history: The two schools were joined in the early 2000s, when companies were already running both programmes side by side. || İki ekol, şirketlerin her iki programı yan yana yürüttüğü 2000'lerin başında birleştirildi.
+    purpose: Solve problems of speed and of quality with one shared method and team. || Hız ve kalite sorunlarını tek ortak yöntem ve ekiple çözmek.
+    principles:
+      - Pick the tool that fits the problem || Soruna uygun aracı seçin
+      - Remove waste first, then study variation || Önce israfı kaldırın, sonra değişkenliği inceleyin
+      - Link each project to a business result || Her projeyi bir iş sonucuna bağlayın
+    steps:
+      - Select a project with a clear owner and benefit || Sahibi ve faydası net bir proje seçin
+      - Map the process and remove obvious waste || Süreci haritalayıp açık israfları kaldırın
+      - Measure what variation remains || Kalan değişkenliği ölçün
+      - Test causes and apply solutions || Nedenleri sınayıp çözümleri uygulayın
+      - Hand over with a control plan || Kontrol planıyla süreç sahibine devredin
+    scenario: Receiving takes between one and nine hours. Lean removes double checking; the data then shows that deliveries without a shipping notice cause most of the remaining spread, so suppliers are asked to send one. || Mal kabul bir ile dokuz saat arasında sürmektedir. Yalın çift kontrolü kaldırır; veri, kalan farkın çoğunun ön bildirimsiz teslimatlardan geldiğini gösterir ve tedarikçilerden bildirim istenir.
+    pros:
+      - One language for speed and quality || Hız ve kalite için ortak dil
+      - Belt system builds skills inside the company || Kuşak sistemi şirket içinde yetkinlik oluşturur
+    limits:
+      - Certificates can become the goal || Sertifika almak amaç hâline gelebilir
+      - Projects stall without management time || Yönetim zaman ayırmazsa projeler durur
+    tools:
+      - DMAIC || DMAIC
+      - Value stream mapping || Değer akışı haritalama
+      - Pareto analysis || Pareto analizi
+    outcomes:
+      - Lead time || Akış süresi
+      - Defect rate || Hata oranı
+      - Verified savings || Doğrulanmış tasarruf
+    rel:
+      dependsOn:
+        - lean-management
+        - six-sigma
+      related:
+        - dmaic
+      measuredBy:
+        - sigma-dpmo
+        - process-cycle-efficiency
+    src:
+      - asq-resources
+  - slug: kaizen
+    name: Kaizen || Kaizen (sürekli küçük iyileştirme)
+    def: The habit of making many small improvements, led by the people who do the work. || İşi yapanların öncülüğünde, sürekli olarak çok sayıda küçük iyileştirme yapma alışkanlığı.
+    history: A Japanese word meaning change for the better. Masaaki Imai's 1986 book made it known outside Japan. || Japonca daha iyiye değişim anlamına gelir. Masaaki Imai'nin 1986 tarihli kitabı kavramı Japonya dışında tanıttı.
+    purpose: Turn the daily knowledge of operators into steady progress. || Operatörlerin günlük bilgisini istikrarlı ilerlemeye dönüştürmek.
+    principles:
+      - Improve where the work happens || İşin yapıldığı yerde iyileştirin
+      - Start small and start now || Küçük başlayın ve hemen başlayın
+      - Blame the process, not the person || Kişiyi değil, süreci sorgulayın
+    steps:
+      - Pick one irritating problem in the area || Alandaki rahatsız edici tek bir sorunu seçin
+      - Observe it and write down the facts || Gözlemleyip olguları yazın
+      - Try a low-cost change the same week || Aynı hafta düşük maliyetli bir değişiklik deneyin
+      - Compare before and after || Önceki ve sonraki durumu karşılaştırın
+      - Update the standard and share it || Standardı güncelleyip paylaşın
+    scenario: Packers walk to a shared tape dispenser forty times per shift. The team mounts one at every station in an afternoon and removes the walk. || Paketleme çalışanları ortak bant makinesine vardiyada kırk kez yürür. Ekip bir öğleden sonra her istasyona bir tane monte eder ve yürüyüş ortadan kalkar.
+    pros:
+      - Low cost and low risk || Maliyeti ve riski düşüktür
+      - Builds ownership in the team || Ekipte sahiplenme yaratır
+    limits:
+      - Small steps cannot replace a needed redesign || Küçük adımlar gerekli bir yeniden tasarımın yerini tutmaz
+      - Energy fades if ideas get no answer || Öneriler yanıtsız kalırsa istek söner
+    tools:
+      - Idea board || Öneri panosu
+      - PDCA || PDCA
+      - Before and after photos || Önce ve sonra fotoğrafları
+    outcomes:
+      - Ideas implemented || Uygulanan öneri
+      - Minutes saved per shift || Vardiyada kazanılan dakika
+    rel:
+      related:
+        - pdca
+        - gemba-walk
+        - standard-work
+        - continuous-improvement
+      measuredBy:
+        - kaizen-implementation-rate
+    src:
+      - lean-lexicon
+  - slug: five-s
+    name: 5S Workplace Organization || 5S İşyeri Düzeni
+    abbr: 5S
+    def: "Five steps that create and keep an orderly workplace: sort, set in order, shine, standardise, sustain. || Düzenli bir işyeri oluşturup koruyan beş adım: ayıkla, düzenle, temizle, standartlaştır, sürdür."
+    history: Comes from Japanese manufacturing practice. The five S letters stand for seiri, seiton, seiso, seiketsu and shitsuke. || Japon üretim uygulamalarından gelir. Beş S; seiri, seiton, seiso, seiketsu ve shitsuke sözcüklerini ifade eder.
+    purpose: Make the normal state obvious, so that anything missing or wrong is seen at once. || Normal durumu belirgin kılarak eksik ya da yanlış olanın hemen görülmesini sağlamak.
+    principles:
+      - Keep only what is needed || Yalnızca gerekeni tutun
+      - Give everything one marked place || Her şeye işaretli tek bir yer verin
+      - Clean to inspect || Temizliği kontrol fırsatı olarak kullanın
+    steps:
+      - Sort and tag items nobody needs || Gereksiz malzemeleri ayırıp etiketleyin
+      - Set a marked place for each remaining item || Kalan her malzeme için işaretli yer belirleyin
+      - Shine, and note leaks or damage while cleaning || Temizleyin; bu sırada sızıntı ve hasarları not edin
+      - Standardise with photos and a short checklist || Fotoğraf ve kısa kontrol listesiyle standartlaştırın
+      - Sustain with brief regular audits || Kısa ve düzenli denetimlerle sürdürün
+    scenario: In a store back room, tape on the floor marks places for trolleys, returns and promotions. Staff stop searching for trolleys, and returns no longer block the cold room door. || Mağaza arka deposunda yerdeki bantlar araba, iade ve promosyon yerlerini gösterir. Çalışanlar artık araba aramaz, iadeler soğuk oda kapısını kapatmaz.
+    pros:
+      - Quick and visible results || Hızlı ve görünür sonuç
+      - Fewer trips and falls || Daha az takılma ve düşme
+    limits:
+      - Turns into a cleaning campaign without daily follow-up || Günlük takip yoksa temizlik kampanyasına dönüşür
+      - Does not fix a bad process on its own || Tek başına kötü bir süreci düzeltmez
+    tools:
+      - Red tags || Kırmızı etiketler
+      - Floor marking || Zemin işaretleme
+      - Audit checklist || Denetim listesi
+    outcomes:
+      - Audit score || Denetim puanı
+      - Search time || Arama süresi
+    rel:
+      related:
+        - visual-management
+        - standard-work
+        - kaizen
+      measuredBy:
+        - audit-score
+    src:
+      - lean-lexicon
+  - slug: pdca
+    name: PDCA Cycle || PUKÖ Döngüsü
+    abbr: PDCA
+    def: "A four-step loop for testing and learning from change: plan, do, check, act. || Değişimi sınamak ve ondan öğrenmek için dört adımlı döngü: planla, uygula, kontrol et, önlem al."
+    history: Based on Walter Shewhart's work and spread by W. Edwards Deming, who later preferred the name PDSA, with study in place of check. || Walter Shewhart'ın çalışmalarına dayanır, W. Edwards Deming ile yaygınlaştı. Deming sonradan kontrol et yerine incele anlamındaki PDSA adını tercih etti.
+    purpose: Stop teams from jumping from an idea straight to full rollout. || Ekiplerin fikirden doğrudan yaygınlaştırmaya atlamasını önlemek.
+    principles:
+      - Write down what you expect before you act || Uygulamadan önce beklentinizi yazın
+      - Test on a small scale || Küçük ölçekte deneyin
+      - Treat a failed test as learning || Başarısız denemeyi öğrenme sayın
+    steps:
+      - Plan the change and predict the result || Değişikliği planlayıp sonucu öngörün
+      - Do it on a small scale || Küçük ölçekte uygulayın
+      - Check the result against the prediction || Sonucu öngörüyle karşılaştırın
+      - Act by adopting, adjusting or dropping it || Benimseyin, ayarlayın ya da vazgeçin
+    scenario: A store predicts that moving shelf filling to 06:00 will raise morning availability by five points. Two weeks in one aisle show only two points, because deliveries arrive at 06:30. The next loop changes the delivery time. || Bir mağaza, raf dolumunu 06:00'ya almanın sabah bulunurluğunu beş puan artıracağını öngörür. Tek koridorda iki haftalık deneme yalnızca iki puan verir; çünkü sevkiyat 06:30'da gelir. Sonraki döngüde teslimat saati değişir.
+    pros:
+      - Simple enough for any team || Her ekip için yeterince basittir
+      - Limits the cost of a wrong idea || Yanlış fikrin maliyetini sınırlar
+    limits:
+      - Often stops after do || Çoğu zaman uygula adımında kalır
+      - Slow if each loop is made too large || Döngüler büyük tutulursa yavaştır
+    tools:
+      - A3 report || A3 raporu
+      - Run chart || Zaman serisi grafiği
+    outcomes:
+      - Prediction versus result || Öngörü ve sonuç farkı
+      - Number of completed loops || Tamamlanan döngü sayısı
+    rel:
+      related:
+        - dmaic
+        - kaizen
+        - a3-problem-solving
+      similar:
+        - dmaic
+    src:
+      - asq-resources
+  - slug: dmaic
+    name: DMAIC || DMAIC (Tanımla, Ölç, Analiz Et, İyileştir, Kontrol Et)
+    abbr: DMAIC
+    def: "The five-phase project method of Six Sigma: define, measure, analyse, improve, control. || Altı Sigma'nın beş aşamalı proje yöntemi: tanımla, ölç, analiz et, iyileştir, kontrol et."
+    history: Grew out of Motorola's early Six Sigma steps. The define phase was added as the method spread to other companies. || Motorola'nın ilk Altı Sigma adımlarından gelişti. Tanımla aşaması, yöntem başka şirketlere yayılırken eklendi.
+    purpose: Give difficult problems with unknown causes a disciplined path to a lasting solution. || Nedeni bilinmeyen zor sorunlara kalıcı çözüm için disiplinli bir yol sunmak.
+    principles:
+      - Do not discuss solutions before analysis || Analizden önce çözüm tartışmayın
+      - Close each phase with a review || Her aşamayı gözden geçirmeyle kapatın
+      - Plan control from the start || Kontrolü baştan planlayın
+    steps:
+      - Define the problem, goal and scope || Sorunu, hedefi ve kapsamı tanımlayın
+      - Measure the current performance || Mevcut performansı ölçün
+      - Analyse data to prove root causes || Kök nedenleri kanıtlamak için veriyi analiz edin
+      - Improve with tested solutions || Sınanmış çözümlerle iyileştirin
+      - Control with limits and a reaction plan || Sınırlar ve tepki planıyla kontrol edin
+    scenario: Shortages in store deliveries cost money in claims. Analysis shows that most happen on mixed pallets closed in the last hour of the shift. A count check on those pallets alone cuts claims. || Mağaza teslimatlarındaki eksikler tazmin maliyeti yaratır. Analiz, çoğunun vardiyanın son saatinde kapatılan karma paletlerde olduğunu gösterir. Yalnızca bu paletlere sayım kontrolü eklemek talepleri azaltır.
+    pros:
+      - Clear phases and decision points || Net aşamalar ve karar noktaları
+      - Solutions rest on evidence || Çözümler kanıta dayanır
+    limits:
+      - Takes weeks or months || Haftalar ya da aylar sürer
+      - Not for designing a completely new process || Tamamen yeni bir süreç tasarlamaya uygun değildir
+    tools:
+      - SIPOC || SIPOC
+      - Pareto analysis || Pareto analizi
+      - Fishbone diagram || Balık kılçığı diyagramı
+      - Control chart || Kontrol grafiği
+    outcomes:
+      - Defect rate before and after || Önceki ve sonraki hata oranı
+      - Savings confirmed by finance || Finansın onayladığı tasarruf
+    rel:
+      partOf:
+        - six-sigma
+      related:
+        - pdca
+        - root-cause-analysis
+      measuredBy:
+        - sigma-dpmo
+    src:
+      - asq-resources
+  - slug: five-why
+    name: 5 Why Analysis || 5 Neden Analizi
+    def: A way to reach the root cause of a problem by asking why repeatedly, about five times. || Yaklaşık beş kez art arda neden diye sorarak sorunun kök nedenine inme yöntemi.
+    history: Associated with Sakichi Toyoda and later used throughout Toyota as part of its problem-solving training. || Sakichi Toyoda ile anılır; daha sonra Toyota'da sorun çözme eğitiminin parçası olarak kullanıldı.
+    purpose: Move past the first obvious explanation to a cause that can be removed. || İlk akla gelen açıklamanın ötesine geçip giderilebilir bir nedene ulaşmak.
+    principles:
+      - Base each answer on something checked || Her yanıtı kontrol edilmiş bir bulguya dayandırın
+      - Stop at a cause you can act on || Harekete geçebileceğiniz nedende durun
+      - Never end at human error || İnsan hatasında durmayın
+    steps:
+      - State the problem with place, time and size || Sorunu yer, zaman ve büyüklükle tanımlayın
+      - Ask why it happened and verify the answer || Neden olduğunu sorup yanıtı doğrulayın
+      - Repeat on each answer || Her yanıt için tekrarlayın
+      - Read the chain backwards with therefore to test it || Zinciri bu nedenle diyerek tersten okuyup sınayın
+      - Fix the last cause and check the problem is gone || Son nedeni giderip sorunun bittiğini kontrol edin
+    scenario: A pallet fell from a rack. It was overhanging, because the boards were broken, because damaged pallets are not sorted out, because receiving has no pallet standard. Writing and applying that standard is the fix, not warning the driver. || Raftan palet düştü. Palet taşmıştı, çünkü tahtaları kırıktı; çünkü hasarlı paletler ayrılmıyor; çünkü mal kabulde palet standardı yok. Çözüm operatörü uyarmak değil, bu standardı yazıp uygulamaktır.
+    pros:
+      - Needs no software or statistics || Yazılım ya da istatistik gerektirmez
+      - Takes minutes || Dakikalar içinde yapılır
+    limits:
+      - Follows one chain and can miss parallel causes || Tek zinciri izler, paralel nedenleri kaçırabilir
+      - Depends on the knowledge in the room || Katılanların bilgisine bağlıdır
+    tools:
+      - Whiteboard || Beyaz tahta
+      - Photos and records from the site || Sahadan fotoğraf ve kayıtlar
+    outcomes:
+      - Repeat rate of the same problem || Aynı sorunun tekrar oranı
+    rel:
+      partOf:
+        - root-cause-analysis
+      related:
+        - fishbone-diagram
+    src:
+      - asq-resources
+      - lean-lexicon
+  - slug: fishbone-diagram
+    name: Fishbone Diagram || Balık Kılçığı Diyagramı
+    def: A diagram that groups the possible causes of one problem into branches such as people, method, machine and material. || Bir sorunun olası nedenlerini insan, yöntem, makine, malzeme gibi dallarda gruplayan diyagram.
+    history: Created by Kaoru Ishikawa in Japan, so it is also called the Ishikawa diagram. || Japonya'da Kaoru Ishikawa tarafından geliştirildi; bu nedenle Ishikawa diyagramı da denir.
+    purpose: Widen the search for causes before the team settles on one. || Ekip tek bir nedene saplanmadan önce aramayı genişletmek.
+    principles:
+      - One diagram, one problem || Bir diyagram, bir sorun
+      - Collect first, judge later || Önce toplayın, sonra değerlendirin
+      - Branches are suggestions, not rules || Dallar kural değil, öneridir
+    steps:
+      - Write the problem at the head || Sorunu balığın başına yazın
+      - Choose the main branches || Ana dalları seçin
+      - Add possible causes to each branch || Her dala olası nedenleri ekleyin
+      - Mark the most likely and check them with data || En olası olanları işaretleyip veriyle kontrol edin
+    scenario: For late departures the team lists missing drivers, late waves, blocked doors and unclear labels. Data then shows blocked doors on most late days, so dock scheduling is fixed first. || Geç çıkışlar için ekip sürücü eksikliği, geç dalga, kapalı rampa ve okunmayan etiketi yazar. Veri, geç kalınan günlerin çoğunda rampaların dolu olduğunu gösterir; önce rampa planı düzeltilir.
+    pros:
+      - Brings in views from all functions || Tüm birimlerin görüşünü toplar
+      - Easy to read || Okuması kolaydır
+    limits:
+      - Shows possible causes, not proven ones || Kanıtlanmış değil, olası nedenleri gösterir
+      - Gets crowded on broad problems || Geniş sorunlarda kalabalıklaşır
+    tools:
+      - Whiteboard and sticky notes || Beyaz tahta ve yapışkan notlar
+    outcomes:
+      - Causes confirmed out of causes listed || Listelenen nedenlerden doğrulananlar
+    syn:
+      - Ishikawa diagram
+      - Cause and effect diagram
+      - Sebep sonuç diyagramı
+    rel:
+      partOf:
+        - root-cause-analysis
+      related:
+        - five-why
+        - pareto-analysis
+    src:
+      - asq-resources
+  - slug: pareto-analysis
+    name: Pareto Analysis || Pareto Analizi
+    def: Ranking causes by size to find the few that create most of the effect. || Etkinin çoğunu yaratan az sayıdaki nedeni bulmak için nedenleri büyüklüğüne göre sıralama.
+    history: Named after the economist Vilfredo Pareto. Joseph Juran applied the idea to quality and spoke of the vital few. || Adını iktisatçı Vilfredo Pareto'dan alır. Joseph Juran fikri kaliteye uyarladı ve hayati azınlık kavramını kullandı.
+    purpose: Point limited time at the problems that matter most. || Sınırlı zamanı en önemli sorunlara yöneltmek.
+    principles:
+      - Rank by impact, not only by count || Yalnızca sayıya değil, etkiye göre sıralayın
+      - 80/20 is a rule of thumb, not a law || 80/20 yasa değil, yaklaşık bir kuraldır
+    steps:
+      - Choose what to count, such as cost or events || Maliyet ya da olay gibi neyi sayacağınızı seçin
+      - Group the data by cause || Veriyi nedene göre gruplayın
+      - Sort from largest to smallest || Büyükten küçüğe sıralayın
+      - Add the cumulative percentage || Kümülatif yüzdeyi ekleyin
+      - Start with the causes before the curve flattens || Eğri yataylaşmadan önceki nedenlerle başlayın
+    scenario: Out of fourteen return reasons in an online store, three account for most of the returned value. The team works on product photos first and leaves the small ones for later. || Bir online mağazadaki on dört iade nedeninden üçü iade değerinin çoğunu oluşturur. Ekip önce ürün fotoğraflarına odaklanır, küçük nedenleri sonraya bırakır.
+    pros:
+      - Makes priorities easy to agree on || Öncelikler üzerinde anlaşmayı kolaylaştırır
+    limits:
+      - Small but dangerous causes can be overlooked || Küçük ama tehlikeli nedenler gözden kaçabilir
+      - Poor categories give a poor picture || Kötü gruplama yanıltıcı sonuç verir
+    tools:
+      - Pareto chart || Pareto grafiği
+      - Spreadsheet || Hesap tablosu
+    outcomes:
+      - Share of the effect covered by the chosen causes || Seçilen nedenlerin kapsadığı etki payı
+    rel:
+      related:
+        - abc-analysis
+        - root-cause-analysis
+        - fishbone-diagram
+    src:
+      - asq-resources
+  - slug: value-stream-mapping
+    name: Value Stream Mapping || Değer Akışı Haritalama
+    abbr: VSM
+    def: Drawing every step, wait and information flow needed to deliver a product or order. || Bir ürün ya da siparişi teslim etmek için gereken tüm adımları, beklemeleri ve bilgi akışını çizme.
+    history: Derived from Toyota's material and information flow diagrams. The workbook Learning to See, from 1999, spread it widely. || Toyota'nın malzeme ve bilgi akış diyagramlarından türedi. 1999 tarihli Learning to See kitabıyla yaygınlaştı.
+    purpose: See the whole flow at once instead of improving isolated steps. || Tek tek adımları iyileştirmek yerine bütün akışı bir arada görmek.
+    principles:
+      - Walk the flow yourself || Akışı bizzat yürüyün
+      - Include information as well as goods || Ürünün yanında bilgiyi de ekleyin
+      - A map without a future state is only a drawing || Gelecek durumu olmayan harita yalnızca bir çizimdir
+    steps:
+      - Choose one product family || Tek bir ürün ailesi seçin
+      - Walk upstream from the customer and record times and stock || Müşteriden geriye yürüyerek süre ve stokları kaydedin
+      - Draw the timeline of work and waiting || İş ve bekleme zaman çizgisini çizin
+      - Design the future state || Gelecek durumu tasarlayın
+      - Turn the gap into an action plan || Aradaki farkı aksiyon planına dönüştürün
+    scenario: The map of an import flow shows 38 minutes of work in a 9-day stay. Most of the time is the wait for quality release, so release moves to the day of arrival. || Bir ithalat akışının haritası, 9 günlük sürede yalnızca 38 dakika iş olduğunu gösterir. Sürenin çoğu kalite onayı beklemesidir; onay, varış gününe alınır.
+    pros:
+      - Shows waste between departments || Birimler arasındaki israfı gösterir
+      - Gives one shared picture || Ortak bir resim sunar
+    limits:
+      - A snapshot that ages quickly || Çabuk eskiyen anlık bir görüntüdür
+      - Hard to use with many different routings || Çok farklı rotalarda uygulaması zordur
+    tools:
+      - Standard VSM symbols || Standart VSM sembolleri
+      - Stopwatch || Kronometre
+    outcomes:
+      - Lead time || Akış süresi
+      - Value-adding share || Değer katan pay
+    rel:
+      partOf:
+        - lean-management
+      related:
+        - process-mapping
+        - waste-elimination
+      measuredBy:
+        - process-cycle-efficiency
+    src:
+      - lean-lexicon
+  - slug: gemba-walk
+    name: Gemba Walk || Gemba Yürüyüşü
+    def: A planned visit by a leader to the place where the work happens, to see, ask and learn. || Yöneticinin görmek, sormak ve öğrenmek için işin yapıldığı yere planlı ziyareti.
+    history: Gemba is Japanese for the actual place. Going to see for yourself is a core Toyota habit. || Gemba, Japonca gerçek yer demektir. Gidip yerinde görmek Toyota'nın temel alışkanlıklarındandır.
+    purpose: Base decisions on what really happens, not on reports alone. || Kararları yalnızca raporlara değil, gerçekte olana dayandırmak.
+    principles:
+      - Go and see || Gidin ve görün
+      - Ask why with respect || Saygıyla neden diye sorun
+      - Do not solve on the spot what the team can solve || Ekibin çözebileceğini o anda siz çözmeyin
+    steps:
+      - Choose one theme, such as safety or flow || Güvenlik ya da akış gibi tek bir tema seçin
+      - Follow the process in order || Süreci sırasıyla izleyin
+      - Ask open questions and listen || Açık uçlu sorular sorup dinleyin
+      - Note facts, not judgements || Yargı değil, olgu not edin
+      - Return and report what was done || Geri dönüp yapılanları bildirin
+    scenario: A regional manager follows one delivery from truck to shelf and sees staff open boxes twice, because the delivery note is checked at the back door and again in the aisle. || Bölge müdürü bir sevkiyatı araçtan rafa kadar izler ve kolilerin iki kez açıldığını görür; çünkü irsaliye hem arka kapıda hem koridorda kontrol edilmektedir.
+    pros:
+      - Builds trust and real understanding || Güven ve gerçek anlayış oluşturur
+    limits:
+      - Feels like an inspection if done badly || Kötü yapılırsa denetim gibi algılanır
+      - No value without follow-up || Takip edilmezse değer üretmez
+    tools:
+      - Theme card with questions || Soruların olduğu tema kartı
+      - Notebook || Not defteri
+    outcomes:
+      - Issues closed after walks || Yürüyüş sonrası kapatılan konular
+    rel:
+      related:
+        - kaizen
+        - visual-management
+        - standard-work
+    src:
+      - lean-lexicon
+  - slug: standard-work
+    name: Standard Work || Standart İş
+    def: The best currently known way to do a task, described by sequence, timing and the stock needed in process. || Bir işin bilinen en iyi yapılış biçimi; sıra, süre ve süreç içi stokla tanımlanır.
+    history: Taiichi Ohno made it a base of the Toyota Production System, arguing that without a standard there is nothing to improve. || Taiichi Ohno, standart yoksa iyileştirilecek bir şey de yoktur görüşüyle onu Toyota Üretim Sistemi'nin temeli yaptı.
+    purpose: Keep results stable and give improvement a starting point. || Sonuçları istikrarlı tutmak ve iyileştirmeye başlangıç noktası vermek.
+    principles:
+      - Write it with the people who do the work || İşi yapanlarla birlikte yazın
+      - Keep it visible at the workplace || İş yerinde görünür tutun
+      - Change it whenever a better way is proven || Daha iyi yol kanıtlandığında değiştirin
+    steps:
+      - Observe several people doing the task || İşi yapan birkaç kişiyi gözlemleyin
+      - Agree on the best sequence || En iyi sıra üzerinde anlaşın
+      - Time each element || Her unsurun süresini ölçün
+      - Document on one page with pictures || Tek sayfada görsellerle belgeleyin
+      - Train, check and revise || Eğitin, kontrol edin, güncelleyin
+    scenario: Three shifts build pallets in three ways. One agreed pattern with heavy cases at the bottom reduces collapsed loads and shortens training for new pickers. || Üç vardiya paleti üç farklı şekilde dizer. Ağır kolilerin altta olduğu ortak bir düzen, devrilen yükleri azaltır ve yeni çalışanların eğitimini kısaltır.
+    pros:
+      - Less variation between people and shifts || Kişi ve vardiyalar arasında daha az fark
+      - Faster training || Daha hızlı eğitim
+    limits:
+      - Becomes wallpaper if nobody updates it || Güncellenmezse duvar süsüne dönüşür
+      - Poor fit for non-repeating work || Tekrarlanmayan işe uygun değildir
+    tools:
+      - Standard work sheet || Standart iş formu
+      - Time observation sheet || Zaman gözlem formu
+    outcomes:
+      - Variation in task time || İş süresindeki değişkenlik
+      - Time to train a new employee || Yeni çalışanı eğitme süresi
+    rel:
+      related:
+        - standard-operating-procedure
+        - takt-time
+        - process-standardization
+      measuredBy:
+        - first-pass-yield
+    src:
+      - lean-lexicon
+  - slug: visual-management
+    name: Visual Management || Görsel Yönetim
+    def: Showing the state of the work so clearly that anyone can tell normal from abnormal at a glance. || İşin durumunu, herkesin normal ile anormali bir bakışta ayırt edebileceği açıklıkta gösterme.
+    history: Developed in Japanese factories with signal lights, boards and floor markings. || Japon fabrikalarında sinyal lambaları, panolar ve zemin işaretleriyle gelişti.
+    purpose: Trigger the right reaction without waiting for a report. || Rapor beklemeden doğru tepkiyi başlatmak.
+    principles:
+      - Show target and actual side by side || Hedefi ve gerçekleşeni yan yana gösterin
+      - Update it where the work happens || İşin yapıldığı yerde güncelleyin
+      - Every signal needs a planned response || Her sinyalin planlı bir karşılığı olmalı
+    steps:
+      - Decide which question the display must answer || Panonun hangi soruyu yanıtlayacağını belirleyin
+      - Choose the simplest display || En basit gösterimi seçin
+      - Agree who updates it and when || Kimin ne zaman güncelleyeceğini belirleyin
+      - Define the action for a red status || Kırmızı durumda yapılacak işi tanımlayın
+    scenario: An hourly board at packing shows planned and actual orders. At 11:00 the gap is 120 orders, so two people move from receiving before the cut-off is at risk. || Paketlemedeki saatlik pano planlanan ve gerçekleşen siparişi gösterir. Saat 11:00'de fark 120 siparişe çıkınca, son sevk saati riske girmeden mal kabulden iki kişi kaydırılır.
+    pros:
+      - Fast reaction on the floor || Sahada hızlı tepki
+      - Fewer meetings and emails || Daha az toplantı ve e-posta
+    limits:
+      - Too many charts hide the message || Fazla grafik mesajı gizler
+    tools:
+      - Hourly board || Saatlik pano
+      - Andon light || Andon lambası
+      - Floor marking || Zemin işaretleme
+    outcomes:
+      - Time from deviation to response || Sapmadan tepkiye geçen süre
+    rel:
+      related:
+        - five-s
+        - kanban
+        - kpi-management
+      measuredBy:
+        - schedule-adherence
+    src:
+      - lean-lexicon
+  - slug: poka-yoke
+    name: Poka-Yoke || Poka-Yoke (hata önleme)
+    def: A device or rule that makes an error impossible or obvious the moment it happens. || Hatayı imkânsız kılan ya da oluştuğu anda görünür yapan düzenek veya kural.
+    history: Shaped by Shigeo Shingo in the 1960s in Japan. || 1960'larda Japonya'da Shigeo Shingo tarafından geliştirildi.
+    purpose: Protect quality without depending on attention or memory. || Kaliteyi dikkat ya da hafızaya bağlı olmadan korumak.
+    principles:
+      - Prevent first, detect second || Önce önleyin, sonra tespit edin
+      - Keep it cheap and simple || Ucuz ve basit tutun
+      - People make mistakes; processes must allow for it || İnsan hata yapar; süreç buna göre tasarlanmalıdır
+    steps:
+      - Find where the error is made || Hatanın yapıldığı noktayı bulun
+      - Decide whether to block, warn or guide || Engelleme, uyarı ya da yönlendirmeden birini seçin
+      - Build and test a simple solution || Basit bir çözüm yapıp deneyin
+      - Check that it cannot be bypassed || Atlatılamadığını kontrol edin
+    scenario: The handheld does not accept a pick until the location check digit is scanned, so a picker in front of the wrong slot is stopped before touching the product. || El terminali lokasyon kontrol kodu okutulmadan toplamayı kabul etmez; yanlış gözün önündeki çalışan ürüne dokunmadan durdurulur.
+    pros:
+      - Works on every cycle, day and night || Her çevrimde, gece gündüz çalışır
+      - Cheaper than inspection || Kontrolden ucuzdur
+    limits:
+      - Cannot cover every error || Her hatayı kapsayamaz
+      - Slows work if badly designed || Kötü tasarlanırsa işi yavaşlatır
+    tools:
+      - Check digits || Kontrol kodu
+      - Weight check || Ağırlık kontrolü
+      - Shaped holders || Şekle uygun yuvalar
+    outcomes:
+      - Errors that reach the next step || Sonraki adıma ulaşan hatalar
+    rel:
+      related:
+        - quality-assurance
+        - standard-work
+      measuredBy:
+        - picking-accuracy
+        - first-pass-yield
+    src:
+      - lean-lexicon
+      - asq-resources
+  - slug: kanban
+    name: Kanban || Kanban
+    def: A signal, such as a card or empty bin, that authorises the supply or production of a set quantity. || Belirli bir miktarın tedarik edilmesi ya da üretilmesine izin veren kart veya boş kutu gibi sinyal.
+    history: Introduced at Toyota by Taiichi Ohno, inspired by the way supermarkets refill shelves. || Taiichi Ohno tarafından, süpermarketlerin raf doldurma biçiminden esinlenerek Toyota'da uygulandı.
+    purpose: Replenish what was used, when it was used, without a forecast for every step. || Her adım için tahmin yapmadan, kullanılanı kullanıldığı anda yerine koymak.
+    principles:
+      - No signal, no movement || Sinyal yoksa hareket yok
+      - Limit the number of cards || Kart sayısını sınırlayın
+      - Never pass on defects || Hatalıyı asla ileri göndermeyin
+    steps:
+      - Select items with steady use || Tüketimi düzenli ürünleri seçin
+      - Set the container size || Kutu büyüklüğünü belirleyin
+      - Calculate cards from demand, lead time and safety || Kart sayısını talep, temin süresi ve emniyetten hesaplayın
+      - Train the signal rules || Sinyal kurallarını öğretin
+      - Remove cards one at a time to expose problems || Sorunları görmek için kartları tek tek azaltın
+    scenario: Packing stations keep two bins of each carton. An empty bin in the return lane tells the material handler to refill it, and nobody orders cartons by phone. || Paketleme istasyonlarında her koli tipinden iki kutu bulunur. Dönüş hattındaki boş kutu, malzeme görevlisine doldurmasını söyler; kimse telefonla koli istemez.
+    pros:
+      - Limits stock automatically || Stoğu kendiliğinden sınırlar
+      - Simple and visible || Basit ve görünürdür
+    limits:
+      - Poor fit for erratic or seasonal demand || Düzensiz ya da sezonluk talebe uygun değildir
+      - Lost cards cause shortages || Kaybolan kart yokluğa yol açar
+    tools:
+      - Cards || Kartlar
+      - Two-bin system || Çift kutu sistemi
+      - Electronic kanban || Elektronik kanban
+    outcomes:
+      - Stock in process || Süreç içi stok
+      - Shortages at the point of use || Kullanım noktasında yokluk
+    rel:
+      related:
+        - lean-management
+        - replenishment
+        - visual-management
+      similar:
+        - reorder-point
+      measuredBy:
+        - stockout-rate
+    src:
+      - lean-lexicon
+  - slug: smed
+    name: Single-Minute Exchange of Die || Tekli Dakikalarda Kalıp Değişimi
+    abbr: SMED
+    def: A method for cutting changeover time by moving work outside the stop and simplifying what remains. || Hazırlık işlerini duruş dışına taşıyıp kalanı basitleştirerek ayar süresini kısaltma yöntemi.
+    history: Developed by Shigeo Shingo over work with several Japanese companies, including Toyota. Single-minute means under ten minutes. || Shigeo Shingo tarafından, Toyota dahil çeşitli Japon şirketlerindeki çalışmalarla geliştirildi. Tekli dakika, on dakikanın altı demektir.
+    purpose: Make small batches affordable. || Küçük partileri ekonomik kılmak.
+    principles:
+      - Separate internal work from external work || İç ve dış hazırlığı ayırın
+      - Turn internal work into external || İç hazırlığı dışa dönüştürün
+      - Remove adjustments || Ayarlama ihtiyacını ortadan kaldırın
+    steps:
+      - Film a full changeover || Bir değişimi baştan sona kaydedin
+      - List each task and when it happens || Her işi ve zamanını listeleyin
+      - Move tasks outside the stop || İşleri duruş dışına taşıyın
+      - Simplify fastening and adjustment || Bağlama ve ayarı basitleştirin
+      - Practise and standardise || Tatbikat yapıp standartlaştırın
+    scenario: A labelling line in a co-packing area stops 50 minutes between clients. Preparing labels and cartons before the last unit runs cuts the stop to 14 minutes. || Ortak paketleme alanındaki etiketleme hattı, müşteri değişiminde 50 dakika durur. Etiket ve kolilerin son ürün bitmeden hazırlanması duruşu 14 dakikaya indirir.
+    pros:
+      - Smaller batches and less stock || Daha küçük parti, daha az stok
+      - More usable machine time || Daha fazla kullanılabilir makine süresi
+    limits:
+      - Little value away from the bottleneck || Darboğaz dışında faydası azdır
+    tools:
+      - Video analysis || Video analizi
+      - Quick clamps || Hızlı bağlantılar
+      - Preparation checklist || Hazırlık kontrol listesi
+    outcomes:
+      - Changeover time || Ayar süresi
+      - Batch size || Parti büyüklüğü
+    rel:
+      partOf:
+        - lean-management
+      related:
+        - tpm
+      measuredBy:
+        - oee
+    src:
+      - lean-lexicon
+  - slug: tpm
+    name: Total Productive Maintenance || Toplam Üretken Bakım
+    abbr: TPM
+    def: Keeping equipment in top condition by sharing care between operators and maintenance staff. || Ekipman bakımını operatörler ve bakım ekibi arasında paylaştırarak en iyi durumda tutma.
+    history: Developed in Japan around 1970 from American preventive maintenance, with Nippondenso as an early example. || Amerikan önleyici bakım anlayışından 1970 civarında Japonya'da geliştirildi; Nippondenso ilk örneklerdendir.
+    purpose: Aim for no breakdowns, no defects and no accidents. || Sıfır arıza, sıfır hata ve sıfır kaza hedeflemek.
+    principles:
+      - Operators own basic care || Temel bakım operatörün sorumluluğudur
+      - Prevent rather than repair || Onarmak yerine önleyin
+      - Measure losses with OEE || Kayıpları OEE ile ölçün
+    steps:
+      - Restore equipment to basic condition || Ekipmanı temel durumuna getirin
+      - Teach operators to clean, check and lubricate || Operatöre temizlik, kontrol ve yağlamayı öğretin
+      - Plan maintenance from failure data || Bakımı arıza verisine göre planlayın
+      - Remove the largest losses || En büyük kayıpları giderin
+      - Include maintainability in new purchases || Yeni alımlarda bakım kolaylığını şart koşun
+    scenario: Drivers check forks, chains, tyres and battery with a two-minute checklist at shift start. Small faults are fixed the same day instead of becoming a stop during the evening peak. || Operatörler vardiya başında çatal, zincir, lastik ve aküyü iki dakikalık listeyle kontrol eder. Küçük arızalar akşam yoğunluğunda duruşa dönüşmeden aynı gün giderilir.
+    pros:
+      - Fewer breakdowns and safer equipment || Daha az arıza, daha güvenli ekipman
+    limits:
+      - Takes years to mature || Olgunlaşması yıllar alır
+      - Operators need time for it in the plan || Operatöre planda zaman ayrılmalıdır
+    tools:
+      - Daily checklist || Günlük kontrol listesi
+      - OEE tracking || OEE takibi
+      - One-point lessons || Tek nokta dersleri
+    outcomes:
+      - OEE || OEE
+      - Time between failures || Arızalar arası süre
+    rel:
+      related:
+        - preventive-maintenance
+        - smed
+      measuredBy:
+        - oee
+        - mtbf
+        - mttr
+    src:
+      - lean-lexicon
+  - slug: waste-elimination
+    name: Waste Elimination || İsraf Giderme
+    def: Finding and removing activity that uses resources without adding value for the customer. || Müşteriye değer katmadan kaynak tüketen faaliyetleri bulup kaldırma.
+    history: Taiichi Ohno listed seven wastes at Toyota. Unused talent was added later as an eighth. || Taiichi Ohno Toyota'da yedi israf tanımladı. Kullanılmayan yetenek sonradan sekizinci olarak eklendi.
+    purpose: Free time, space and cash without working harder. || Daha çok çalışmadan zaman, alan ve nakit kazanmak.
+    principles:
+      - Ask whether the customer would pay for the step || Müşterinin bu adım için para ödeyip ödemeyeceğini sorun
+      - Overproduction feeds the other wastes || Fazla üretim diğer israfları besler
+      - Some non-value work is required by law or safety || Değer katmayan bazı işler yasa ya da güvenlik gereğidir
+    steps:
+      - Learn the eight wastes || Sekiz israfı öğrenin
+      - Observe one area for an hour || Bir alanı bir saat gözlemleyin
+      - Classify what you see || Gördüklerinizi sınıflandırın
+      - Remove the largest avoidable waste || Kaçınılabilir en büyük israfı kaldırın
+      - Check it does not return || Geri gelmediğini kontrol edin
+    scenario: In a picking area the team counts walking, waiting for a truck and searching for labels. Walking is half of the shift, so fast movers move next to the packing line. || Toplama alanında ekip yürüme, araç bekleme ve etiket arama sürelerini sayar. Yürüme vardiyanın yarısıdır; hızlı ürünler paketleme hattının yanına alınır.
+    pros:
+      - Easy to understand and teach || Anlaması ve öğretmesi kolaydır
+    limits:
+      - Cutting needed buffers can hurt service || Gerekli tamponları kesmek hizmeti bozabilir
+    tools:
+      - Waste walk sheet || İsraf yürüyüşü formu
+      - Spaghetti diagram || Spagetti diyagramı
+    outcomes:
+      - Value-adding share || Değer katan pay
+      - Distance walked || Yürünen mesafe
+    syn:
+      - Muda
+      - Seven wastes
+      - Yedi israf
+    rel:
+      partOf:
+        - lean-management
+      related:
+        - value-stream-mapping
+      measuredBy:
+        - process-cycle-efficiency
+        - labor-productivity
+    src:
+      - lean-lexicon
+  - slug: a3-problem-solving
+    name: A3 Problem Solving || A3 Problem Çözme
+    abbr: A3
+    def: Working through a problem on a single sheet of paper, from background to follow-up. || Bir sorunu arka plandan takibe kadar tek bir kâğıt üzerinde çözme.
+    history: Named after the A3 paper size that Toyota used to keep reports to one page. || Adını, Toyota'nın raporları tek sayfada tutmak için kullandığı A3 kâğıt boyutundan alır.
+    purpose: Make thinking visible so that others can question and improve it. || Düşünceyi görünür kılarak başkalarının sorgulayıp geliştirmesini sağlamak.
+    principles:
+      - One page, one story || Tek sayfa, tek hikâye
+      - Agree on the problem before the solution || Çözümden önce sorun üzerinde anlaşın
+      - The dialogue matters more than the form || Diyalog, formdan önemlidir
+    steps:
+      - Describe background and current state || Arka planı ve mevcut durumu anlatın
+      - Set a measurable target || Ölçülebilir hedef koyun
+      - Analyse root causes || Kök nedenleri analiz edin
+      - Propose countermeasures with owners || Sorumlularıyla karşı önlemleri önerin
+      - Plan the follow-up || Takibi planlayın
+    scenario: A shift leader uses an A3 to explain rising overtime. Discussion with planning shows that two large stores order on the same day, and one of them moves. || Vardiya amiri artan fazla mesaiyi A3 ile açıklar. Planlamayla yapılan görüşme, iki büyük mağazanın aynı gün sipariş verdiğini gösterir; birinin günü değişir.
+    pros:
+      - Short and easy to share || Kısa ve paylaşması kolaydır
+      - Develops problem solvers || Sorun çözen çalışanlar yetiştirir
+    limits:
+      - Becomes a form-filling task without coaching || Koçluk olmadan form doldurmaya dönüşür
+    tools:
+      - A3 template || A3 şablonu
+      - 5 Why || 5 Neden
+      - Simple charts || Basit grafikler
+    outcomes:
+      - Target versus result || Hedef ve sonuç farkı
+    rel:
+      related:
+        - pdca
+        - root-cause-analysis
+        - five-why
+    src:
+      - lean-lexicon
+  - slug: hoshin-kanri
+    name: Hoshin Kanri || Hoshin Kanri (strateji yayılımı)
+    def: Turning a few company goals into aligned plans at every level, with regular review. || Az sayıda şirket hedefini her düzeyde uyumlu planlara dönüştürüp düzenli gözden geçirme.
+    history: Developed in Japanese companies in the 1960s and also called policy deployment. || 1960'larda Japon şirketlerinde gelişti; politika yayılımı olarak da anılır.
+    purpose: Connect daily improvement with strategy. || Günlük iyileştirmeyi stratejiye bağlamak.
+    principles:
+      - Few goals, fully supported || Az hedef, tam destek
+      - Discuss targets up and down the line || Hedefleri aşağı ve yukarı yönde tartışın
+      - Review monthly and adjust || Her ay gözden geçirip ayarlayın
+    steps:
+      - Set three to five breakthrough goals || Üç ila beş atılım hedefi belirleyin
+      - Translate them into yearly objectives || Yıllık amaçlara çevirin
+      - Agree on targets with each level || Her düzeyle hedeflerde anlaşın
+      - Review progress every month || İlerlemeyi her ay gözden geçirin
+      - Reflect at year end and reset || Yıl sonunda değerlendirip yenileyin
+    scenario: The company goal is to cut logistics cost per case. The warehouse takes on walking distance, transport takes on vehicle fill and buying takes on order rounding, and all three meet monthly. || Şirket hedefi koli başına lojistik maliyetini düşürmektir. Depo yürüme mesafesini, taşıma araç doluluğunu, satın alma ise sipariş yuvarlamasını üstlenir; üçü her ay bir araya gelir.
+    pros:
+      - Everyone can see how their work supports the goal || Herkes işinin hedefe katkısını görür
+    limits:
+      - Needs patient, consistent leadership || Sabırlı ve tutarlı liderlik gerektirir
+      - Too many goals defeat it || Fazla hedef yöntemi işlevsiz kılar
+    tools:
+      - X-matrix || X matrisi
+      - Monthly review || Aylık gözden geçirme
+    outcomes:
+      - Goals on track || Yolunda giden hedefler
+    syn:
+      - Policy deployment
+      - Strategy deployment
+      - Politika yayılımı
+    rel:
+      related:
+        - kpi-management
+        - pdca
+        - operational-governance
+    src:
+      - lean-lexicon
+  - slug: root-cause-analysis
+    name: Root Cause Analysis || Kök Neden Analizi
+    abbr: RCA
+    def: A structured search for the underlying reason a problem occurs, so that it does not come back. || Sorunun tekrarlamaması için altta yatan nedenin yapılandırılmış biçimde aranması.
+    history: Grew from several fields, including safety investigation, quality control and engineering failure analysis. || Kaza araştırması, kalite kontrol ve mühendislik hata analizi gibi birkaç alandan gelişti.
+    purpose: Replace repeated quick fixes with one lasting solution. || Tekrarlanan geçici çözümlerin yerine tek bir kalıcı çözüm koymak.
+    principles:
+      - Contain the problem first || Önce sorunu kontrol altına alın
+      - Look for causes in the system || Nedeni sistemde arayın
+      - Prove the cause before fixing it || Düzeltmeden önce nedeni kanıtlayın
+    steps:
+      - Protect the customer with a temporary fix || Geçici önlemle müşteriyi koruyun
+      - Describe what, where, when and how much || Ne, nerede, ne zaman ve ne kadar sorularını yanıtlayın
+      - List and test possible causes || Olası nedenleri listeleyip sınayın
+      - Apply a corrective action || Düzeltici faaliyeti uygulayın
+      - Confirm that the problem stays away || Sorunun geri gelmediğini doğrulayın
+    scenario: Frozen goods arrive soft on Mondays only. Logs show that trailers are pre-cooled on weekdays but not on Sunday night. A timer solves what new insulation would not have. || Donuk ürünler yalnızca pazartesi yumuşamış gelir. Kayıtlar, dorselerin hafta içi ön soğutulduğunu, pazar gecesi soğutulmadığını gösterir. Bir zamanlayıcı, yeni yalıtımın çözemeyeceğini çözer.
+    pros:
+      - Prevents the same loss from repeating || Aynı kaybın tekrarını önler
+    limits:
+      - Takes time, so reserve it for problems that matter || Zaman alır; önemli sorunlara saklayın
+      - Several causes may act together || Birden çok neden birlikte etkili olabilir
+    tools:
+      - 5 Why || 5 Neden
+      - Fishbone diagram || Balık kılçığı diyagramı
+      - Pareto analysis || Pareto analizi
+    outcomes:
+      - Repeat problems || Tekrarlayan sorunlar
+    rel:
+      related:
+        - corrective-action
+        - five-why
+        - fishbone-diagram
+        - a3-problem-solving
+      measuredBy:
+        - complaint-rate
+    src:
+      - asq-resources
+  - slug: heijunka
+    name: Heijunka || Heijunka (iş yükü dengeleme)
+    def: Levelling the volume and mix of work over time so that demand peaks do not hit the process directly. || Talep dalgalarının sürece doğrudan çarpmaması için iş hacmini ve karmasını zamana dengeli yayma.
+    history: A Japanese word for levelling and one of the foundations of the Toyota Production System. || Japonca dengeleme demektir ve Toyota Üretim Sistemi'nin temellerindendir.
+    purpose: Give people and equipment a steady load. || İnsan ve ekipmana dengeli bir yük vermek.
+    principles:
+      - Level both volume and mix || Hem hacmi hem karmayı dengeleyin
+      - Use a small planned buffer || Küçük ve planlı bir tampon kullanın
+      - Shorten changeovers first || Önce ayar sürelerini kısaltın
+    steps:
+      - Measure the daily load by hour || Günlük yükü saat bazında ölçün
+      - Separate work that can move from work that cannot || Kaydırılabilen işi kaydırılamayandan ayırın
+      - Spread the movable work into quiet hours || Kaydırılabilen işi sakin saatlere yayın
+      - Review the pattern weekly || Düzeni her hafta gözden geçirin
+    scenario: All stores ordered on Monday and Thursday. Spreading order days by region turns two exhausting peaks into five even days with the same staff. || Tüm mağazalar pazartesi ve perşembe sipariş veriyordu. Sipariş günlerini bölgelere yaymak, aynı kadroyla iki yorucu zirveyi beş dengeli güne dönüştürür.
+    pros:
+      - Less overtime and waiting || Daha az fazla mesai ve bekleme
+    limits:
+      - Needs agreement from customers or stores || Müşteri ya da mağazaların onayını gerektirir
+    tools:
+      - Heijunka box || Heijunka kutusu
+      - Load chart by hour || Saatlik yük grafiği
+    outcomes:
+      - Peak to average ratio || Zirve ortalama oranı
+      - Overtime || Fazla mesai
+    syn:
+      - Production levelling
+      - Üretim dengeleme
+    rel:
+      partOf:
+        - lean-management
+      related:
+        - takt-time
+        - capacity-utilization
+      measuredBy:
+        - overtime-rate
+    src:
+      - lean-lexicon
+  - slug: theory-of-constraints
+    name: Theory of Constraints || Kısıtlar Teorisi
+    abbr: TOC
+    def: Improving a system by finding its single limiting step and managing everything else around it. || Sistemi, onu sınırlayan tek adımı bulup diğer her şeyi buna göre yöneterek iyileştirme.
+    history: Introduced by Eliyahu Goldratt, above all through the novel The Goal, published in 1984. || Eliyahu Goldratt tarafından, özellikle 1984'te yayımlanan Amaç adlı romanla tanıtıldı.
+    purpose: Raise the output of the whole, not of each department. || Her birimin değil, bütünün çıktısını artırmak.
+    principles:
+      - A chain is as strong as its weakest link || Zincir, en zayıf halkası kadar güçlüdür
+      - An hour lost at the constraint is lost for the system || Kısıtta kaybedilen bir saat tüm sistem için kayıptır
+      - When one constraint is solved, another appears || Bir kısıt çözülünce başka biri ortaya çıkar
+    steps:
+      - Identify the constraint || Kısıtı belirleyin
+      - Use it fully || Onu tam olarak kullanın
+      - Make other steps follow its pace || Diğer adımları onun temposuna uydurun
+      - Add capacity to it || Ona kapasite ekleyin
+      - Go back to the start || Başa dönün
+    scenario: Packing limits a fulfilment centre. Before buying another line, the team keeps stations staffed through breaks and feeds them only complete orders, which gains output at no cost. || Bir sipariş merkezinde kısıt paketlemedir. Ekip yeni hat almadan önce istasyonları molalarda da çalıştırır ve yalnızca tamamlanmış siparişlerle besler; çıktı maliyetsiz artar.
+    pros:
+      - Strong focus on what limits results || Sonucu sınırlayana güçlü odak
+    limits:
+      - The constraint can move daily in mixed operations || Karma operasyonlarda kısıt her gün değişebilir
+    tools:
+      - Drum-buffer-rope || Davul-tampon-ip
+      - Queue observation || Kuyruk gözlemi
+    outcomes:
+      - Output of the whole system || Tüm sistemin çıktısı
+    rel:
+      related:
+        - bottleneck-analysis
+        - heijunka
+      measuredBy:
+        - throughput
+        - capacity-utilization
+    src:
+      - ascm-dictionary

@@ -1,0 +1,273 @@
+items:
+  - slug: cost-per-order
+    name: Cost per Order || Sipariş başına maliyet
+    abbr: CPO
+    category: performance
+    sub: kpi-cost
+    group: financial
+    unit: money
+    direction: lower
+    def: Total fulfilment cost divided by the number of orders shipped. || Toplam sipariş karşılama maliyetinin sevk edilen sipariş sayısına bölümü.
+    expression: (labor + space + materials + overhead) / orders
+    variables:
+      - id: labor
+        name: Labour cost || İşçilik maliyeti
+        value: 180000
+      - id: space
+        name: Space cost || Alan maliyeti
+        value: 70000
+      - id: materials
+        name: Packaging materials || Ambalaj malzemesi
+        value: 30000
+      - id: overhead
+        name: Overhead || Genel gider
+        value: 40000
+      - id: orders
+        name: Orders shipped || Sevk edilen sipariş
+        value: 40000
+    reading: Fixed cost per order falls in busy months, so compare the same season. || Yoğun aylarda sipariş başına sabit maliyet düşer; aynı sezonları karşılaştırın.
+    improve:
+      - Reduce touches per order || Sipariş başına elleçleme sayısını azaltın
+      - Encourage larger baskets || Daha büyük sepeti teşvik edin
+    rel:
+      related:
+        - cost-per-case
+        - orders-per-labor-hour
+        - warehousing-cost
+  - slug: cost-per-case
+    name: Cost per Case || Koli başına maliyet
+    abbr: CPC
+    category: performance
+    sub: kpi-cost
+    group: financial
+    unit: money
+    direction: lower
+    def: Total warehouse operating cost divided by cases shipped. || Toplam depo işletme maliyetinin sevk edilen koli sayısına bölümü.
+    expression: cost / cases
+    variables:
+      - id: cost
+        name: Warehouse operating cost || Depo işletme maliyeti
+        value: 640000
+      - id: cases
+        name: Cases shipped || Sevk edilen koli
+        value: 800000
+    reading: A shift toward piece picking raises cost per case even if nothing else worsens. || Adet toplamanın payı artarsa, başka hiçbir şey kötüleşmese de koli maliyeti yükselir.
+    improve:
+      - Ship full pallets and layers where demand allows || Talep uygunsa tam palet ve tam kat sevk edin
+    rel:
+      related:
+        - cost-per-order
+        - cost-per-pallet
+        - warehousing-cost
+  - slug: cost-per-pallet
+    name: Cost per Pallet || Palet başına maliyet
+    category: performance
+    sub: kpi-cost
+    group: financial
+    unit: money
+    direction: lower
+    def: Cost of receiving, storing and shipping divided by pallets handled. || Kabul, depolama ve sevk maliyetinin işlenen palet sayısına bölümü.
+    expression: (handling + storage) / pallets
+    variables:
+      - id: handling
+        name: Handling cost || Elleçleme maliyeti
+        value: 210000
+      - id: storage
+        name: Storage cost || Depolama maliyeti
+        value: 140000
+      - id: pallets
+        name: Pallets handled || İşlenen palet
+        value: 35000
+    reading: Long-stay pallets consume storage cost without adding volume. Split handling from storage. || Uzun bekleyen palet, hacim katmadan depolama maliyeti yaratır. Elleçleme ile depolamayı ayırın.
+    improve:
+      - Cross dock fast flows || Hızlı akışları çapraz sevkiyata alın
+    rel:
+      related:
+        - cost-per-case
+        - cross-docking
+        - pallet
+  - slug: inventory-carrying-cost-rate
+    name: Inventory Carrying Cost Rate || Stok bulundurma maliyeti oranı
+    category: finance
+    sub: fin-cost
+    group: financial
+    unit: "%"
+    direction: lower
+    target: 20
+    def: Yearly cost of capital, storage, insurance and losses as a share of average inventory value. || Sermaye, depolama, sigorta ve kayıpların yıllık maliyetinin ortalama stok değerine oranı.
+    expression: (capital + storage + insurance + losses) / inventory * 100
+    variables:
+      - id: capital
+        name: Capital cost || Sermaye maliyeti
+        value: 300000
+      - id: storage
+        name: Storage cost || Depolama maliyeti
+        value: 180000
+      - id: insurance
+        name: Insurance and tax || Sigorta ve vergi
+        value: 30000
+      - id: losses
+        name: Obsolescence and shrinkage || Eskime ve kayıp
+        value: 90000
+      - id: inventory
+        name: Average inventory value || Ortalama stok değeri
+        value: 3000000
+    reading: Capital cost moves with interest rates. An old rate leads to order sizes that are too large. || Sermaye maliyeti faizle değişir. Eski oran, sipariş miktarının gereğinden büyük çıkmasına yol açar.
+    improve:
+      - Update the rate every year with finance || Oranı her yıl finansla güncelleyin
+    rel:
+      related:
+        - inventory-carrying-cost
+        - holding-cost
+        - eoq-level
+  - slug: return-on-investment-kpi
+    name: Return on Investment || Yatırım getirisi
+    abbr: ROI
+    category: finance
+    sub: fin-capital
+    group: financial
+    unit: "%"
+    direction: higher
+    target: 20
+    def: Net benefit of an investment as a share of its cost. || Bir yatırımın net getirisinin maliyetine oranı.
+    expression: (benefit - cost) / cost * 100
+    variables:
+      - id: benefit
+        name: Total benefit || Toplam fayda
+        value: 1300000
+      - id: cost
+        name: Total cost || Toplam maliyet
+        value: 1000000
+    reading: ROI ignores time. State the period, and use payback or net present value for long projects. || ROI zamanı dikkate almaz. Dönemi belirtin; uzun projelerde geri ödeme süresi ya da net bugünkü değer kullanın.
+    improve:
+      - Include training and ramp-up in the cost || Eğitim ve alışma dönemini maliyete ekleyin
+      - Test the result with lower volume || Sonucu daha düşük hacimle sınayın
+    rel:
+      related:
+        - payback-period
+        - return-on-assets-kpi
+  - slug: payback-period
+    name: Payback Period || Geri ödeme süresi
+    category: finance
+    sub: fin-capital
+    group: financial
+    unit: ratio
+    direction: lower
+    target: 3
+    def: Years needed for yearly net savings to repay an investment. || Yıllık net tasarrufun yatırımı geri ödemesi için gereken yıl sayısı.
+    expression: investment / savings
+    variables:
+      - id: investment
+        name: Investment || Yatırım tutarı
+        value: 1000000
+      - id: savings
+        name: Yearly net savings || Yıllık net tasarruf
+        value: 400000
+    reading: The result is in years and ignores everything earned after payback. || Sonuç yıl cinsindendir ve geri ödemeden sonra kazanılanı göz ardı eder.
+    improve:
+      - Start with the site that has the highest volume || En yüksek hacimli tesisten başlayın
+    rel:
+      related:
+        - return-on-investment-kpi
+        - warehouse-automation
+  - slug: return-on-assets-kpi
+    name: Return on Assets || Aktif kârlılığı
+    abbr: ROA
+    category: finance
+    sub: fin-capital
+    group: financial
+    unit: "%"
+    direction: higher
+    target: 8
+    def: Net income as a share of average total assets. || Net kârın ortalama toplam varlıklara oranı.
+    expression: income / assets * 100
+    variables:
+      - id: income
+        name: Net income || Net kâr
+        value: 4000000
+      - id: assets
+        name: Average total assets || Ortalama toplam varlık
+        value: 50000000
+    reading: Leasing and outsourcing move assets off the balance sheet and change the ratio. || Kiralama ve dış kaynak kullanımı varlıkları bilançodan çıkarır ve oranı değiştirir.
+    improve:
+      - Free cash tied up in inventory || Stokta bağlı nakdi serbest bırakın
+    rel:
+      related:
+        - return-on-investment-kpi
+        - working-capital
+  - slug: gross-margin
+    name: Gross Margin || Brüt kâr marjı
+    category: finance
+    sub: fin-capital
+    group: financial
+    unit: "%"
+    direction: higher
+    target: 30
+    def: Share of net sales left after the cost of goods sold. || Satılan malın maliyeti düşüldükten sonra net satıştan kalan kısım.
+    expression: (sales - cogs) / sales * 100
+    variables:
+      - id: sales
+        name: Net sales || Net satış
+        value: 5400000
+      - id: cogs
+        name: Cost of goods sold || Satılan malın maliyeti
+        value: 3780000
+    reading: Do not confuse margin with markup. Markup divides the same profit by cost. || Marjı, maliyet üzerine eklenen kârla karıştırmayın. İkincisi aynı kârı maliyete böler.
+    improve:
+      - Reduce markdowns and waste before raising prices || Fiyat artırmadan önce indirim ve firelerinizi azaltın
+    rel:
+      related:
+        - contribution-margin
+        - gmroi
+      confused:
+        - contribution-margin
+  - slug: contribution-margin
+    name: Contribution Margin || Katkı payı oranı
+    category: finance
+    sub: fin-capital
+    group: financial
+    unit: "%"
+    direction: higher
+    target: 20
+    def: Share of sales left after all variable costs, available to cover fixed cost and profit. || Tüm değişken maliyetler düşüldükten sonra sabit maliyet ve kâr için kalan satış payı.
+    expression: (sales - variable) / sales * 100
+    variables:
+      - id: sales
+        name: Net sales || Net satış
+        value: 5400000
+      - id: variable
+        name: Variable costs || Değişken maliyetler
+        value: 4212000
+    reading: Include picking, delivery and returns. Some online orders turn negative only at this level. || Toplama, teslimat ve iadeyi dahil edin. Bazı online siparişler ancak bu düzeyde zarara döner.
+    improve:
+      - Set a minimum basket for free delivery || Ücretsiz teslimat için asgari sepet belirleyin
+    rel:
+      related:
+        - gross-margin
+        - cost-to-serve
+      confused:
+        - gross-margin
+  - slug: working-capital-ratio
+    name: Current Ratio || Cari oran
+    category: finance
+    sub: fin-capital
+    group: financial
+    unit: ratio
+    direction: target
+    target: 1.5
+    def: Current assets divided by current liabilities. || Dönen varlıkların kısa vadeli borçlara bölümü.
+    expression: assets / liabilities
+    variables:
+      - id: assets
+        name: Current assets || Dönen varlıklar
+        value: 9000000
+      - id: liabilities
+        name: Current liabilities || Kısa vadeli borçlar
+        value: 6000000
+    reading: Unsellable inventory still counts as an asset, so a good ratio can hide a cash problem. || Satılamayan stok da varlık sayılır; iyi bir oran nakit sorununu gizleyebilir.
+    improve:
+      - Check the ratio without inventory as well || Orana stok hariç de bakın
+    rel:
+      related:
+        - working-capital
+        - cash-conversion-cycle

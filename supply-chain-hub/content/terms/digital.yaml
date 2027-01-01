@@ -1,0 +1,714 @@
+category: digital
+items:
+  - slug: erp
+    name: Enterprise Resource Planning || Kurumsal kaynak planlama
+    abbr: ERP
+    sub: dig-systems
+    def: Software that runs a company's finance, purchasing, sales, stock and production on one shared database. || Şirketin finans, satın alma, satış, stok ve üretimini tek ortak veri tabanında yürüten yazılım.
+    operation: An entry made once, such as a goods receipt, updates stock and accounts at the same time. || Mal kabul gibi tek bir kayıt, stoğu ve muhasebeyi aynı anda günceller.
+    principle: Modules share master data and documents that follow each other, from order to payment. || Modüller, siparişten ödemeye birbirini izleyen belgeleri ve ana veriyi paylaşır.
+    purpose: Give the company one version of the truth. || Şirkete tek doğru kaynak sağlamak.
+    example: A sales order in the ERP reserves stock, starts delivery in the WMS and creates the invoice. || ERP'deki satış siparişi stoğu ayırır, WMS'te sevkiyatı başlatır ve faturayı oluşturur.
+    pros:
+      - Connected departments || Birbirine bağlı birimler
+      - Traceable transactions || İzlenebilir işlemler
+    cons:
+      - Long, costly introduction || Uzun ve pahalı kurulum
+      - Weak in detailed warehouse work || Ayrıntılı depo işinde zayıftır
+    sentence: The ERP sends orders to the WMS every five minutes. || ERP her beş dakikada bir siparişleri WMS'e gönderir.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - wms
+        - mrp
+      related:
+        - wms
+        - tms
+        - master-data
+      measuredBy:
+        - order-cycle-time
+  - slug: tms
+    name: Transportation Management System || Taşıma yönetim sistemi
+    abbr: TMS
+    sub: dig-systems
+    def: Software for planning, carrying out and settling transport. || Taşımayı planlama, yürütme ve faturalandırma yazılımı.
+    operation: It groups orders into loads, selects carriers, follows trips and checks freight invoices. || Siparişleri yüke dönüştürür, taşıyıcı seçer, seferi izler ve navlun faturasını kontrol eder.
+    principle: Orders, rates, vehicles and limits feed an engine that proposes the cheapest workable plan. || Sipariş, tarife, araç ve kısıtlar, uygulanabilir en ucuz planı öneren motoru besler.
+    purpose: Control freight cost and delivery promises. || Navlun maliyetini ve teslim sözünü kontrol etmek.
+    example: The TMS joins three half loads to İzmir and pays for two trucks instead of three. || TMS İzmir'e giden üç yarım yükü birleştirir, üç yerine iki araç ödenir.
+    pros:
+      - Lower freight cost || Daha düşük navlun
+      - Status for customers || Müşteriye durum bilgisi
+    cons:
+      - Needs clean rates and addresses || Temiz tarife ve adres verisi ister
+    sentence: The TMS selected a new carrier. || TMS yeni bir taşıyıcı seçti.
+    ind:
+      - 3pl
+      - retail
+      - manufacturing
+    rel:
+      confused:
+        - wms
+      related:
+        - route-optimization
+        - transportation-management
+      usedIn:
+        - transportation-process
+      measuredBy:
+        - on-time-delivery
+        - cost-per-km
+  - slug: oms
+    name: Order Management System || Sipariş yönetim sistemi
+    abbr: OMS
+    sub: dig-systems
+    def: Software that collects orders from all channels and decides from where each is fulfilled. || Tüm kanallardan sipariş toplayan ve her birinin nereden karşılanacağına karar veren yazılım.
+    operation: It shows available stock, routes orders, and handles changes, cancellations and returns. || Kullanılabilir stoğu gösterir, siparişi yönlendirir; değişiklik, iptal ve iadeyi yönetir.
+    principle: Rules on stock, distance, cost and workload select the best location. || Stok, mesafe, maliyet ve iş yükü kuralları en uygun noktayı seçer.
+    purpose: Sell stock from every location in every channel. || Her noktadaki stoğu her kanalda satmak.
+    example: The web order goes to a store because the central warehouse is sold out. || Merkez depoda ürün bitince web siparişi mağazaya yönlenir.
+    pros:
+      - Single view of the order || Siparişe tek bakış
+    cons:
+      - Depends on live stock data || Canlı stok verisine bağlıdır
+    sentence: The OMS split the order in two. || OMS siparişi ikiye böldü.
+    ind:
+      - ecommerce
+      - retail
+      - fashion
+    rel:
+      related:
+        - order-management
+        - ship-from-store
+      confused:
+        - wms
+      measuredBy:
+        - cancellation-rate
+        - order-cycle-time
+  - slug: yms
+    name: Yard Management System || Saha yönetim sistemi
+    abbr: YMS
+    sub: dig-systems
+    def: Software that controls vehicles, trailers and dock doors in the yard. || Sahadaki araç, dorse ve rampa kapılarını yöneten yazılım.
+    operation: It records arrival, assigns a place or door and tells the yard driver what to move. || Gelişi kaydeder, yer ya da kapı atar, saha sürücüsüne neyi çekeceğini bildirir.
+    principle: Appointments, positions and priorities are matched in real time. || Randevu, konum ve öncelikler anlık eşleştirilir.
+    purpose: Cut waiting and searching for trailers. || Beklemeyi ve dorse aramayı azaltmak.
+    example: The system knows which trailer holds the missing promotion goods and calls it to door 7. || Sistem eksik promosyon ürününün hangi dorsede olduğunu bilir ve onu 7. kapıya çağırır.
+    pros:
+      - Shorter vehicle stays || Daha kısa araç kalış süresi
+    cons:
+      - Little benefit for small yards || Küçük sahada az fayda
+    sentence: The YMS shows 24 trailers in the yard. || YMS sahada 24 dorse gösteriyor.
+    ind:
+      - retail
+      - 3pl
+      - manufacturing
+    rel:
+      related:
+        - yard-management
+        - dock-scheduling
+      measuredBy:
+        - truck-turnaround-time
+        - detention-time
+  - slug: wes
+    name: Warehouse Execution System || Depo yürütme sistemi
+    abbr: WES
+    sub: dig-systems
+    def: Software that releases and balances work between people and machines during the shift. || Vardiya boyunca işi insan ve makineler arasında dağıtan ve dengeleyen yazılım.
+    operation: It stands between the WMS, which manages stock, and the WCS, which controls machines. || Stoğu yöneten WMS ile makineyi yöneten WCS arasında yer alır.
+    principle: It watches queues and capacity and releases the next orders at the right moment. || Kuyruk ve kapasiteyi izler, sonraki siparişleri doğru anda açar.
+    purpose: Keep automated areas evenly loaded. || Otomasyonlu alanların dengeli çalışmasını sağlamak.
+    example: When packing fills up, the WES holds back new single-item orders and releases large ones. || Paketleme dolunca WES yeni tek ürünlü siparişleri bekletir, büyük siparişleri açar.
+    pros:
+      - Fewer jams and idle times || Daha az tıkanma ve boş bekleme
+    cons:
+      - Overlaps with functions of a WMS || WMS işlevleriyle örtüşür
+    sentence: The WES released 300 orders at ten. || WES saat onda 300 sipariş açtı.
+    ind:
+      - ecommerce
+      - 3pl
+      - retail
+    rel:
+      confused:
+        - wms
+        - wcs
+      related:
+        - warehouse-automation
+      measuredBy:
+        - throughput
+  - slug: wcs
+    name: Warehouse Control System || Depo kontrol sistemi
+    abbr: WCS
+    sub: dig-systems
+    def: Software that directs conveyors, sorters, cranes and other machines in real time. || Konveyör, ayrıştırıcı, vinç ve diğer makineleri gerçek zamanlı yöneten yazılım.
+    operation: It tells the sorter which exit a carton takes within fractions of a second. || Kolinin hangi çıkışa gideceğini ayrıştırıcıya saniyenin kesrinde bildirir.
+    principle: It receives tasks from a WMS or WES and talks to the machine controllers. || Görevi WMS ya da WES'ten alır, makine kontrolcüleriyle haberleşir.
+    purpose: Make separate machines act as one system. || Ayrı makineleri tek sistem gibi çalıştırmak.
+    example: A carton without a readable code is sent by the WCS to a repair lane instead of stopping the line. || Kodu okunmayan koliyi WCS, hattı durdurmak yerine düzeltme hattına gönderir.
+    pros:
+      - Very fast decisions || Çok hızlı karar
+    cons:
+      - Often tied to one machine supplier || Çoğu zaman tek makine üreticisine bağlıdır
+    sentence: The WCS stopped conveyor four. || WCS dördüncü konveyörü durdurdu.
+    ind:
+      - ecommerce
+      - 3pl
+      - manufacturing
+    rel:
+      confused:
+        - wes
+        - wms
+      related:
+        - conveyor-system
+        - sortation-system
+        - as-rs
+      measuredBy:
+        - throughput
+  - slug: edi
+    name: Electronic Data Interchange || Elektronik veri değişimi
+    abbr: EDI
+    sub: dig-id
+    def: Exchange of business documents between company systems in a standard format, without retyping. || İş belgelerinin, yeniden yazılmadan, standart biçimde şirket sistemleri arasında değişimi.
+    operation: Typical messages are orders, order confirmations, shipping notices and invoices. || Tipik mesajlar sipariş, sipariş onayı, sevk bildirimi ve faturadır.
+    principle: The sender's system translates its data to a common format such as EDIFACT, and the receiver translates it back. || Gönderen sistem veriyi EDIFACT gibi ortak biçime çevirir, alıcı geri çevirir.
+    purpose: Save time and remove typing errors. || Zaman kazanmak ve yazım hatasını gidermek.
+    example: A retailer sends 3,000 orders at midnight, and suppliers have them in their systems a minute later. || Perakendeci gece yarısı 3.000 sipariş gönderir, tedarikçi sistemlerine bir dakikada ulaşır.
+    pros:
+      - Fast and accurate || Hızlı ve doğru
+    cons:
+      - Setup for each partner || Her ortak için kurulum
+    sentence: The supplier confirms by EDI. || Tedarikçi EDI ile onaylar.
+    ind:
+      - retail
+      - automotive
+      - 3pl
+    rel:
+      similar:
+        - api
+      confused:
+        - api
+      related:
+        - advance-shipping-notice
+        - purchase-order
+      measuredBy:
+        - purchase-order-cycle-time
+    src:
+      - gs1-standards
+  - slug: api
+    name: Application Programming Interface || Uygulama programlama arayüzü
+    abbr: API
+    sub: dig-id
+    def: A defined way for one program to ask another for data or an action and get an immediate answer. || Bir programın diğerinden veri ya da işlem isteyip anında yanıt almasını sağlayan tanımlı yol.
+    operation: Web shops use it to get shipping prices, labels and tracking from carriers. || Online mağazalar taşıyıcıdan fiyat, etiket ve takip bilgisini bununla alır.
+    principle: The caller sends a request with an access key, and the other system returns a structured reply. || Çağıran sistem erişim anahtarıyla istek gönderir, karşı sistem yapılandırılmış yanıt döner.
+    purpose: Connect systems in real time. || Sistemleri gerçek zamanlı bağlamak.
+    example: At checkout the shop asks three carriers for delivery dates and shows the best within a second. || Ödeme anında mağaza üç taşıyıcıya teslim tarihi sorar, en iyisini bir saniyede gösterir.
+    pros:
+      - Immediate reply || Anında yanıt
+    cons:
+      - No common standard between providers || Sağlayıcılar arasında ortak standart yok
+      - Breaks when a version changes || Sürüm değişince bozulabilir
+    sentence: The carrier's API returns the tracking number. || Taşıyıcının API'si takip numarasını döner.
+    ind:
+      - ecommerce
+      - 3pl
+    rel:
+      similar:
+        - edi
+      confused:
+        - edi
+      related:
+        - real-time-tracking
+      measuredBy:
+        - order-cycle-time
+  - slug: barcode
+    name: Barcode || Barkod
+    sub: dig-id
+    def: A pattern of lines or squares that a scanner reads as a number or text. || Tarayıcının sayı ya da metin olarak okuduğu çizgi ya da kare deseni.
+    operation: Linear codes hold little data. Two-dimensional codes such as QR and DataMatrix hold batch and expiry as well. || Çizgisel kod az veri taşır. QR ve DataMatrix gibi iki boyutlu kodlar parti ve tarih de taşır.
+    principle: Light is reflected differently by dark and light parts, and the scanner turns this into digits. || Koyu ve açık kısımlar ışığı farklı yansıtır, tarayıcı bunu rakama çevirir.
+    purpose: Record goods quickly without typing. || Ürünü yazmadan hızlı kaydetmek.
+    example: Codes printed on glossy film reflect the light. A matt label raises the read rate to almost 100 percent. || Parlak filme basılan kod ışığı yansıtır. Mat etiket okuma oranını neredeyse yüzde 100'e çıkarır.
+    pros:
+      - Very cheap || Çok ucuz
+      - Used worldwide || Dünya çapında kullanılır
+    cons:
+      - Needs line of sight || Görüş hattı gerekir
+    sentence: Scan the barcode on the pallet label. || Palet etiketindeki barkodu okutun.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - rfid
+      similar:
+        - rfid
+      related:
+        - barcode-scanner
+        - gtin
+      measuredBy:
+        - picking-accuracy
+    src:
+      - gs1-standards
+  - slug: rfid
+    name: Radio Frequency Identification || Radyo frekansı ile tanımlama
+    abbr: RFID
+    sub: dig-id
+    def: Identifying goods by radio with small tags that can be read without being seen. || Ürünü, görülmeden okunabilen küçük etiketlerle radyo dalgası üzerinden tanımlama.
+    operation: Many tags are read at once, for example all shirts in a closed carton. || Çok sayıda etiket aynı anda okunur; örneğin kapalı kolideki tüm gömlekler.
+    principle: The reader sends a radio wave. Passive tags use its energy to answer with their number. || Okuyucu radyo dalgası yollar. Pasif etiket bu enerjiyle numarasını yanıtlar.
+    purpose: Count and trace quickly. || Hızlı saymak ve izlemek.
+    example: A fashion shop counts 8,000 items in an hour every week instead of once a year. || Bir moda mağazası yılda bir yerine her hafta bir saatte 8.000 ürün sayar.
+    pros:
+      - No line of sight || Görüş hattı gerekmez
+      - Bulk reading || Toplu okuma
+    cons:
+      - Metal and liquids disturb the signal || Metal ve sıvı sinyali bozar
+      - Tags cost more than barcodes || Etiket barkoddan pahalıdır
+    sentence: The RFID gate reads the whole pallet. || RFID kapısı tüm paleti okur.
+    ind:
+      - fashion
+      - retail
+      - automotive
+    rel:
+      similar:
+        - barcode
+      confused:
+        - barcode
+      related:
+        - stock-visibility
+        - internet-of-things
+      measuredBy:
+        - inventory-accuracy
+    src:
+      - gs1-standards
+  - slug: gtin
+    name: Global Trade Item Number || Küresel ticari ürün numarası
+    abbr: GTIN
+    sub: dig-id
+    def: A GS1 number that identifies a product type worldwide. || Bir ürün çeşidini dünya çapında tanımlayan GS1 numarası.
+    operation: It is the number below the barcode on consumer goods. Cases have their own number. || Tüketici ürünlerinde barkodun altındaki numaradır. Kolinin ayrı numarası vardır.
+    principle: It consists of company prefix, item reference and a check digit that reveals typing errors. || Firma ön eki, ürün numarası ve yazım hatasını yakalayan kontrol basamağından oluşur.
+    purpose: Let all partners name the same product in the same way. || Tüm ortakların aynı ürünü aynı biçimde tanımlamasını sağlamak.
+    example: A new recipe size gets a new number. Otherwise stores would mix two sizes under one price. || Yeni gramaj yeni numara alır. Yoksa mağaza iki boyu tek fiyatta karıştırır.
+    pros:
+      - Worldwide unique || Dünyada tekildir
+    cons:
+      - Identifies the type, not the single item || Tek ürünü değil, çeşidi tanımlar
+    sentence: Each colour needs its own GTIN. || Her rengin ayrı GTIN'i olmalıdır.
+    ind:
+      - retail
+      - fmcg
+      - pharma
+    syn:
+      - EAN
+      - UPC
+    rel:
+      confused:
+        - sku
+        - sscc
+      related:
+        - barcode
+        - master-data
+      measuredBy:
+        - price-accuracy
+    src:
+      - gs1-standards
+  - slug: sku
+    name: Stock Keeping Unit || Stok tutma birimi
+    abbr: SKU
+    sub: dig-id
+    def: The smallest unit for which a company keeps separate stock, with its own internal code. || Şirketin ayrı stok tuttuğu, kendi iç koduna sahip en küçük birim.
+    operation: One shirt in five sizes and four colours makes 20 SKUs. || Beş beden ve dört renkteki tek gömlek 20 SKU eder.
+    principle: Each company defines its own codes, often with letters for group, size and colour. || Kodları her şirket kendi belirler; çoğunlukla grup, beden ve renk harfleri içerir.
+    purpose: Control stock at the level where customers choose. || Stoğu müşterinin seçim yaptığı düzeyde yönetmek.
+    example: Two suppliers deliver the same screw. It is one SKU but has two GTINs. || İki tedarikçi aynı vidayı teslim eder. Tek SKU'dur ama iki GTIN'i vardır.
+    pros:
+      - Fits internal needs || İç ihtiyaca uyar
+    cons:
+      - Means nothing to partners || Ortaklar için anlam taşımaz
+    sentence: We store 12,000 SKUs. || 12.000 SKU depoluyoruz.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - gtin
+      related:
+        - assortment-planning
+        - master-data
+      measuredBy:
+        - inventory-turnover
+  - slug: sscc
+    name: Serial Shipping Container Code || Seri sevkiyat birimi kodu
+    abbr: SSCC
+    sub: dig-id
+    def: An 18-digit GS1 number that identifies one single logistics unit, such as a pallet. || Palet gibi tek bir lojistik birimi tanımlayan 18 haneli GS1 numarası.
+    operation: It is printed on the pallet label and sent in the shipping notice. || Palet etiketine basılır ve sevk bildiriminde gönderilir.
+    principle: Every unit gets a new number, so its contents can be looked up from the notice by a single scan. || Her birim yeni numara alır; içeriği tek okutmayla bildirimden bulunur.
+    purpose: Receive and trace pallets without counting. || Paleti saymadan kabul etmek ve izlemek.
+    example: One scan at the dock books 48 cartons with batch and expiry date. || Rampada tek okutma 48 koliyi parti ve tarihiyle kaydeder.
+    pros:
+      - Fast receiving || Hızlı kabul
+    cons:
+      - Useless without the matching message || Eşleşen mesaj olmadan işe yaramaz
+    sentence: Each pallet carries one SSCC. || Her palet bir SSCC taşır.
+    ind:
+      - retail
+      - fmcg
+      - 3pl
+      - pharma
+    rel:
+      confused:
+        - gtin
+      related:
+        - advance-shipping-notice
+        - traceability
+        - edi
+      measuredBy:
+        - dock-to-stock-time
+    src:
+      - gs1-standards
+  - slug: master-data
+    name: Master Data || Ana veri
+    sub: dig-data
+    def: The basic, rarely changing records that many processes use, such as items, customers, suppliers and places. || Ürün, müşteri, tedarikçi ve yer gibi birçok sürecin kullandığı, az değişen temel kayıtlar.
+    operation: Dimensions, weights, pack sizes and addresses matter most in logistics. || Lojistikte en önemlileri ölçü, ağırlık, koli içi adet ve adrestir.
+    principle: One owner keeps each field, and other systems receive copies. || Her alanın tek sahibi vardır, diğer sistemler kopyasını alır.
+    purpose: Give calculations a correct base. || Hesaplara doğru temel sağlamak.
+    example: A weight entered in grams instead of kilos lets the system plan 50 tonnes on one truck. || Kilogram yerine gram girilen ağırlık, sistemin tek araca 50 ton planlamasına yol açar.
+    pros:
+      - Better automation and planning || Daha iyi otomasyon ve planlama
+    cons:
+      - Care is invisible work || Bakımı görünmeyen bir iştir
+    sentence: Check the master data before go-live. || Canlıya geçmeden ana veriyi kontrol edin.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - erp
+        - gtin
+        - sku
+      usedIn:
+        - product-listing-process
+      measuredBy:
+        - first-pass-yield
+  - slug: real-time-tracking
+    name: Real-Time Tracking || Gerçek zamanlı takip
+    sub: dig-data
+    def: Following goods, vehicles or equipment with data that is only seconds or minutes old. || Ürün, araç ya da ekipmanı yalnızca saniyeler ya da dakikalar öncesine ait veriyle izleme.
+    operation: Customers see the vehicle approach, and planners are warned of delays. || Müşteri aracın yaklaştığını görür, planlamacı gecikmede uyarılır.
+    principle: Devices send position or status, and the platform compares it with the plan. || Cihazlar konum ya da durum gönderir, platform plana göre karşılaştırır.
+    purpose: Act during transport, not after it. || Taşıma bittikten sonra değil, sürerken harekete geçmek.
+    example: A sensor reports rising temperature, and the driver restarts the cooling unit in time. || Sensör sıcaklığın arttığını bildirir, sürücü soğutucuyu zamanında yeniden çalıştırır.
+    pros:
+      - Early reaction || Erken tepki
+    cons:
+      - Device and data cost || Cihaz ve veri maliyeti
+    sentence: Real-time tracking covers all reefers. || Gerçek zamanlı takip tüm frigorifik araçları kapsar.
+    ind:
+      - 3pl
+      - pharma
+      - ecommerce
+    rel:
+      partOf:
+        - supply-chain-visibility
+      related:
+        - gps-tracking
+        - internet-of-things
+      measuredBy:
+        - on-time-delivery
+  - slug: internet-of-things
+    name: Internet of Things || Nesnelerin interneti
+    abbr: IoT
+    sub: dig-data
+    def: Physical objects with sensors that send data over a network. || Sensörleriyle ağ üzerinden veri gönderen fiziksel nesneler.
+    operation: Examples are cold room sensors, smart pallets and trucks that report shocks. || Soğuk oda sensörü, akıllı palet ve darbe bildiren araçlar buna örnektir.
+    principle: A sensor measures, a small computer sends, and software checks values against limits. || Sensör ölçer, küçük bilgisayar gönderir, yazılım değeri sınırlarla karşılaştırır.
+    purpose: Replace manual readings and see problems early. || Elle okumanın yerini almak ve sorunu erken görmek.
+    example: Sensors show that one cold room door stays open 40 minutes a day. || Sensörler bir soğuk oda kapısının günde 40 dakika açık kaldığını gösterir.
+    pros:
+      - Continuous data || Sürekli veri
+    cons:
+      - Battery and security need attention || Pil ve güvenlik dikkat ister
+    sentence: IoT sensors watch the freezer. || IoT sensörleri dondurucuyu izliyor.
+    ind:
+      - cold-chain
+      - manufacturing
+      - 3pl
+    rel:
+      related:
+        - telematics
+        - predictive-maintenance
+        - rfid
+      measuredBy:
+        - temperature-compliance
+  - slug: control-tower
+    name: Supply Chain Control Tower || Tedarik zinciri kontrol kulesi
+    sub: dig-data
+    def: A central team with a system that watches the whole chain and coordinates the response to problems. || Tüm zinciri izleyen ve sorunlara tepkiyi koordine eden, sistemle desteklenen merkezi ekip.
+    operation: It joins orders, stock, transport and supplier data and ranks exceptions by effect on customers. || Sipariş, stok, taşıma ve tedarikçi verisini birleştirir, istisnaları müşteri etkisine göre sıralar.
+    principle: "See, understand, decide, act: dashboards alone do only the first. || Gör, anla, karar ver, uygula; gösterge panosu yalnızca ilkini yapar."
+    purpose: Decide once for the whole chain instead of locally. || Yerel yerine tüm zincir için tek karar vermek.
+    example: A delayed ship affects 40 orders. The tower covers the six urgent ones from another country. || Geciken gemi 40 siparişi etkiler. Kule, acil altı siparişi başka ülkeden karşılar.
+    pros:
+      - Fast, coordinated response || Hızlı ve koordineli tepki
+    cons:
+      - Without authority it only watches || Yetkisi yoksa yalnızca izler
+    sentence: The control tower works around the clock. || Kontrol kulesi kesintisiz çalışır.
+    ind:
+      - 3pl
+      - manufacturing
+      - retail
+    rel:
+      related:
+        - supply-chain-visibility
+        - exception-management
+      measuredBy:
+        - otif
+  - slug: business-intelligence
+    name: Business Intelligence || İş zekâsı
+    abbr: BI
+    sub: dig-data
+    def: Turning company data into reports and dashboards for decisions. || Şirket verisini karar için rapor ve gösterge panosuna dönüştürme.
+    operation: It answers what happened and where, by region, product or day. || Ne oldu ve nerede sorularını bölge, ürün ya da gün bazında yanıtlar.
+    principle: Data is collected from systems, cleaned, stored in a model and shown visually. || Veri sistemlerden toplanır, temizlenir, modelde saklanır ve görsel sunulur.
+    purpose: Replace opinions with facts. || Kanaatin yerine olguyu koymak.
+    example: A dashboard shows that 60 percent of late orders come from one carrier on Fridays. || Gösterge panosu geç siparişlerin yüzde 60'ının cuma günleri tek taşıyıcıdan geldiğini gösterir.
+    pros:
+      - Same view for all || Herkes için aynı görünüm
+    cons:
+      - Looks back, not forward || İleriye değil geriye bakar
+    sentence: The BI report is refreshed every morning. || İş zekâsı raporu her sabah yenilenir.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - predictive-analytics
+      related:
+        - kpi-management
+        - big-data
+      measuredBy:
+        - otif
+  - slug: predictive-analytics
+    name: Predictive Analytics || Tahmine dayalı analitik
+    sub: dig-data
+    def: Using data and models to estimate what will probably happen. || Ne olacağını büyük olasılıkla tahmin etmek için veri ve model kullanma.
+    operation: Uses include demand, late deliveries, breakdowns and staff needs. || Talep, geç teslimat, arıza ve personel ihtiyacında kullanılır.
+    principle: A model learns patterns from past cases and gives each new case a probability. || Model geçmiş örneklerden düzen öğrenir ve her yeni duruma bir olasılık verir.
+    purpose: Prepare before the event. || Olaydan önce hazırlanmak.
+    example: The model gives an order a 70 percent risk of delay, so customer service calls in advance. || Model bir siparişe yüzde 70 gecikme riski verir, müşteri hizmetleri önceden arar.
+    pros:
+      - Time to act || Harekete geçme zamanı
+    cons:
+      - Fails when the world changes || Koşullar değişince yanılır
+    sentence: Predictive analytics warns of late orders. || Tahmine dayalı analitik geç siparişlere karşı uyarır.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - business-intelligence
+      related:
+        - machine-learning
+        - statistical-forecast
+      measuredBy:
+        - forecast-accuracy
+  - slug: big-data
+    name: Big Data || Büyük veri
+    sub: dig-data
+    def: Data sets too large, fast or varied for ordinary tools. || Sıradan araçlar için fazla büyük, hızlı ya da çeşitli veri kümeleri.
+    operation: Receipts of all stores, vehicle signals and website clicks are typical sources. || Tüm mağaza fişleri, araç sinyalleri ve web tıklamaları tipik kaynaklardır.
+    principle: Data is spread over many computers that each process a part. || Veri, her biri bir parçayı işleyen çok sayıda bilgisayara dağıtılır.
+    purpose: Find patterns that samples would miss. || Örneklemin kaçıracağı düzenleri bulmak.
+    example: Analysis of 200 million receipts shows which goods are bought together in each region. || 200 milyon fişin analizi, her bölgede birlikte alınan ürünleri gösterir.
+    pros:
+      - Fine detail || İnce ayrıntı
+    cons:
+      - More data does not mean better data || Çok veri daha iyi veri demek değildir
+    sentence: Big data supports our pricing. || Büyük veri fiyatlandırmamızı destekliyor.
+    ind:
+      - retail
+      - ecommerce
+      - 3pl
+    rel:
+      related:
+        - machine-learning
+        - business-intelligence
+      measuredBy:
+        - forecast-accuracy
+  - slug: artificial-intelligence
+    name: Artificial Intelligence || Yapay zekâ
+    abbr: AI
+    sub: dig-data
+    def: Computer systems that do tasks which normally need human judgement, such as recognising, predicting or choosing. || Tanıma, tahmin ya da seçim gibi normalde insan muhakemesi gerektiren işleri yapan bilgisayar sistemleri.
+    operation: In supply chains it is used for forecasts, routes, image checks and text handling. || Tedarik zincirinde tahmin, rota, görüntü kontrolü ve metin işlemede kullanılır.
+    principle: Some systems follow written rules; most modern ones learn from examples. || Bazı sistemler yazılı kuralla çalışır; modern olanların çoğu örneklerden öğrenir.
+    purpose: Handle many decisions quickly and consistently. || Çok sayıda kararı hızlı ve tutarlı vermek.
+    example: A camera at the dock recognises damaged cartons, and a person confirms the doubtful cases. || Rampadaki kamera hasarlı koliyi tanır, şüpheli durumları çalışan onaylar.
+    pros:
+      - Works at scale || Büyük ölçekte çalışır
+    cons:
+      - Errors are hard to explain || Hataları açıklamak zordur
+      - Needs good data || İyi veri ister
+    sentence: Artificial intelligence plans the night routes. || Gece rotalarını yapay zekâ planlıyor.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - machine-learning
+      related:
+        - vehicle-routing-problem
+        - robotics
+      measuredBy:
+        - forecast-accuracy
+  - slug: machine-learning
+    name: Machine Learning || Makine öğrenmesi
+    abbr: ML
+    sub: dig-data
+    def: A branch of artificial intelligence in which models learn from data instead of fixed rules. || Modellerin sabit kural yerine veriden öğrendiği yapay zekâ dalı.
+    operation: Used for demand, delivery times, fraud and quality images. || Talep, teslim süresi, suistimal ve kalite görüntülerinde kullanılır.
+    principle: The model is trained on one part of the data and tested on another it has not seen. || Model verinin bir bölümüyle eğitilir, görmediği diğer bölümle sınanır.
+    purpose: Find relations that are too complex to write down. || Yazıya dökülemeyecek kadar karmaşık ilişkileri bulmak.
+    example: A model learns from two years of deliveries and estimates unloading time per customer. || Model iki yıllık teslimattan öğrenir ve müşteri bazında boşaltma süresini tahmin eder.
+    pros:
+      - Improves with new data || Yeni veriyle gelişir
+    cons:
+      - Repeats errors present in the data || Verideki hataları tekrarlar
+    sentence: Machine learning lowered the forecast error. || Makine öğrenmesi tahmin hatasını düşürdü.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - artificial-intelligence
+      confused:
+        - artificial-intelligence
+      related:
+        - predictive-analytics
+        - algorithm-based-ordering
+      measuredBy:
+        - forecast-accuracy
+  - slug: digital-twin
+    name: Digital Twin || Dijital ikiz
+    sub: dig-data
+    def: A virtual model of a real site or process that is kept up to date with live data. || Gerçek bir tesis ya da sürecin canlı veriyle güncel tutulan sanal modeli.
+    operation: Managers test changes in the model before touching the real operation. || Yöneticiler değişikliği gerçek operasyona dokunmadan modelde dener.
+    principle: Unlike a one-off simulation, it stays connected to the real object. || Tek seferlik simülasyondan farklı olarak gerçek nesneye bağlı kalır.
+    purpose: Learn safely and cheaply. || Güvenli ve ucuz biçimde öğrenmek.
+    example: The twin of a warehouse shows that two extra robots would only wait at the lift. || Depo ikizi, iki ek robotun yalnızca asansörde bekleyeceğini gösterir.
+    pros:
+      - Tests without disturbance || Operasyonu bozmadan deneme
+    cons:
+      - Building and updating take effort || Kurulumu ve güncellenmesi emek ister
+    sentence: We tested the new layout in the digital twin. || Yeni yerleşimi dijital ikizde denedik.
+    ind:
+      - manufacturing
+      - 3pl
+    rel:
+      related:
+        - internet-of-things
+        - warehouse-design
+      measuredBy:
+        - throughput
+  - slug: rpa
+    name: Robotic Process Automation || Robotik süreç otomasyonu
+    abbr: RPA
+    sub: dig-data
+    def: Software robots that repeat office tasks on screen as a person would. || Ofis işlerini ekranda bir insan gibi tekrarlayan yazılım robotları.
+    operation: They copy data between systems, download invoices or send standard mails. || Sistemler arasında veri kopyalar, fatura indirir ya da standart e-posta gönderir.
+    principle: Recorded steps and rules run through the normal user interface, so the systems stay unchanged. || Kayıtlı adım ve kurallar normal kullanıcı ekranında çalışır, sistemler değişmez.
+    purpose: Free people from repetitive typing. || Çalışanı tekrarlı yazımdan kurtarmak.
+    example: A robot checks 400 delivery statuses each morning and lists only the 12 unclear ones. || Robot her sabah 400 teslimat durumunu kontrol eder, yalnızca belirsiz 12'sini listeler.
+    pros:
+      - Quick to introduce || Hızlı devreye alınır
+    cons:
+      - Stops when a screen changes || Ekran değişince durur
+    sentence: RPA enters the carrier invoices. || Taşıyıcı faturalarını RPA giriyor.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - robotics
+      related:
+        - process-automation
+      measuredBy:
+        - first-pass-yield
+  - slug: robotics
+    name: Warehouse Robotics || Depo robotları
+    category: mhe
+    sub: mhe-automation
+    def: The use of robots to move, pick, sort or stack goods. || Ürünleri taşımak, toplamak, ayırmak ya da istiflemek için robot kullanma.
+    operation: Mobile robots bring shelves or totes to people, and arms stack cartons on pallets. || Mobil robotlar rafı ya da kasayı çalışana getirir, robot kollar koliyi palete dizer.
+    principle: Sensors see the surroundings, software plans the movement and motors carry it out. || Sensörler çevreyi görür, yazılım hareketi planlar, motorlar uygular.
+    purpose: Take over heavy, long-distance or repetitive work. || Ağır, uzun mesafeli ya da tekrarlı işi üstlenmek.
+    example: Robots bring shelves to pickers, who no longer walk 15 kilometres a day. || Robotlar rafı toplayıcıya getirir, toplayıcı günde 15 kilometre yürümez.
+    pros:
+      - Less physical strain || Daha az fiziksel yük
+      - Scales in peak season || Yoğun sezonda artırılabilir
+    cons:
+      - Irregular goods remain difficult || Düzensiz ürünler hâlâ zordur
+    sentence: Robotics handles the heavy cartons. || Ağır kolileri robotlar taşıyor.
+    ind:
+      - ecommerce
+      - 3pl
+      - manufacturing
+    rel:
+      confused:
+        - rpa
+      related:
+        - amr
+        - agv
+        - warehouse-automation
+      measuredBy:
+        - picking-productivity
+  - slug: warehouse-automation
+    name: Warehouse Automation || Depo otomasyonu
+    category: mhe
+    sub: mhe-automation
+    def: Using machines and software to do warehouse work with little manual effort. || Depo işini makine ve yazılımla, az insan emeğiyle yapma.
+    operation: It ranges from a single stretch wrapper to a fully automated store for totes. || Tek bir streç makinesinden tam otomatik kasa deposuna kadar uzanır.
+    principle: It pays off with stable, high volume, costly labour or little space. || İstikrarlı yüksek hacim, pahalı iş gücü ya da dar alanda kendini öder.
+    purpose: Raise speed, accuracy and use of space. || Hız, doğruluk ve alan kullanımını artırmak.
+    example: A company automates storage of its 2,000 fastest items and leaves the rest manual. || Şirket en hızlı 2.000 ürününün depolamasını otomatikleştirir, kalanı manuel bırakır.
+    pros:
+      - Constant output || Sabit çıktı
+    cons:
+      - Large investment || Yüksek yatırım
+      - Hard to change later || Sonradan değiştirmesi zor
+    sentence: Warehouse automation starts with conveyors. || Depo otomasyonu konveyörle başlıyor.
+    ind:
+      - ecommerce
+      - retail
+      - 3pl
+    rel:
+      related:
+        - as-rs
+        - robotics
+        - wes
+      measuredBy:
+        - throughput
+        - return-on-investment-kpi
+  - slug: material-handling
+    name: Material Handling || Malzeme elleçleme
+    category: mhe
+    sub: mhe-trucks
+    def: Moving, lifting, storing and protecting goods inside a site. || Ürünü tesis içinde taşıma, kaldırma, depolama ve koruma.
+    operation: It includes manual work, trucks, conveyors and automatic systems. || Elle yapılan işi, istif araçlarını, konveyörleri ve otomatik sistemleri kapsar.
+    principle: Every touch costs time and adds risk, so good design reduces the number of touches. || Her dokunuş zaman ve risk getirir; iyi tasarım dokunuş sayısını azaltır.
+    purpose: Bring goods to the right place safely and cheaply. || Ürünü doğru yere güvenli ve ucuz götürmek.
+    example: Unloading straight to the storage location saves one of three forklift moves. || Doğrudan depolama gözüne boşaltmak, üç forklift hareketinden birini kazandırır.
+    pros:
+      - Good handling protects goods and people || İyi elleçleme ürünü ve insanı korur
+    cons:
+      - Adds cost but no value for the customer || Maliyet ekler, müşteriye değer katmaz
+    sentence: Material handling makes up a large share of labour. || Malzeme elleçleme iş gücünün büyük kısmını oluşturur.
+    ind:
+      - manufacturing
+      - 3pl
+      - retail
+    rel:
+      related:
+        - forklift-truck
+        - conveyor-system
+        - waste-elimination
+      measuredBy:
+        - equipment-utilization
+    src:
+      - mhi-glossary

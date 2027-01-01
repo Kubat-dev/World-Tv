@@ -1,0 +1,411 @@
+items:
+  - slug: on-time-delivery
+    name: On-Time Delivery || Zamanında teslimat oranı
+    abbr: OTD
+    category: performance
+    sub: kpi-service
+    group: transportation
+    unit: "%"
+    direction: higher
+    target: 95
+    def: Share of deliveries that arrive within the agreed time window. || Kararlaştırılan zaman aralığında ulaşan teslimatların oranı.
+    expression: onTime / deliveries * 100
+    variables:
+      - id: deliveries
+        name: Deliveries || Teslimat
+        value: 1000
+      - id: onTime
+        name: On-time deliveries || Zamanında teslimat
+        value: 942
+    constraints:
+      - test: onTime <= deliveries
+        message: On-time deliveries cannot exceed deliveries. || Zamanında teslimat, toplamı aşamaz.
+    reading: Fix the reference date. Requested, first promised and last confirmed dates give very different results. || Referans tarihi sabitleyin. İstenen, ilk söz verilen ve son onaylanan tarih çok farklı sonuç verir.
+    improve:
+      - Record a reason for each late delivery || Her gecikme için neden kaydedin
+      - Plan realistic stop times || Durak sürelerini gerçekçi planlayın
+    rel:
+      related:
+        - otif
+        - on-time-shipping
+        - transit-time
+      dependsOn:
+        - delivery-window
+        - route-planning
+  - slug: vehicle-fill-rate
+    name: Vehicle Utilization || Araç doluluk oranı
+    category: transport
+    sub: trn-planning
+    group: transportation
+    unit: "%"
+    direction: higher
+    target: 85
+    def: "Share of vehicle capacity that is used, based on the limit reached first: weight, volume or pallets. || Araç kapasitesinin kullanılan kısmı; ağırlık, hacim ya da paletten hangisi önce dolarsa o esas alınır."
+    expression: max(weight / maxWeight, volume / maxVolume) * 100
+    variables:
+      - id: weight
+        name: Loaded weight (kg) || Yüklenen ağırlık (kg)
+        value: 17600
+      - id: maxWeight
+        name: Weight capacity (kg) || Ağırlık kapasitesi (kg)
+        value: 24000
+      - id: volume
+        name: Loaded volume (m³) || Yüklenen hacim (m³)
+        value: 72
+      - id: maxVolume
+        name: Volume capacity (m³) || Hacim kapasitesi (m³)
+        value: 90
+    constraints:
+      - test: weight <= maxWeight
+        message: The load is over the weight limit. || Yük, ağırlık sınırını aşıyor.
+      - test: volume <= maxVolume
+        message: The load is over the volume limit. || Yük, hacim sınırını aşıyor.
+    reading: A truck can be full by volume and half empty by weight. Look at both before adding freight. || Araç hacimce dolu, ağırlıkça yarı boş olabilir. Yük eklemeden önce ikisine de bakın.
+    improve:
+      - Mix heavy and bulky goods || Ağır ve hacimli ürünleri birlikte yükleyin
+      - Set minimum order sizes per route || Rota başına asgari sipariş miktarı koyun
+    syn:
+      - Vehicle fill rate
+      - Load factor
+      - Araç kullanım oranı
+      - Yük faktörü
+    rel:
+      related:
+        - cube-utilization
+        - empty-miles-rate
+        - consolidation
+      usedIn:
+        - loading
+        - route-planning
+  - slug: cube-utilization
+    name: Cube Utilization || Hacim kullanım oranı
+    category: transport
+    sub: trn-planning
+    group: transportation
+    unit: "%"
+    direction: higher
+    target: 80
+    def: Share of the available load volume that is filled with goods. || Kullanılabilir yükleme hacminin ürünle dolan kısmı.
+    expression: volume / capacity * 100
+    variables:
+      - id: volume
+        name: Loaded volume (m³) || Yüklenen hacim (m³)
+        value: 72
+      - id: capacity
+        name: Usable volume (m³) || Kullanılabilir hacim (m³)
+        value: 90
+    constraints:
+      - test: volume <= capacity
+        message: Loaded volume cannot exceed capacity. || Yüklenen hacim, kapasiteyi aşamaz.
+    reading: The gap above pallets is the usual loss. Double stacking helps only if the goods allow it. || Kayıp genellikle palet üstü boşluktur. Çift kat istif ancak ürün uygunsa işe yarar.
+    improve:
+      - Use load planning software || Yükleme planlama yazılımı kullanın
+      - Raise pallet height to the vehicle limit || Palet yüksekliğini araç sınırına yaklaştırın
+    rel:
+      related:
+        - vehicle-fill-rate
+        - pallet-utilization
+      usedIn:
+        - loading
+  - slug: weight-utilization
+    name: Weight Utilization || Ağırlık kullanım oranı
+    category: transport
+    sub: trn-planning
+    group: transportation
+    unit: "%"
+    direction: higher
+    target: 85
+    def: Share of the legal payload that is used. || Yasal taşıma kapasitesinin kullanılan kısmı.
+    expression: weight / payload * 100
+    variables:
+      - id: weight
+        name: Loaded weight (kg) || Yüklenen ağırlık (kg)
+        value: 20400
+      - id: payload
+        name: Legal payload (kg) || Yasal yük kapasitesi (kg)
+        value: 24000
+    constraints:
+      - test: weight <= payload
+        message: The load is over the legal payload. || Yük, yasal kapasiteyi aşıyor.
+    reading: Drinks and canned food reach the weight limit first, while snacks and paper reach the volume limit first. || İçecek ve konserve önce ağırlık, cips ve kâğıt önce hacim sınırına ulaşır.
+    improve:
+      - Combine dense and light product groups || Yoğun ve hafif ürün gruplarını birleştirin
+    rel:
+      related:
+        - cube-utilization
+        - vehicle-fill-rate
+      usedIn:
+        - loading
+  - slug: pallet-utilization
+    name: Pallet Utilization || Palet doluluk oranı
+    category: transport
+    sub: trn-planning
+    group: transportation
+    unit: "%"
+    direction: higher
+    target: 90
+    def: Share of a pallet's allowed volume or case count that is filled. || Paletin izin verilen hacim veya koli sayısının dolu olan kısmı.
+    expression: cases / maxCases * 100
+    variables:
+      - id: cases
+        name: Cases on the pallet || Paletteki koli
+        value: 54
+      - id: maxCases
+        name: Cases on a full pallet || Tam paletteki koli
+        value: 60
+    constraints:
+      - test: cases <= maxCases
+        message: Cases cannot exceed a full pallet. || Koli sayısı, tam paleti aşamaz.
+    reading: Poor pallet fill limits vehicle fill, because trucks are often planned by pallet count. || Düşük palet doluluğu araç doluluğunu sınırlar; çünkü araçlar çoğunlukla palet sayısıyla planlanır.
+    improve:
+      - Order in full layers || Tam kat sipariş verin
+      - Redesign cartons to fit the pallet footprint || Kolileri palet tabanına göre tasarlayın
+    rel:
+      related:
+        - cube-utilization
+        - pallet
+  - slug: empty-miles-rate
+    name: Empty Miles Rate || Boş kilometre oranı
+    category: transport
+    sub: trn-planning
+    group: transportation
+    unit: "%"
+    direction: lower
+    target: 15
+    def: Share of total distance driven without a paying load. || Toplam mesafenin yüksüz gidilen kısmı.
+    expression: empty / total * 100
+    variables:
+      - id: total
+        name: Total distance (km) || Toplam mesafe (km)
+        value: 120000
+      - id: empty
+        name: Empty distance (km) || Boş mesafe (km)
+        value: 21600
+    constraints:
+      - test: empty <= total
+        message: Empty distance cannot exceed total distance. || Boş mesafe, toplamı aşamaz.
+    reading: A return trip with empty pallets or crates is not empty. Decide how to count it. || Boş palet ya da kasa taşıyan dönüş seferi boş sayılmaz. Nasıl sayılacağına karar verin.
+    improve:
+      - Find backhaul loads || Dönüş yükü bulun
+      - Collect supplier goods on the way back || Dönüşte tedarikçiden mal alın
+    rel:
+      related:
+        - empty-miles
+        - backhaul
+        - fuel-efficiency
+  - slug: cost-per-delivery
+    name: Cost per Delivery || Teslimat başına maliyet
+    category: performance
+    sub: kpi-cost
+    group: transportation
+    unit: money
+    direction: lower
+    def: Total transport cost divided by the number of completed deliveries. || Toplam taşıma maliyetinin tamamlanan teslimat sayısına bölümü.
+    expression: cost / deliveries
+    variables:
+      - id: cost
+        name: Total transport cost || Toplam taşıma maliyeti
+        value: 96000
+      - id: deliveries
+        name: Completed deliveries || Tamamlanan teslimat
+        value: 3200
+    reading: Failed attempts cost money but are not completed deliveries, so they raise this figure. || Başarısız denemeler maliyet yaratır ama tamamlanmış sayılmaz; bu yüzden değeri yükseltir.
+    improve:
+      - Raise stops per route || Rota başına durak sayısını artırın
+      - Reduce failed first attempts || İlk denemede başarısızlığı azaltın
+    rel:
+      related:
+        - cost-per-km
+        - first-attempt-delivery
+        - last-mile-delivery
+  - slug: cost-per-km
+    name: Cost per Kilometre || Kilometre başına maliyet
+    category: performance
+    sub: kpi-cost
+    group: transportation
+    unit: money
+    direction: lower
+    def: Total fleet operating cost divided by distance driven. || Toplam filo işletme maliyetinin gidilen mesafeye bölümü.
+    expression: cost / distance
+    variables:
+      - id: cost
+        name: Fleet operating cost || Filo işletme maliyeti
+        value: 180000
+      - id: distance
+        name: Distance (km) || Mesafe (km)
+        value: 120000
+    reading: Long routes look cheap per kilometre because fixed cost is spread. Read it with cost per delivery. || Uzun rotalar sabit maliyeti yaydığı için km başına ucuz görünür. Teslimat başına maliyetle birlikte okuyun.
+    improve:
+      - Renew vehicles with high repair cost || Onarım maliyeti yüksek araçları yenileyin
+      - Coach drivers on fuel use || Sürücülere yakıt kullanımı eğitimi verin
+    rel:
+      related:
+        - fuel-efficiency
+        - cost-per-delivery
+        - transportation-cost
+  - slug: fuel-consumption
+    name: Fuel Consumption per 100 km || 100 km'de yakıt tüketimi
+    category: transport
+    sub: trn-fleet
+    group: transportation
+    unit: litres
+    direction: lower
+    target: 30
+    def: Litres of fuel used for every 100 kilometres driven. || Gidilen her 100 kilometrede tüketilen yakıt (litre).
+    expression: litres / distance * 100
+    variables:
+      - id: litres
+        name: Fuel used (litres) || Kullanılan yakıt (litre)
+        value: 37200
+      - id: distance
+        name: Distance (km) || Mesafe (km)
+        value: 120000
+    reading: Compare vehicles of the same class on similar routes only. || Yalnızca aynı sınıf araçları benzer rotalarda karşılaştırın.
+    improve:
+      - Check tyre pressure on a schedule || Lastik basıncını düzenli kontrol edin
+      - Reduce idling || Rölanti süresini azaltın
+    rel:
+      related:
+        - fuel-efficiency
+        - cost-per-km
+      measuredBy:
+        - telematics
+  - slug: fleet-availability
+    name: Fleet Availability || Filo hazır bulunma oranı
+    category: transport
+    sub: trn-fleet
+    group: transportation
+    unit: "%"
+    direction: higher
+    target: 95
+    def: Share of vehicle days on which vehicles are roadworthy and ready for use. || Araçların yola çıkmaya hazır olduğu araç-günlerin toplam içindeki oranı.
+    expression: ready / (vehicles * days) * 100
+    variables:
+      - id: vehicles
+        name: Vehicles || Araç sayısı
+        value: 50
+      - id: days
+        name: Working days || Çalışma günü
+        value: 26
+      - id: ready
+        name: Ready vehicle days || Hazır araç-gün
+        value: 1235
+    constraints:
+      - test: ready <= vehicles * days
+        message: Ready days cannot exceed vehicle days. || Hazır gün, toplam araç-günü aşamaz.
+    reading: Availability says the vehicle can work, not that it did. Pair it with utilization. || Hazır olmak aracın çalışabileceğini söyler, çalıştığını değil. Kullanım oranıyla birlikte okuyun.
+    improve:
+      - Service on mileage, not after failure || Bakımı arızadan sonra değil, kilometreye göre yapın
+      - Keep critical parts in stock || Kritik parçaları stokta tutun
+    rel:
+      related:
+        - mtbf
+        - mttr
+        - preventive-maintenance
+  - slug: detention-time
+    name: Detention Time || Bekletme süresi
+    category: transport
+    sub: trn-planning
+    group: transportation
+    unit: minutes
+    direction: lower
+    target: 30
+    def: Average time a vehicle waits at a site beyond the agreed free time. || Aracın tesiste, kararlaştırılan ücretsiz sürenin üzerinde beklediği ortalama süre.
+    expression: excess / visits
+    variables:
+      - id: excess
+        name: Minutes beyond free time || Ücretsiz süreyi aşan dakika
+        value: 2700
+      - id: visits
+        name: Site visits || Tesis ziyareti
+        value: 120
+    reading: Carriers often charge for it, and sites with long waits lose good carriers. || Taşıyıcılar genellikle ücretlendirir; uzun bekleten tesisler iyi taşıyıcıları kaybeder.
+    improve:
+      - Publish waiting times per site || Bekleme süresini tesis bazında yayımlayın
+      - Give appointments and keep them || Randevu verin ve ona uyun
+    rel:
+      related:
+        - truck-turnaround-time
+        - dock-scheduling
+  - slug: first-attempt-delivery
+    name: First-Attempt Delivery Rate || İlk denemede teslimat oranı
+    abbr: FADR
+    category: logistics
+    sub: log-flows
+    group: transportation
+    unit: "%"
+    direction: higher
+    target: 92
+    def: Share of parcels delivered successfully on the first visit. || İlk ziyarette başarıyla teslim edilen gönderilerin oranı.
+    expression: first / attempted * 100
+    variables:
+      - id: attempted
+        name: Parcels sent out || Dağıtıma çıkan gönderi
+        value: 5000
+      - id: first
+        name: Delivered at first attempt || İlk denemede teslim edilen
+        value: 4550
+    constraints:
+      - test: first <= attempted
+        message: First-attempt deliveries cannot exceed parcels. || İlk denemede teslim, toplamı aşamaz.
+    reading: Each failure means a second trip, a pickup point or a return. || Her başarısızlık ikinci sefer, teslim noktası ya da iade demektir.
+    improve:
+      - Send a time window and let customers change it || Zaman aralığı gönderin ve değiştirilmesine izin verin
+      - Validate addresses at checkout || Adresi ödeme adımında doğrulayın
+    rel:
+      related:
+        - cost-per-delivery
+        - on-time-delivery
+      usedIn:
+        - last-mile-delivery
+  - slug: stops-per-route
+    name: Stops per Route || Rota başına durak
+    category: transport
+    sub: trn-planning
+    group: transportation
+    unit: ratio
+    direction: higher
+    target: 14
+    def: Average number of delivery stops on one route. || Bir rotadaki ortalama teslimat durağı sayısı.
+    expression: stops / routes
+    variables:
+      - id: stops
+        name: Delivery stops || Teslimat durağı
+        value: 960
+      - id: routes
+        name: Routes || Rota sayısı
+        value: 64
+    reading: More stops help only while time windows and driving hours hold. || Durak artışı, zaman aralıkları ve sürüş süreleri korunduğu sürece faydalıdır.
+    improve:
+      - Cluster delivery days by area || Teslimat günlerini bölgeye göre gruplayın
+    rel:
+      related:
+        - route-optimization
+        - cost-per-delivery
+  - slug: co2-per-tonne-km
+    name: CO2 per Tonne-Kilometre || Ton-kilometre başına CO2
+    category: scm
+    sub: scm-risk
+    group: transportation
+    unit: ratio
+    direction: lower
+    def: Grams of CO2 emitted to move one tonne over one kilometre. || Bir tonu bir kilometre taşımak için salınan CO2 (gram).
+    expression: co2 * 1000 / (tonnes * km)
+    variables:
+      - id: co2
+        name: CO2 emitted (kg) || Salınan CO2 (kg)
+        value: 930
+      - id: tonnes
+        name: Load (tonnes) || Yük (ton)
+        value: 20
+      - id: km
+        name: Distance (km) || Mesafe (km)
+        value: 600
+    reading: State whether the figure covers fuel burned only or also fuel production. || Değerin yalnızca yakılan yakıtı mı, yakıt üretimini de mi kapsadığını belirtin.
+    improve:
+      - Fill vehicles better before changing them || Araçları değiştirmeden önce daha iyi doldurun
+      - Move long distances to rail or sea || Uzun mesafeyi demiryolu ya da denizyoluna kaydırın
+    rel:
+      related:
+        - sustainable-supply-chain
+        - vehicle-fill-rate

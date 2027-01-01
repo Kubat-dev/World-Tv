@@ -1,0 +1,39 @@
+- {"abbr": "RT", "means": "Reach Truck || Yüksek raf istifleme aracı", "sector": "Warehousing || Depoculuk", "term": "reach-truck"}
+- {"abbr": "RT", "means": "Radiographic Testing || Radyografik muayene", "sector": "Quality inspection || Kalite muayenesi"}
+- {"abbr": "RT", "means": "Radiotherapy || Radyoterapi", "sector": "Healthcare || Sağlık"}
+- {"abbr": "RT", "means": "Real Time || Gerçek zamanlı", "sector": "Information technology || Bilgi teknolojileri"}
+- {"abbr": "RT", "means": "Round Trip || Gidiş dönüş sefer", "sector": "Transport || Taşımacılık"}
+- {"abbr": "ETA", "means": "Estimated Time of Arrival || Tahmini varış zamanı", "sector": "Transport || Taşımacılık", "term": "eta"}
+- {"abbr": "ETA", "means": "Event Tree Analysis || Olay ağacı analizi", "sector": "Risk analysis || Risk analizi"}
+- {"abbr": "POD", "means": "Proof of Delivery || Teslimat kanıtı", "sector": "Logistics || Lojistik", "term": "proof-of-delivery"}
+- {"abbr": "POD", "means": "Port of Discharge || Boşaltma limanı", "sector": "Maritime || Denizcilik"}
+- {"abbr": "POD", "means": "Print on Demand || Talebe göre baskı", "sector": "E-commerce || E-ticaret"}
+- {"abbr": "POS", "means": "Point of Sale || Satış noktası", "sector": "Retail || Perakende", "term": "point-of-sale"}
+- {"abbr": "ASN", "means": "Advance Shipping Notice || Ön sevkiyat bildirimi", "sector": "Logistics || Lojistik", "term": "advance-shipping-notice"}
+- {"abbr": "ASN", "means": "Autonomous System Number || Otonom sistem numarası", "sector": "Networking || Ağ teknolojileri"}
+- {"abbr": "CMR", "means": "CMR Consignment Note || CMR taşıma senedi", "sector": "Road transport || Karayolu taşımacılığı", "term": "cmr-consignment-note"}
+- {"abbr": "PO", "means": "Purchase Order || Satın alma siparişi", "sector": "Procurement || Satın alma", "term": "purchase-order"}
+- {"abbr": "OOS", "means": "Out of Stock || Stokta yok", "sector": "Retail || Perakende", "term": "out-of-stock"}
+- {"abbr": "OOS", "means": "Out of Specification || Şartname dışı", "sector": "Pharma quality || İlaç kalitesi"}
+- {"abbr": "VNA", "means": "Very Narrow Aisle || Çok dar koridor", "sector": "Warehousing || Depoculuk", "term": "vna-truck"}
+- {"abbr": "AS/RS", "means": "Automated Storage and Retrieval System || Otomatik depolama ve geri alma sistemi", "sector": "Warehousing || Depoculuk", "term": "as-rs"}
+- {"abbr": "AGV", "means": "Automated Guided Vehicle || Otomatik yönlendirmeli araç", "sector": "Warehousing || Depoculuk", "term": "agv"}
+- {"abbr": "AMR", "means": "Autonomous Mobile Robot || Otonom mobil robot", "sector": "Warehousing || Depoculuk", "term": "amr"}
+- {"abbr": "AMR", "means": "Antimicrobial Resistance || Antimikrobiyal direnç", "sector": "Healthcare || Sağlık"}
+- {"abbr": "TMS", "means": "Transportation Management System || Taşıma yönetim sistemi", "sector": "Logistics || Lojistik", "term": "tms"}
+- {"abbr": "TMS", "means": "Tool Management System || Takım yönetim sistemi", "sector": "Manufacturing || Üretim"}
+- {"abbr": "WMS", "means": "Warehouse Management System || Depo yönetim sistemi", "sector": "Warehousing || Depoculuk", "term": "wms"}
+- {"abbr": "OMS", "means": "Order Management System || Sipariş yönetim sistemi", "sector": "E-commerce || E-ticaret", "term": "oms"}
+- {"abbr": "YMS", "means": "Yard Management System || Saha yönetim sistemi", "sector": "Logistics || Lojistik", "term": "yms"}
+- {"abbr": "ERP", "means": "Enterprise Resource Planning || Kurumsal kaynak planlama", "sector": "Information technology || Bilgi teknolojileri", "term": "erp"}
+- {"abbr": "EDI", "means": "Electronic Data Interchange || Elektronik veri değişimi", "sector": "Information technology || Bilgi teknolojileri", "term": "edi"}
+- {"abbr": "OSA", "means": "On-Shelf Availability || Raf bulunurluğu", "sector": "Retail || Perakende", "term": "on-shelf-availability"}
+- {"abbr": "OSA", "means": "Obstructive Sleep Apnea || Obstrüktif uyku apnesi", "sector": "Healthcare || Sağlık"}
+- {"abbr": "TCO", "means": "Total Cost of Ownership || Toplam sahip olma maliyeti", "sector": "Procurement || Satın alma", "term": "total-cost-of-ownership"}
+- {"abbr": "SMED", "means": "Single-Minute Exchange of Die || Tek haneli dakikada kalıp değişimi", "sector": "Lean || Yalın", "term": "smed"}
+- {"abbr": "TPM", "means": "Total Productive Maintenance || Toplam üretken bakım", "sector": "Lean || Yalın", "term": "tpm"}
+- {"abbr": "TPM", "means": "Trusted Platform Module || Güvenilir platform modülü", "sector": "Information technology || Bilgi teknolojileri"}
+- {"abbr": "DC", "means": "Distribution Center || Dağıtım merkezi", "sector": "Logistics || Lojistik", "term": "distribution-center"}
+- {"abbr": "DC", "means": "Direct Current || Doğru akım", "sector": "Electrical || Elektrik"}
+- {"abbr": "CC", "means": "Cycle Counting || Döngüsel sayım", "sector": "Warehousing || Depoculuk", "term": "cycle-counting"}
+- {"abbr": "FLT", "means": "Forklift Truck || Forklift", "sector": "Warehousing || Depoculuk", "term": "forklift-truck"}

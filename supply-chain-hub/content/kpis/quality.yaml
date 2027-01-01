@@ -1,0 +1,226 @@
+items:
+  - slug: damage-rate
+    name: Damage Rate || Hasar oranı
+    category: performance
+    sub: kpi-service
+    group: quality
+    unit: "%"
+    direction: lower
+    target: 0.5
+    def: Share of handled units damaged in storage, handling or transport. || Depolama, elleçleme veya taşımada hasar gören birimlerin oranı.
+    expression: damaged / handled * 100
+    variables:
+      - id: handled
+        name: Units handled || İşlenen birim
+        value: 100000
+      - id: damaged
+        name: Damaged units || Hasarlı birim
+        value: 350
+    constraints:
+      - test: damaged <= handled
+        message: Damaged units cannot exceed handled units. || Hasarlı birim, işleneni aşamaz.
+    reading: Record where the damage was found and where it happened. They are rarely the same place. || Hasarın bulunduğu yeri ve oluştuğu yeri kaydedin. İkisi nadiren aynıdır.
+    improve:
+      - Photograph damage at receiving || Hasarı mal kabulde fotoğraflayın
+      - Review pallet build and wrapping || Palet dizilişini ve streçlemeyi gözden geçirin
+    rel:
+      related:
+        - perfect-order-rate
+        - return-rate
+        - shrinkage-rate
+  - slug: return-rate
+    name: Return Rate || İade oranı
+    category: performance
+    sub: kpi-service
+    group: quality
+    unit: "%"
+    direction: lower
+    target: 8
+    def: Share of sold units that customers send back. || Satılan birimlerin müşteri tarafından iade edilen kısmı.
+    expression: returned / sold * 100
+    variables:
+      - id: sold
+        name: Units sold || Satılan adet
+        value: 20000
+      - id: returned
+        name: Units returned || İade edilen adet
+        value: 1500
+    constraints:
+      - test: returned <= sold
+        message: Returned units cannot exceed sold units. || İade, satılanı aşamaz.
+    reading: Returns arrive weeks after the sale. Match them to the month of sale to avoid a false trend. || İade satıştan haftalar sonra gelir. Yanlış eğilim görmemek için satış ayıyla eşleştirin.
+    improve:
+      - Publish better size and product information || Daha iyi beden ve ürün bilgisi yayımlayın
+      - Use reason codes that lead to an action || Aksiyona dönüşen iade nedeni kodları kullanın
+    rel:
+      related:
+        - reverse-logistics
+        - order-accuracy
+  - slug: first-pass-yield
+    name: First Pass Yield || İlk seferde doğru oranı
+    abbr: FPY
+    category: quality
+    sub: qua-quality
+    group: quality
+    unit: "%"
+    direction: higher
+    target: 97
+    def: Share of units that pass through a process correctly without rework. || Süreçten yeniden işlem gerekmeden doğru geçen birimlerin oranı.
+    expression: (started - reworked - scrapped) / started * 100
+    variables:
+      - id: started
+        name: Units started || Başlanan birim
+        value: 5000
+      - id: reworked
+        name: Units reworked || Yeniden işlenen
+        value: 90
+      - id: scrapped
+        name: Units scrapped || Hurdaya ayrılan
+        value: 20
+    constraints:
+      - test: reworked + scrapped <= started
+        message: Rework and scrap cannot exceed units started. || Yeniden işlem ve hurda, başlanan birimi aşamaz.
+    reading: Final yield looks fine when rework is hidden. This measure shows the hidden work. || Yeniden işlem gizliyse nihai verim iyi görünür. Bu ölçüt gizli işi ortaya çıkarır.
+    improve:
+      - Stop and fix at the step that creates the error || Hatayı üreten adımda durup düzeltin
+    rel:
+      related:
+        - sigma-dpmo
+        - poka-yoke
+        - quality-control
+    src:
+      - asq-resources
+  - slug: complaint-rate
+    name: Customer Complaint Rate || Müşteri şikâyet oranı
+    category: quality
+    sub: qua-quality
+    group: quality
+    unit: "%"
+    direction: lower
+    target: 1
+    def: Complaints received as a share of delivered orders. || Alınan şikâyetlerin teslim edilen siparişlere oranı.
+    expression: complaints / orders * 100
+    variables:
+      - id: orders
+        name: Delivered orders || Teslim edilen sipariş
+        value: 25000
+      - id: complaints
+        name: Complaints || Şikâyet
+        value: 200
+    reading: Many unhappy customers never complain. A sudden fall may mean the channel is broken. || Memnun olmayan birçok müşteri şikâyet etmez. Ani düşüş, kanalın bozulduğunu gösterebilir.
+    improve:
+      - Group complaints by root cause || Şikâyetleri kök nedene göre gruplayın
+    rel:
+      related:
+        - return-rate
+        - corrective-action
+        - root-cause-analysis
+  - slug: temperature-compliance
+    name: Temperature Compliance || Sıcaklık uyum oranı
+    category: quality
+    sub: qua-standards
+    group: quality
+    unit: "%"
+    direction: higher
+    target: 99.5
+    def: Share of temperature readings that stay within the required range. || Gerekli aralıkta kalan sıcaklık ölçümlerinin oranı.
+    expression: inRange / readings * 100
+    variables:
+      - id: readings
+        name: Temperature readings || Sıcaklık ölçümü
+        value: 43200
+      - id: inRange
+        name: Readings in range || Aralıktaki ölçüm
+        value: 43070
+    constraints:
+      - test: inRange <= readings
+        message: Readings in range cannot exceed readings. || Aralıktaki ölçüm, toplamı aşamaz.
+    reading: One long excursion is worse than many short ones at the same percentage. Look at duration too. || Aynı yüzdede tek bir uzun sapma, birçok kısa sapmadan kötüdür. Süreye de bakın.
+    improve:
+      - Alarm before the limit is reached || Sınıra ulaşmadan alarm verin
+      - Limit door-open time at the dock || Rampada kapı açık kalma süresini sınırlayın
+    rel:
+      related:
+        - cold-chain-management
+        - cold-chain-compliance
+        - haccp
+  - slug: incident-rate
+    name: Recordable Incident Rate || Kayda değer iş kazası oranı
+    abbr: TRIR
+    category: quality
+    sub: qua-safety
+    group: quality
+    unit: ratio
+    direction: lower
+    target: 3
+    def: Recordable injuries per 200,000 hours worked, about 100 full-time workers for a year. || Çalışılan her 200.000 saatte kayda değer yaralanma sayısı; yaklaşık 100 tam zamanlı çalışanın bir yılına denktir.
+    expression: incidents * 200000 / hours
+    variables:
+      - id: incidents
+        name: Recordable incidents || Kayda değer olay
+        value: 6
+      - id: hours
+        name: Hours worked || Çalışılan saat
+        value: 420000
+    reading: The 200,000-hour base is the US convention. Many other countries use one million hours. || 200.000 saat ABD uygulamasıdır. Birçok ülke bir milyon saat kullanır.
+    improve:
+      - Act on near misses before they become injuries || Ramak kala olaylarda yaralanma olmadan harekete geçin
+      - Separate people and trucks || Yaya ve araç yollarını ayırın
+    rel:
+      related:
+        - near-miss
+        - accident
+        - occupational-health-safety
+  - slug: near-miss-reporting-rate
+    name: Near Miss Reporting Rate || Ramak kala bildirim oranı
+    category: quality
+    sub: qua-safety
+    group: quality
+    unit: ratio
+    direction: higher
+    target: 5
+    def: Near misses reported per 100 employees in a period. || Dönem içinde 100 çalışan başına bildirilen ramak kala olay sayısı.
+    expression: reports / employees * 100
+    variables:
+      - id: reports
+        name: Near miss reports || Ramak kala bildirimi
+        value: 42
+      - id: employees
+        name: Employees || Çalışan sayısı
+        value: 350
+    reading: More reports usually mean more trust, not more danger. Read it next to the incident rate. || Fazla bildirim genellikle daha çok tehlike değil, daha çok güven demektir. Kaza oranıyla birlikte okuyun.
+    improve:
+      - Make reporting possible in one minute || Bildirimi bir dakikada yapılabilir kılın
+      - Never punish a report || Bildirimi asla cezalandırmayın
+    rel:
+      related:
+        - near-miss
+        - incident-rate
+  - slug: audit-score
+    name: Compliance Audit Score || Denetim uyum puanı
+    category: quality
+    sub: qua-quality
+    group: quality
+    unit: "%"
+    direction: higher
+    target: 90
+    def: Points achieved in an audit as a share of points available. || Denetimde alınan puanın alınabilecek puana oranı.
+    expression: achieved / possible * 100
+    variables:
+      - id: possible
+        name: Points available || Alınabilecek puan
+        value: 200
+      - id: achieved
+        name: Points achieved || Alınan puan
+        value: 184
+    constraints:
+      - test: achieved <= possible
+        message: Points achieved cannot exceed points available. || Alınan puan, mümkün olanı aşamaz.
+    reading: One critical failure can matter more than the total score. Report it separately. || Tek bir kritik uygunsuzluk toplam puandan daha önemli olabilir. Ayrı raporlayın.
+    improve:
+      - Close findings by a date with an owner || Bulguları sorumlu ve tarihle kapatın
+    rel:
+      related:
+        - compliance
+        - non-conformance
+        - five-s

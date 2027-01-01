@@ -1,0 +1,843 @@
+category: warehouse
+items:
+  - slug: receiving
+    name: Receiving || Mal kabul
+    sub: wh-inbound
+    def: Taking goods into the warehouse, checking them and recording them in the system. || Ürünü depoya alma, kontrol etme ve sisteme kaydetme işi.
+    operation: Staff compare the delivery with the order, note shortages and damage, and decide what may enter stock. || Çalışanlar teslimatı siparişle karşılaştırır, eksik ve hasarı not eder, neyin stoğa girebileceğine karar verir.
+    principle: Ownership and responsibility change at this point, so count and condition are fixed before signing. || Sahiplik ve sorumluluk burada değişir; bu yüzden imzadan önce miktar ve durum kesinleştirilir.
+    purpose: Make sure that only correct, usable goods become available stock. || Yalnızca doğru ve kullanılabilir ürünün stoğa girmesini sağlamak.
+    example: A clerk finds 58 cases instead of 60, records the shortage with the driver present, and the supplier credits two cases. || Görevli 60 yerine 58 koli bulur, farkı sürücünün yanında kaydeder ve tedarikçi iki koliyi alacaklandırır.
+    pros:
+      - Stops errors at the door || Hatayı kapıda durdurur
+      - Gives proof for claims || Talepler için kanıt sağlar
+    cons:
+      - Full checking is slow || Tam kontrol yavaştır
+      - Peaks block the dock || Yoğunluk rampayı kilitler
+    sentence: Receiving closed the delivery with two cases missing. || Mal kabul teslimatı iki koli eksikle kapattı.
+    ind:
+      - cross-industry
+    syn:
+      - Goods receipt
+      - Goods in
+      - Mal girişi
+    rel:
+      partOf:
+        - warehouse-operations-process
+      related:
+        - putaway
+        - quality-control
+        - advance-shipping-notice
+      measuredBy:
+        - dock-to-stock-time
+        - receiving-productivity
+      opposite:
+        - shipping
+    src:
+      - ascm-dictionary
+  - slug: inbound-processing
+    name: Inbound Processing || Giriş işleme
+    sub: wh-inbound
+    def: All warehouse work between a vehicle's arrival and the moment goods can be picked. || Aracın gelişi ile ürünün toplanabilir olduğu an arasındaki tüm depo işleri.
+    operation: It covers unloading, receiving, inspection, labelling and putaway, often run by one inbound team. || Boşaltma, mal kabul, kontrol, etiketleme ve yerleştirmeyi kapsar; çoğunlukla tek bir giriş ekibi yürütür.
+    principle: Each step releases the next one in the system, so a delay in any of them holds the goods back from sale. || Her adım sistemde sonrakini açar; herhangi birindeki gecikme ürünü satıştan alıkoyar.
+    purpose: Turn arriving goods into available stock on the same shift. || Gelen ürünü aynı vardiyada kullanılabilir stoğa dönüştürmek.
+    example: An importer relabels goods before putaway. Asking the factory to print the labels removes a full day of inbound work. || Bir ithalatçı ürünleri yerleştirmeden önce yeniden etiketler. Etiketi fabrikaya bastırmak bir tam günlük işi kaldırır.
+    pros:
+      - One owner for the whole inbound flow || Tüm giriş akışının tek sorumlusu
+    cons:
+      - Workload depends on carriers' arrival times || İş yükü taşıyıcının geliş saatine bağlıdır
+    sentence: Inbound processing takes four hours on average. || Giriş işleme ortalama dört saat sürer.
+    ind:
+      - 3pl
+      - retail
+      - ecommerce
+    rel:
+      related:
+        - receiving
+        - putaway
+        - unloading
+      partOf:
+        - inbound-logistics
+      measuredBy:
+        - dock-to-stock-time
+  - slug: putaway
+    name: Putaway || Yerleştirme
+    sub: wh-inbound
+    def: Moving received goods to a storage location and recording where they are. || Kabul edilen ürünü depolama lokasyonuna taşıma ve yerini kaydetme.
+    operation: The system suggests a location based on turnover, size, weight, temperature and free space. || Sistem; devir hızı, boyut, ağırlık, sıcaklık ve boş alana göre lokasyon önerir.
+    principle: Directed putaway applies rules in order until a suitable free location is found. The operator confirms by scanning it. || Yönlendirmeli yerleştirme, uygun boş lokasyon bulunana dek kuralları sırayla uygular. Operatör okutarak onaylar.
+    purpose: Keep goods findable and close to where they will be needed. || Ürünü bulunabilir ve ihtiyaç duyulacağı yere yakın tutmak.
+    example: Seasonal heaters go to upper racks in April and move down to fast locations in October. || Sezonluk ısıtıcılar nisanda üst raflara konur, ekimde hızlı lokasyonlara indirilir.
+    pros:
+      - Shorter later travel || Sonraki mesafeyi kısaltır
+      - Better use of space || Alanı iyi kullanır
+    cons:
+      - Free-choice putaway scatters stock || Serbest yerleştirme stoğu dağıtır
+    sentence: Complete the putaway before the next truck arrives. || Sonraki araç gelmeden yerleştirmeyi tamamlayın.
+    ind:
+      - cross-industry
+    syn:
+      - Put-away
+      - Stocking
+      - Raflama
+    rel:
+      partOf:
+        - warehouse-operations-process
+      related:
+        - receiving
+        - slotting
+        - storage
+      measuredBy:
+        - putaway-productivity
+        - putaway-accuracy
+      confused:
+        - picking
+      opposite:
+        - picking
+    src:
+      - ascm-dictionary
+  - slug: storage
+    name: Storage || Depolama
+    sub: wh-storage
+    def: Keeping goods in suitable conditions until they are needed. || Ürünü ihtiyaç duyulana kadar uygun koşullarda saklama.
+    operation: Goods are separated by temperature, value, hazard and turnover, and reserve stock is kept apart from pick faces. || Ürünler sıcaklık, değer, tehlike ve devir hızına göre ayrılır; yedek stok toplama gözlerinden ayrı tutulur.
+    principle: Fixed storage gives each item its own place. Random storage uses any free place and needs a reliable system. || Sabit depolamada her ürünün kendi yeri vardır. Rastgele depolama boş olan yeri kullanır ve güvenilir sistem ister.
+    purpose: Bridge the time between supply and demand. || Tedarik ile talep arasındaki zamanı köprülemek.
+    example: A chemical distributor stores acids and bases in separate fire zones, even though this costs space. || Bir kimya dağıtıcısı, yer kaybettirse de asit ve bazları ayrı yangın bölgelerinde depolar.
+    pros:
+      - Protects availability || Bulunurluğu korur
+      - Allows economic purchase quantities || Ekonomik alım miktarına olanak verir
+    cons:
+      - Ties up cash and space || Nakit ve alan bağlar
+      - Goods can age or be damaged || Ürün eskiyebilir ya da hasar görebilir
+    sentence: These goods need storage below 25 degrees. || Bu ürünler 25 derecenin altında depolanmalıdır.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - warehouse-operations-process
+      related:
+        - racking-system
+        - bin-location
+        - putaway
+      measuredBy:
+        - space-utilization
+  - slug: replenishment
+    name: Warehouse Replenishment || Depo içi ikmal
+    sub: wh-storage
+    def: Refilling pick locations from reserve storage inside the warehouse. || Depo içinde toplama gözlerini yedek stoktan doldurma.
+    operation: Tasks start when a pick face falls to its minimum, or before a wave that needs more than the face holds. || Göz asgari seviyeye düşünce ya da gözdekinden fazlasını isteyen dalgadan önce görev başlar.
+    principle: Minimum and maximum quantities per location trigger and size each move. || Her hareketi, lokasyon için tanımlı asgari ve azami miktarlar başlatır ve boyutlandırır.
+    purpose: Make sure a picker never stands in front of an empty slot. || Toplayıcının boş gözün önünde beklememesini sağlamak.
+    example: Night replenishment of the 200 fastest items removes most interruptions from the morning shift. || En hızlı 200 ürünün gece ikmali, sabah vardiyasındaki kesintilerin çoğunu kaldırır.
+    pros:
+      - Uninterrupted picking || Kesintisiz toplama
+      - Small pick area with short walks || Kısa yürümeli küçük toplama alanı
+    cons:
+      - Extra handling of each pallet || Her palet için ek elleçleme
+      - Poor settings cause emergency moves || Hatalı ayar acil hareket doğurur
+    sentence: Replenishment must finish before the 06:00 wave. || İkmal 06:00 dalgasından önce bitmelidir.
+    ind:
+      - retail
+      - ecommerce
+      - 3pl
+    syn:
+      - Pick face replenishment
+      - Göz besleme
+    rel:
+      partOf:
+        - warehouse-operations-process
+      related:
+        - picking
+        - slotting
+      confused:
+        - shelf-replenishment
+      measuredBy:
+        - picking-productivity
+  - slug: picking
+    name: Picking || Sipariş toplama
+    sub: wh-picking
+    def: Collecting the items and quantities of an order from their storage locations. || Siparişteki ürün ve miktarları depolama lokasyonlarından toplama.
+    operation: It is usually the most labour-intensive warehouse activity, and most of the time goes into walking. || Genellikle en çok iş gücü isteyen depo faaliyetidir ve sürenin büyük kısmı yürümeye gider.
+    principle: The system creates a task list and a path. The picker confirms location, item and quantity at each stop. || Sistem görev listesi ve güzergâh oluşturur. Toplayıcı her durakta lokasyon, ürün ve miktarı onaylar.
+    purpose: Assemble exactly what the customer ordered, on time. || Müşterinin siparişini tam ve zamanında hazırlamak.
+    example: After slotting fast movers near packing, each picker walks three kilometres less per shift. || Hızlı ürünler paketlemeye yakın yerleştirilince her toplayıcı vardiyada üç kilometre daha az yürür.
+    pros:
+      - Many methods to fit each order profile || Her sipariş profiline uygun çok sayıda yöntem
+    cons:
+      - Errors reach the customer directly || Hatalar doğrudan müşteriye ulaşır
+      - Physically demanding || Fiziksel olarak yorucu
+    sentence: Picking starts as soon as the order is released. || Sipariş açılır açılmaz toplama başlar.
+    ind:
+      - cross-industry
+    syn:
+      - Order picking
+      - Ürün toplama
+    rel:
+      partOf:
+        - warehouse-operations-process
+      related:
+        - batch-picking
+        - wave-picking
+        - zone-picking
+        - packing
+      measuredBy:
+        - picking-accuracy
+        - picking-productivity
+      dependsOn:
+        - slotting
+        - replenishment
+      opposite:
+        - putaway
+      confused:
+        - putaway
+    src:
+      - ascm-dictionary
+  - slug: batch-picking
+    name: Batch Picking || Toplu toplama
+    sub: wh-picking
+    def: Picking the same items for several orders in one trip and dividing them afterwards. || Birden çok siparişin aynı ürünlerini tek seferde toplayıp sonra siparişlere ayırma.
+    operation: It fits many small orders that share popular items. || Popüler ürünleri ortak olan çok sayıda küçük siparişe uygundur.
+    principle: Quantities are summed per item, picked once, then sorted by order at a wall or station. || Miktarlar ürün bazında toplanır, bir kez alınır, sonra bir duvarda ya da istasyonda siparişe göre ayrılır.
+    purpose: Visit each location once instead of many times. || Her lokasyona defalarca değil, bir kez gitmek.
+    example: Forty orders contain the same phone case. One stop collects all forty. || Kırk siparişte aynı telefon kılıfı vardır. Tek durak kırkını birden toplar.
+    pros:
+      - Much less walking || Çok daha az yürüme
+    cons:
+      - Needs a second sorting step || İkinci bir ayrıştırma adımı ister
+      - Sorting errors are possible || Ayırma hatası olabilir
+    sentence: Batch picking works well for single-item orders. || Toplu toplama tek ürünlü siparişlerde iyi çalışır.
+    ind:
+      - ecommerce
+      - fashion
+      - 3pl
+    rel:
+      partOf:
+        - picking
+      similar:
+        - cluster-picking
+        - wave-picking
+      related:
+        - sorting
+      measuredBy:
+        - picking-productivity
+      confused:
+        - cluster-picking
+  - slug: wave-picking
+    name: Wave Picking || Dalga toplama
+    sub: wh-picking
+    def: Releasing groups of orders at planned times so that picking matches truck departures and staffing. || Sipariş gruplarını, toplama araç çıkışı ve kadroyla uyuşacak şekilde planlı zamanlarda açma.
+    operation: A supervisor or the system opens each wave after checking stock and labour. || Vardiya amiri ya da sistem, stok ve iş gücünü kontrol ettikten sonra dalgayı açar.
+    principle: Orders are grouped by carrier, route, zone or priority, and a wave closes before the next one starts. || Siparişler taşıyıcı, rota, bölge ya da önceliğe göre gruplanır; yenisi başlamadan dalga kapanır.
+    purpose: Synchronise picking with packing, staging and loading. || Toplamayı paketleme, hazırlık ve yüklemeyle eşzamanlamak.
+    example: Three waves are timed to trucks at 14:00, 17:00 and 20:00. || Üç dalga, 14:00, 17:00 ve 20:00 araçlarına göre zamanlanır.
+    pros:
+      - Clear control over priorities || Öncelikler üzerinde net kontrol
+    cons:
+      - Idle time between waves || Dalgalar arası boş süre
+      - Late urgent orders must wait || Geç gelen acil sipariş bekler
+    sentence: The second wave covers all northern stores. || İkinci dalga tüm kuzey mağazalarını kapsar.
+    ind:
+      - retail
+      - 3pl
+    rel:
+      partOf:
+        - picking
+      related:
+        - wms
+        - staging
+      similar:
+        - batch-picking
+      measuredBy:
+        - on-time-shipping
+  - slug: zone-picking
+    name: Zone Picking || Bölgesel toplama
+    sub: wh-picking
+    def: Dividing the pick area into zones, with each picker working only in one of them. || Toplama alanını bölgelere ayırıp her toplayıcıyı yalnızca birinde çalıştırma.
+    operation: Orders pass from zone to zone, or are picked in all zones at once and then combined. || Sipariş bölgeden bölgeye geçer ya da tüm bölgelerde aynı anda toplanıp birleştirilir.
+    principle: In pick-and-pass the tote travels along the zones. In parallel zoning a consolidation point joins the parts. || Topla-aktar yönteminde kasa bölgeler boyunca ilerler. Paralel yöntemde parçalar birleştirme noktasında buluşur.
+    purpose: Reduce walking and let people learn their area well. || Yürümeyi azaltmak ve çalışanın alanını iyi tanımasını sağlamak.
+    example: Frozen, chilled and dry goods are separate zones, so staff do not change clothes all day. || Donuk, soğuk ve kuru ürün ayrı bölgelerdir; çalışanlar gün boyu kıyafet değiştirmez.
+    pros:
+      - Less congestion || Daha az sıkışıklık
+      - Product knowledge builds quickly || Ürün bilgisi hızla gelişir
+    cons:
+      - Work can be uneven between zones || Bölgeler arası iş yükü dengesiz olabilir
+      - Combining takes time || Birleştirme zaman alır
+    sentence: Zone picking keeps frozen items apart. || Bölgesel toplama donuk ürünleri ayrı tutar.
+    ind:
+      - grocery
+      - ecommerce
+      - retail
+    rel:
+      partOf:
+        - picking
+      related:
+        - consolidation
+        - conveyor-system
+      similar:
+        - wave-picking
+      measuredBy:
+        - picking-productivity
+  - slug: cluster-picking
+    name: Cluster Picking || Küme toplama
+    sub: wh-picking
+    def: Picking several orders in one trip and placing each item straight into its own order container. || Birden çok siparişi tek turda toplayıp her ürünü doğrudan kendi sipariş kasasına koyma.
+    operation: The picker pushes a cart with a tote for each order. || Toplayıcı, her sipariş için ayrı kasa bulunan bir araba iter.
+    principle: At each stop the device shows the item, the quantity and which tote it belongs to. || Her durakta cihaz ürünü, miktarı ve hangi kasaya konacağını gösterir.
+    purpose: Save walking without a later sorting step. || Sonradan ayrıştırma gerektirmeden yürümeyi azaltmak.
+    example: A cart with twelve totes completes twelve orders in one loop of the aisles. || On iki kasalı bir araba, koridorlarda tek turda on iki siparişi tamamlar.
+    pros:
+      - No second sorting || İkinci ayrıştırma yok
+      - Low investment || Düşük yatırım
+    cons:
+      - An item can go into the wrong tote || Ürün yanlış kasaya konabilir
+      - Cart size limits the number of orders || Araba boyutu sipariş sayısını sınırlar
+    sentence: Scan the tote during cluster picking. || Küme toplamada kasayı da okutun.
+    ind:
+      - ecommerce
+      - pharma
+    rel:
+      partOf:
+        - picking
+      similar:
+        - batch-picking
+      confused:
+        - batch-picking
+      measuredBy:
+        - picking-accuracy
+  - slug: piece-picking
+    name: Piece Picking || Adet toplama
+    sub: wh-picking
+    def: Picking single units from an opened case. || Açılmış koliden tek tek adet toplama.
+    operation: Typical for online orders, pharmacies and spare parts, where customers want one or two units. || Müşterinin bir iki adet istediği online sipariş, eczane ve yedek parçada tipiktir.
+    principle: Small items sit in bins or flow racks at hand height, and each unit is confirmed. || Küçük ürünler el hizasındaki kutu ya da kayar rafta durur, her adet onaylanır.
+    purpose: Serve demand smaller than a case. || Koliden küçük talebi karşılamak.
+    example: A pharmacy order has 30 lines with one or two boxes each, so it is picked by the piece. || Bir eczane siparişinde her biri bir iki kutuluk 30 satır vardır; adetle toplanır.
+    pros:
+      - Customers buy only what they need || Müşteri yalnızca gerekeni alır
+    cons:
+      - Highest labour cost per unit || Adet başına en yüksek işçilik
+      - More counting errors || Daha çok sayım hatası
+    sentence: Piece picking needs small bins and good light. || Adet toplama küçük kutular ve iyi aydınlatma ister.
+    ind:
+      - ecommerce
+      - pharma
+      - electronics
+    syn:
+      - Each picking
+      - Broken case picking
+      - Parça toplama
+    rel:
+      partOf:
+        - picking
+      related:
+        - case-picking
+        - pallet-picking
+      measuredBy:
+        - picking-productivity
+        - picking-accuracy
+  - slug: case-picking
+    name: Case Picking || Koli toplama
+    sub: wh-picking
+    def: Picking full cartons, usually onto a pallet or into a roll cage. || Kapalı kolileri genellikle palete ya da tekerlekli kafese toplama.
+    operation: The main method in distribution centres that supply stores. || Mağazaları besleyen dağıtım merkezlerinin ana yöntemidir.
+    principle: The path starts with heavy, strong cases so that they form the base of the pallet. || Güzergâh ağır ve sağlam kolilerle başlar; böylece paletin tabanını onlar oluşturur.
+    purpose: Supply shops with mixed pallets at a reasonable cost. || Mağazalara karma paletleri makul maliyetle sağlamak.
+    example: A picker with a headset builds two store pallets per tour with about 90 cases. || Kulaklıklı bir toplayıcı her turda yaklaşık 90 koliyle iki mağaza paleti hazırlar.
+    pros:
+      - Faster than picking pieces || Adet toplamadan hızlı
+    cons:
+      - Heavy lifting || Ağır kaldırma
+      - Mixed pallets need skill to build || Karma palet dizmek ustalık ister
+    sentence: Case picking begins with the heaviest products. || Koli toplama en ağır ürünlerle başlar.
+    ind:
+      - grocery
+      - fmcg
+      - retail
+    rel:
+      partOf:
+        - picking
+      related:
+        - piece-picking
+        - pallet-picking
+        - order-picker-truck
+      measuredBy:
+        - cost-per-case
+  - slug: pallet-picking
+    name: Pallet Picking || Palet toplama
+    sub: wh-picking
+    def: Retrieving full pallets for an order without opening them. || Sipariş için paletleri açmadan tam olarak çekme.
+    operation: Common for factories, wholesalers and promotions that need whole pallets. || Tam palet isteyen fabrika, toptancı ve promosyonlarda yaygındır.
+    principle: A truck driver collects the pallet that rotation rules select and takes it to the dock. || Operatör, rotasyon kuralının seçtiği paleti alıp rampaya götürür.
+    purpose: Ship large quantities with one touch. || Büyük miktarı tek dokunuşla sevk etmek.
+    example: A promotion needs four pallets of water per store, so they go straight from reserve to loading. || Promosyon için mağaza başına dört palet su gerekir; yedekten doğrudan yüklemeye gider.
+    pros:
+      - Lowest cost per unit || Birim başına en düşük maliyet
+    cons:
+      - Only for large order quantities || Yalnızca büyük miktarlarda uygundur
+    sentence: Full pallet picking takes two minutes per pallet. || Tam palet toplama palet başına iki dakika sürer.
+    ind:
+      - fmcg
+      - manufacturing
+      - food
+    rel:
+      partOf:
+        - picking
+      related:
+        - case-picking
+        - reach-truck
+        - fefo
+      measuredBy:
+        - cost-per-pallet
+  - slug: packing
+    name: Packing || Paketleme
+    sub: wh-outbound
+    def: Checking, protecting and labelling picked items for transport. || Toplanan ürünleri taşıma için kontrol etme, koruma ve etiketleme.
+    operation: It is the last chance to catch a picking error before the customer does. || Toplama hatasını müşteriden önce yakalamak için son fırsattır.
+    principle: Items are scanned, the system proposes a box size, and weight is compared with the expected value. || Ürünler okutulur, sistem kutu boyu önerir ve ağırlık beklenen değerle karşılaştırılır.
+    purpose: Deliver goods undamaged with as little material and air as possible. || Ürünü en az malzeme ve boşlukla hasarsız ulaştırmak.
+    example: Adding two box sizes cuts filler and lets more parcels fit in each vehicle. || İki yeni kutu boyu eklemek dolgu malzemesini azaltır ve araca daha çok gönderi sığdırır.
+    pros:
+      - Protects goods and brand || Ürünü ve markayı korur
+      - Final quality check || Son kalite kontrolü
+    cons:
+      - Often the bottleneck on peak days || Yoğun günlerde sık sık darboğaz olur
+    sentence: Packing found a wrong size in the order. || Paketleme siparişte yanlış bir beden buldu.
+    ind:
+      - ecommerce
+      - 3pl
+    rel:
+      partOf:
+        - warehouse-operations-process
+      related:
+        - picking
+        - sorting
+        - staging
+      measuredBy:
+        - packing-productivity
+        - order-accuracy
+  - slug: sorting
+    name: Sorting || Ayrıştırma
+    sub: wh-outbound
+    def: Separating goods by destination, route, customer or order. || Ürünleri varış noktası, rota, müşteri ya da siparişe göre ayırma.
+    operation: Done by hand into cages and shelves or by an automatic sorter. || Elle kafes ve raflara ya da otomatik sistemle yapılır.
+    principle: Each unit is identified, matched with a destination and placed in its lane. || Her birim tanımlanır, varış noktasıyla eşleştirilir ve kendi hattına konur.
+    purpose: Turn a mixed flow into loads that are ready for departure. || Karışık akışı çıkışa hazır yüklere dönüştürmek.
+    example: Colour-coded cages help temporary staff sort parcels for 30 routes without mistakes. || Renk kodlu kafesler geçici çalışanların 30 rotayı hatasız ayırmasına yardım eder.
+    pros:
+      - Allows efficient batch picking || Verimli toplu toplamaya olanak tanır
+    cons:
+      - A missort travels to the wrong city || Yanlış ayrılan gönderi başka şehre gider
+    sentence: Sorting by route starts at midnight. || Rotaya göre ayrıştırma gece yarısı başlar.
+    ind:
+      - 3pl
+      - ecommerce
+    syn:
+      - Sortation
+      - Tasnif
+    rel:
+      partOf:
+        - warehouse-operations-process
+      related:
+        - sortation-system
+        - batch-picking
+        - staging
+      measuredBy:
+        - throughput
+  - slug: staging
+    name: Staging || Sevk hazırlık alanı
+    sub: wh-outbound
+    def: Placing complete orders in a marked area in front of the door before loading. || Tamamlanan siparişleri yüklemeden önce kapı önündeki işaretli alana dizme.
+    operation: Each departure has its own lane, arranged in reverse order of delivery. || Her çıkışın teslimat sırasının tersine dizilmiş kendi hattı vardır.
+    principle: The lane holds one load. An overfull lane signals late trucks or picking that runs too early. || Hat tek bir yükü tutar. Taşan hat, geciken araca ya da fazla erken toplamaya işaret eder.
+    purpose: Check the load and keep vehicle waiting short. || Yükü kontrol etmek ve araç beklemesini kısa tutmak.
+    example: Painted lanes with store numbers end the search for missing pallets at departure time. || Mağaza numaralı boyalı hatlar, çıkış saatinde kayıp palet aramayı bitirir.
+    pros:
+      - Fast loading || Hızlı yükleme
+      - Missing units are visible || Eksik birimler görünür
+    cons:
+      - Uses expensive space near the doors || Kapı önündeki değerli alanı kullanır
+    sentence: The load is complete in staging lane six. || Yük altı numaralı hazırlık hattında tamam.
+    ind:
+      - 3pl
+      - retail
+    rel:
+      partOf:
+        - warehouse-operations-process
+      related:
+        - loading
+        - wave-picking
+      measuredBy:
+        - truck-turnaround-time
+  - slug: shipping
+    name: Shipping || Sevkiyat
+    sub: wh-outbound
+    def: The warehouse function that prepares, documents and hands over outgoing goods. || Çıkan ürünü hazırlayan, belgeleyen ve taşıyıcıya teslim eden depo işlevi.
+    operation: Shipping staff plan doors, print labels and documents, and reduce stock when goods leave. || Sevkiyat ekibi kapıları planlar, etiket ve belgeleri basar, ürün çıkınca stoğu düşer.
+    principle: Scanning at the door links each unit to a vehicle and triggers the notice to the customer. || Kapıdaki okutma her birimi araca bağlar ve müşteri bildirimini başlatır.
+    purpose: Hand over the right goods with the right papers. || Doğru ürünü doğru evrakla teslim etmek.
+    example: Two carriers collect at the same time. Separate doors and door scans stop parcels from changing carrier. || İki taşıyıcı aynı saatte gelir. Ayrı kapı ve kapı okutması gönderilerin karışmasını önler.
+    pros:
+      - Clear responsibility at handover || Teslimde net sorumluluk
+    cons:
+      - Delays from earlier steps show up here || Önceki adımların gecikmesi burada ortaya çıkar
+    sentence: Shipping closes at eight in the evening. || Sevkiyat akşam sekizde kapanır.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - dispatch
+        - loading
+        - shipment
+      opposite:
+        - receiving
+      measuredBy:
+        - on-time-shipping
+      confused:
+        - dispatch
+  - slug: slotting
+    name: Slotting || Yerleşim optimizasyonu (slotting)
+    sub: wh-storage
+    def: Deciding which product belongs in which pick location. || Hangi ürünün hangi toplama lokasyonunda duracağına karar verme.
+    operation: Fast, heavy and frequently combined items get the best places. || Hızlı, ağır ve sık birlikte sipariş edilen ürünler en iyi yerleri alır.
+    principle: Items are ranked by picks, then matched to locations under rules for size, weight and compatibility. || Ürünler toplama sayısına göre sıralanır; boyut, ağırlık ve uyumluluk kurallarıyla lokasyona eşlenir.
+    purpose: Cut walking, lifting and errors without new equipment. || Yeni ekipman olmadan yürüme, kaldırma ve hatayı azaltmak.
+    example: Items with similar packaging are placed in different aisles, and mix-ups almost disappear. || Ambalajı benzeyen ürünler farklı koridorlara konur, karışıklık neredeyse biter.
+    pros:
+      - Large gain at low cost || Düşük maliyetle büyük kazanç
+      - Better ergonomics || Daha iyi ergonomi
+    cons:
+      - Loses value as demand changes || Talep değiştikçe etkisi azalır
+      - Crowding if all fast items sit together || Hızlı ürünler bir aradaysa sıkışıklık
+    sentence: Good slotting saved two pickers per shift. || İyi yerleşim vardiya başına iki toplayıcı kazandırdı.
+    ind:
+      - retail
+      - ecommerce
+      - 3pl
+    rel:
+      related:
+        - re-slotting
+        - abc-analysis
+        - warehouse-layout
+      usedIn:
+        - picking
+      measuredBy:
+        - picking-productivity
+  - slug: re-slotting
+    name: Re-Slotting || Yeniden yerleşim
+    sub: wh-storage
+    def: Moving products to new pick locations because demand has changed. || Talep değiştiği için ürünleri yeni toplama lokasyonlarına taşıma.
+    operation: Done before seasons and promotions, or a little every day. || Sezon ve promosyon öncesinde ya da her gün azar azar yapılır.
+    principle: The system compares the current and the ideal place and proposes moves whose saving exceeds their effort. || Sistem mevcut ve ideal yeri karşılaştırır, kazancı emeğini aşan taşımaları önerir.
+    purpose: Keep the layout in step with sales. || Yerleşimi satışla uyumlu tutmak.
+    example: Sun cream moves to golden-zone locations in May and back in September. || Güneş kremi mayısta en iyi lokasyonlara alınır, eylülde geri taşınır.
+    pros:
+      - Keeps pick rates high all year || Toplama hızını yıl boyu yüksek tutar
+    cons:
+      - Moves cost labour || Taşımalar iş gücü ister
+      - Labels and records must change together || Etiket ve kayıt birlikte değişmelidir
+    sentence: We finish re-slotting before the summer peak. || Yeniden yerleşimi yaz yoğunluğundan önce bitiriyoruz.
+    ind:
+      - retail
+      - ecommerce
+    rel:
+      related:
+        - slotting
+        - location-management
+      dependsOn:
+        - abc-analysis
+      measuredBy:
+        - picking-productivity
+  - slug: cycle-counting
+    name: Cycle Counting || Döngüsel sayım
+    abbr: CC
+    sub: wh-storage
+    def: Counting small parts of the stock regularly through the year instead of everything at once. || Stoğun tamamını bir kerede saymak yerine yıl boyunca küçük parçaları düzenli sayma.
+    operation: A items may be counted monthly, B items quarterly and C items once or twice a year. || A ürünleri ayda bir, B ürünleri üç ayda bir, C ürünleri yılda bir iki kez sayılabilir.
+    principle: The system creates a daily list, hides the expected quantity and asks for a recount on a difference. || Sistem günlük liste üretir, beklenen miktarı gizler ve farkta yeniden sayım ister.
+    purpose: Find errors early and remove their causes without closing the site. || Tesisi kapatmadan hatayı erken bulup nedenini gidermek.
+    example: Counting a location whenever it becomes empty takes seconds and finds many errors. || Lokasyonu boşaldığı anda saymak saniyeler alır ve birçok hata bulur.
+    pros:
+      - No shutdown || Kapanış gerektirmez
+      - Steady accuracy || Sürekli doğruluk
+    cons:
+      - Needs daily discipline || Günlük disiplin ister
+    sentence: Cycle counting found the missing pallet. || Döngüsel sayım kayıp paleti buldu.
+    ind:
+      - cross-industry
+    syn:
+      - Cyclical counting
+      - Periyodik sayım
+    rel:
+      related:
+        - physical-inventory
+        - stock-reconciliation
+      confused:
+        - physical-inventory
+      measuredBy:
+        - inventory-accuracy
+      dependsOn:
+        - abc-analysis
+    src:
+      - ascm-dictionary
+  - slug: physical-inventory
+    name: Physical Inventory || Genel stok sayımı
+    sub: wh-storage
+    def: Counting all stock at a site at one point in time. || Bir tesisteki tüm stoğu belirli bir anda sayma.
+    operation: Often done once a year for the financial accounts, with movements stopped. || Genellikle mali tablolar için yılda bir kez, hareketler durdurularak yapılır.
+    principle: Areas are divided among teams, counted, recounted where needed and compared with the records. || Alanlar ekiplere bölünür, sayılır, gerekirse yeniden sayılır ve kayıtla karşılaştırılır.
+    purpose: Confirm the stock value in the accounts. || Muhasebedeki stok değerini doğrulamak.
+    example: A store counts overnight with 20 people, and auditors check a sample of shelves. || Bir mağaza gece 20 kişiyle sayar, denetçiler raflardan örnek kontrol eder.
+    pros:
+      - Complete picture on one date || Tek tarihte eksiksiz görünüm
+    cons:
+      - Stops the operation || Operasyonu durdurur
+      - Causes of old errors are hard to find || Eski hataların nedeni zor bulunur
+    sentence: Physical inventory takes place on the last Sunday of the year. || Genel sayım yılın son pazarı yapılır.
+    ind:
+      - cross-industry
+    syn:
+      - Stocktake
+      - Wall-to-wall count
+      - Envanter sayımı
+    rel:
+      related:
+        - cycle-counting
+        - stock-adjustment
+      confused:
+        - cycle-counting
+      measuredBy:
+        - inventory-accuracy
+    src:
+      - ascm-dictionary
+  - slug: location-management
+    name: Location Management || Lokasyon yönetimi
+    sub: wh-storage
+    def: Defining, labelling and maintaining all storage places in a warehouse system. || Depo sistemindeki tüm depolama yerlerini tanımlama, etiketleme ve güncel tutma.
+    operation: Each location has an address, size, weight limit, type and status. || Her lokasyonun adresi, ölçüsü, ağırlık sınırı, tipi ve durumu vardır.
+    principle: "The address usually reads from large to small, such as aisle, bay, level and position. || Adres genellikle büyükten küçüğe okunur: koridor, modül, kat ve göz."
+    purpose: Let any worker find any place without local knowledge. || Alanı bilmeyen çalışanın da her yeri bulabilmesini sağlamak.
+    example: Check digits on location labels stop drivers from confirming a slot they only remember. || Lokasyon etiketindeki kontrol kodu, operatörün gözü ezberden onaylamasını önler.
+    pros:
+      - Basis for directed work || Yönlendirmeli çalışmanın temelidir
+    cons:
+      - Wrong sizes cause failed putaway || Hatalı ölçü yerleştirmeyi başarısız kılar
+    sentence: Location management blocked the damaged rack. || Lokasyon yönetimi hasarlı rafı bloke etti.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - bin-location
+        - slotting
+      dependsOn:
+        - wms
+      measuredBy:
+        - putaway-accuracy
+  - slug: bin-location
+    name: Bin Location || Raf gözü / lokasyon
+    sub: wh-storage
+    def: The smallest addressable storage place in a warehouse. || Depodaki adreslenebilir en küçük depolama yeri.
+    operation: Stock is recorded by bin, so the system knows both how many units exist and where they are. || Stok göz bazında kaydedilir; sistem hem miktarı hem yeri bilir.
+    principle: A unique code such as A-12-03-2 is printed as a barcode and scanned at every movement. || A-12-03-2 gibi benzersiz kod barkod olarak basılır ve her harekette okutulur.
+    purpose: Make each unit traceable to a place. || Her birimi bir yere bağlamak.
+    example: "One bin, one product: the rule costs some space but ends picking mix-ups. || Bir göz, bir ürün: kural biraz yer kaybettirir ama toplama karışıklığını bitirir."
+    pros:
+      - Precise stock records || Kesin stok kaydı
+    cons:
+      - More scanning at each move || Her harekette daha çok okutma
+    sentence: The system shows twelve units in bin A-12-03-2. || Sistem A-12-03-2 gözünde on iki adet gösteriyor.
+    ind:
+      - cross-industry
+    syn:
+      - Storage bin
+      - Slot
+      - Depo gözü
+    rel:
+      partOf:
+        - location-management
+      related:
+        - storage
+        - putaway
+      measuredBy:
+        - inventory-accuracy
+  - slug: rack-management
+    name: Rack Management || Raf yönetimi
+    sub: wh-storage
+    def: Keeping storage racks safe, correctly configured and well used. || Depo raflarını güvenli, doğru yapılandırılmış ve verimli kullanılır durumda tutma.
+    operation: It covers load signs, inspections, repairs and adjusting beam heights. || Yük levhaları, kontroller, onarımlar ve kiriş yüksekliği ayarını kapsar.
+    principle: Damage is graded by severity. Serious damage means unloading the bay at once. || Hasar şiddetine göre derecelendirilir. Ciddi hasarda raf hemen boşaltılır.
+    purpose: Prevent collapse and wasted height. || Çökmeyi ve boşa giden yüksekliği önlemek.
+    example: Lowering one beam by 20 cm adds a level for low pallets along a whole aisle. || Bir kirişi 20 cm indirmek, koridor boyunca alçak paletler için bir kat kazandırır.
+    pros:
+      - Fewer accidents || Daha az kaza
+      - Extra capacity without building || İnşaatsız ek kapasite
+    cons:
+      - Areas close during repair || Onarımda alan kapanır
+    sentence: Rack management tagged two bent uprights. || Raf yönetimi iki eğik dikmeyi işaretledi.
+    ind:
+      - cross-industry
+    rel:
+      dependsOn:
+        - racking-system
+      related:
+        - occupational-health-safety
+        - warehouse-capacity
+      measuredBy:
+        - space-utilization
+  - slug: pallet-management
+    name: Pallet Management || Palet yönetimi
+    sub: wh-storage
+    def: Controlling the supply, quality, exchange and return of pallets. || Paletlerin temini, kalitesi, değişimi ve iadesini kontrol etme.
+    operation: Companies buy, rent or exchange pallets and keep an account with each partner. || Şirketler paleti satın alır, kiralar ya da değiştirir ve her iş ortağıyla hesap tutar.
+    principle: Each delivery records pallets given and received, and balances are settled regularly. || Her teslimatta verilen ve alınan palet kaydedilir, bakiyeler düzenli kapatılır.
+    purpose: Avoid losses, shortages and unsafe pallets. || Kayıp, eksik ve güvensiz paleti önlemek.
+    example: Monthly balances show one customer owing 900 pallets, which are then collected on return trips. || Aylık bakiye bir müşterinin 900 palet borcu olduğunu gösterir; paletler dönüş seferlerinde toplanır.
+    pros:
+      - Lower packaging cost || Daha düşük ambalaj maliyeti
+    cons:
+      - Extra records and disputes || Ek kayıt ve anlaşmazlık
+    sentence: Pallet management sorts out broken pallets daily. || Palet yönetimi kırık paletleri her gün ayırır.
+    ind:
+      - fmcg
+      - 3pl
+      - retail
+    rel:
+      related:
+        - pallet
+        - reverse-logistics
+      measuredBy:
+        - pallet-utilization
+  - slug: dock-management
+    name: Dock Management || Rampa yönetimi
+    sub: wh-design
+    def: Planning and controlling what happens at the loading doors. || Yükleme kapılarındaki faaliyetleri planlama ve kontrol etme.
+    operation: It assigns doors, crews and equipment to vehicles and watches progress live. || Araçlara kapı, ekip ve ekipman atar, ilerlemeyi canlı izler.
+    principle: Vehicles are ordered by appointment, urgency and storage zone, and doors can switch between inbound and outbound. || Araçlar randevu, aciliyet ve depo bölgesine göre sıralanır; kapılar giriş ve çıkış arasında değişebilir.
+    purpose: Keep doors busy without queues. || Kuyruk yaratmadan kapıları çalışır tutmak.
+    example: A screen with colour status per door lets one coordinator run 30 doors. || Kapı başına renkli durum gösteren ekran, tek koordinatörün 30 kapıyı yönetmesini sağlar.
+    pros:
+      - Shorter truck waiting || Daha kısa araç beklemesi
+    cons:
+      - Depends on punctual carriers || Dakik taşıyıcılara bağlıdır
+    sentence: Dock management moved the truck to door nine. || Rampa yönetimi aracı dokuzuncu kapıya aldı.
+    ind:
+      - 3pl
+      - retail
+    rel:
+      related:
+        - dock-scheduling
+        - yard-management
+        - dock-leveller
+      measuredBy:
+        - dock-door-utilization
+        - truck-turnaround-time
+  - slug: warehouse-design
+    name: Warehouse Design || Depo tasarımı
+    sub: wh-design
+    def: Planning the building, equipment and processes of a warehouse for its expected work. || Deponun binasını, ekipmanını ve süreçlerini beklenen işe göre planlama.
+    operation: It starts from data on orders, stock and growth, not from the building. || Binadan değil; sipariş, stok ve büyüme verisinden başlar.
+    principle: Flows are sized for a chosen peak day, then storage and equipment options are compared on cost and risk. || Akışlar seçilen yoğun güne göre boyutlandırılır, sonra depolama ve ekipman seçenekleri maliyet ve riskle karşılaştırılır.
+    purpose: Avoid a building that is full or outdated after two years. || İki yılda dolan ya da eskiyen bir binadan kaçınmak.
+    example: The design keeps the north wall free of docks, so the hall can be extended there later. || Tasarım kuzey duvarını rampasız bırakır; bina ileride oradan büyütülebilir.
+    pros:
+      - Cheapest moment to avoid mistakes || Hatadan kaçınmanın en ucuz anıdır
+    cons:
+      - Depends on uncertain forecasts || Belirsiz tahminlere dayanır
+    sentence: The warehouse design allows for ten percent growth a year. || Depo tasarımı yılda yüzde on büyümeye izin verir.
+    ind:
+      - 3pl
+      - retail
+      - manufacturing
+    rel:
+      related:
+        - warehouse-layout
+        - warehouse-capacity
+        - network-optimization
+      measuredBy:
+        - space-utilization
+        - cost-per-pallet
+  - slug: warehouse-layout
+    name: Warehouse Layout || Depo yerleşim planı
+    sub: wh-design
+    def: The arrangement of docks, storage, picking, packing and aisles inside the building. || Rampa, depolama, toplama, paketleme ve koridorların bina içindeki düzeni.
+    operation: U-shaped layouts keep both docks on one side. Straight layouts move goods from one end to the other. || U tipi yerleşimde rampalar aynı taraftadır. Düz akışta ürün bir uçtan diğerine ilerler.
+    principle: Areas that exchange the most goods are placed next to each other, and trucks and walkers get separate paths. || Aralarında en çok ürün geçen alanlar yan yana konur; araç ve yaya yolları ayrılır.
+    purpose: Shorten movement and avoid crossing flows. || Hareketi kısaltmak ve akışların kesişmesini önlemek.
+    example: Moving packing beside the dock saves every parcel 60 metres of travel. || Paketlemeyi rampanın yanına almak her gönderiye 60 metre kazandırır.
+    pros:
+      - Lower handling cost every day || Her gün daha düşük elleçleme maliyeti
+    cons:
+      - Changing it later disrupts work || Sonradan değişiklik işi aksatır
+    sentence: The new layout separates trucks from pedestrians. || Yeni yerleşim araçları yayalardan ayırıyor.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - warehouse-design
+      related:
+        - slotting
+        - vna-truck
+      measuredBy:
+        - space-utilization
+        - picking-productivity
+  - slug: warehouse-capacity
+    name: Warehouse Capacity || Depo kapasitesi
+    sub: wh-design
+    def: How much a warehouse can store and how much it can process in a period. || Deponun ne kadar ürün saklayabileceği ve bir dönemde ne kadar iş işleyebileceği.
+    operation: Storage capacity is given in pallets or cubic metres, and throughput capacity in units per day. || Depolama kapasitesi palet ya da metreküple, işleme kapasitesi günlük birimle ifade edilir.
+    principle: The smaller of the two limits the site. A building can have free racks and still be unable to ship more. || Tesisi ikisinden küçük olan sınırlar. Rafı boş bir bina yine de daha fazla sevk edemeyebilir.
+    purpose: Know when to add space, shifts or equipment. || Ne zaman alan, vardiya ya da ekipman ekleneceğini bilmek.
+    example: Racks are 70 percent full, but docks are booked all day. More doors help; more racks would not. || Raflar yüzde 70 doludur ama rampalar tüm gün doludur. Ek raf değil, ek kapı işe yarar.
+    pros:
+      - Supports early decisions || Erken karar almayı sağlar
+    cons:
+      - Theoretical figures exceed usable capacity || Teorik değer kullanılabilir kapasiteyi aşar
+    sentence: Warehouse capacity is 18,000 pallets. || Depo kapasitesi 18.000 palettir.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - warehouse-design
+        - racking-system
+      measuredBy:
+        - space-utilization
+        - capacity-utilization
+  - slug: wms
+    name: Warehouse Management System || Depo yönetim sistemi
+    abbr: WMS
+    category: digital
+    sub: dig-systems
+    def: Software that directs and records all movements and stock inside a warehouse. || Depo içindeki tüm hareketleri ve stoğu yöneten ve kaydeden yazılım.
+    operation: It tells staff what to do next and keeps stock by location, batch and status. || Çalışana sıradaki işi söyler; stoğu lokasyon, parti ve durum bazında tutar.
+    principle: Rules turn orders into tasks. Each scan confirms a step and updates stock in real time. || Kurallar siparişi göreve dönüştürür. Her okutma bir adımı onaylar ve stoğu anında günceller.
+    purpose: Replace memory and paper with guided, traceable work. || Hafıza ve kâğıt yerine yönlendirmeli, izlenebilir iş koymak.
+    example: After WMS go-live a new employee picks alone on the second day, because the device shows every location. || WMS sonrası yeni çalışan ikinci gün tek başına toplar; çünkü cihaz her lokasyonu gösterir.
+    pros:
+      - Accurate live stock || Doğru ve canlı stok
+      - Better use of labour and space || İş gücü ve alanı daha iyi kullanır
+    cons:
+      - Demanding implementation || Zahmetli kurulum
+      - Bad master data gives bad tasks || Kötü ana veri kötü görev üretir
+    sentence: The WMS assigned the pallet to aisle seven. || WMS paleti yedinci koridora atadı.
+    ind:
+      - 3pl
+      - retail
+      - ecommerce
+      - manufacturing
+    rel:
+      related:
+        - erp
+        - tms
+        - yms
+      confused:
+        - tms
+        - erp
+      usedIn:
+        - warehouse-operations-process
+      measuredBy:
+        - inventory-accuracy
+        - picking-productivity
+    src:
+      - ascm-dictionary

@@ -1,0 +1,124 @@
+- id: scm
+  name: Supply Chain Management || Tedarik Zinciri Yönetimi
+  description: Planning and steering the flow of goods, information and money from suppliers to customers. || Malzeme, bilgi ve para akışının tedarikçiden müşteriye kadar planlanması ve yönetilmesi.
+  icon: link
+  subs:
+    - {id: scm-foundations, name: Foundations & strategy || Temeller ve strateji}
+    - {id: scm-planning, name: Planning || Planlama}
+    - {id: scm-risk, name: Risk & sustainability || Risk ve sürdürülebilirlik}
+- id: logistics
+  name: Logistics || Lojistik Yönetimi
+  description: Moving and storing goods between locations, and the documents and partners that make it work. || Ürünlerin noktalar arasında taşınması ve depolanması; bunu mümkün kılan belgeler ve iş ortakları.
+  icon: truck
+  subs:
+    - {id: log-flows, name: Flows & models || Akışlar ve modeller}
+    - {id: log-freight, name: Freight & modes || Yük ve taşıma modları}
+    - {id: log-docs, name: Documents & milestones || Belgeler ve kilometre taşları}
+    - {id: log-yard, name: Yard & dock || Saha ve rampa}
+- id: warehouse
+  name: Warehouse Management || Depo Yönetimi
+  description: How goods are received, stored, picked and shipped, and how the building is organised for it. || Ürünlerin kabulü, depolanması, toplanması ve sevki ile binanın buna göre düzenlenmesi.
+  icon: warehouse
+  subs:
+    - {id: wh-inbound, name: Inbound || Giriş operasyonları}
+    - {id: wh-storage, name: Storage & locations || Depolama ve lokasyon}
+    - {id: wh-picking, name: Picking || Sipariş toplama}
+    - {id: wh-outbound, name: Packing & outbound || Paketleme ve çıkış}
+    - {id: wh-design, name: Design & capacity || Tasarım ve kapasite}
+- id: mhe
+  name: Material Handling Equipment || Depo ve İstifleme Ekipmanları
+  description: Trucks, storage systems, conveyors and robots that lift, move and store goods. || Ürünleri kaldıran, taşıyan ve depolayan araçlar, raf sistemleri, konveyörler ve robotlar.
+  icon: forklift
+  subs:
+    - {id: mhe-trucks, name: Industrial trucks || İstif araçları}
+    - {id: mhe-pallet, name: Pallet handling || Palet taşıma}
+    - {id: mhe-automation, name: Automation & robotics || Otomasyon ve robotik}
+    - {id: mhe-conveyor, name: Conveying & sorting || Konveyör ve ayrıştırma}
+    - {id: mhe-dock, name: Dock & storage equipment || Rampa ve depolama ekipmanı}
+- id: inventory
+  name: Inventory Management || Stok Yönetimi
+  description: How much stock to hold, where it is, and how to keep records and reality in step. || Ne kadar stok tutulacağı, stoğun nerede olduğu ve kayıtla gerçeğin nasıl eşit tutulacağı.
+  icon: boxes
+  subs:
+    - {id: inv-control, name: Accuracy & control || Doğruluk ve kontrol}
+    - {id: inv-levels, name: Stock levels || Stok seviyeleri}
+    - {id: inv-analysis, name: Classification || Sınıflandırma}
+    - {id: inv-rotation, name: Rotation & traceability || Rotasyon ve izlenebilirlik}
+- id: retail
+  name: Retail Operations || Perakende ve Mağaza Operasyonları
+  description: Store execution, shelf availability, assortment and omnichannel fulfilment. || Mağaza uygulamaları, raf bulunurluğu, ürün çeşidi ve çok kanallı sipariş karşılama.
+  icon: store
+  subs:
+    - {id: ret-shelf, name: Shelf & space || Raf ve alan}
+    - {id: ret-store, name: Store operations || Mağaza operasyonları}
+    - {id: ret-commercial, name: Assortment & promotion || Çeşit ve promosyon}
+    - {id: ret-omni, name: Omnichannel || Çok kanallı perakende}
+- id: ordering
+  name: Order Management & Replenishment || Sipariş ve Otomatik Sipariş Sistemleri
+  description: Forecasting demand and turning it into orders, by people or by algorithms. || Talebin tahmin edilmesi ve insanlar ya da algoritmalarla siparişe dönüştürülmesi.
+  icon: refresh
+  subs:
+    - {id: ord-forecast, name: Forecasting || Tahminleme}
+    - {id: ord-replenish, name: Replenishment || İkmal}
+    - {id: ord-params, name: Order parameters || Sipariş parametreleri}
+- id: opex
+  name: Operational Excellence || Operasyonel Mükemmellik
+  description: Lean, Six Sigma and process management applied to daily operations. || Yalın, Altı Sigma ve süreç yönetiminin günlük operasyonlara uygulanması.
+  icon: target
+  subs:
+    - {id: opx-methods, name: Methodologies || Metodolojiler}
+    - {id: opx-flow, name: "Time, flow & capacity || Zaman, akış ve kapasite"}
+    - {id: opx-process, name: Process management || Süreç yönetimi}
+- id: performance
+  name: Performance & KPI Management || Performans Yönetimi
+  description: Measures that show whether the operation delivers, and how to read them. || Operasyonun hedefe ulaşıp ulaşmadığını gösteren ölçütler ve bunların yorumlanması.
+  icon: chart
+  subs:
+    - {id: kpi-service, name: Service & quality || Hizmet ve kalite}
+    - {id: kpi-productivity, name: Productivity & capacity || Verimlilik ve kapasite}
+    - {id: kpi-cost, name: Cost & finance || Maliyet ve finans}
+- id: transport
+  name: Transportation & Fleet || Taşıma ve Filo Yönetimi
+  description: Planning routes, filling vehicles and keeping the fleet running. || Rotaların planlanması, araçların doldurulması ve filonun çalışır tutulması.
+  icon: route
+  subs:
+    - {id: trn-planning, name: Routing & loading || Rotalama ve yükleme}
+    - {id: trn-fleet, name: Fleet & maintenance || Filo ve bakım}
+- id: procurement
+  name: Procurement & Supplier Management || Satın Alma ve Tedarikçi Yönetimi
+  description: Choosing suppliers, buying well and managing the relationship. || Tedarikçi seçimi, doğru satın alma ve ilişki yönetimi.
+  icon: handshake
+  subs:
+    - {id: prc-sourcing, name: Sourcing || Kaynak bulma}
+    - {id: prc-supplier, name: Supplier management || Tedarikçi yönetimi}
+    - {id: prc-cost, name: Contracts & cost || Sözleşme ve maliyet}
+- id: digital
+  name: Digital Supply Chain & Technology || Dijital Tedarik Zinciri ve Teknoloji
+  description: Systems, data and automation behind modern supply chains. || Modern tedarik zincirinin arkasındaki sistemler, veri ve otomasyon.
+  icon: cpu
+  subs:
+    - {id: dig-systems, name: Enterprise systems || Kurumsal sistemler}
+    - {id: dig-data, name: Data & analytics || Veri ve analitik}
+    - {id: dig-id, name: Identification & integration || Tanımlama ve entegrasyon}
+- id: finance
+  name: Finance & Cost Management || Finans ve Maliyet Yönetimi
+  description: What the supply chain costs and how it affects cash and profit. || Tedarik zincirinin maliyeti, nakit ve kâr üzerindeki etkisi.
+  icon: coins
+  subs:
+    - {id: fin-cost, name: Operating costs || Operasyon maliyetleri}
+    - {id: fin-capital, name: Capital & profitability || Sermaye ve kârlılık}
+- id: quality
+  name: Quality, Safety & Compliance || Kalite, Güvenlik ve Uyum
+  description: Keeping products, people and processes safe, consistent and compliant. || Ürünlerin, çalışanların ve süreçlerin güvenli, tutarlı ve mevzuata uygun tutulması.
+  icon: shield
+  subs:
+    - {id: qua-quality, name: Quality || Kalite}
+    - {id: qua-safety, name: Safety || İş güvenliği}
+    - {id: qua-standards, name: Standards & food safety || Standartlar ve gıda güvenliği}
+- id: project
+  name: Project & Change Management || Proje ve Değişim Yönetimi
+  description: Delivering new sites, systems and processes, and helping people adopt them. || Yeni tesis, sistem ve süreçlerin hayata geçirilmesi ve ekiplerin uyum sağlaması.
+  icon: flag
+  subs:
+    - {id: prj-planning, name: Planning & governance || Planlama ve yönetişim}
+    - {id: prj-delivery, name: Delivery & change || Uygulama ve değişim}

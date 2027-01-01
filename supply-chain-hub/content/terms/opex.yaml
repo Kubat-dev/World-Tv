@@ -1,0 +1,501 @@
+category: opex
+items:
+  - slug: operational-excellence
+    name: Operational Excellence || Operasyonel mükemmellik
+    abbr: OpEx
+    sub: opx-process
+    def: Running and improving operations so that every employee can see the flow of value and fix it when it breaks. || Operasyonu, her çalışanın değer akışını görüp bozulduğunda düzeltebileceği şekilde yürütme ve geliştirme.
+    operation: It joins methods such as lean and Six Sigma with leadership, goals and daily routines. || Yalın ve Altı Sigma gibi yöntemleri liderlik, hedef ve günlük rutinlerle birleştirir.
+    principle: Standards make problems visible, teams solve them, and the better way becomes the new standard. || Standartlar sorunu görünür kılar, ekipler çözer, daha iyi yol yeni standart olur.
+    purpose: Reach results that last, not one-off projects. || Tek seferlik proje değil, kalıcı sonuç elde etmek.
+    example: A depot starts ten-minute meetings at a board every shift. After six months the same problems no longer repeat. || Bir depo her vardiyada pano başında on dakikalık toplantı başlatır. Altı ay sonra aynı sorunlar tekrarlanmaz.
+    pros:
+      - Better quality, cost and safety together || Kalite, maliyet ve güvenliği birlikte iyileştirir
+    cons:
+      - Slow culture change || Kültür değişimi yavaştır
+    sentence: Operational excellence is everyone's job. || Operasyonel mükemmellik herkesin işidir.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - lean-management
+        - six-sigma
+        - continuous-improvement
+      measuredBy:
+        - kaizen-implementation-rate
+        - oee
+  - slug: continuous-improvement
+    name: Continuous Improvement || Sürekli iyileştirme
+    abbr: CI
+    sub: opx-process
+    def: The ongoing effort to make processes better in many steps over time. || Süreçleri zaman içinde birçok adımla daha iyi hâle getirme çabası.
+    operation: "It lives in routines: idea boards, short meetings and regular reviews. || Öneri panosu, kısa toplantı ve düzenli gözden geçirme gibi rutinlerle yaşar."
+    principle: Each improvement is tested, measured and then fixed in a standard so that it cannot slip back. || Her iyileştirme denenir, ölçülür ve geri kaymaması için standarda bağlanır.
+    purpose: Stay competitive without waiting for big investments. || Büyük yatırımları beklemeden rekabetçi kalmak.
+    example: Forty small changes in a year save more hours than the conveyor project that was never approved. || Bir yılda kırk küçük değişiklik, onaylanmayan konveyör projesinden çok saat kazandırır.
+    pros:
+      - Involves everyone || Herkesi dahil eder
+    cons:
+      - Loses pace without leadership || Liderlik olmadan hızını kaybeder
+    sentence: Continuous improvement starts with facts. || Sürekli iyileştirme olgularla başlar.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - kaizen
+        - pdca
+      similar:
+        - kaizen
+      partOf:
+        - operational-excellence
+      measuredBy:
+        - kaizen-implementation-rate
+    src:
+      - asq-resources
+  - slug: process-optimization
+    name: Process Optimization || Süreç optimizasyonu
+    sub: opx-process
+    def: Changing a process to reach the best result for a chosen goal within its limits. || Süreci, kısıtları içinde seçilen hedefe en iyi ulaşacak şekilde değiştirme.
+    operation: The goal may be time, cost, quality or energy, and it must be stated first. || Hedef süre, maliyet, kalite ya da enerji olabilir ve önce belirtilmelidir.
+    principle: Inputs are varied, results measured and the best combination kept. || Girdiler değiştirilir, sonuç ölçülür, en iyi bileşim korunur.
+    purpose: Get more from existing resources. || Mevcut kaynaktan daha çok verim almak.
+    example: Testing wave sizes of 50, 100 and 200 orders shows that 100 gives the best total time. || 50, 100 ve 200 siparişlik dalgaların denenmesi, toplam sürenin 100'de en iyi olduğunu gösterir.
+    pros:
+      - Measurable gain || Ölçülebilir kazanç
+    cons:
+      - Improving one step can harm the whole || Tek adımı iyileştirmek bütüne zarar verebilir
+    sentence: Process optimization cut packing time by 12 percent. || Süreç optimizasyonu paketleme süresini yüzde 12 azalttı.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - process-mapping
+        - bottleneck-analysis
+      partOf:
+        - operational-excellence
+      measuredBy:
+        - process-cycle-efficiency
+  - slug: process-standardization
+    name: Process Standardization || Süreç standardizasyonu
+    sub: opx-process
+    def: Making a process run the same agreed way across people, shifts and sites. || Sürecin kişi, vardiya ve tesisler arasında aynı şekilde yürümesini sağlama.
+    operation: The best known method is described, trained and checked everywhere. || Bilinen en iyi yöntem her yerde tarif edilir, öğretilir ve kontrol edilir.
+    principle: The core is fixed for all, and local differences are allowed only for a stated reason. || Çekirdek herkes için sabittir; yerel farklara yalnızca gerekçeyle izin verilir.
+    purpose: Make results comparable and improvements transferable. || Sonuçları karşılaştırılabilir, iyileştirmeleri aktarılabilir kılmak.
+    example: Five depots had five ways to receive returns. One method makes staff exchange possible at peak times. || Beş depoda iade kabulün beş yolu vardı. Tek yöntem, yoğun dönemde personel kaydırmayı mümkün kılar.
+    pros:
+      - Stable quality || İstikrarlı kalite
+    cons:
+      - Too much detail kills ideas || Aşırı ayrıntı fikirleri öldürür
+    sentence: Process standardization comes before automation. || Otomasyondan önce süreç standardizasyonu gelir.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - standard-work
+        - standard-operating-procedure
+      measuredBy:
+        - audit-score
+  - slug: standard-operating-procedure
+    name: Standard Operating Procedure || Standart operasyon prosedürü
+    abbr: SOP
+    sub: opx-process
+    def: A written instruction that tells how to do a task correctly and safely. || Bir işin doğru ve güvenli nasıl yapılacağını anlatan yazılı talimat.
+    operation: It names purpose, scope, responsible role, steps and records. || Amaç, kapsam, sorumlu rol, adımlar ve kayıtları belirtir.
+    principle: Versions are controlled, so only the current one is in use. || Sürümler kontrol edilir; yalnızca güncel olan kullanılır.
+    purpose: Train people and prove compliance. || Çalışanı eğitmek ve uyumu kanıtlamak.
+    example: A one-page SOP with photos replaces 14 pages that nobody read. || Fotoğraflı tek sayfalık SOP, kimsenin okumadığı 14 sayfanın yerini alır.
+    pros:
+      - Clear reference || Net başvuru kaynağı
+    cons:
+      - Ages quickly || Çabuk eskir
+    sentence: Read the SOP before using the baler. || Balya makinesini kullanmadan önce SOP'yi okuyun.
+    ind:
+      - pharma
+      - food
+      - cross-industry
+    rel:
+      confused:
+        - standard-work
+      related:
+        - process-standardization
+        - gmp
+      measuredBy:
+        - training-completion
+  - slug: process-automation
+    name: Process Automation || Süreç otomasyonu
+    sub: opx-process
+    def: Letting machines or software carry out steps that people did before. || İnsanların yaptığı adımları makine ya da yazılıma yaptırma.
+    operation: It ranges from a simple rule in the system to a fully automated warehouse. || Sistemdeki basit bir kuraldan tam otomatik depoya kadar uzanır.
+    principle: Stable, frequent and rule-based steps are automated first. || Önce istikrarlı, sık ve kurala dayalı adımlar otomatikleştirilir.
+    purpose: Save time and avoid repeated errors. || Zaman kazanmak ve tekrarlanan hatayı önlemek.
+    example: Carrier labels print automatically after the weight check, and one step per parcel disappears. || Ağırlık kontrolünden sonra kargo etiketi otomatik basılır, gönderi başına bir adım ortadan kalkar.
+    pros:
+      - Constant speed and quality || Sabit hız ve kalite
+    cons:
+      - Automating a bad process makes errors faster || Kötü süreci otomatikleştirmek hatayı hızlandırır
+    sentence: Process automation begins after standardization. || Süreç otomasyonu standardizasyondan sonra başlar.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - rpa
+        - warehouse-automation
+      dependsOn:
+        - process-standardization
+      measuredBy:
+        - return-on-investment-kpi
+  - slug: process-mapping
+    name: Process Mapping || Süreç haritalama
+    sub: opx-process
+    def: Drawing the steps, decisions and responsibilities of a process. || Bir sürecin adımlarını, kararlarını ve sorumluluklarını çizme.
+    operation: Swimlanes show who does what, and symbols mark decisions, waits and documents. || Kulvarlar kimin ne yaptığını, semboller karar, bekleme ve belgeleri gösterir.
+    principle: The map is made by walking through real cases, not from the manual. || Harita el kitabından değil, gerçek örnekler izlenerek çıkarılır.
+    purpose: Agree on how work really happens. || İşin gerçekte nasıl yürüdüğünde uzlaşmak.
+    example: The map reveals that one form is signed by four people, and two never read it. || Harita, bir formu dört kişinin imzaladığını ve ikisinin hiç okumadığını ortaya çıkarır.
+    pros:
+      - Makes handovers visible || Devir noktalarını görünür kılar
+    cons:
+      - Shows steps but not always time || Adımları gösterir ama süreyi her zaman göstermez
+    sentence: Start with process mapping of returns. || İade sürecini haritalamakla başlayın.
+    ind:
+      - cross-industry
+    syn:
+      - Flowcharting
+      - Akış şeması çıkarma
+    rel:
+      related:
+        - value-stream-mapping
+        - business-process-management
+      confused:
+        - value-stream-mapping
+      measuredBy:
+        - process-cycle-efficiency
+    src:
+      - asq-resources
+  - slug: bottleneck-analysis
+    name: Bottleneck Analysis || Darboğaz analizi
+    sub: opx-flow
+    def: Finding the step that limits the output of the whole process. || Tüm sürecin çıktısını sınırlayan adımı bulma.
+    operation: Signs are a queue in front of the step and idle time behind it. || Belirtileri, adımın önünde kuyruk ve arkasında boş beklemedir.
+    principle: Capacity per hour is compared across steps. The lowest one sets the pace. || Adımların saatlik kapasitesi karşılaştırılır. En düşüğü tempoyu belirler.
+    purpose: Invest only where it raises output. || Yalnızca çıktıyı artıran yere yatırım yapmak.
+    example: Picking does 900 lines an hour, packing 700 and loading 1,200. Adding pickers would only lengthen the queue at packing. || Toplama saatte 900, paketleme 700, yükleme 1.200 satır yapar. Toplayıcı eklemek yalnızca paketleme kuyruğunu uzatır.
+    pros:
+      - Prevents wasted spending || Boşa harcamayı önler
+    cons:
+      - The bottleneck moves with the product mix || Darboğaz ürün karmasıyla yer değiştirir
+    sentence: Bottleneck analysis points to packing. || Darboğaz analizi paketlemeyi gösteriyor.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - theory-of-constraints
+        - buffer-stock
+      measuredBy:
+        - throughput
+        - capacity-utilization
+  - slug: takt-time
+    name: Takt Time || Takt süresi
+    sub: opx-flow
+    def: "Available working time divided by customer demand: the pace the process must hold. || Kullanılabilir çalışma süresinin müşteri talebine bölümü; sürecin tutması gereken tempo."
+    operation: It is used to balance stations and plan staffing. || İstasyonları dengelemek ve kadro planlamak için kullanılır.
+    principle: When demand rises, takt falls and each station must finish sooner. || Talep arttıkça takt kısalır ve her istasyon işi daha çabuk bitirmelidir.
+    purpose: Work at the rhythm of the customer. || Müşterinin ritminde çalışmak.
+    example: With 27,000 seconds and 900 orders a day, one order must leave packing every 30 seconds. || Günde 27.000 saniye ve 900 siparişle paketlemeden her 30 saniyede bir sipariş çıkmalıdır.
+    pros:
+      - Gives all teams the same goal || Tüm ekiplere aynı hedefi verir
+    cons:
+      - Of little use with irregular demand || Düzensiz talepte az işe yarar
+    sentence: Takt time is 30 seconds. || Takt süresi 30 saniyedir.
+    ind:
+      - manufacturing
+      - automotive
+      - ecommerce
+    rel:
+      confused:
+        - cycle-time
+        - lead-time
+      related:
+        - heijunka
+        - standard-work
+      measuredBy:
+        - takt-time-kpi
+    src:
+      - lean-lexicon
+  - slug: cycle-time
+    name: Cycle Time || Çevrim süresi
+    sub: opx-flow
+    def: The time it takes to complete one unit of work at a step, from start to finish. || Bir adımda tek birim işin baştan sona tamamlanma süresi.
+    operation: It is measured by observation or from system time stamps. || Gözlemle ya da sistem zaman kayıtlarıyla ölçülür.
+    principle: If cycle time is longer than takt time, the step cannot keep up with demand. || Çevrim süresi takttan uzunsa adım talebe yetişemez.
+    purpose: See capacity and balance work. || Kapasiteyi görmek ve işi dengelemek.
+    example: Packing one order takes 84 seconds and takt is 30, so three stations are needed. || Bir sipariş 84 saniyede paketlenir, takt 30 saniyedir; üç istasyon gerekir.
+    pros:
+      - Easy to measure || Ölçmesi kolaydır
+    cons:
+      - Does not include waiting between steps || Adımlar arası beklemeyi içermez
+    sentence: The cycle time at packing is 84 seconds. || Paketlemede çevrim süresi 84 saniye.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - lead-time
+        - takt-time
+      related:
+        - throughput
+      measuredBy:
+        - labor-productivity
+    src:
+      - lean-lexicon
+  - slug: lead-time
+    name: Lead Time || Akış / temin süresi
+    sub: opx-flow
+    def: The total time from request to delivery, including all waiting. || Talepten teslimata kadar tüm beklemeler dahil geçen toplam süre.
+    operation: Customers feel lead time, not the time spent working. || Müşteri, çalışılan süreyi değil toplam süreyi hisseder.
+    principle: Average lead time equals work in process divided by completion rate. This is Little's Law. || Ortalama akış süresi, süreçteki işin tamamlanma hızına bölümüdür. Bu Little Yasası'dır.
+    purpose: Plan promises and find waiting. || Söz vermek ve beklemeyi bulmak.
+    example: 600 orders are open and 200 are finished a day, so a new order waits about three days. || 600 açık sipariş vardır ve günde 200'ü biter; yeni sipariş yaklaşık üç gün bekler.
+    pros:
+      - Shows the full customer view || Müşterinin tam görüşünü yansıtır
+    cons:
+      - Start and end points must be agreed || Başlangıç ve bitiş noktası kararlaştırılmalıdır
+    sentence: Lead time fell from nine to four days. || Akış süresi dokuz günden dörde indi.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - cycle-time
+      related:
+        - order-lead-time
+        - supplier-lead-time
+      measuredBy:
+        - order-cycle-time
+        - process-cycle-efficiency
+    src:
+      - lean-lexicon
+  - slug: productivity
+    name: Productivity || Verimlilik (üretkenlik)
+    sub: opx-flow
+    def: Output produced per unit of input, such as units per labour hour. || Birim girdi başına üretilen çıktı; örneğin adam-saat başına adet.
+    operation: Labour, machine and space productivity are measured separately. || İş gücü, makine ve alan verimliliği ayrı ölçülür.
+    principle: It rises when output grows faster than input, or when input falls at equal output. || Çıktı girdiden hızlı artınca ya da aynı çıktıda girdi azalınca yükselir.
+    purpose: Compare periods, teams and methods. || Dönem, ekip ve yöntemleri karşılaştırmak.
+    example: "A team handles 48,000 cases in 320 hours: 150 cases per hour. || Bir ekip 320 saatte 48.000 koli işler: saatte 150 koli."
+    pros:
+      - Simple ratio || Basit oran
+    cons:
+      - Says nothing about quality || Kalite hakkında bilgi vermez
+    sentence: Productivity rose with the new layout. || Yeni yerleşimle verimlilik arttı.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - efficiency
+        - performance-management
+      related:
+        - capacity-utilization
+      measuredBy:
+        - labor-productivity
+  - slug: efficiency
+    name: Efficiency || Etkenlik (kaynak verimi)
+    sub: opx-flow
+    def: "Doing things with the least resources: actual use compared with the standard or best possible. || İşi en az kaynakla yapma; gerçek kullanımın standarda ya da en iyiye oranı."
+    operation: It is usually given as a percentage, while productivity has a unit. || Genellikle yüzdeyle ifade edilir; verimliliğin ise birimi vardır.
+    principle: Standard hours divided by actual hours shows labour efficiency. || Standart saatin gerçek saate bölümü iş gücü etkenliğini verir.
+    purpose: See how close work is to its standard. || İşin standarda ne kadar yakın olduğunu görmek.
+    example: A task planned for 8 hours takes 10, so efficiency is 80 percent. || 8 saat planlanan iş 10 saat sürer; etkenlik yüzde 80'dir.
+    pros:
+      - Comparable across different tasks || Farklı işler arasında karşılaştırılabilir
+    cons:
+      - One can be efficient at useless work || Gereksiz bir işte de etkin olunabilir
+    sentence: Efficiency reached 92 percent this week. || Etkenlik bu hafta yüzde 92'ye ulaştı.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - effectiveness
+        - productivity
+      opposite:
+        - effectiveness
+      measuredBy:
+        - process-cycle-efficiency
+  - slug: effectiveness
+    name: Effectiveness || Etkililik
+    sub: opx-flow
+    def: "Doing the right things: how far the intended result is achieved. || Doğru işi yapma; amaçlanan sonuca ne ölçüde ulaşıldığı."
+    operation: It is measured against a goal, such as orders delivered as promised. || Söz verildiği gibi teslim edilen sipariş gibi bir hedefe göre ölçülür.
+    principle: Result achieved divided by result intended. Resources used are not part of it. || Ulaşılan sonucun hedeflenen sonuca bölümüdür. Kullanılan kaynak hesaba girmez.
+    purpose: Check that effort serves the goal. || Çabanın hedefe hizmet ettiğini görmek.
+    example: "A promotion is run at low cost but brings no new customers: efficient, not effective. || Promosyon düşük maliyetle yürütülür ama yeni müşteri getirmez: etken ama etkili değil."
+    pros:
+      - Keeps attention on purpose || Dikkati amaçta tutar
+    cons:
+      - Ignores cost || Maliyeti göz ardı eder
+    sentence: Judge the training by its effectiveness. || Eğitimi etkililiğine göre değerlendirin.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - efficiency
+      opposite:
+        - efficiency
+      related:
+        - kpi-management
+      measuredBy:
+        - otif
+  - slug: benchmarking
+    name: Benchmarking || Kıyaslama
+    sub: opx-process
+    def: Comparing own performance and methods with better ones inside or outside the company. || Kendi performans ve yöntemlerini şirket içi ya da dışındaki daha iyileriyle karşılaştırma.
+    operation: Sites of one company compare easily. Outside data needs equal definitions. || Aynı şirketin tesisleri kolay karşılaştırılır. Dış veride tanımların aynı olması gerekir.
+    principle: Measure the gap, learn how the better one works, adapt it and measure again. || Farkı ölçün, iyi olanın nasıl çalıştığını öğrenin, uyarlayın ve yeniden ölçün.
+    purpose: Set realistic goals and find proven ideas. || Gerçekçi hedef koymak ve kanıtlanmış fikir bulmak.
+    example: Depot A loads in 40 minutes and depot B in 65. A visit shows that A prepares documents beforehand. || A deposu 40, B deposu 65 dakikada yükler. Ziyaret, A'nın belgeleri önceden hazırladığını gösterir.
+    pros:
+      - Opens new views || Yeni bakış açısı kazandırır
+    cons:
+      - Copying without context fails || Bağlamı anlamadan kopyalamak başarısız olur
+    sentence: Benchmarking showed a gap of 20 percent. || Kıyaslama yüzde 20 fark gösterdi.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - best-practice
+        - kpi-management
+      measuredBy:
+        - labor-productivity
+    src:
+      - asq-resources
+  - slug: best-practice
+    name: Best Practice || En iyi uygulama
+    sub: opx-process
+    def: A method that has been shown to give better results than others in similar conditions. || Benzer koşullarda diğerlerinden daha iyi sonuç verdiği gösterilmiş yöntem.
+    operation: Companies collect them in a library and share them between sites. || Şirketler bunları bir kütüphanede toplar ve tesisler arasında paylaşır.
+    principle: "Evidence comes first: the result must be measured and repeated. || Önce kanıt gelir; sonuç ölçülmüş ve tekrarlanmış olmalıdır."
+    purpose: Avoid solving the same problem twice. || Aynı sorunu iki kez çözmemek.
+    example: One store's method for checking dates is copied by 80 stores after a three-month trial. || Bir mağazanın tarih kontrol yöntemi, üç aylık denemeden sonra 80 mağazaya yayılır.
+    pros:
+      - Fast learning || Hızlı öğrenme
+    cons:
+      - Can stop people from looking further || Daha iyisini arama isteğini azaltabilir
+    sentence: Share this best practice with all sites. || Bu en iyi uygulamayı tüm tesislerle paylaşın.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - benchmarking
+        - process-standardization
+      measuredBy:
+        - kaizen-implementation-rate
+  - slug: performance-management
+    name: Performance Management || Performans yönetimi
+    sub: opx-process
+    def: Setting goals, following results and acting on gaps, for teams and processes. || Ekip ve süreçler için hedef koyma, sonucu izleme ve farka göre hareket etme.
+    operation: Results are reviewed daily on the floor, weekly by managers and monthly by directors. || Sonuçlar sahada günlük, yöneticilerce haftalık, direktörlerce aylık incelenir.
+    principle: Every gap leads to a cause, an action, an owner and a date. || Her fark bir nedene, aksiyona, sorumluya ve tarihe bağlanır.
+    purpose: Turn measurement into improvement. || Ölçümü iyileştirmeye dönüştürmek.
+    example: A red KPI stays red for months until the meeting asks for an action instead of an explanation. || Kırmızı KPI, toplantıda açıklama yerine aksiyon istenene kadar aylarca kırmızı kalır.
+    pros:
+      - Clear priorities || Net öncelikler
+    cons:
+      - Wrong targets cause wrong behaviour || Yanlış hedef yanlış davranış doğurur
+    sentence: Performance management needs regular reviews. || Performans yönetimi düzenli gözden geçirme ister.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - kpi-management
+        - hoshin-kanri
+      confused:
+        - productivity
+      measuredBy:
+        - schedule-adherence
+  - slug: kpi-management
+    name: KPI Management || KPI yönetimi
+    sub: opx-process
+    def: Choosing, defining, publishing and maintaining the key measures of a business. || İşin temel göstergelerini seçme, tanımlama, yayımlama ve güncel tutma.
+    operation: Each KPI has an owner, formula, source, target and review date. || Her KPI'ın sahibi, formülü, kaynağı, hedefi ve gözden geçirme tarihi vardır.
+    principle: A few results are paired with the drivers that explain them, such as OTIF with picking accuracy. || Az sayıda sonuç, onu açıklayan etkenlerle eşleştirilir; OTIF ile toplama doğruluğu gibi.
+    purpose: Give everyone the same numbers. || Herkese aynı rakamları vermek.
+    example: Two departments report 97 and 91 percent OTIF for one month. A shared definition ends the discussion. || İki birim aynı ay için yüzde 97 ve 91 OTIF bildirir. Ortak tanım tartışmayı bitirir.
+    pros:
+      - Decisions based on facts || Olguya dayalı karar
+    cons:
+      - Too many KPIs hide the important ones || Fazla KPI önemli olanı gizler
+    sentence: KPI management removed 30 unused reports. || KPI yönetimi kullanılmayan 30 raporu kaldırdı.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - performance-management
+        - business-intelligence
+      measuredBy:
+        - otif
+  - slug: business-process-management
+    name: Business Process Management || İş süreçleri yönetimi
+    abbr: BPM
+    sub: opx-process
+    def: Managing a company through its end-to-end processes instead of its departments. || Şirketi birimler yerine uçtan uca süreçler üzerinden yönetme.
+    operation: Each process, such as order to cash, has an owner across departments. || Siparişten tahsilata gibi her sürecin birimler üstü bir sahibi vardır.
+    principle: The cycle is design, model, execute, monitor and improve. || Döngü; tasarla, modelle, uygula, izle ve iyileştir şeklindedir.
+    purpose: Remove gaps between departments. || Birimler arasındaki boşlukları gidermek.
+    example: With one owner for returns, refunds no longer wait between store, warehouse and finance. || İadenin tek sahibi olunca ödemeler mağaza, depo ve finans arasında beklemez.
+    pros:
+      - Customer view across borders || Birimler üstü müşteri bakışı
+    cons:
+      - Power questions between managers || Yöneticiler arasında yetki sorunu
+    sentence: Business process management maps 24 core processes. || İş süreçleri yönetimi 24 temel süreci haritalıyor.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - process-mapping
+        - operational-governance
+      measuredBy:
+        - order-cycle-time
+  - slug: operational-governance
+    name: Operational Governance || Operasyonel yönetişim
+    sub: opx-process
+    def: The rules on who decides what, in which meeting and with which data. || Kimin neye, hangi toplantıda ve hangi veriyle karar vereceğini belirleyen kurallar.
+    operation: It sets decision rights, meeting rhythm, escalation and standards. || Karar yetkisi, toplantı ritmi, üst makama taşıma ve standartları belirler.
+    principle: Problems are solved at the lowest level that can solve them and move up only after a set time. || Sorun, çözülebileceği en alt düzeyde ele alınır; yalnızca belirli süre sonra üste taşınır.
+    purpose: Decide quickly and take responsibility. || Hızlı karar almak ve sorumluluk üstlenmek.
+    example: A missing forklift was discussed for weeks. Now a shift leader may rent one up to a set amount. || Eksik forklift haftalarca tartışılırdı. Artık vardiya amiri belirli tutara kadar kiralayabilir.
+    pros:
+      - Less waiting for decisions || Karar için daha az bekleme
+    cons:
+      - Turns into bureaucracy if too detailed || Aşırı ayrıntı bürokrasiye dönüşür
+    sentence: Operational governance defines three meeting levels. || Operasyonel yönetişim üç toplantı düzeyi tanımlar.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - governance
+        - hoshin-kanri
+      measuredBy:
+        - schedule-adherence
+  - slug: performance
+    name: Performance || Performans
+    sub: opx-process
+    def: How well a person, team or process meets all its goals together. || Kişi, ekip ya da sürecin tüm hedeflerini birlikte ne kadar iyi karşıladığı.
+    operation: It combines productivity with quality, safety, service and cost. || Verimliliği kalite, güvenlik, hizmet ve maliyetle birleştirir.
+    principle: Several measures are compared with targets, because one alone can mislead. || Birden çok ölçüt hedefle karşılaştırılır; tek başına biri yanıltabilir.
+    purpose: Judge fairly and completely. || Adil ve bütün olarak değerlendirmek.
+    example: Team A picks fastest but makes many errors. Team B has the better overall performance. || A ekibi en hızlı toplar ama çok hata yapar. Genel performansı iyi olan B ekibidir.
+    pros:
+      - Balanced picture || Dengeli görünüm
+    cons:
+      - Needs agreed goals || Üzerinde uzlaşılmış hedef ister
+    sentence: Performance improved in all four areas. || Performans dört alanın hepsinde arttı.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - productivity
+      related:
+        - performance-management
+        - effectiveness
+      measuredBy:
+        - otif
+        - labor-productivity

@@ -1,0 +1,440 @@
+items:
+  - slug: otif
+    name: On Time In Full || Zamanında ve eksiksiz teslimat oranı
+    abbr: OTIF
+    category: performance
+    sub: kpi-service
+    group: supply-chain
+    unit: "%"
+    direction: higher
+    target: 95
+    def: Share of eligible orders that are delivered both within the agreed time and in the full quantity. || Hem kararlaştırılan zamanda hem de tam miktarda teslim edilen uygun siparişlerin oranı.
+    expression: otif / total * 100
+    variables:
+      - id: total
+        name: Eligible orders || Uygun sipariş
+        value: 1000
+      - id: otif
+        name: Orders both on time and in full || Hem zamanında hem eksiksiz sipariş
+        value: 905
+    constraints:
+      - test: otif <= total
+        message: OTIF orders cannot exceed eligible orders. || OTIF sipariş, uygun siparişi aşamaz.
+    reading: Count orders that meet both conditions together. Multiplying the two separate rates is only an estimate. State the unit (order, line or case) and the time window. || İki şartı birlikte sağlayan siparişleri sayın. Ayrı iki oranı çarpmak yalnızca tahmin verir. Ölçüm birimini (sipariş, satır, koli) ve zaman aralığını belirtin.
+    improve:
+      - Split failures into late, short and both || Hataları geç, eksik ve ikisi birden olarak ayırın
+      - Confirm dates from real stock and capacity || Tarihi gerçek stok ve kapasiteyle onaylayın
+      - Agree on one definition with the customer || Müşteriyle tek bir tanımda anlaşın
+    syn:
+      - DIFOT
+      - Delivered In Full On Time
+      - Zamanında tam teslimat
+    rel:
+      related:
+        - perfect-order-rate
+        - order-accuracy
+      dependsOn:
+        - on-time-delivery
+        - fill-rate
+      confused:
+        - fill-rate
+    src:
+      - ascm-scor
+  - slug: fill-rate
+    name: Fill Rate || Sipariş karşılama oranı
+    category: performance
+    sub: kpi-service
+    group: supply-chain
+    unit: "%"
+    direction: higher
+    target: 97
+    def: Share of demanded quantity that is supplied immediately from available stock. || Talep edilen miktarın eldeki stoktan hemen karşılanan kısmı.
+    expression: supplied / demanded * 100
+    variables:
+      - id: demanded
+        name: Units demanded || Talep edilen adet
+        value: 50000
+      - id: supplied
+        name: Units supplied from stock || Stoktan karşılanan adet
+        value: 48500
+    constraints:
+      - test: supplied <= demanded
+        message: Supplied units cannot exceed demand. || Karşılanan adet, talebi aşamaz.
+    reading: Unit, line and order fill rate give three different numbers for the same day. Name the one you use. || Adet, satır ve sipariş bazında karşılama aynı gün için üç farklı sonuç verir. Hangisini kullandığınızı yazın.
+    improve:
+      - Set safety stock by item class || Emniyet stoğunu ürün sınıfına göre belirleyin
+      - Record lost demand, not only sales || Yalnızca satışı değil, karşılanamayan talebi de kaydedin
+    syn:
+      - Demand satisfaction rate
+      - Karşılama oranı
+    rel:
+      related:
+        - service-level
+        - stock-availability
+        - backorder-rate
+      confused:
+        - service-level
+        - otif
+      dependsOn:
+        - safety-stock
+    src:
+      - ascm-dictionary
+  - slug: perfect-order-rate
+    name: Perfect Order Rate || Kusursuz sipariş oranı
+    abbr: POR
+    category: performance
+    sub: kpi-service
+    group: supply-chain
+    unit: "%"
+    direction: higher
+    target: 90
+    def: Share of orders that are on time, complete, undamaged and correctly documented. || Zamanında, eksiksiz, hasarsız ve doğru belgelerle teslim edilen siparişlerin oranı.
+    expression: onTime / 100 * (complete / 100) * (undamaged / 100) * (documented / 100) * 100
+    variables:
+      - id: onTime
+        name: On-time rate (%) || Zamanında oranı (%)
+        value: 96
+      - id: complete
+        name: Complete rate (%) || Eksiksiz oranı (%)
+        value: 97
+      - id: undamaged
+        name: Undamaged rate (%) || Hasarsız oranı (%)
+        value: 99
+      - id: documented
+        name: Correct document rate (%) || Doğru belge oranı (%)
+        value: 98
+    constraints:
+      - test: max(onTime, complete, undamaged, documented) <= 100
+        message: Rates cannot exceed 100 percent. || Oranlar yüzde 100'ü aşamaz.
+    reading: This multiplication assumes the four failures are independent. If you can flag each order, count perfect orders directly instead. || Bu çarpım dört hatanın birbirinden bağımsız olduğunu varsayar. Her siparişi işaretleyebiliyorsanız kusursuz siparişleri doğrudan sayın.
+    improve:
+      - Work on the weakest component first || Önce en zayıf bileşene odaklanın
+      - Link claims to the original order || Şikâyetleri asıl siparişe bağlayın
+    rel:
+      dependsOn:
+        - otif
+        - order-accuracy
+        - damage-rate
+      related:
+        - service-level
+    src:
+      - ascm-scor
+  - slug: order-cycle-time
+    name: Order Cycle Time || Sipariş çevrim süresi
+    category: performance
+    sub: kpi-productivity
+    group: supply-chain
+    unit: hours
+    direction: lower
+    target: 48
+    def: Average time from receiving a customer order to delivering it. || Müşteri siparişinin alınmasından teslimine kadar geçen ortalama süre.
+    expression: totalHours / orders
+    variables:
+      - id: totalHours
+        name: Total elapsed hours || Toplam geçen saat
+        value: 36000
+      - id: orders
+        name: Delivered orders || Teslim edilen sipariş
+        value: 800
+    reading: The spread matters as much as the average. Customers plan around the worst case. || Dağılım, ortalama kadar önemlidir. Müşteri en kötü duruma göre plan yapar.
+    improve:
+      - Remove overnight batching of orders || Siparişlerin gece toplu işlenmesini kaldırın
+      - Release orders to the warehouse continuously || Siparişleri depoya sürekli aktarın
+    rel:
+      related:
+        - lead-time
+        - cycle-time
+        - dock-to-stock-time
+      usedIn:
+        - order-management
+      confused:
+        - order-cycle
+  - slug: forecast-accuracy
+    name: Forecast Accuracy || Tahmin doğruluğu
+    category: performance
+    sub: kpi-service
+    group: supply-chain
+    unit: "%"
+    direction: higher
+    target: 80
+    def: How close the forecast was to actual demand, expressed as 100 percent minus the weighted absolute error. || Tahminin gerçek talebe yakınlığı; yüzde 100'den ağırlıklı mutlak hatanın çıkarılmasıyla ifade edilir.
+    expression: max(0, 1 - absoluteError / actual) * 100
+    variables:
+      - id: actual
+        name: Total actual demand || Toplam gerçek talep
+        value: 10000
+      - id: absoluteError
+        name: Sum of absolute errors || Mutlak hataların toplamı
+        value: 1800
+    reading: Sum the absolute error per item before dividing. Errors netted across items make the forecast look better than it is. || Mutlak hatayı ürün bazında toplayıp sonra bölün. Ürünler arasında netleşen hata, tahmini olduğundan iyi gösterir.
+    improve:
+      - Measure at the lead time you order with || Sipariş verdiğiniz tedarik süresine göre ölçün
+      - Flag promotions and stockouts in history || Geçmişte promosyon ve yoklukları işaretleyin
+    syn:
+      - 1-WMAPE
+      - Tahmin isabeti
+    rel:
+      related:
+        - forecast-bias
+        - demand-forecasting
+      confused:
+        - forecast-bias
+    src:
+      - ascm-dictionary
+  - slug: forecast-bias
+    name: Forecast Bias || Tahmin sapması
+    category: performance
+    sub: kpi-service
+    group: supply-chain
+    unit: "%"
+    direction: target
+    target: 0
+    def: Tendency of the forecast to be too high or too low over time, as a share of actual demand. || Tahminin zaman içinde sürekli yüksek ya da düşük kalma eğilimi; gerçek talebe oranlanır.
+    expression: (forecast - actual) / actual * 100
+    variables:
+      - id: forecast
+        name: Total forecast || Toplam tahmin
+        value: 10600
+      - id: actual
+        name: Total actual demand || Toplam gerçek talep
+        value: 10000
+    reading: Here a positive value means over-forecasting. Some companies reverse the sign, so check before comparing. || Burada pozitif değer fazla tahmin demektir. Bazı şirketler işareti ters kullanır; karşılaştırmadan önce kontrol edin.
+    improve:
+      - Look for targets disguised as forecasts || Tahmin gibi sunulan hedefleri arayın
+      - Correct bias before tuning the model || Modeli ayarlamadan önce sapmayı düzeltin
+    rel:
+      related:
+        - forecast-accuracy
+        - safety-stock
+      confused:
+        - forecast-accuracy
+    src:
+      - ascm-dictionary
+  - slug: service-level
+    name: Service Level || Hizmet seviyesi
+    category: performance
+    sub: kpi-service
+    group: supply-chain
+    unit: "%"
+    direction: higher
+    target: 95
+    def: Share of replenishment cycles that end without a stockout. This is the cycle service level used in safety stock. || Yok satma yaşanmadan tamamlanan ikmal çevrimlerinin oranı. Emniyet stoğunda kullanılan çevrim hizmet seviyesidir.
+    expression: withoutStockout / cycles * 100
+    variables:
+      - id: cycles
+        name: Replenishment cycles || İkmal çevrimi
+        value: 260
+      - id: withoutStockout
+        name: Cycles without stockout || Yokluk yaşanmayan çevrim
+        value: 249
+    constraints:
+      - test: withoutStockout <= cycles
+        message: Cycles without stockout cannot exceed cycles. || Yokluk yaşanmayan çevrim, toplamı aşamaz.
+    reading: It tells how often you run out, not how much demand is missed. Fill rate answers the second question. || Ne sıklıkta stoksuz kaldığınızı söyler, ne kadar talebin kaçtığını değil. İkincisini karşılama oranı yanıtlar.
+    improve:
+      - Differentiate targets by item class || Hedefleri ürün sınıfına göre farklılaştırın
+    syn:
+      - Cycle service level
+      - Çevrim hizmet seviyesi
+    rel:
+      related:
+        - fill-rate
+        - safety-stock-level
+      confused:
+        - fill-rate
+      measuredBy:
+        - stockout-rate
+    src:
+      - ascm-dictionary
+  - slug: cash-conversion-cycle
+    name: Cash Conversion Cycle || Nakit dönüşüm süresi
+    abbr: CCC
+    category: finance
+    sub: fin-capital
+    group: supply-chain
+    unit: days
+    direction: lower
+    target: 40
+    def: Days between paying suppliers and collecting cash from customers. || Tedarikçiye ödeme ile müşteriden tahsilat arasındaki gün sayısı.
+    expression: dio + dso - dpo
+    variables:
+      - id: dio
+        name: Days of inventory || Stok gün sayısı
+        value: 45
+      - id: dso
+        name: Days sales outstanding || Ortalama tahsilat süresi
+        value: 30
+      - id: dpo
+        name: Days payables outstanding || Ortalama ödeme süresi
+        value: 40
+    reading: A negative value means customers pay before suppliers are paid, which is common in grocery retail. || Negatif değer, tedarikçiye ödemeden önce müşteriden tahsilat yapıldığını gösterir; gıda perakendesinde yaygındır.
+    improve:
+      - Reduce days of inventory first || Önce stok gün sayısını azaltın
+      - Do not stretch small suppliers to gain days || Gün kazanmak için küçük tedarikçileri zorlamayın
+    rel:
+      dependsOn:
+        - days-of-inventory
+      related:
+        - working-capital
+    src:
+      - ascm-scor
+  - slug: supply-chain-cost-ratio
+    name: Supply Chain Cost to Sales || Tedarik zinciri maliyetinin satışa oranı
+    category: finance
+    sub: fin-cost
+    group: supply-chain
+    unit: "%"
+    direction: lower
+    target: 8
+    def: Total cost of planning, sourcing, storage and transport as a share of net sales. || Planlama, satın alma, depolama ve taşıma maliyetlerinin net satışa oranı.
+    expression: (planning + sourcing + warehousing + transport) / sales * 100
+    variables:
+      - id: planning
+        name: Planning cost || Planlama maliyeti
+        value: 400000
+      - id: sourcing
+        name: Sourcing cost || Satın alma maliyeti
+        value: 600000
+      - id: warehousing
+        name: Warehousing cost || Depolama maliyeti
+        value: 2200000
+      - id: transport
+        name: Transport cost || Taşıma maliyeti
+        value: 2800000
+      - id: sales
+        name: Net sales || Net satış
+        value: 80000000
+    reading: Product value drives the ratio. Electronics look cheap and drinks expensive at the same efficiency. || Oranı ürün değeri belirler. Aynı verimlilikte elektronik ucuz, içecek pahalı görünür.
+    improve:
+      - Track cost per case alongside the ratio || Oranın yanında koli başına maliyeti izleyin
+    rel:
+      related:
+        - logistics-cost
+        - cost-to-serve
+        - warehousing-cost
+  - slug: cancellation-rate
+    name: Order Cancellation Rate || Sipariş iptal oranı
+    category: ordering
+    sub: ord-replenish
+    group: supply-chain
+    unit: "%"
+    direction: lower
+    target: 2
+    def: Share of received orders cancelled before delivery. || Alınan siparişlerin teslimattan önce iptal edilen kısmı.
+    expression: cancelled / orders * 100
+    variables:
+      - id: orders
+        name: Orders received || Alınan sipariş
+        value: 10000
+      - id: cancelled
+        name: Cancelled orders || İptal edilen sipariş
+        value: 180
+    constraints:
+      - test: cancelled <= orders
+        message: Cancelled orders cannot exceed orders. || İptal edilen, toplamı aşamaz.
+    reading: Separate customer cancellations from those caused by missing stock. || Müşteri iptallerini stok yokluğundan kaynaklananlardan ayırın.
+    improve:
+      - Show real stock online || Online'da gerçek stoğu gösterin
+    rel:
+      related:
+        - backorder-rate
+        - order-management
+  - slug: safety-stock-level
+    name: Safety Stock Calculation || Emniyet stoğu hesaplaması
+    category: ordering
+    sub: ord-params
+    group: supply-chain
+    unit: count
+    direction: target
+    def: Extra stock that covers variation in daily demand and in lead time for a chosen service level. || Seçilen hizmet seviyesi için günlük talep ve tedarik süresindeki değişkenliği karşılayan ek stok.
+    expression: z * sqrt(leadTime * demandDeviation ^ 2 + demand ^ 2 * leadTimeDeviation ^ 2)
+    variables:
+      - id: z
+        name: Service factor (1.65 is about 95%) || Hizmet katsayısı (1,65 yaklaşık %95)
+        value: 1.65
+      - id: leadTime
+        name: Average lead time (days) || Ortalama tedarik süresi (gün)
+        value: 9
+      - id: demandDeviation
+        name: Std. deviation of daily demand || Günlük talebin standart sapması
+        value: 20
+      - id: demand
+        name: Average daily demand || Ortalama günlük talep
+        value: 100
+      - id: leadTimeDeviation
+        name: Std. deviation of lead time (days) || Tedarik süresinin standart sapması (gün)
+        value: 1
+    reading: The formula assumes roughly normal and independent demand. It is unreliable for slow or lumpy items. || Formül, talebin yaklaşık normal dağıldığını ve bağımsız olduğunu varsayar. Yavaş veya düzensiz ürünlerde güvenilir değildir.
+    improve:
+      - Reduce lead time variation before adding stock || Stok eklemeden önce tedarik süresi değişkenliğini azaltın
+      - Use forecast error instead of demand deviation if you forecast || Tahmin yapıyorsanız talep sapması yerine tahmin hatasını kullanın
+    rel:
+      related:
+        - safety-stock
+        - service-level
+        - reorder-point-level
+      dependsOn:
+        - supplier-lead-time
+    src:
+      - ascm-dictionary
+  - slug: reorder-point-level
+    name: Reorder Point Calculation || Yeniden sipariş noktası hesaplaması
+    abbr: ROP
+    category: ordering
+    sub: ord-params
+    group: supply-chain
+    unit: count
+    direction: target
+    def: Stock position at which a new order must be placed so that it arrives before safety stock is used. || Yeni siparişin emniyet stoğu kullanılmadan gelmesi için verilmesi gereken stok seviyesi.
+    expression: demand * leadTime + safetyStock
+    variables:
+      - id: demand
+        name: Average daily demand || Ortalama günlük talep
+        value: 100
+      - id: leadTime
+        name: Lead time (days) || Tedarik süresi (gün)
+        value: 9
+      - id: safetyStock
+        name: Safety stock || Emniyet stoğu
+        value: 193
+    reading: Compare it with stock on hand plus stock on order, not with the shelf quantity alone. || Yalnızca eldeki miktarla değil, eldeki artı yoldaki stokla karşılaştırın.
+    improve:
+      - Recalculate when demand or lead time shifts || Talep ya da tedarik süresi değişince yeniden hesaplayın
+    rel:
+      dependsOn:
+        - safety-stock-level
+      related:
+        - reorder-point
+        - order-lead-time
+    src:
+      - ascm-dictionary
+  - slug: eoq-level
+    name: Economic Order Quantity Calculation || Ekonomik sipariş miktarı hesaplaması
+    abbr: EOQ
+    category: ordering
+    sub: ord-params
+    group: supply-chain
+    unit: count
+    direction: target
+    def: Order size that makes the yearly total of ordering and holding cost as low as possible. || Yıllık sipariş verme ve elde tutma maliyeti toplamını en düşük yapan sipariş miktarı.
+    expression: sqrt(2 * demand * orderCost / holdingCost)
+    variables:
+      - id: demand
+        name: Yearly demand || Yıllık talep
+        value: 12000
+      - id: orderCost
+        name: Cost per order || Sipariş başına maliyet
+        value: 50
+      - id: holdingCost
+        name: Yearly holding cost per unit || Birim başına yıllık elde tutma maliyeti
+        value: 3
+    reading: The cost curve is flat near the optimum, so rounding to a full pallet rarely costs much. || Maliyet eğrisi en iyi noktanın çevresinde yataydır; tam palete yuvarlamak nadiren pahalıya gelir.
+    improve:
+      - Lower the cost of ordering to allow smaller orders || Daha küçük sipariş için sipariş maliyetini düşürün
+    rel:
+      related:
+        - economic-order-quantity
+        - ordering-cost
+        - inventory-carrying-cost
+    src:
+      - ascm-dictionary

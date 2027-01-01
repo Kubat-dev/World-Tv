@@ -1,0 +1,103 @@
+items:
+  - slug: qa-vs-qc
+    name: Quality Assurance vs Quality Control || QA ve QC farkı
+    category: quality
+    sub: qua-quality
+    left: quality-assurance
+    right: quality-control
+    def: Assurance builds good processes. Control checks the results. || QA iyi süreç kurar. QC sonucu kontrol eder.
+    rows:
+      - aspect: Time || Zaman
+        left: Before and during work || İş öncesi ve sırasında
+        right: After a step || Adımdan sonra
+      - aspect: Object || Konu
+        left: Process || Süreç
+        right: Product || Ürün
+      - aspect: Aim || Amaç
+        left: Prevent errors || Hatayı önlemek
+        right: Find errors || Hatayı bulmak
+    example: Training pickers is QA. Weighing finished parcels is QC. || Toplayıcıyı eğitmek QA'dır. Biten paketi tartmak QC'dir.
+    guidance: Use what QC finds to improve QA. || QC'nin bulduklarını QA'yı geliştirmek için kullanın.
+    src:
+      - iso-9001
+      - asq-resources
+  - slug: incident-vs-accident
+    name: Incident vs Accident || Incident ve Accident farkı
+    category: quality
+    sub: qua-safety
+    left: incident
+    right: accident
+    def: Every accident is an incident. An incident without harm is a near miss. || Her accident bir incident'tır. Zararsız incident ramak kaladır.
+    rows:
+      - aspect: Harm || Zarar
+        left: Occurred or possible || Oluşmuş ya da olası
+        right: Occurred || Oluşmuş
+      - aspect: Scope || Kapsam
+        left: Wide || Geniş
+        right: Part of it || Bunun bir bölümü
+      - aspect: Legal report || Yasal bildirim
+        left: Depends on severity and country || Ciddiyete ve ülkeye bağlı
+        right: Often required || Çoğu zaman zorunlu
+    example: A falling carton that hits nobody is an incident. If it hits a foot, it is also an accident. || Kimseye çarpmayan düşen koli incident'tır. Ayağa çarparsa aynı zamanda accident'tır.
+    guidance: Use one reporting form for both and mark the harm. || İkisi için tek form kullanın ve zararı işaretleyin.
+    src:
+      - iso-45001
+  - slug: corrective-vs-preventive-action
+    name: Corrective vs Preventive Action || Corrective ve Preventive Action farkı
+    category: quality
+    sub: qua-quality
+    left: corrective-action
+    right: preventive-action
+    def: Corrective action stops a problem from returning. Preventive action stops it from appearing at all. || Corrective action sorunun tekrarını, preventive action hiç oluşmamasını sağlar.
+    rows:
+      - aspect: Starts from || Başlangıcı
+        left: A real problem || Gerçek sorun
+        right: A risk or trend || Risk ya da eğilim
+      - aspect: Method || Yöntem
+        left: Root cause analysis || Kök neden analizi
+        right: Risk assessment || Risk değerlendirmesi
+      - aspect: Success shown by || Başarı kanıtı
+        left: No repetition || Tekrar olmaması
+        right: Problem never occurs || Sorunun hiç çıkmaması
+    example: Changing the label template after an error is corrective. Changing it at the other sites before they have the error is preventive. || Hatadan sonra etiket şablonunu değiştirmek corrective'dir. Hata yaşanmayan tesislerde değiştirmek preventive'dir.
+    guidance: After every corrective action ask where else the same could happen. || Her düzeltici faaliyetten sonra aynı sorunun başka nerede çıkabileceğini sorun.
+    src:
+      - iso-9001
+  - slug: preventive-vs-predictive-maintenance
+    name: Preventive vs Predictive Maintenance || Preventive ve Predictive Maintenance farkı
+    category: transport
+    sub: trn-fleet
+    left: preventive-maintenance
+    right: predictive-maintenance
+    def: Preventive maintenance follows a calendar. Predictive maintenance follows the condition of the machine. || Preventive maintenance takvimi, predictive maintenance makinenin durumunu izler.
+    rows:
+      - aspect: Trigger || Tetikleyen
+        left: Time, distance, hours || Zaman, mesafe, saat
+        right: Measured signs of wear || Ölçülen aşınma belirtisi
+      - aspect: Cost || Maliyet
+        left: Some parts replaced too early || Bazı parçalar erken değişir
+        right: Sensors and analysis || Sensör ve analiz
+      - aspect: Suits || Uygun olduğu yer
+        left: Most vehicles and machines || Çoğu araç ve makine
+        right: Critical, costly machines || Kritik ve pahalı makine
+    example: Forklifts are serviced every 500 hours. The main sorter motor is watched by vibration sensors. || Forkliftler 500 saatte bakıma girer. Ana ayrıştırma motoru titreşim sensörüyle izlenir.
+    guidance: Plan preventive maintenance everywhere and add predictive methods where a stop is very expensive. || Her yerde önleyici bakımı planlayın; duruşun çok pahalı olduğu yere kestirimci yöntem ekleyin.
+  - slug: lot-vs-batch
+    name: Lot Tracking vs Batch Management || Lot Tracking ve Batch Management farkı
+    category: inventory
+    sub: inv-rotation
+    left: lot-tracking
+    right: batch-management
+    def: Lot tracking follows the path of a group of goods. Batch management decides how the group is handled. Lot and batch themselves are often used as synonyms. || Lot tracking ürün grubunun yolunu izler. Batch management grubun nasıl yönetileceğine karar verir. Lot ve batch çoğu zaman eş anlamlıdır.
+    rows:
+      - aspect: Question || Soru
+        left: Where did it go? || Nereye gitti?
+        right: May it be used? || Kullanılabilir mi?
+      - aspect: Main data || Ana veri
+        left: Movements and partners || Hareketler ve ortaklar
+        right: Status, dates, quality || Durum, tarih, kalite
+      - aspect: Key moment || Kritik an
+        left: Recall || Geri çağırma
+        right: Release and picking || Serbest bırakma ve toplama
+    example: Batch 4471 is blocked by batch management. Lot tracking shows that 14 stores already have it. || 4471 partisi batch management ile bloke edilir. Lot tracking 14 mağazada olduğunu gösterir.
+    guidance: Food and pharma need both. || Gıda ve ilaçta ikisi de gerekir.

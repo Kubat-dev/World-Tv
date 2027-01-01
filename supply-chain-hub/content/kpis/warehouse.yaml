@@ -1,0 +1,462 @@
+items:
+  - slug: order-accuracy
+    name: Order Accuracy || Sipariş doğruluğu
+    category: performance
+    sub: kpi-service
+    group: warehouse
+    unit: "%"
+    direction: higher
+    target: 99.5
+    def: Share of shipped orders that contain the right items, in the right quantity, without any error. || Doğru ürün ve doğru miktarla, hatasız sevk edilen siparişlerin oranı.
+    expression: correct / shipped * 100
+    variables:
+      - id: shipped
+        name: Orders shipped || Sevk edilen sipariş
+        value: 2000
+      - id: correct
+        name: Orders shipped without error || Hatasız sevk edilen sipariş
+        value: 1988
+    constraints:
+      - test: correct <= shipped
+        message: Error-free orders cannot exceed shipped orders. || Hatasız sipariş, sevk edilen siparişi aşamaz.
+    reading: One wrong line makes the whole order wrong, so this falls faster than line accuracy on large orders. || Tek hatalı satır bütün siparişi hatalı yapar; bu yüzden çok satırlı siparişlerde satır doğruluğundan daha hızlı düşer.
+    improve:
+      - Scan item and location at each pick || Her toplamada ürün ve lokasyonu okutun
+      - Separate look-alike items in the layout || Birbirine benzeyen ürünleri ayrı lokasyonlara koyun
+      - Check weight at packing || Paketlemede ağırlık kontrolü yapın
+    rel:
+      related:
+        - picking-accuracy
+        - perfect-order-rate
+        - return-rate
+      usedIn:
+        - picking
+        - packing
+    src:
+      - ascm-scor
+  - slug: picking-accuracy
+    name: Picking Accuracy || Toplama doğruluğu
+    category: performance
+    sub: kpi-service
+    group: warehouse
+    unit: "%"
+    direction: higher
+    target: 99.7
+    def: Share of picked order lines that match the pick instruction in item and quantity. || Toplama talimatıyla ürün ve miktar olarak eşleşen sipariş satırlarının oranı.
+    expression: (lines - errors) / lines * 100
+    variables:
+      - id: lines
+        name: Lines picked || Toplanan satır
+        value: 12000
+      - id: errors
+        name: Lines picked wrong || Hatalı toplanan satır
+        value: 36
+    constraints:
+      - test: errors <= lines
+        message: Wrong lines cannot exceed picked lines. || Hatalı satır, toplanan satırı aşamaz.
+    reading: "State where errors are counted: at packing, at audit or from customer claims. Each gives a different figure. || Hatanın nerede sayıldığını belirtin: paketlemede, denetimde veya müşteri şikâyetinde. Her biri farklı sonuç verir."
+    improve:
+      - Use scan or voice confirmation || Barkod ya da sesli onay kullanın
+      - Review slotting of the most mispicked items || En çok karıştırılan ürünlerin yerleşimini gözden geçirin
+      - Give pickers feedback on their own errors || Toplayıcılara kendi hataları hakkında geri bildirim verin
+    rel:
+      related:
+        - order-accuracy
+        - picking-productivity
+      usedIn:
+        - picking
+      dependsOn:
+        - slotting
+  - slug: picking-productivity
+    name: Picking Productivity || Toplama verimliliği
+    category: performance
+    sub: kpi-productivity
+    group: warehouse
+    unit: per-hour
+    direction: higher
+    target: 100
+    def: Number of order lines picked per labour hour spent on picking. || Toplamaya harcanan her adam-saatte toplanan sipariş satırı sayısı.
+    expression: lines / hours
+    variables:
+      - id: lines
+        name: Lines picked || Toplanan satır
+        value: 9600
+      - id: hours
+        name: Picking labour hours || Toplama adam-saati
+        value: 80
+    reading: Compare only like with like. Piece, case and pallet picking have very different normal rates. || Yalnızca benzer işleri karşılaştırın. Adet, koli ve palet toplamanın normal hızları çok farklıdır.
+    improve:
+      - Shorten walking with better slotting || Yerleşimi iyileştirip yürümeyi azaltın
+      - Group orders into batches || Siparişleri gruplayarak toplayın
+      - Replenish pick faces before the wave starts || Toplama gözlerini dalga başlamadan ikmal edin
+    rel:
+      related:
+        - picking-accuracy
+        - labor-productivity
+      usedIn:
+        - picking
+      dependsOn:
+        - slotting
+        - replenishment
+  - slug: putaway-productivity
+    name: Putaway Productivity || Yerleştirme verimliliği
+    category: performance
+    sub: kpi-productivity
+    group: warehouse
+    unit: per-hour
+    direction: higher
+    target: 22
+    def: Pallets or units moved from receiving to a storage location per labour hour. || Mal kabulden depolama lokasyonuna bir adam-saatte taşınan palet ya da birim sayısı.
+    expression: pallets / hours
+    variables:
+      - id: pallets
+        name: Pallets put away || Yerleştirilen palet
+        value: 440
+      - id: hours
+        name: Putaway labour hours || Yerleştirme adam-saati
+        value: 20
+    reading: A low rate often points to long travel or waiting for a location, not slow operators. || Düşük değer çoğu zaman yavaş operatöre değil, uzun mesafeye veya lokasyon beklemeye işaret eder.
+    improve:
+      - Let the WMS choose the location || Lokasyonu WMS'e belirletin
+      - Combine putaway with retrieval trips || Yerleştirmeyi ürün alma seferleriyle birleştirin
+    rel:
+      related:
+        - dock-to-stock-time
+        - equipment-utilization
+      usedIn:
+        - putaway
+  - slug: putaway-accuracy
+    name: Putaway Accuracy || Yerleştirme doğruluğu
+    category: performance
+    sub: kpi-service
+    group: warehouse
+    unit: "%"
+    direction: higher
+    target: 99.8
+    def: Share of putaway moves where the stock is physically in the location recorded in the system. || Ürünün sistemde kayıtlı lokasyona fiilen konduğu yerleştirme hareketlerinin oranı.
+    expression: correct / moves * 100
+    variables:
+      - id: moves
+        name: Putaway moves checked || Kontrol edilen yerleştirme
+        value: 5000
+      - id: correct
+        name: Moves in the right location || Doğru lokasyona yapılan yerleştirme
+        value: 4985
+    constraints:
+      - test: correct <= moves
+        message: Correct moves cannot exceed checked moves. || Doğru yerleştirme, kontrol edileni aşamaz.
+    reading: A misplaced pallet shows up later as a stockout while the stock is still in the building. || Yanlış yere konan palet, ürün depodayken bile sonradan yokluk olarak ortaya çıkar.
+    improve:
+      - Require a location scan to close the task || Görevi kapatmak için lokasyon okutmayı zorunlu yapın
+      - Use clear location labels at every level || Her kotta okunaklı lokasyon etiketi kullanın
+    rel:
+      related:
+        - inventory-accuracy
+        - putaway-productivity
+      usedIn:
+        - putaway
+  - slug: dock-to-stock-time
+    name: Dock-to-Stock Time || Rampadan stoğa alma süresi
+    abbr: DTS
+    category: performance
+    sub: kpi-productivity
+    group: warehouse
+    unit: hours
+    direction: lower
+    target: 4
+    def: Average time from the arrival of goods at the dock until they are available in the system for picking. || Ürünün rampaya gelişinden sistemde toplanabilir hâle gelmesine kadar geçen ortalama süre.
+    expression: totalHours / receipts
+    variables:
+      - id: totalHours
+        name: Total dock-to-stock hours || Toplam rampa-stok süresi (saat)
+        value: 300
+      - id: receipts
+        name: Receipts || Mal kabul sayısı
+        value: 100
+    reading: Agree on the start event. Gate arrival, dock arrival and start of unloading give different results. || Başlangıç anını netleştirin. Kapı girişi, rampaya yanaşma ve boşaltma başlangıcı farklı sonuç verir.
+    improve:
+      - Receive against an advance shipping notice || Ön sevkiyat bildirimine göre kabul yapın
+      - Spread arrivals with dock appointments || Rampa randevusuyla gelişleri yayın
+      - Inspect by risk instead of checking everything || Her şeyi değil, riske göre seçileni kontrol edin
+    rel:
+      related:
+        - putaway-productivity
+        - receiving-productivity
+      usedIn:
+        - receiving
+        - putaway
+      dependsOn:
+        - advance-shipping-notice
+        - dock-scheduling
+  - slug: receiving-productivity
+    name: Receiving Productivity || Mal kabul verimliliği
+    category: performance
+    sub: kpi-productivity
+    group: warehouse
+    unit: per-hour
+    direction: higher
+    target: 250
+    def: Cases received and recorded per labour hour in receiving. || Mal kabulde bir adam-saatte kabul edilip kaydedilen koli sayısı.
+    expression: cases / hours
+    variables:
+      - id: cases
+        name: Cases received || Kabul edilen koli
+        value: 14000
+      - id: hours
+        name: Receiving labour hours || Mal kabul adam-saati
+        value: 56
+    reading: Floor-loaded containers are slower than palletised loads, so report them apart. || Dökme yüklü konteyner paletli yükten yavaş boşalır; ayrı raporlayın.
+    improve:
+      - Ask suppliers for palletised, labelled loads || Tedarikçiden paletli ve etiketli yük isteyin
+      - Use telescopic conveyors for loose cartons || Dökme koliler için teleskopik konveyör kullanın
+    rel:
+      related:
+        - dock-to-stock-time
+        - labor-productivity
+      usedIn:
+        - receiving
+        - unloading
+  - slug: space-utilization
+    name: Space Utilization || Alan kullanım oranı
+    category: performance
+    sub: kpi-productivity
+    group: warehouse
+    unit: "%"
+    direction: target
+    target: 85
+    def: Share of the usable storage volume or positions that is occupied. || Kullanılabilir depolama hacminin veya palet gözlerinin dolu olan kısmı.
+    expression: used / capacity * 100
+    variables:
+      - id: capacity
+        name: Usable pallet positions || Kullanılabilir palet gözü
+        value: 20000
+      - id: used
+        name: Occupied positions || Dolu palet gözü
+        value: 16800
+    constraints:
+      - test: used <= capacity
+        message: Occupied positions cannot exceed capacity. || Dolu göz, kapasiteyi aşamaz.
+    reading: Higher is not always better. Above roughly 85 to 90 percent, putaway and retrieval usually slow down because free locations run out. || Yüksek olması her zaman iyi değildir. Yaklaşık yüzde 85-90'ın üzerinde boş lokasyon kalmadığı için yerleştirme ve alma genellikle yavaşlar.
+    improve:
+      - Match location heights to pallet heights || Göz yüksekliklerini palet yüksekliklerine uydurun
+      - Clear dead stock || Ölü stoğu temizleyin
+      - Consolidate part pallets || Yarım paletleri birleştirin
+    rel:
+      related:
+        - warehouse-capacity
+        - dead-stock
+      dependsOn:
+        - slotting
+        - warehouse-layout
+      usedIn:
+        - storage
+  - slug: dock-door-utilization
+    name: Dock Door Utilization || Rampa kullanım oranı
+    category: performance
+    sub: kpi-productivity
+    group: warehouse
+    unit: "%"
+    direction: target
+    target: 75
+    def: Share of available dock door hours in which a vehicle is being loaded or unloaded. || Kullanılabilir rampa saatlerinin yükleme ya da boşaltma yapılan kısmı.
+    expression: busy / (doors * hours) * 100
+    variables:
+      - id: doors
+        name: Dock doors || Rampa sayısı
+        value: 20
+      - id: hours
+        name: Opening hours per day || Günlük açık saat
+        value: 16
+      - id: busy
+        name: Door hours in use || Kullanılan rampa-saat
+        value: 232
+    constraints:
+      - test: busy <= doors * hours
+        message: Busy hours cannot exceed available door hours. || Kullanılan saat, mevcut rampa-saati aşamaz.
+    reading: A good daily average can hide a morning queue. Look at it by hour. || İyi bir günlük ortalama sabah kuyruğunu gizleyebilir. Saat bazında bakın.
+    improve:
+      - Introduce dock appointments || Rampa randevu sistemi kurun
+      - Use drop trailers for flexible loads || Esnek yükler için bırak-çek dorse kullanın
+    rel:
+      related:
+        - truck-turnaround-time
+      dependsOn:
+        - dock-scheduling
+      usedIn:
+        - loading
+        - unloading
+  - slug: truck-turnaround-time
+    name: Truck Turnaround Time || Araç dönüş süresi
+    abbr: TTT
+    category: performance
+    sub: kpi-productivity
+    group: warehouse
+    unit: minutes
+    direction: lower
+    target: 60
+    def: Average time a vehicle spends on site from gate-in to gate-out. || Aracın tesise girişinden çıkışına kadar sahada geçirdiği ortalama süre.
+    expression: totalMinutes / vehicles
+    variables:
+      - id: totalMinutes
+        name: Total minutes on site || Sahada geçen toplam dakika
+        value: 5400
+      - id: vehicles
+        name: Vehicles || Araç sayısı
+        value: 72
+    reading: Split it into waiting and handling. Waiting usually holds the larger saving. || Bekleme ve elleçleme olarak ayırın. Kazanç çoğunlukla beklemededir.
+    improve:
+      - Stage loads before the truck arrives || Yükü araç gelmeden hazırlayın
+      - Move paperwork to digital pre-check-in || Evrak işini dijital ön girişe taşıyın
+    rel:
+      related:
+        - dock-door-utilization
+        - detention-time
+      usedIn:
+        - yard-management
+        - loading
+  - slug: on-time-shipping
+    name: On-Time Shipping || Zamanında sevk oranı
+    category: performance
+    sub: kpi-service
+    group: warehouse
+    unit: "%"
+    direction: higher
+    target: 98
+    def: Share of orders that leave the warehouse on or before the planned ship time. || Depodan planlanan sevk zamanında ya da öncesinde çıkan siparişlerin oranı.
+    expression: onTime / shipped * 100
+    variables:
+      - id: shipped
+        name: Orders shipped || Sevk edilen sipariş
+        value: 1500
+      - id: onTime
+        name: Orders shipped on time || Zamanında sevk edilen sipariş
+        value: 1455
+    constraints:
+      - test: onTime <= shipped
+        message: On-time orders cannot exceed shipped orders. || Zamanında sevk edilen, toplam sevk edileni aşamaz.
+    reading: This measures the warehouse only. Compare it with on-time delivery to see what the carrier adds. || Yalnızca depoyu ölçer. Taşıyıcının etkisini görmek için zamanında teslimatla karşılaştırın.
+    improve:
+      - Release waves from the carrier cut-off backwards || Dalgaları taşıyıcı son saatinden geriye doğru planlayın
+      - Track open orders against cut-off during the shift || Vardiya içinde açık siparişleri son saate göre izleyin
+    rel:
+      related:
+        - on-time-delivery
+        - otif
+      usedIn:
+        - shipping
+        - dispatch
+  - slug: packing-productivity
+    name: Packing Productivity || Paketleme verimliliği
+    category: performance
+    sub: kpi-productivity
+    group: warehouse
+    unit: per-hour
+    direction: higher
+    target: 40
+    def: Orders packed per labour hour at the packing stations. || Paketleme istasyonlarında bir adam-saatte paketlenen sipariş sayısı.
+    expression: orders / hours
+    variables:
+      - id: orders
+        name: Orders packed || Paketlenen sipariş
+        value: 3360
+      - id: hours
+        name: Packing labour hours || Paketleme adam-saati
+        value: 84
+    reading: Single-item and multi-item orders need separate targets. || Tek ürünlü ve çok ürünlü siparişlerin hedefleri ayrı olmalıdır.
+    improve:
+      - Suggest the carton size from the system || Koli boyunu sisteme önertin
+      - Keep materials within arm's reach || Malzemeleri kol mesafesinde tutun
+    rel:
+      related:
+        - labor-productivity
+        - cost-per-order
+      usedIn:
+        - packing
+  - slug: equipment-utilization
+    name: Equipment Utilization || Ekipman kullanım oranı
+    category: performance
+    sub: kpi-productivity
+    group: warehouse
+    unit: "%"
+    direction: target
+    target: 75
+    def: Share of available truck or machine hours that is spent on productive work. || Kullanılabilir araç veya makine saatlerinin üretken işte geçen kısmı.
+    expression: active / available * 100
+    variables:
+      - id: available
+        name: Available equipment hours || Kullanılabilir ekipman saati
+        value: 900
+      - id: active
+        name: Active hours || Aktif çalışma saati
+        value: 648
+    constraints:
+      - test: active <= available
+        message: Active hours cannot exceed available hours. || Aktif saat, kullanılabilir saati aşamaz.
+    reading: Low values suggest too many trucks. Very high values leave no reserve for peaks or breakdowns. || Düşük değer araç fazlasını gösterir. Çok yüksek değer yoğunluk ve arıza için yedek bırakmaz.
+    improve:
+      - Share trucks between shifts and areas || Araçları vardiya ve alanlar arasında paylaştırın
+      - Use telematics to find idle trucks || Boş duran araçları telematikle bulun
+    rel:
+      related:
+        - capacity-utilization
+        - oee
+        - mtbf
+      measuredBy:
+        - telematics
+  - slug: orders-per-labor-hour
+    name: Orders per Labor Hour || Adam-saat başına sipariş
+    abbr: OPLH
+    category: performance
+    sub: kpi-productivity
+    group: warehouse
+    unit: per-hour
+    direction: higher
+    target: 12
+    def: Orders shipped for every labour hour worked in the whole warehouse. || Deponun tamamında çalışılan her adam-saate karşılık sevk edilen sipariş sayısı.
+    expression: orders / hours
+    variables:
+      - id: orders
+        name: Orders shipped || Sevk edilen sipariş
+        value: 6000
+      - id: hours
+        name: Total warehouse labour hours || Toplam depo adam-saati
+        value: 480
+    reading: It moves with order size. Read it next to lines per order. || Sipariş büyüklüğüyle değişir. Sipariş başına satır sayısıyla birlikte okuyun.
+    improve:
+      - Plan staffing from the order forecast || Kadroyu sipariş tahminine göre planlayın
+      - Cut repeat handling between steps || Adımlar arasındaki tekrar elleçlemeyi azaltın
+    rel:
+      related:
+        - labor-productivity
+        - cost-per-order
+        - warehouse-productivity
+  - slug: perfect-pallet-rate
+    name: Load Compliance Rate || Yükleme uygunluk oranı
+    category: performance
+    sub: kpi-service
+    group: warehouse
+    unit: "%"
+    direction: higher
+    target: 99
+    def: Share of pallets that leave correctly built, wrapped, labelled and documented. || Doğru dizilmiş, streçlenmiş, etiketlenmiş ve belgelenmiş çıkan paletlerin oranı.
+    expression: compliant / checked * 100
+    variables:
+      - id: checked
+        name: Pallets checked || Kontrol edilen palet
+        value: 800
+      - id: compliant
+        name: Compliant pallets || Uygun palet
+        value: 784
+    constraints:
+      - test: compliant <= checked
+        message: Compliant pallets cannot exceed checked pallets. || Uygun palet, kontrol edileni aşamaz.
+    reading: Failures here return as transport damage or a refused delivery. || Buradaki hatalar taşıma hasarı veya ret olarak geri döner.
+    improve:
+      - Show the pallet standard with photos at the line || Palet standardını hatta fotoğrafla gösterin
+      - Audit a random sample every shift || Her vardiya rastgele örnek denetleyin
+    rel:
+      related:
+        - damage-rate
+      usedIn:
+        - staging
+        - loading

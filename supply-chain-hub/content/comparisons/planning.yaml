@@ -1,0 +1,254 @@
+items:
+  - slug: sop-vs-ibp
+    name: S&OP vs IBP || S&OP ve IBP farkı
+    category: scm
+    sub: scm-planning
+    left: sales-and-operations-planning
+    right: integrated-business-planning
+    def: S&OP balances demand and supply in volume. IBP adds finance, product plans and strategy. || S&OP talep ve arzı hacim olarak dengeler. IBP finans, ürün planı ve stratejiyi ekler.
+    rows:
+      - aspect: Language || Dil
+        left: Units || Adet
+        right: Units and money || Adet ve para
+      - aspect: Horizon || Ufuk
+        left: About 3 to 18 months || Yaklaşık 3-18 ay
+        right: 24 months or more || 24 ay ve üzeri
+      - aspect: Led by || Yöneten
+        left: Operations or supply chain || Operasyon ya da tedarik zinciri
+        right: General management || Genel müdürlük
+    example: S&OP decides to build stock in spring. IBP asks whether the cash for it is available. || S&OP ilkbaharda stok yapmaya karar verir. IBP bunun için nakit olup olmadığını sorar.
+    guidance: Build a working S&OP first and extend it. Some companies use both names for one process. || Önce çalışan bir S&OP kurun, sonra genişletin. Bazı şirketler iki adı tek süreç için kullanır.
+  - slug: demand-planning-vs-forecasting
+    name: Demand Planning vs Demand Forecasting || Demand Planning ve Demand Forecasting farkı
+    category: scm
+    sub: scm-planning
+    left: demand-planning
+    right: demand-forecasting
+    def: Forecasting calculates a number. Demand planning agrees on a plan using that number and other knowledge. || Forecasting bir rakam hesaplar. Demand planning bu rakam ve diğer bilgilerle plan üzerinde uzlaşır.
+    rows:
+      - aspect: Nature || Yapısı
+        left: Process with people || İnsanların yürüttüğü süreç
+        right: Calculation || Hesaplama
+      - aspect: Input || Girdi
+        left: Forecast, campaigns, prices, market || Tahmin, kampanya, fiyat, pazar
+        right: Past sales and factors || Geçmiş satış ve etkenler
+      - aspect: Output || Çıktı
+        left: Agreed plan || Uzlaşılan plan
+        right: Expected value and error || Beklenen değer ve hata
+    example: The model forecasts 8,000. Marketing adds a campaign, and the plan becomes 10,500. || Model 8.000 tahmin eder. Pazarlama kampanya ekler, plan 10.500 olur.
+    guidance: Record both numbers so that you can see whether people improve the model. || İnsan katkısının modeli iyileştirip iyileştirmediğini görmek için iki rakamı da kaydedin.
+  - slug: mrp-vs-drp
+    name: MRP vs DRP || MRP ve DRP farkı
+    category: scm
+    sub: scm-planning
+    left: mrp
+    right: drp
+    def: MRP plans parts for production. DRP plans finished goods for warehouses. || MRP üretim için parçaları, DRP depolar için bitmiş ürünü planlar.
+    rows:
+      - aspect: Structure || Yapı
+        left: Bill of materials || Ürün ağacı
+        right: Distribution network || Dağıtım ağı
+      - aspect: Result || Sonuç
+        left: Purchase and work orders || Satın alma ve iş emri
+        right: Transfers between sites || Tesisler arası transfer
+      - aspect: User || Kullanıcı
+        left: Factory || Fabrika
+        right: Distributor, retailer || Dağıtıcı, perakendeci
+    example: DRP tells the plant that depots need 5,000 chairs. MRP then orders 20,000 legs. || DRP fabrikaya depoların 5.000 sandalye istediğini bildirir. MRP 20.000 ayak sipariş eder.
+    guidance: Producers with regional depots need both, linked in this order. || Bölge deposu olan üreticiler ikisine de, bu sırayla bağlı olarak ihtiyaç duyar.
+    src:
+      - ascm-dictionary
+  - slug: stockout-vs-out-of-stock
+    name: Stockout vs Out of Stock || Stockout ve Out of Stock farkı
+    category: inventory
+    sub: inv-levels
+    left: stockout
+    right: out-of-stock
+    def: Stockout is the event of running out of stock. Out of stock is the state the customer meets. Many people use them as synonyms. || Stockout stoğun tükenmesi olayıdır. Out of stock müşterinin karşılaştığı durumdur. Birçok kişi eş anlamlı kullanır.
+    rows:
+      - aspect: View || Bakış
+        left: Inventory || Stok
+        right: Customer and shelf || Müşteri ve raf
+      - aspect: Stock in the back room || Arka depoda ürün varsa
+        left: Not a stockout || Stockout sayılmaz
+        right: Shelf is still out of stock || Raf yine out of stock'tur
+      - aspect: Solved by || Çözümü
+        left: New supply || Yeni tedarik
+        right: Supply or shelf filling || Tedarik ya da raf dolumu
+    example: "Milk stands in the cold room while the shelf is empty: out of stock without a stockout. || Süt soğuk odadadır, raf boştur: stockout olmadan out of stock."
+    guidance: Measure both in stores. They lead to different actions. || Mağazada ikisini de ölçün. Farklı aksiyon gerektirirler.
+  - slug: rop-vs-safety-stock
+    name: Reorder Point vs Safety Stock || Reorder Point ve Safety Stock farkı
+    category: inventory
+    sub: inv-levels
+    left: reorder-point
+    right: safety-stock
+    def: Safety stock is a reserve. The reorder point is the level that triggers an order, and it includes that reserve. || Safety stock yedektir. Reorder point siparişi tetikleyen seviyedir ve bu yedeği içerir.
+    rows:
+      - aspect: Role || Görev
+        left: Signal || Sinyal
+        right: Protection || Koruma
+      - aspect: Formula || Formül
+        left: Daily demand × lead time + safety stock || Günlük talep × tedarik süresi + emniyet stoğu
+        right: Service factor × variation || Hizmet katsayısı × değişkenlik
+      - aspect: When reached || Ulaşılınca
+        left: Order normally || Normal sipariş ver
+        right: Check for delay || Gecikmeyi kontrol et
+    example: "Demand 10 a day, lead time 5 days, safety stock 15: reorder at 65, not at 15. || Günlük talep 10, süre 5 gün, emniyet stoğu 15: sipariş 15'te değil 65'te verilir."
+    guidance: Ordering only at the safety stock level means ordering too late. || Yalnızca emniyet stoğu seviyesinde sipariş vermek geç kalmaktır.
+  - slug: min-vs-max-stock
+    name: Minimum vs Maximum Stock || Minimum ve Maximum Stock farkı
+    category: inventory
+    sub: inv-levels
+    left: minimum-stock
+    right: maximum-stock
+    def: The minimum warns of running out. The maximum warns of holding too much. || Minimum tükenmeye, maksimum fazla tutmaya karşı uyarır.
+    rows:
+      - aspect: Protects || Koruduğu
+        left: Sales || Satış
+        right: Cash, space, freshness || Nakit, alan, tazelik
+      - aspect: Based on || Dayanağı
+        left: Lead time and risk || Tedarik süresi ve risk
+        right: Space, budget, shelf life || Alan, bütçe, raf ömrü
+      - aspect: Action || Aksiyon
+        left: Order || Sipariş ver
+        right: Stop ordering || Siparişi durdur
+    example: "Minimum 24, maximum 96, stock 20: the system orders 76. || Minimum 24, maksimum 96, stok 20: sistem 76 sipariş eder."
+    guidance: Set both in days of sales so that they follow demand. || İkisini satış günü olarak belirleyin, talebi izlesinler.
+  - slug: route-planning-vs-optimization
+    name: Route Planning vs Route Optimization || Route Planning ve Route Optimization farkı
+    category: transport
+    sub: trn-planning
+    left: route-planning
+    right: route-optimization
+    def: Planning creates a workable route. Optimization searches for the best one by algorithm. || Planning uygulanabilir rota oluşturur. Optimization algoritmayla en iyisini arar.
+    rows:
+      - aspect: Method || Yöntem
+        left: Experience, map, rules || Deneyim, harita, kural
+        right: Mathematical search || Matematiksel arama
+      - aspect: Suits || Uygun olduğu yer
+        left: Few stops or fixed tours || Az durak ya da sabit tur
+        right: Many stops and limits || Çok durak ve kısıt
+      - aspect: Data || Veri
+        left: Addresses || Adres
+        right: Addresses, times, volumes, limits || Adres, süre, hacim, kısıt
+    example: A planner builds 12 routes by hand in two hours. Software finds ten routes for the same stops. || Planlamacı iki saatte elle 12 rota kurar. Yazılım aynı duraklar için on rota bulur.
+    guidance: Even the best software needs a planner who knows the customers. || En iyi yazılım bile müşteriyi tanıyan bir planlamacı ister.
+  - slug: empty-miles-vs-backhaul
+    name: Empty Miles vs Backhaul || Empty Miles ve Backhaul farkı
+    category: transport
+    sub: trn-planning
+    left: empty-miles
+    right: backhaul
+    def: Empty miles are driven without cargo. A backhaul is the load that fills the return trip. || Empty miles yüksüz gidilen yoldur. Backhaul dönüş yolunu dolduran yüktür.
+    rows:
+      - aspect: Meaning || Anlam
+        left: A loss || Kayıp
+        right: A solution || Çözüm
+      - aspect: Cost effect || Maliyet etkisi
+        left: Cost without income || Gelirsiz maliyet
+        right: Small extra cost, real income || Az ek maliyet, gerçek gelir
+      - aspect: Needs || Gereği
+        left: Nothing || Yok
+        right: Matching load, time and vehicle || Uygun yük, zaman ve araç
+    example: 300 km back from Izmir are empty. A pickup in Manisa fills 260 of them. || İzmir'den 300 km dönüş boştur. Manisa'daki alım bunun 260 km'sini doldurur.
+    guidance: Look for backhauls only if they do not endanger the next delivery. || Backhaul'u yalnızca sonraki teslimatı riske atmıyorsa arayın.
+  - slug: ftl-vs-ltl
+    name: FTL vs LTL || FTL ve LTL farkı
+    category: logistics
+    sub: log-freight
+    left: ftl
+    right: ltl
+    def: With FTL one shipper uses the whole truck. With LTL several shippers share it. || FTL'de tek gönderici aracın tamamını kullanır. LTL'de birkaç gönderici paylaşır.
+    rows:
+      - aspect: Path || Güzergâh
+        left: Direct || Doğrudan
+        right: Through terminals || Terminallerden geçer
+      - aspect: Price || Fiyat
+        left: Per trip || Sefer başına
+        right: Per space or weight || Alan ya da ağırlık başına
+      - aspect: Handling || Elleçleme
+        left: Once || Bir kez
+        right: Several times || Birkaç kez
+    example: 28 pallets to one customer go FTL. Four pallets go LTL. || Tek müşteriye 28 palet FTL, dört palet LTL gider.
+    guidance: Ask for both prices when the truck would be about half full. || Araç yarı dolu olacaksa iki fiyatı da isteyin.
+  - slug: fcl-vs-lcl
+    name: FCL vs LCL || FCL ve LCL farkı
+    category: logistics
+    sub: log-freight
+    left: fcl
+    right: lcl
+    def: With FCL one shipper fills a container. With LCL goods of several shippers share it. || FCL'de konteyneri tek gönderici doldurur. LCL'de birden çok göndericinin yükü paylaşır.
+    rows:
+      - aspect: Price || Fiyat
+        left: Per container || Konteyner başına
+        right: Per cubic metre or tonne || Metreküp ya da ton başına
+      - aspect: Time || Süre
+        left: Shorter || Daha kısa
+        right: Longer, with consolidation || Birleştirmeyle daha uzun
+      - aspect: Risk of damage || Hasar riski
+        left: Lower, sealed || Düşük, mühürlü
+        right: Higher, more handling || Yüksek, çok elleçleme
+    example: Six cubic metres go LCL. At 18 cubic metres a full 20-foot container can already be cheaper. || Altı metreküp LCL gider. 18 metreküpte 20'lik tam konteyner daha ucuz olabilir.
+    guidance: Compare total cost including port and handling fees. || Liman ve elleçleme ücreti dahil toplam maliyeti karşılaştırın.
+  - slug: third-vs-fourth-party-logistics
+    name: 3PL vs 4PL || 3PL ve 4PL farkı
+    category: logistics
+    sub: log-flows
+    left: third-party-logistics
+    right: fourth-party-logistics
+    def: A 3PL carries out logistics work. A 4PL manages the whole chain and the 3PLs in it. || 3PL lojistik işi yürütür. 4PL tüm zinciri ve içindeki 3PL'leri yönetir.
+    rows:
+      - aspect: Role || Rol
+        left: Operator || Uygulayıcı
+        right: Coordinator || Koordinatör
+      - aspect: Own assets || Kendi varlığı
+        left: Often || Çoğunlukla var
+        right: Usually few or none || Genellikle az ya da yok
+      - aspect: Contract || Sözleşme
+        left: One of several || Birkaçından biri
+        right: Single point of contact || Tek muhatap
+    example: A 3PL runs the warehouse in Gebze. A 4PL steers five 3PLs in three countries. || 3PL Gebze'deki depoyu işletir. 4PL üç ülkede beş 3PL'i yönlendirir.
+    guidance: A 4PL helps when many providers need steering. For one site a 3PL is enough. || Birçok sağlayıcı yönetilecekse 4PL yarar sağlar. Tek tesis için 3PL yeterlidir.
+    src:
+      - cscmp-glossary
+  - slug: rfq-vs-rfp
+    name: RFQ vs RFP || RFQ ve RFP farkı
+    category: procurement
+    sub: prc-sourcing
+    left: request-for-quotation
+    right: request-for-proposal
+    def: An RFQ asks for the price of a known product. An RFP asks for a solution to a described need. || RFQ bilinen ürünün fiyatını, RFP tanımlanan ihtiyaca çözüm ister.
+    rows:
+      - aspect: Specification || Şartname
+        left: Complete || Tamdır
+        right: Goals and limits only || Yalnızca hedef ve sınırlar
+      - aspect: Decision by || Karar ölçütü
+        left: Mostly price || Çoğunlukla fiyat
+        right: Content, price, ability || İçerik, fiyat, yetkinlik
+      - aspect: Effort || Emek
+        left: Low || Az
+        right: High || Çok
+    example: "50,000 cartons by drawing: RFQ. A new returns service: RFP. || Çizime göre 50.000 koli: RFQ. Yeni iade hizmeti: RFP."
+    guidance: If you cannot describe exactly what you need, send an RFI or RFP first. || İhtiyacınızı tam tarif edemiyorsanız önce RFI ya da RFP gönderin.
+    src:
+      - cips-knowledge
+  - slug: cost-reduction-vs-avoidance
+    name: Cost Reduction vs Cost Avoidance || Cost Reduction ve Cost Avoidance farkı
+    category: procurement
+    sub: prc-cost
+    left: cost-reduction
+    right: cost-avoidance
+    def: Reduction lowers a cost you pay today. Avoidance prevents a cost you would pay tomorrow. || Reduction bugün ödenen maliyeti düşürür. Avoidance yarın ödenecek maliyeti önler.
+    rows:
+      - aspect: In the accounts || Muhasebede
+        left: Visible || Görünür
+        right: Not visible || Görünmez
+      - aspect: Proof || Kanıt
+        left: Old and new price || Eski ve yeni fiyat
+        right: Documented offer or trend || Belgelenmiş teklif ya da eğilim
+      - aspect: Example || Örnek
+        left: Price falls from 10 to 9 || Fiyat 10'dan 9'a iner
+        right: Increase to 12 is limited to 10.5 || 12'ye artış 10,5'te tutulur
+    example: Maintenance that prevents a motor failure avoids a cost, but the budget stays the same. || Motor arızasını önleyen bakım maliyetten kaçınır ama bütçe aynı kalır.
+    guidance: Report them in separate lines and never add them up. || Ayrı satırlarda raporlayın, asla toplamayın.

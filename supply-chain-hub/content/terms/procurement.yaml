@@ -1,0 +1,485 @@
+category: procurement
+items:
+  - slug: procurement
+    name: Procurement || Tedarik (satın alma yönetimi)
+    sub: prc-sourcing
+    def: The full process of obtaining goods and services, from need to supplier management. || İhtiyaçtan tedarikçi yönetimine kadar mal ve hizmet edinmenin tüm süreci.
+    operation: It includes market analysis, sourcing, contracts, risk and performance. Purchasing is its transactional part. || Pazar analizi, kaynak bulma, sözleşme, risk ve performansı içerir. Satın alma işlemi bunun işlemsel kısmıdır.
+    principle: Spend is grouped into categories, and each gets a strategy that fits its value and risk. || Harcama kategorilere ayrılır, her birine değeri ve riskine uygun strateji belirlenir.
+    purpose: Gain the best total value, not only the lowest price. || Yalnızca en düşük fiyatı değil, en iyi toplam değeri elde etmek.
+    example: Procurement helps engineers choose a standard screw and replaces 40 special ones. || Tedarik birimi, mühendislerin standart vida seçmesini sağlar ve 40 özel vidanın yerini alır.
+    pros:
+      - Direct effect on profit || Kâra doğrudan etki
+    cons:
+      - Often involved too late || Çoğu zaman sürece geç dahil edilir
+    sentence: Procurement signed a two-year contract. || Tedarik birimi iki yıllık sözleşme imzaladı.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - purchasing
+      related:
+        - strategic-sourcing
+        - supplier-management
+      usedIn:
+        - procure-to-pay-process
+      measuredBy:
+        - spend-under-management
+        - procurement-savings-rate
+    src:
+      - cips-knowledge
+  - slug: purchasing
+    name: Purchasing || Satın alma
+    sub: prc-sourcing
+    def: The operational act of ordering, receiving and paying for goods and services. || Mal ve hizmetin sipariş edilmesi, teslim alınması ve ödenmesi işlemi.
+    operation: Buyers turn approved requests into orders and follow delivery dates. || Satın alma uzmanı onaylı talebi siparişe çevirir ve teslim tarihini izler.
+    principle: Supplier, price and terms usually come from a contract that procurement has made. || Tedarikçi, fiyat ve şartlar genellikle tedarik biriminin yaptığı sözleşmeden gelir.
+    purpose: Get what is needed, on time and correctly documented. || Gerekeni zamanında ve doğru belgeyle almak.
+    example: Catalogue buying lets a technician order gloves in a minute without an extra offer. || Katalogdan alım, teknisyenin eldiveni ek teklif olmadan bir dakikada sipariş etmesini sağlar.
+    pros:
+      - Easy to standardise || Standartlaştırması kolay
+    cons:
+      - Focus on single orders misses the bigger picture || Tek siparişe odaklanmak bütünü kaçırır
+    sentence: Purchasing sent the order today. || Satın alma siparişi bugün gönderdi.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - procurement
+      confused:
+        - procurement
+      related:
+        - purchase-order
+      measuredBy:
+        - purchase-order-cycle-time
+    src:
+      - cips-knowledge
+  - slug: strategic-sourcing
+    name: Strategic Sourcing || Stratejik kaynak bulma
+    sub: prc-sourcing
+    def: A structured, long-term way of choosing suppliers based on spend, market and business needs. || Harcama, pazar ve iş ihtiyacına dayalı, yapılandırılmış ve uzun vadeli tedarikçi seçimi.
+    operation: It is repeated per category every few years with a team from several departments. || Birkaç yılda bir, kategori bazında ve çok birimli ekiple tekrarlanır.
+    principle: Analyse spend, study the market, define the strategy, run the tender, then manage the result. || Harcamayı analiz et, pazarı incele, stratejiyi belirle, ihaleyi yürüt, sonucu yönet.
+    purpose: Move from reacting to shaping supply. || Tepki vermekten tedariki şekillendirmeye geçmek.
+    example: Joining the packaging needs of eight plants turns 23 suppliers into four. || Sekiz fabrikanın ambalaj ihtiyacını birleştirmek 23 tedarikçiyi dörde indirir.
+    pros:
+      - Larger and lasting savings || Daha büyük ve kalıcı tasarruf
+    cons:
+      - Takes months || Aylar sürer
+    sentence: Strategic sourcing covers packaging this year. || Stratejik kaynak bulma bu yıl ambalajı kapsıyor.
+    ind:
+      - manufacturing
+      - retail
+      - pharma
+    rel:
+      partOf:
+        - procurement
+      related:
+        - spend-analysis
+        - supplier-selection
+      measuredBy:
+        - procurement-savings-rate
+    src:
+      - cips-knowledge
+  - slug: supplier-selection
+    name: Supplier Selection || Tedarikçi seçimi
+    sub: prc-sourcing
+    def: Choosing one or more suppliers by agreed criteria. || Kararlaştırılan ölçütlerle bir ya da daha fazla tedarikçi seçme.
+    operation: Criteria usually cover price, quality, capacity, delivery, finances and sustainability. || Ölçütler genellikle fiyat, kalite, kapasite, teslimat, mali durum ve sürdürülebilirliği kapsar.
+    principle: Each offer is scored, scores are weighted, and the best are checked in practice. || Her teklif puanlanır, puanlar ağırlıklandırılır, en iyiler sahada doğrulanır.
+    purpose: Make the decision fair and explainable. || Kararı adil ve açıklanabilir kılmak.
+    example: Second best on price but first on delivery wins, because line stops cost more than the difference. || Fiyatta ikinci, teslimatta birinci olan kazanır; hat duruşu aradaki farktan pahalıdır.
+    pros:
+      - Comparable offers || Karşılaştırılabilir teklif
+    cons:
+      - Weights can be chosen to fit a favourite || Ağırlıklar bir favoriye göre seçilebilir
+    sentence: Supplier selection ends in June. || Tedarikçi seçimi haziranda bitiyor.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - strategic-sourcing
+      related:
+        - request-for-proposal
+      confused:
+        - supplier-evaluation
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - supplier-defect-rate
+  - slug: supplier-evaluation
+    name: Supplier Evaluation || Tedarikçi değerlendirme
+    sub: prc-supplier
+    def: Assessing suppliers regularly against agreed criteria, before and during cooperation. || Tedarikçileri iş birliği öncesinde ve sırasında kararlaştırılan ölçütlerle düzenli değerlendirme.
+    operation: Data on delivery and quality is joined with audits and user feedback. || Teslimat ve kalite verisi, denetim ve kullanıcı geri bildirimiyle birleştirilir.
+    principle: "The score places each supplier in a class that leads to an action: develop, keep or replace. || Puan, tedarikçiyi aksiyona bağlanan bir sınıfa koyar: geliştir, sürdür ya da değiştir."
+    purpose: See weak suppliers before they cause a stop. || Zayıf tedarikçiyi duruşa yol açmadan görmek.
+    example: A supplier with falling scores admits staff problems and receives help with planning. || Puanı düşen tedarikçi personel sorununu açıklar ve planlama desteği alır.
+    pros:
+      - Fair and open feedback || Adil ve açık geri bildirim
+    cons:
+      - Only useful if results have consequences || Sonuçların bir karşılığı yoksa işe yaramaz
+    sentence: Supplier evaluation takes place twice a year. || Tedarikçi değerlendirme yılda iki kez yapılır.
+    ind:
+      - manufacturing
+      - pharma
+      - retail
+    rel:
+      confused:
+        - supplier-selection
+      related:
+        - supplier-performance
+      measuredBy:
+        - supplier-on-time-delivery
+        - supplier-defect-rate
+    src:
+      - cips-knowledge
+  - slug: supplier-performance
+    name: Supplier Performance || Tedarikçi performansı
+    sub: prc-supplier
+    def: How well a supplier delivers on quality, time, quantity, cost and service. || Tedarikçinin kalite, zaman, miktar, maliyet ve hizmette ne kadar iyi sonuç verdiği.
+    operation: A scorecard shows it monthly to both sides. || Karne, sonucu her ay iki tarafa da gösterir.
+    principle: Few measures with clear definitions work best, and both sides must accept the data. || Tanımı net, az sayıda ölçüt en iyi sonucu verir; veriyi iki taraf da kabul etmelidir.
+    purpose: Base discussions on facts. || Görüşmeyi olgulara dayandırmak.
+    example: Half of the late deliveries turn out to be late orders by the buyer. || Geç teslimatların yarısının, alıcının geç verdiği siparişler olduğu anlaşılır.
+    pros:
+      - Shows problems on both sides || Her iki taraftaki sorunu gösterir
+    cons:
+      - Many measures blur the picture || Çok ölçüt resmi bulanıklaştırır
+    sentence: Supplier performance improved for three months. || Tedarikçi performansı üç aydır iyileşiyor.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - supplier-evaluation
+        - supplier-relationship-management
+      measuredBy:
+        - supplier-on-time-delivery
+        - supplier-fill-rate
+        - supplier-defect-rate
+  - slug: supplier-relationship-management
+    name: Supplier Relationship Management || Tedarikçi ilişkileri yönetimi
+    abbr: SRM
+    sub: prc-supplier
+    def: Developing cooperation with the most important suppliers for shared benefit. || En önemli tedarikçilerle ortak fayda için iş birliğini geliştirme.
+    operation: It brings joint plans, regular top-level meetings and shared improvement projects. || Ortak plan, düzenli üst düzey toplantı ve ortak iyileştirme projeleri getirir.
+    principle: Suppliers are segmented. Only a small group with high value or risk receives this effort. || Tedarikçiler bölümlenir. Bu çaba yalnızca değeri ya da riski yüksek küçük gruba ayrılır.
+    purpose: Gain ideas, priority and stability. || Fikir, öncelik ve istikrar kazanmak.
+    example: In a shortage a supplier serves first the customer who shared forecasts honestly. || Kıtlıkta tedarikçi, tahminini dürüstçe paylaşan müşteriye öncelik verir.
+    pros:
+      - Innovation from partners || Ortaklardan yenilik
+    cons:
+      - Creates dependence || Bağımlılık yaratır
+    sentence: SRM covers our top 20 suppliers. || SRM en önemli 20 tedarikçimizi kapsıyor.
+    ind:
+      - automotive
+      - manufacturing
+      - retail
+    rel:
+      partOf:
+        - supplier-management
+      related:
+        - supplier-performance
+      measuredBy:
+        - supplier-lead-time-variability
+    src:
+      - cips-knowledge
+  - slug: request-for-quotation
+    name: Request for Quotation || Fiyat teklifi talebi
+    abbr: RFQ
+    sub: prc-sourcing
+    def: A request to suppliers for prices on a clearly defined product or service. || Net tanımlı bir ürün ya da hizmet için tedarikçilerden fiyat isteme.
+    operation: Used when the specification is fixed and only price and terms differ. || Şartname kesinse ve yalnızca fiyat ile şartlar farklıysa kullanılır.
+    principle: All suppliers receive the same quantity, quality, delivery terms and deadline. || Tüm tedarikçiler aynı miktar, kalite, teslim şartı ve son tarihi alır.
+    purpose: Compare prices directly. || Fiyatları doğrudan karşılaştırmak.
+    example: An RFQ for 50,000 cartons goes to five firms, all with the same drawing and delivery address. || 50.000 koli için RFQ, aynı çizim ve teslimat adresiyle beş firmaya gider.
+    pros:
+      - Quick and clear || Hızlı ve net
+    cons:
+      - No room for better ideas || Daha iyi fikre yer bırakmaz
+    sentence: Answer the RFQ by Friday. || RFQ'yu cumaya kadar yanıtlayın.
+    ind:
+      - manufacturing
+      - construction
+    syn:
+      - RFQ
+      - Teklif isteme
+    rel:
+      confused:
+        - request-for-proposal
+        - request-for-information
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - procurement-savings-rate
+    src:
+      - cips-knowledge
+  - slug: request-for-proposal
+    name: Request for Proposal || Çözüm teklifi talebi
+    abbr: RFP
+    sub: prc-sourcing
+    def: A request to suppliers to propose a solution, with price, for a described need. || Tanımlanan bir ihtiyaç için tedarikçilerden fiyatıyla birlikte çözüm önermelerini isteme.
+    operation: Common for software, logistics services and projects. || Yazılım, lojistik hizmeti ve projelerde yaygındır.
+    principle: The document explains goals and evaluation criteria, and offers are scored on content and cost. || Belge hedefleri ve değerlendirme ölçütlerini açıklar; teklifler içerik ve maliyetle puanlanır.
+    purpose: Use the supplier's knowledge. || Tedarikçinin bilgisinden yararlanmak.
+    example: A 3PL answers an RFP with a layout that needs two fewer docks than planned. || Bir 3PL, RFP'ye planlanandan iki az rampa gerektiren yerleşimle yanıt verir.
+    pros:
+      - New ideas || Yeni fikirler
+    cons:
+      - Offers are hard to compare || Teklifleri karşılaştırmak zordur
+      - Much work for both sides || İki taraf için de çok iş
+    sentence: We sent the RFP to four providers. || RFP'yi dört firmaya gönderdik.
+    ind:
+      - 3pl
+      - pharma
+      - cross-industry
+    syn:
+      - RFP
+      - Teklif talebi
+    rel:
+      confused:
+        - request-for-quotation
+        - request-for-information
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - contract-compliance
+    src:
+      - cips-knowledge
+  - slug: request-for-information
+    name: Request for Information || Bilgi talebi
+    abbr: RFI
+    sub: prc-sourcing
+    def: An early request to learn what suppliers offer, without asking for a binding price. || Bağlayıcı fiyat istemeden, tedarikçilerin ne sunduğunu öğrenmeye yönelik ilk talep.
+    operation: It helps prepare a later RFP or RFQ and shorten the list. || Sonraki RFP ya da RFQ'yu hazırlamaya ve listeyi kısaltmaya yarar.
+    principle: Short questions on size, experience, capacity and references go to many firms. || Büyüklük, deneyim, kapasite ve referansla ilgili kısa sorular çok sayıda firmaya gider.
+    purpose: Understand an unknown market. || Bilinmeyen pazarı tanımak.
+    example: An RFI to 15 robot makers shows that only six serve freezers. || 15 robot üreticisine gönderilen RFI, yalnızca altısının dondurucuda çalıştığını gösterir.
+    pros:
+      - Low effort || Az emek
+    cons:
+      - Answers can be pure marketing || Yanıtlar yalnızca reklam olabilir
+    sentence: The RFI has ten questions. || RFI on sorudan oluşuyor.
+    ind:
+      - cross-industry
+    syn:
+      - RFI
+    rel:
+      confused:
+        - request-for-proposal
+        - request-for-quotation
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - purchase-order-cycle-time
+    src:
+      - cips-knowledge
+  - slug: purchase-order
+    name: Purchase Order || Satın alma siparişi
+    abbr: PO
+    sub: prc-sourcing
+    def: A numbered document with which a buyer orders goods or services at stated terms. || Alıcının belirtilen şartlarla mal ya da hizmet sipariş ettiği numaralı belge.
+    operation: It lists items, quantities, prices, dates, delivery place and payment terms. || Ürün, miktar, fiyat, tarih, teslim yeri ve ödeme şartlarını içerir.
+    principle: Once accepted by the supplier it usually becomes a binding contract. || Tedarikçi kabul edince genellikle bağlayıcı sözleşme olur.
+    purpose: Connect receiving and payment to one agreement. || Kabulü ve ödemeyi tek anlaşmaya bağlamak.
+    example: An invoice without a PO number is returned, and suppliers soon learn to add it. || PO numarası olmayan fatura geri döner, tedarikçiler kısa sürede eklemeyi öğrenir.
+    pros:
+      - Clear proof || Net kanıt
+    cons:
+      - Changes need a new version || Değişiklik yeni sürüm gerektirir
+    sentence: Write the PO number on every box. || Her koliye PO numarasını yazın.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - three-way-match
+        - edi
+      usedIn:
+        - procure-to-pay-process
+      measuredBy:
+        - purchase-order-cycle-time
+  - slug: three-way-match
+    name: Three-Way Match || Üçlü eşleştirme
+    sub: prc-cost
+    def: Comparing purchase order, goods receipt and invoice before payment. || Ödemeden önce satın alma siparişi, mal kabul ve faturayı karşılaştırma.
+    operation: Matching invoices are paid automatically, and the rest go to a clerk. || Eşleşen faturalar otomatik ödenir, kalanlar bir çalışana gider.
+    principle: Quantity is checked against the receipt and price against the order, within a small tolerance. || Küçük bir toleransla miktar kabulle, fiyat siparişle karşılaştırılır.
+    purpose: Pay only for what was ordered and received. || Yalnızca sipariş edilen ve alınan için ödeme yapmak.
+    example: A supplier invoices 100 units and 96 arrived. The system stops the payment of four. || Tedarikçi 100 adet faturalar, 96 adet gelmiştir. Sistem dört adedin ödemesini durdurur.
+    pros:
+      - Prevents overpayment and fraud || Fazla ödeme ve suistimali önler
+    cons:
+      - Small differences create much work || Küçük farklar çok iş yaratır
+    sentence: The invoice failed the three-way match. || Fatura üçlü eşleştirmeden geçmedi.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - purchase-order
+        - receiving
+      usedIn:
+        - procure-to-pay-process
+      measuredBy:
+        - purchase-price-variance
+  - slug: contract-management
+    name: Contract Management || Sözleşme yönetimi
+    sub: prc-cost
+    def: Creating, following and renewing contracts so that agreed value is really received. || Kararlaştırılan değerin gerçekten alınması için sözleşmeleri oluşturma, izleme ve yenileme.
+    operation: It tracks prices, obligations, service levels and end dates. || Fiyat, yükümlülük, hizmet seviyesi ve bitiş tarihlerini izler.
+    principle: Key terms are stored as data, so reminders and price checks can run automatically. || Temel şartlar veri olarak saklanır; hatırlatma ve fiyat kontrolü otomatik çalışır.
+    purpose: Avoid lost discounts and unwanted renewals. || Kaçan indirimi ve istenmeyen yenilemeyi önlemek.
+    example: A reminder 90 days before the end leaves time to compare offers instead of extending by default. || Bitişten 90 gün önceki hatırlatma, otomatik uzatma yerine teklif karşılaştırmaya zaman bırakır.
+    pros:
+      - Fewer disputes || Daha az anlaşmazlık
+    cons:
+      - Contracts are scattered in many companies || Birçok şirkette sözleşmeler dağınıktır
+    sentence: Contract management lists 300 active contracts. || Sözleşme yönetiminde 300 aktif sözleşme var.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - procurement
+        - supplier-compliance
+      measuredBy:
+        - contract-compliance
+    src:
+      - cips-knowledge
+  - slug: spend-analysis
+    name: Spend Analysis || Harcama analizi
+    sub: prc-cost
+    def: Collecting and classifying spending data to see what is bought, from whom and by whom. || Neyin, kimden ve kim tarafından alındığını görmek için harcama verisini toplama ve sınıflandırma.
+    operation: It is the first step of most savings projects. || Çoğu tasarruf projesinin ilk adımıdır.
+    principle: Data is cleaned, supplier names are merged and each line gets a category. || Veri temizlenir, tedarikçi adları birleştirilir, her satıra kategori verilir.
+    purpose: Find savings and risks. || Tasarruf ve riskleri bulmak.
+    example: The same gloves are bought at six prices in six branches. || Aynı eldiven altı şubede altı farklı fiyata alınmaktadır.
+    pros:
+      - Facts for negotiation || Pazarlık için olgu sağlar
+    cons:
+      - Cleaning data takes the most time || En çok zamanı veri temizliği alır
+    sentence: Spend analysis found 1,200 small suppliers. || Harcama analizi 1.200 küçük tedarikçi buldu.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - strategic-sourcing
+        - pareto-analysis
+      measuredBy:
+        - spend-under-management
+    src:
+      - cips-knowledge
+  - slug: total-cost-of-ownership
+    name: Total Cost of Ownership || Toplam sahip olma maliyeti
+    abbr: TCO
+    sub: prc-cost
+    def: "All costs of a product or asset over its life: purchase, use, service and disposal. || Ürün ya da varlığın ömrü boyunca tüm maliyeti: alım, kullanım, bakım ve elden çıkarma."
+    operation: Used for trucks, machines, software and supplier choice. || Araç, makine, yazılım ve tedarikçi seçiminde kullanılır.
+    principle: Costs are listed by year, resale value is subtracted and options are compared over the same period. || Maliyetler yıllara göre yazılır, ikinci el değeri düşülür, seçenekler aynı dönemde karşılaştırılır.
+    purpose: Look beyond the price tag. || Etiket fiyatının ötesini görmek.
+    example: A lithium truck costs more to buy, but without battery changes it is cheaper after the third year. || Lityum akülü araç daha pahalıdır ama akü değişimi olmadığı için üçüncü yıldan sonra ucuza gelir.
+    pros:
+      - Better long-term decisions || Daha iyi uzun vadeli karar
+    cons:
+      - Relies on estimates || Tahminlere dayanır
+    sentence: Compare the TCO over five years. || Beş yıllık TCO'yu karşılaştırın.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - supplier-selection
+        - return-on-investment
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - return-on-investment-kpi
+    src:
+      - cips-knowledge
+  - slug: cost-reduction
+    name: Cost Reduction || Maliyet azaltma
+    sub: prc-cost
+    def: Lowering a cost that is being paid today. || Bugün ödenen bir maliyeti düşürme.
+    operation: It shows up in the accounts, because the new amount is smaller than the last one. || Yeni tutar öncekinden küçük olduğu için muhasebede görünür.
+    principle: Levers are price, quantity, specification and process. || Kaldıraçlar fiyat, miktar, şartname ve süreçtir.
+    purpose: Improve profit directly. || Kârı doğrudan artırmak.
+    example: Thinner stretch film with the same strength cuts yearly film cost by 15 percent. || Aynı dayanımda daha ince streç film, yıllık film maliyetini yüzde 15 azaltır.
+    pros:
+      - Measurable || Ölçülebilir
+    cons:
+      - Can lower quality if taken too far || Aşırıya kaçarsa kaliteyi düşürür
+    sentence: This is real cost reduction, visible in the budget. || Bu, bütçede görünen gerçek bir maliyet azaltmadır.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - cost-avoidance
+      related:
+        - cost-optimization
+      measuredBy:
+        - procurement-savings-rate
+  - slug: cost-avoidance
+    name: Cost Avoidance || Maliyetten kaçınma
+    sub: prc-cost
+    def: Action that prevents a future cost or increase from happening. || Gelecekteki bir maliyeti ya da artışı önleyen aksiyon.
+    operation: It does not appear in the accounts, so its basis must be documented. || Muhasebede görünmez; bu yüzden dayanağı belgelenmelidir.
+    principle: The avoided amount is the expected cost without the action minus the actual cost. || Kaçınılan tutar, aksiyon olmasaydı beklenen maliyet eksi gerçek maliyettir.
+    purpose: Show the value of prevention. || Önlemenin değerini göstermek.
+    example: The supplier asks for 8 percent more and accepts 3. The other 5 are avoided, not saved. || Tedarikçi yüzde 8 artış ister, 3'e razı olur. Kalan 5 tasarruf değil, kaçınılan maliyettir.
+    pros:
+      - Recognises good negotiation and care || İyi pazarlığı ve özeni görünür kılar
+    cons:
+      - Easy to exaggerate || Abartması kolaydır
+    sentence: Report cost avoidance separately. || Maliyetten kaçınmayı ayrı raporlayın.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - cost-reduction
+      related:
+        - contract-management
+      measuredBy:
+        - purchase-price-variance
+  - slug: supplier-lead-time
+    name: Supplier Lead Time || Tedarikçi teslim süresi
+    sub: prc-supplier
+    def: The time a supplier needs from receiving an order to delivering it. || Tedarikçinin siparişi almasından teslim etmesine kadar geçen süre.
+    operation: The contract states it, and real deliveries prove or disprove it. || Sözleşmede yazar, gerçek teslimatlar doğrular ya da çürütür.
+    principle: It consists of order handling, material supply, production, queue and transport. || Sipariş işleme, malzeme temini, üretim, kuyruk ve taşımadan oluşur.
+    purpose: Set reorder points and safety stock. || Sipariş noktası ve emniyet stoğunu belirlemek.
+    example: A supplier keeps undyed fabric ready and cuts delivery from eight weeks to three. || Bir tedarikçi boyasız kumaşı hazır tutar, teslimatı sekiz haftadan üçe indirir.
+    pros:
+      - Shorter time means less stock || Kısa süre daha az stok demektir
+    cons:
+      - Partly outside the buyer's control || Kısmen alıcının kontrolü dışındadır
+    sentence: The supplier lead time is 14 days. || Tedarikçi teslim süresi 14 gün.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - order-lead-time
+      related:
+        - safety-stock
+        - supplier-performance
+      measuredBy:
+        - supplier-lead-time-variability
+  - slug: supplier-compliance
+    name: Supplier Compliance || Tedarikçi uyumu
+    sub: prc-supplier
+    def: How far a supplier meets legal, contractual and logistics requirements. || Tedarikçinin yasal, sözleşmesel ve lojistik şartları ne ölçüde karşıladığı.
+    operation: It covers certificates, labour and environmental rules, labels, pallets and bookings. || Sertifika, çalışma ve çevre kuralları, etiket, palet ve randevuyu kapsar.
+    principle: Requirements are published, checked at entry and followed by charges or support. || Şartlar yayımlanır, girişte kontrol edilir, ardından ücret ya da destek uygulanır.
+    purpose: Protect the company and keep receiving smooth. || Şirketi korumak ve kabulü akıcı tutmak.
+    example: A guide with photos halves label errors faster than penalties did. || Fotoğraflı kılavuz, etiket hatasını cezalardan daha hızlı yarıya indirir.
+    pros:
+      - Lower risk || Daha düşük risk
+    cons:
+      - Small suppliers need help || Küçük tedarikçiler destek ister
+    sentence: Supplier compliance checks certificates yearly. || Tedarikçi uyumu sertifikaları her yıl kontrol eder.
+    ind:
+      - retail
+      - pharma
+      - food
+    rel:
+      related:
+        - compliance
+        - advance-shipping-notice
+      measuredBy:
+        - audit-score

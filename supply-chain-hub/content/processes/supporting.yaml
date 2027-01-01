@@ -1,0 +1,1131 @@
+items:
+  - slug: cycle-counting-process
+    name: Cycle Counting Process || Döngüsel Sayım Süreci
+    category: inventory
+    sub: inv-control
+    def: Counting a small part of stock every day and correcting the causes of differences. || Her gün stoğun küçük bir kısmını sayıp farkların nedenlerini giderme.
+    owner: Inventory controller || Stok kontrol sorumlusu
+    inputs:
+      - Count plan by item class || Ürün sınıfına göre sayım planı
+      - System stock || Sistem stoğu
+    outputs:
+      - Corrected records || Düzeltilmiş kayıtlar
+      - Cause list || Neden listesi
+    steps:
+      - name: Select locations || Lokasyon seçimi
+        text: Choose by class, value or last count date. || Sınıf, değer ya da son sayım tarihine göre seçin.
+        ref: abc-analysis
+      - name: Freeze movements || Hareket dondurma
+        text: Stop moves in the location during the count. || Sayım sırasında lokasyondaki hareketi durdurun.
+        ref: location-management
+      - name: Blind count || Kör sayım
+        text: Count without seeing the system quantity. || Sistem miktarını görmeden sayın.
+        ref: cycle-counting
+      - name: Recount differences || Fark tekrar sayımı
+        text: A second person counts any mismatch. || Uyuşmazlığı ikinci bir kişi sayar.
+        ref: stock-reconciliation
+      - name: Adjust || Düzeltme
+        text: Post the approved correction with a reason code. || Onaylı düzeltmeyi neden koduyla işleyin.
+        ref: stock-adjustment
+      - name: Find the cause || Neden bulma
+        text: Trace recent moves and fix the process. || Son hareketleri izleyip süreci düzeltin.
+        ref: root-cause-analysis
+    systems:
+      - WMS || WMS
+      - Handheld scanners || El terminalleri
+    controls:
+      - Approval limit for adjustments || Düzeltme onay limiti
+    risks:
+      - Adjusting without finding the cause || Neden bulunmadan düzeltme yapmak
+    opportunities:
+      - Count empty locations while passing || Geçerken boş lokasyonları saymak
+    scenario: Daily counts show that most differences sit in locations that hold two products. Mixed locations are banned and accuracy climbs within a month. || Günlük sayımlar farkların çoğunun iki ürün bulunan lokasyonlarda olduğunu gösterir. Karışık lokasyon yasaklanır ve doğruluk bir ayda yükselir.
+    rel:
+      measuredBy:
+        - inventory-accuracy
+        - shrinkage-rate
+      related:
+        - physical-inventory
+  - slug: returns-process
+    name: Returns Process || İade Süreci
+    category: logistics
+    sub: log-flows
+    def: Receiving returned goods, deciding what happens to them and refunding the customer. || İade edilen ürünün kabulü, akıbetine karar verilmesi ve müşteriye ödeme yapılması.
+    owner: Returns supervisor || İade sorumlusu
+    inputs:
+      - Return request || İade talebi
+      - Returned goods || İade edilen ürün
+    outputs:
+      - Refund || Para iadesi
+      - Goods back in stock, repaired or recycled || Stoğa dönen, onarılan ya da geri dönüştürülen ürün
+    steps:
+      - name: Request || Talep
+        text: The customer states the reason and receives a label. || Müşteri nedeni belirtir ve etiket alır.
+        ref: order-management
+      - name: Collection || Toplama noktası
+        text: Goods come back by carrier or through a store. || Ürün kargo ya da mağaza üzerinden döner.
+        ref: reverse-logistics
+      - name: Receipt || Kabul
+        text: Match the parcel to the original order. || Paketi asıl siparişle eşleştirin.
+        ref: receiving
+      - name: Grading || Sınıflandırma
+        text: Inspect and assign a condition. || Muayene edip durumunu belirleyin.
+        ref: quality-control
+      - name: Disposition || Karar
+        text: Restock, repair, sell at a discount or recycle. || Stoğa alın, onarın, indirimli satın ya da geri dönüştürün.
+        ref: circular-supply-chain
+      - name: Refund and learning || İade ödemesi ve öğrenme
+        text: Pay the customer and report reasons. || Müşteriye ödeyin ve nedenleri raporlayın.
+        ref: return-rate
+    systems:
+      - OMS || OMS
+      - WMS || WMS
+    controls:
+      - Photo of damaged goods || Hasarlı ürün fotoğrafı
+      - Time limit for grading || Sınıflandırma için süre sınırı
+    risks:
+      - Good stock loses value while waiting || Sağlam ürünün beklerken değer kaybetmesi
+      - Return fraud || İade suistimali
+    opportunities:
+      - Instant refund for low-risk customers || Düşük riskli müşteriye anında iade
+    scenario: A fashion seller grades returns within 24 hours in season, so most items can be sold again at full price. || Bir moda satıcısı sezonda iadeleri 24 saat içinde sınıflandırır; ürünlerin çoğu yeniden tam fiyata satılabilir.
+    rel:
+      related:
+        - reverse-logistics
+      measuredBy:
+        - return-rate
+  - slug: cross-docking-process
+    name: Cross-Docking Process || Çapraz Sevkiyat Süreci
+    category: logistics
+    sub: log-flows
+    def: Moving goods from inbound to outbound vehicles with little or no storage. || Ürünü depolamadan ya da çok kısa bekleterek giriş aracından çıkış aracına aktarma.
+    owner: Cross-dock supervisor || Çapraz sevkiyat sorumlusu
+    inputs:
+      - Shipping notices || Sevkiyat bildirimleri
+      - Store allocations || Mağaza dağıtım planı
+    outputs:
+      - Loaded outbound vehicles || Yüklenmiş çıkış araçları
+    steps:
+      - name: Plan the match || Eşleştirme planı
+        text: Link inbound loads to outbound demand in advance. || Giriş yüklerini çıkış talebiyle önceden eşleştirin.
+        ref: cross-docking
+      - name: Schedule doors || Kapı planı
+        text: Place related inbound and outbound doors close together. || İlgili giriş ve çıkış kapılarını yakın verin.
+        ref: dock-scheduling
+      - name: Receive and scan || Kabul ve okutma
+        text: Identify each unit at the door. || Her birimi kapıda tanımlayın.
+        ref: receiving
+      - name: Sort || Ayrıştırma
+        text: Split by destination. || Varış noktasına göre ayırın.
+        ref: sorting
+      - name: Load || Yükleme
+        text: Move directly to the waiting vehicle. || Doğrudan bekleyen araca taşıyın.
+        ref: loading
+    systems:
+      - WMS || WMS
+      - EDI || EDI
+      - Yard management system || Saha yönetim sistemi
+    controls:
+      - Time limit on the floor || Zeminde kalma süresi sınırı
+    risks:
+      - One late inbound truck delays many outbound ones || Geç kalan tek giriş aracı birçok çıkışı geciktirir
+    opportunities:
+      - Supplier pre-sorting by store || Tedarikçinin mağaza bazında ön ayrımı
+    scenario: Fresh bread arrives at 02:00, is sorted to forty stores and leaves by 04:00 without entering storage. || Taze ekmek 02:00'de gelir, kırk mağazaya ayrılır ve depolamaya girmeden 04:00'te çıkar.
+    rel:
+      related:
+        - cross-docking
+      measuredBy:
+        - truck-turnaround-time
+        - cost-per-pallet
+  - slug: procure-to-pay-process
+    name: Procure-to-Pay Process || Satın Almadan Ödemeye Süreci
+    abbr: P2P
+    category: procurement
+    sub: prc-sourcing
+    def: All steps from a need inside the company to paying the supplier. || Şirket içindeki ihtiyaçtan tedarikçiye ödemeye kadar tüm adımlar.
+    owner: Procurement manager || Satın alma müdürü
+    inputs:
+      - Purchase request || Satın alma talebi
+      - Contract and price list || Sözleşme ve fiyat listesi
+    outputs:
+      - Received goods || Teslim alınan mal
+      - Paid invoice || Ödenmiş fatura
+    steps:
+      - name: Request || Talep
+        text: The user describes the need and budget. || Kullanıcı ihtiyacı ve bütçeyi tanımlar.
+        ref: purchasing
+      - name: Approval || Onay
+        text: Approve by amount and cost centre. || Tutar ve masraf yerine göre onaylayın.
+        ref: compliance
+      - name: Purchase order || Satın alma siparişi
+        text: Send a numbered order with terms. || Şartları içeren numaralı siparişi gönderin.
+        ref: purchase-order
+      - name: Receipt || Kabul
+        text: Confirm quantity and quality. || Miktar ve kaliteyi onaylayın.
+        ref: receiving
+      - name: Invoice match || Fatura eşleştirme
+        text: Compare order, receipt and invoice. || Sipariş, kabul ve faturayı karşılaştırın.
+        ref: three-way-match
+      - name: Payment || Ödeme
+        text: Pay on the agreed date. || Anlaşılan tarihte ödeyin.
+        ref: working-capital
+    systems:
+      - ERP || ERP
+      - E-procurement portal || E-satın alma portalı
+    controls:
+      - Separate people order, receive and pay || Sipariş, kabul ve ödemeyi farklı kişiler yapar
+    risks:
+      - Orders placed without a contract || Sözleşmesiz sipariş
+      - Duplicate payment || Mükerrer ödeme
+    opportunities:
+      - Automatic payment when all three match || Üçü eşleşince otomatik ödeme
+    scenario: Most unmatched invoices come from price changes that never reached the system. Updating prices with the contract halves the queue at accounts payable. || Eşleşmeyen faturaların çoğu sisteme işlenmeyen fiyat değişikliklerinden gelir. Fiyatları sözleşmeyle birlikte güncellemek borçlar biriminin kuyruğunu yarıya indirir.
+    rel:
+      related:
+        - procurement
+        - purchase-order
+      measuredBy:
+        - purchase-order-cycle-time
+        - contract-compliance
+  - slug: order-to-cash-process
+    name: Order-to-Cash Process || Siparişten Tahsilata Süreci
+    abbr: O2C
+    category: ordering
+    sub: ord-replenish
+    def: All steps from receiving a customer order to collecting the payment. || Müşteri siparişinin alınmasından ödemenin tahsiline kadar tüm adımlar.
+    owner: Customer service manager || Müşteri hizmetleri yöneticisi
+    inputs:
+      - Customer order || Müşteri siparişi
+      - Credit limit || Kredi limiti
+    outputs:
+      - Invoice || Fatura
+      - Collected cash || Tahsil edilen nakit
+    steps:
+      - name: Order entry || Sipariş girişi
+        text: Capture items, price and date correctly. || Ürün, fiyat ve tarihi doğru girin.
+        ref: order-management
+      - name: Credit check || Kredi kontrolü
+        text: Release or hold by limit. || Limite göre serbest bırakın ya da bekletin.
+        ref: risk-assessment
+      - name: Allocation || Stok ayırma
+        text: Reserve stock for the order. || Siparişe stok ayırın.
+        ref: stock-reservation
+      - name: Fulfilment || Sipariş karşılama
+        text: Pick, pack and ship. || Toplayın, paketleyin, sevk edin.
+        ref: picking
+      - name: Delivery || Teslimat
+        text: Hand over and record proof. || Teslim edip kanıt alın.
+        ref: proof-of-delivery
+      - name: Invoice || Fatura
+        text: Bill what was delivered. || Teslim edileni faturalayın.
+        ref: erp
+      - name: Collection || Tahsilat
+        text: Receive payment and resolve disputes. || Ödemeyi alın, itirazları çözün.
+        ref: cash-conversion-cycle
+    systems:
+      - OMS || OMS
+      - ERP || ERP
+    controls:
+      - Invoice only after proof of delivery || Faturayı yalnızca teslimat kanıtıyla kesmek
+    risks:
+      - Wrong price master data || Hatalı fiyat ana verisi
+      - Disputes that delay payment || Ödemeyi geciktiren itirazlar
+    opportunities:
+      - Customer self-service for order status || Sipariş durumunu müşterinin kendisinin görmesi
+    scenario: Customers delay payment because deliveries and invoices differ. Invoicing from the confirmed delivery quantity removes most disputes. || Teslimat ve fatura farklı olduğu için müşteriler ödemeyi geciktirir. Faturayı onaylı teslim miktarından kesmek itirazların çoğunu kaldırır.
+    rel:
+      related:
+        - order-management
+      measuredBy:
+        - order-cycle-time
+        - cash-conversion-cycle
+  - slug: sales-operations-planning-process
+    name: S&OP Process || S&OP Süreci
+    category: scm
+    sub: scm-planning
+    def: A monthly cycle that brings sales, operations and finance to one agreed plan. || Satış, operasyon ve finansı tek bir ortak planda buluşturan aylık döngü.
+    owner: S&OP lead || S&OP lideri
+    inputs:
+      - Statistical forecast || İstatistiksel tahmin
+      - Capacity and stock data || Kapasite ve stok verisi
+      - Budget || Bütçe
+    outputs:
+      - One approved plan || Onaylı tek plan
+      - List of decisions || Karar listesi
+    steps:
+      - name: Data review || Veri gözden geçirme
+        text: Close last month and check forecast error. || Geçen ayı kapatıp tahmin hatasını kontrol edin.
+        ref: forecast-accuracy
+      - name: Demand review || Talep gözden geçirme
+        text: Agree on unconstrained demand. || Kısıtsız talepte uzlaşın.
+        ref: demand-planning
+      - name: Supply review || Arz gözden geçirme
+        text: Test demand against capacity and stock. || Talebi kapasite ve stokla sınayın.
+        ref: supply-planning
+      - name: Reconciliation || Uzlaştırma
+        text: Prepare options with cost and service impact. || Maliyet ve hizmet etkisiyle seçenekler hazırlayın.
+        ref: integrated-business-planning
+      - name: Executive meeting || Yönetim toplantısı
+        text: Decide and record one plan. || Karar verip tek planı kaydedin.
+        ref: sales-and-operations-planning
+    systems:
+      - Planning software || Planlama yazılımı
+      - ERP || ERP
+    controls:
+      - Decisions recorded with owners || Sorumlusuyla kaydedilen kararlar
+    risks:
+      - The meeting discusses the past instead of deciding || Toplantının karar yerine geçmişi tartışması
+      - Each function keeps its own numbers || Her birimin kendi rakamını kullanması
+    opportunities:
+      - Scenario comparison before the meeting || Toplantı öncesi senaryo karşılaştırması
+    scenario: Sales expects a strong summer, but cold storage is full from June. Seeing this in March gives time to rent external space instead of losing sales. || Satış güçlü bir yaz bekler, ancak soğuk depo hazirandan itibaren doludur. Bunu martta görmek, satış kaybetmek yerine dış alan kiralamaya zaman tanır.
+    rel:
+      related:
+        - sales-and-operations-planning
+      measuredBy:
+        - forecast-accuracy
+        - forecast-bias
+  - slug: supplier-selection-process
+    name: Supplier Selection Process || Tedarikçi Seçim Süreci
+    category: procurement
+    sub: prc-sourcing
+    def: Choosing a supplier through defined needs, comparable offers and agreed criteria. || Tanımlı ihtiyaç, karşılaştırılabilir teklif ve kararlaştırılmış ölçütlerle tedarikçi seçme.
+    owner: Category buyer || Kategori satın alma uzmanı
+    inputs:
+      - Specification and volume || Şartname ve hacim
+      - Market information || Pazar bilgisi
+    outputs:
+      - Signed contract || İmzalı sözleşme
+    steps:
+      - name: Define need || İhtiyaç tanımı
+        text: Agree on specification, volume and service. || Şartname, hacim ve hizmet üzerinde anlaşın.
+        ref: strategic-sourcing
+      - name: Market scan || Pazar taraması
+        text: Collect information with an RFI. || RFI ile bilgi toplayın.
+        ref: request-for-information
+      - name: Invite offers || Teklif isteme
+        text: Send an RFQ or RFP with the same data to all. || Herkese aynı verilerle RFQ ya da RFP gönderin.
+        ref: request-for-proposal
+      - name: Evaluate || Değerlendirme
+        text: Score cost, quality, risk and delivery. || Maliyet, kalite, risk ve teslimatı puanlayın.
+        ref: supplier-evaluation
+      - name: Verify || Doğrulama
+        text: Visit, sample and check references. || Ziyaret edin, numune alın, referansları kontrol edin.
+        ref: risk-assessment
+      - name: Negotiate and sign || Pazarlık ve imza
+        text: Agree on terms and performance measures. || Şartlar ve performans ölçütlerinde anlaşın.
+        ref: contract-management
+    systems:
+      - E-sourcing platform || E-ihale platformu
+    controls:
+      - Criteria and weights fixed before offers open || Teklifler açılmadan sabitlenen ölçüt ve ağırlıklar
+    risks:
+      - Choosing on unit price alone || Yalnızca birim fiyata göre seçmek
+      - Dependence on one source || Tek kaynağa bağımlılık
+    opportunities:
+      - Use total cost in the comparison || Karşılaştırmada toplam maliyeti kullanmak
+    scenario: The cheapest pallet supplier delivers every three weeks. Counting storage and stockout risk, the second offer with weekly deliveries turns out cheaper. || En ucuz palet tedarikçisi üç haftada bir teslim eder. Depolama ve yokluk riski hesaba katılınca haftalık teslimat yapan ikinci teklif daha ucuz çıkar.
+    rel:
+      related:
+        - supplier-selection
+      measuredBy:
+        - procurement-savings-rate
+  - slug: supplier-onboarding-process
+    name: Supplier Onboarding Process || Tedarikçi Devreye Alma Süreci
+    category: procurement
+    sub: prc-supplier
+    def: Preparing a new supplier to deliver correctly from the first order. || Yeni tedarikçiyi ilk siparişten itibaren doğru teslimat yapacak şekilde hazırlama.
+    owner: Supplier manager || Tedarikçi yöneticisi
+    inputs:
+      - Signed contract || İmzalı sözleşme
+      - Company and bank details || Şirket ve banka bilgileri
+    outputs:
+      - Active supplier record || Aktif tedarikçi kaydı
+      - Approved first delivery || Onaylı ilk teslimat
+    steps:
+      - name: Document check || Belge kontrolü
+        text: Verify registration, tax and certificates. || Sicil, vergi ve sertifikaları doğrulayın.
+        ref: supplier-compliance
+      - name: Master data || Ana veri
+        text: Create supplier, item, case and pallet data. || Tedarikçi, ürün, koli ve palet verisini oluşturun.
+        ref: erp
+      - name: Logistics briefing || Lojistik bilgilendirme
+        text: Share label, pallet and booking rules. || Etiket, palet ve randevu kurallarını paylaşın.
+        ref: dock-scheduling
+      - name: Connection test || Bağlantı testi
+        text: Test order and shipping messages. || Sipariş ve sevk mesajlarını test edin.
+        ref: edi
+      - name: Pilot order || Deneme siparişi
+        text: Check the first delivery closely. || İlk teslimatı yakından kontrol edin.
+        ref: quality-control
+      - name: Review || Gözden geçirme
+        text: Correct issues before volume grows. || Hacim artmadan sorunları düzeltin.
+        ref: supplier-performance
+    systems:
+      - ERP || ERP
+      - Supplier portal || Tedarikçi portalı
+    controls:
+      - Bank details confirmed through a second channel || Banka bilgisinin ikinci kanaldan doğrulanması
+    risks:
+      - Wrong case size in master data || Ana veride hatalı koli içi adet
+      - Payment fraud || Ödeme dolandırıcılığı
+    opportunities:
+      - One standard checklist for all categories || Tüm kategoriler için tek standart liste
+    scenario: The pilot pallet is 5 cm too high for the rack. It is corrected before 300 pallets arrive. || Deneme paleti raf için 5 cm yüksektir. 300 palet gelmeden önce düzeltilir.
+    rel:
+      related:
+        - supplier-relationship-management
+      measuredBy:
+        - supplier-on-time-delivery
+        - supplier-defect-rate
+  - slug: demand-planning-process
+    name: Demand Planning Process || Talep Planlama Süreci
+    category: ordering
+    sub: ord-forecast
+    def: Building a shared view of future demand from statistics and business knowledge. || İstatistik ve iş bilgisinden gelecekteki talebe dair ortak bir görüş oluşturma.
+    owner: Demand planner || Talep planlama uzmanı
+    inputs:
+      - Clean sales history || Temiz satış geçmişi
+      - Promotion and price plans || Promosyon ve fiyat planları
+    outputs:
+      - Agreed forecast || Uzlaşılan tahmin
+      - List of assumptions || Varsayım listesi
+    steps:
+      - name: Clean history || Geçmişi temizleme
+        text: Mark stockouts and one-off sales. || Yokluk ve tek seferlik satışları işaretleyin.
+        ref: stockout
+      - name: Statistical forecast || İstatistiksel tahmin
+        text: Choose a model per demand pattern. || Talep düzenine göre model seçin.
+        ref: statistical-forecast
+      - name: Add knowledge || Bilgi ekleme
+        text: Include promotions, listings and events. || Promosyon, yeni ürün ve etkinlikleri ekleyin.
+        ref: promotion-management
+      - name: Agree || Uzlaşma
+        text: Settle one number with sales. || Satışla tek rakamda uzlaşın.
+        ref: demand-planning
+      - name: Measure || Ölçme
+        text: Track accuracy and bias, and learn. || Doğruluk ve sapmayı izleyip öğrenin.
+        ref: forecast-bias
+    systems:
+      - Forecasting software || Tahmin yazılımı
+      - BI || BI
+    controls:
+      - Every manual change has a reason || Her manuel değişikliğin nedeni yazılır
+    risks:
+      - Targets entered as forecasts || Hedeflerin tahmin olarak girilmesi
+    opportunities:
+      - Measure whether manual changes improve the result || Manuel müdahalelerin sonucu iyileştirip iyileştirmediğini ölçmek
+    scenario: Comparing both versions shows that planners' small changes make the forecast worse. They now change only items with real news. || İki sürümün karşılaştırılması, küçük manuel değişikliklerin tahmini kötüleştirdiğini gösterir. Artık yalnızca gerçekten yeni bilgi olan ürünler değiştirilir.
+    rel:
+      related:
+        - demand-forecasting
+      measuredBy:
+        - forecast-accuracy
+        - forecast-bias
+  - slug: product-listing-process
+    name: New Product Listing Process || Yeni Ürün Listeleme Süreci
+    category: retail
+    sub: ret-commercial
+    def: Bringing a new product from the buying decision to the shelf. || Yeni ürünü satın alma kararından rafa taşıma.
+    owner: Category manager || Kategori yöneticisi
+    inputs:
+      - Assortment decision || Çeşit kararı
+      - Supplier product data || Tedarikçi ürün verisi
+    outputs:
+      - Product on shelf on launch day || Lansman günü rafta olan ürün
+    steps:
+      - name: Decide || Karar
+        text: Define role, price and what it replaces. || Ürünün rolünü, fiyatını ve neyin yerine geçeceğini belirleyin.
+        ref: assortment-planning
+      - name: Create data || Veri oluşturma
+        text: Enter barcode, dimensions and case size. || Barkod, ölçü ve koli içi adedi girin.
+        ref: barcode
+      - name: Plan space || Alan planı
+        text: Update the planogram. || Planogramı güncelleyin.
+        ref: planogram
+      - name: First order || İlk sipariş
+        text: Estimate from similar products. || Benzer ürünlere göre tahmin edin.
+        ref: order-forecasting
+      - name: Launch || Lansman
+        text: Deliver to stores and check shelves. || Mağazalara gönderip rafı kontrol edin.
+        ref: store-compliance
+      - name: Review || Değerlendirme
+        text: Compare sales with the plan after some weeks. || Birkaç hafta sonra satışı planla karşılaştırın.
+        ref: sell-through-rate
+    systems:
+      - Product data system || Ürün veri sistemi
+      - Space planning software || Alan planlama yazılımı
+    controls:
+      - Physical sample measured before data approval || Veri onayından önce numunenin ölçülmesi
+    risks:
+      - Old product keeps its space || Eski ürünün yerini koruması
+      - Wrong dimensions || Hatalı ölçü
+    opportunities:
+      - Test in a few stores first || Önce birkaç mağazada denemek
+    scenario: A new snack launches in 20 stores first. Sales are strong only near schools, so the national order is cut before it is placed. || Yeni bir atıştırmalık önce 20 mağazada satılır. Yalnızca okul yakınlarında güçlü satınca, ulusal sipariş verilmeden küçültülür.
+    rel:
+      related:
+        - category-management
+      measuredBy:
+        - sell-through-rate
+        - planogram-compliance
+  - slug: promotion-process
+    name: Promotion Execution Process || Promosyon Uygulama Süreci
+    category: retail
+    sub: ret-commercial
+    def: Planning, supplying, displaying and evaluating a price or theme promotion. || Fiyat ya da tema promosyonunu planlama, tedarik etme, teşhir etme ve değerlendirme.
+    owner: Promotion manager || Promosyon yöneticisi
+    inputs:
+      - Campaign calendar || Kampanya takvimi
+      - Supplier funding || Tedarikçi katkısı
+    outputs:
+      - Promotion result report || Promosyon sonuç raporu
+    steps:
+      - name: Set the goal || Hedef belirleme
+        text: Choose traffic, volume or clearance. || Trafik, hacim ya da tasfiyeden birini seçin.
+        ref: promotion-management
+      - name: Forecast uplift || Artış tahmini
+        text: Use past promotions with similar discounts. || Benzer indirimli geçmiş promosyonları kullanın.
+        ref: sales-forecast
+      - name: Secure supply || Tedarik
+        text: Order early and agree on returns. || Erken sipariş verin, iadede anlaşın.
+        ref: supply-planning
+      - name: Prepare stores || Mağaza hazırlığı
+        text: Send display plan, labels and stock. || Teşhir planı, etiket ve stoğu gönderin.
+        ref: visual-merchandising
+      - name: Run and refill || Uygulama ve dolum
+        text: Check price and display daily. || Fiyatı ve teşhiri her gün kontrol edin.
+        ref: price-integrity
+      - name: Evaluate || Değerlendirme
+        text: Count extra margin and leftover stock. || Ek kârı ve kalan stoğu hesaplayın.
+        ref: gross-margin
+    systems:
+      - Promotion planning tool || Promosyon planlama aracı
+      - POS || POS
+    controls:
+      - Price tested at the till before opening || Açılıştan önce kasada fiyat testi
+    risks:
+      - Leftover stock after the end || Bitişten sonra kalan stok
+      - Cannibalised sales || Diğer ürünlerin satışını düşürme
+    opportunities:
+      - Send a second allocation based on early sales || İlk satışlara göre ikinci dağıtım
+    scenario: Only 60 percent of stock ships before the promotion. The rest follows on day three to stores that really sell, and leftovers shrink. || Promosyon öncesinde stoğun yalnızca yüzde 60'ı gönderilir. Kalanı üçüncü gün gerçekten satan mağazalara gider ve artan stok azalır.
+    rel:
+      related:
+        - promotion-management
+        - campaign-management
+      measuredBy:
+        - sell-through-rate
+        - markdown-rate
+  - slug: last-mile-process
+    name: Last Mile Delivery Process || Son Kilometre Teslimat Süreci
+    category: logistics
+    sub: log-flows
+    def: Carrying an order from the last hub to the customer's door or pickup point. || Siparişi son aktarma merkezinden müşterinin kapısına ya da teslim noktasına ulaştırma.
+    owner: Last mile manager || Son kilometre yöneticisi
+    inputs:
+      - Sorted parcels || Ayrıştırılmış gönderiler
+      - Address and time window || Adres ve zaman aralığı
+    outputs:
+      - Delivered parcels || Teslim edilen gönderiler
+      - Failed deliveries with reason || Nedeniyle başarısız teslimatlar
+    steps:
+      - name: Sort to route || Rotaya ayırma
+        text: Group parcels by area and sequence. || Gönderileri bölge ve sıraya göre gruplayın.
+        ref: sorting
+      - name: Inform customer || Müşteriyi bilgilendirme
+        text: Send the window and allow changes. || Zaman aralığını bildirip değişikliğe izin verin.
+        ref: delivery-window
+      - name: Drive || Dağıtım
+        text: Follow the optimised route. || Eniyilenmiş rotayı izleyin.
+        ref: route-optimization
+      - name: Hand over || Teslim
+        text: Deliver, or use a neighbour, locker or pickup point as agreed. || Teslim edin ya da anlaşıldıysa komşu, dolap ya da teslim noktası kullanın.
+        ref: last-mile-delivery
+      - name: Prove || Kanıt
+        text: Record code, signature or photo. || Kod, imza ya da fotoğraf alın.
+        ref: proof-of-delivery
+      - name: Close || Kapanış
+        text: Return undelivered parcels and fix addresses. || Teslim edilemeyenleri döndürüp adresleri düzeltin.
+        ref: first-attempt-delivery
+    systems:
+      - Route optimisation || Rota optimizasyonu
+      - Driver app || Sürücü uygulaması
+    controls:
+      - Delivery code for valuable parcels || Değerli gönderide teslimat kodu
+    risks:
+      - Customer not at home || Müşterinin evde olmaması
+      - Parking and access limits || Park ve giriş kısıtları
+    opportunities:
+      - Parcel lockers || Kargo dolapları
+      - Evening deliveries || Akşam teslimatı
+    scenario: Evening slots in two districts cut failed deliveries enough to pay for the later shift. || İki ilçede akşam teslimatı, başarısız teslimatları geç vardiyanın maliyetini karşılayacak kadar azaltır.
+    rel:
+      related:
+        - last-mile-delivery
+      measuredBy:
+        - first-attempt-delivery
+        - cost-per-delivery
+  - slug: ecommerce-fulfillment-process
+    name: E-Commerce Fulfillment Process || E-Ticaret Sipariş Karşılama Süreci
+    category: retail
+    sub: ret-omni
+    def: Processing many small online orders from payment to handover to the carrier. || Çok sayıda küçük online siparişi ödemeden taşıyıcıya teslime kadar işleme.
+    owner: Fulfilment centre manager || Sipariş karşılama merkezi müdürü
+    inputs:
+      - Paid orders || Ödenmiş siparişler
+      - Available stock || Kullanılabilir stok
+    outputs:
+      - Parcels handed to carriers || Taşıyıcıya verilen gönderiler
+    steps:
+      - name: Import orders || Sipariş alma
+        text: Receive orders continuously and reserve stock. || Siparişleri sürekli alıp stok ayırın.
+        ref: oms
+      - name: Group || Gruplama
+        text: Separate single-item from multi-item orders. || Tek ürünlü siparişleri çok ürünlülerden ayırın.
+        ref: batch-picking
+      - name: Pick || Toplama
+        text: Collect batches into totes or carts. || Partileri kasa ya da arabaya toplayın.
+        ref: cluster-picking
+      - name: Sort and check || Ayrıştırma ve kontrol
+        text: Divide by order and scan. || Siparişe göre ayırıp okutun.
+        ref: sorting
+      - name: Pack || Paketleme
+        text: Use the smallest suitable package. || Uygun en küçük ambalajı kullanın.
+        ref: packing
+      - name: Label and hand over || Etiket ve teslim
+        text: Sort by carrier before cut-off. || Son saatten önce taşıyıcıya göre ayırın.
+        ref: carrier-management
+    systems:
+      - OMS || OMS
+      - WMS || WMS
+      - Carrier integration || Kargo entegrasyonu
+    controls:
+      - Scan every item at packing || Paketlemede her ürünü okutmak
+    risks:
+      - Overselling when stock is not live || Stok güncel değilse fazla satış
+      - Peak days || Yoğun günler
+    opportunities:
+      - Pack single-item orders directly from the cart || Tek ürünlü siparişi doğrudan arabadan paketlemek
+    scenario: More than half the orders hold one item. Giving them their own line doubles the packing rate for that group. || Siparişlerin yarısından fazlası tek ürünlüdür. Ayrı bir hat, bu grubun paketleme hızını iki katına çıkarır.
+    rel:
+      related:
+        - ecommerce-fulfillment
+      measuredBy:
+        - order-cycle-time
+        - packing-productivity
+        - cost-per-order
+  - slug: click-and-collect-process
+    name: Click and Collect Process || Mağazadan Teslim Süreci
+    category: retail
+    sub: ret-omni
+    def: Preparing an online order in a store for the customer to pick up. || Online siparişi, müşterinin teslim alması için mağazada hazırlama.
+    owner: Store manager || Mağaza müdürü
+    inputs:
+      - Online order || Online sipariş
+      - Store stock || Mağaza stoğu
+    outputs:
+      - Order collected by the customer || Müşterinin teslim aldığı sipariş
+    steps:
+      - name: Receive order || Sipariş alma
+        text: Alert staff on the handheld. || Çalışanı el terminalinde uyarın.
+        ref: oms
+      - name: Pick from shelf || Raftan toplama
+        text: Collect quickly, before another customer buys it. || Başka müşteri almadan hızla toplayın.
+        ref: piece-picking
+      - name: Handle missing items || Eksik ürün
+        text: Offer a substitute or refund. || Muadil ya da iade önerin.
+        ref: exception-management
+      - name: Store || Bekletme
+        text: Keep in a marked place at the right temperature. || İşaretli yerde, doğru sıcaklıkta saklayın.
+        ref: click-and-collect
+      - name: Hand over || Teslim
+        text: Check the code and give the order. || Kodu kontrol edip siparişi verin.
+        ref: proof-of-delivery
+    systems:
+      - OMS || OMS
+      - Store handheld || Mağaza el terminali
+    controls:
+      - Expiry time for uncollected orders || Alınmayan sipariş için süre sınırı
+    risks:
+      - Wrong stock record leads to cancellation || Hatalı stok kaydı iptale yol açar
+    opportunities:
+      - Extra sales at pickup || Teslim sırasında ek satış
+    scenario: The store offers only items with at least three units online. Cancellations drop because small record errors no longer matter. || Mağaza, yalnızca en az üç adet stoğu olan ürünleri online sunar. Küçük kayıt hataları önemini yitirdiği için iptaller azalır.
+    rel:
+      related:
+        - click-and-collect
+      measuredBy:
+        - click-and-collect-ready-time
+        - cancellation-rate
+  - slug: cold-chain-process
+    name: Cold Chain Process || Soğuk Zincir Süreci
+    category: scm
+    sub: scm-foundations
+    def: Keeping temperature-sensitive goods within their range from producer to customer. || Sıcaklığa duyarlı ürünleri üreticiden müşteriye kadar belirlenen aralıkta tutma.
+    owner: Cold chain quality manager || Soğuk zincir kalite yöneticisi
+    inputs:
+      - Temperature requirement || Sıcaklık şartı
+      - Pre-cooled vehicle || Ön soğutulmuş araç
+    outputs:
+      - Product with an unbroken temperature record || Kesintisiz sıcaklık kaydı olan ürün
+    steps:
+      - name: Pre-cool || Ön soğutma
+        text: Bring vehicle and packaging to temperature. || Aracı ve ambalajı sıcaklığa getirin.
+        ref: cold-chain-management
+      - name: Load fast || Hızlı yükleme
+        text: Use sealed docks and limit open-door time. || Körüklü rampa kullanın, kapı açık süresini sınırlayın.
+        ref: dock-shelter
+      - name: Monitor || İzleme
+        text: Log temperature during transport. || Taşıma boyunca sıcaklığı kaydedin.
+        ref: internet-of-things
+      - name: Receive || Kabul
+        text: Check the log and measure product temperature. || Kaydı inceleyip ürün sıcaklığını ölçün.
+        ref: cold-chain-compliance
+      - name: Store || Depolama
+        text: Keep in the right zone with FEFO. || Doğru bölgede FEFO ile saklayın.
+        ref: fefo
+      - name: React || Müdahale
+        text: Hold and assess goods after any excursion. || Her sapmada ürünü bloke edip değerlendirin.
+        ref: non-conformance
+    systems:
+      - Data loggers || Veri kaydediciler
+      - Telematics || Telematik
+      - WMS || WMS
+    controls:
+      - Alarm limits per product group || Ürün grubuna göre alarm sınırları
+      - Calibrated sensors || Kalibre edilmiş sensörler
+    risks:
+      - Waiting on a warm dock || Sıcak rampada bekleme
+      - Mixed loads with different ranges || Farklı sıcaklık isteyen karma yükler
+    opportunities:
+      - Multi-temperature vehicles || Çok sıcaklıklı araçlar
+    scenario: Sensors show that the warmest moment is not the road but 25 minutes on the dock. Calling pallets only when the door is ready solves it. || Sensörler en sıcak anın yol değil, rampadaki 25 dakika olduğunu gösterir. Paletleri ancak kapı hazır olunca çağırmak sorunu çözer.
+    rel:
+      related:
+        - cold-chain-management
+      measuredBy:
+        - temperature-compliance
+        - expiry-loss-rate
+  - slug: recall-process
+    name: Product Recall Process || Ürün Geri Çağırma Süreci
+    category: quality
+    sub: qua-standards
+    def: Finding, stopping and recovering unsafe products quickly and completely. || Güvensiz ürünleri hızla ve eksiksiz bulma, durdurma ve geri toplama.
+    owner: Quality manager || Kalite müdürü
+    inputs:
+      - Safety alert || Güvenlik uyarısı
+      - Batch and delivery records || Parti ve teslimat kayıtları
+    outputs:
+      - Recovered products || Geri toplanan ürünler
+      - Report to the authority || Yetkili kuruma rapor
+    steps:
+      - name: Decide || Karar
+        text: Assess the risk and define the affected batches. || Riski değerlendirip etkilenen partileri belirleyin.
+        ref: risk-assessment
+      - name: Block || Bloke etme
+        text: Stop stock in warehouses, stores and tills. || Depo, mağaza ve kasadaki stoğu durdurun.
+        ref: stock-integrity
+      - name: Trace || İzleme
+        text: Identify who received the batches. || Partilerin kime gittiğini belirleyin.
+        ref: traceability
+      - name: Inform || Bilgilendirme
+        text: Notify customers and authorities. || Müşterileri ve yetkilileri bilgilendirin.
+        ref: compliance
+      - name: Recover || Geri toplama
+        text: Collect, count and separate the goods. || Ürünleri toplayın, sayın ve ayırın.
+        ref: reverse-logistics
+      - name: Learn || Öğrenme
+        text: Remove the cause and test the process yearly. || Nedeni giderin ve süreci her yıl deneyin.
+        ref: capa
+    systems:
+      - WMS || WMS
+      - POS block || Kasa blokajı
+    controls:
+      - Reconciliation of shipped and recovered quantity || Sevk edilen ve geri alınan miktar mutabakatı
+    risks:
+      - Missing batch records || Eksik parti kaydı
+    opportunities:
+      - Yearly mock recall || Yıllık tatbikat
+    scenario: A yearly drill finds that stores cannot report batch numbers. Batch scanning is added at store receipt before a real case occurs. || Yıllık tatbikat, mağazaların parti numarası bildiremediğini ortaya çıkarır. Gerçek olay yaşanmadan mağaza kabulüne parti okutma eklenir.
+    rel:
+      related:
+        - traceability
+        - lot-tracking
+      measuredBy:
+        - complaint-rate
+  - slug: incident-management-process
+    name: Safety Incident Process || İş Kazası ve Olay Yönetimi Süreci
+    category: quality
+    sub: qua-safety
+    def: Responding to accidents and near misses, and preventing them from happening again. || Kaza ve ramak kala olaylara müdahale etme ve tekrarını önleme.
+    owner: Safety manager || İş güvenliği yöneticisi
+    inputs:
+      - Incident report || Olay bildirimi
+    outputs:
+      - Investigated case || İncelenmiş vaka
+      - Implemented measures || Uygulanan önlemler
+    steps:
+      - name: Make safe || Güvene alma
+        text: Help people first and secure the area. || Önce insanlara yardım edin, alanı güvene alın.
+        ref: occupational-health-safety
+      - name: Report || Bildirim
+        text: Record the event and meet legal deadlines. || Olayı kaydedin, yasal süreleri gözetin.
+        ref: incident
+      - name: Investigate || İnceleme
+        text: Collect facts and talk to witnesses. || Bulguları toplayın, tanıklarla görüşün.
+        ref: root-cause-analysis
+      - name: Act || Önlem
+        text: Choose measures that remove the hazard first. || Önce tehlikeyi ortadan kaldıran önlemleri seçin.
+        ref: corrective-action
+      - name: Share || Paylaşım
+        text: Tell all shifts and sites what was learned. || Öğrenilenleri tüm vardiya ve tesislerle paylaşın.
+        ref: near-miss
+    systems:
+      - Incident register || Olay kayıt sistemi
+    controls:
+      - Actions closed on time || Zamanında kapatılan önlemler
+    risks:
+      - Under-reporting from fear of blame || Suçlanma korkusuyla eksik bildirim
+    opportunities:
+      - Mobile reporting with a photo || Mobil ve fotoğraflı bildirim
+    scenario: Three near misses at one crossing in a month lead to a barrier and a mirror, before anyone is hurt. || Aynı kavşakta bir ayda üç ramak kala olay, kimse yaralanmadan bariyer ve ayna konmasını sağlar.
+    rel:
+      related:
+        - near-miss
+        - accident
+      measuredBy:
+        - incident-rate
+        - near-miss-reporting-rate
+  - slug: capa-process
+    name: CAPA Process || Düzeltici ve Önleyici Faaliyet Süreci
+    category: quality
+    sub: qua-quality
+    def: Correcting a non-conformance, removing its cause and preventing similar ones. || Uygunsuzluğu düzeltme, nedenini giderme ve benzerlerini önleme.
+    owner: Quality engineer || Kalite mühendisi
+    inputs:
+      - Non-conformance or audit finding || Uygunsuzluk ya da denetim bulgusu
+    outputs:
+      - Closed CAPA with proof of effect || Etkisi kanıtlanmış kapalı CAPA
+    steps:
+      - name: Record || Kayıt
+        text: Describe the problem and its risk. || Sorunu ve riskini tanımlayın.
+        ref: non-conformance
+      - name: Contain || Sınırlama
+        text: Stop the effect immediately. || Etkiyi hemen durdurun.
+        ref: stock-integrity
+      - name: Analyse || Analiz
+        text: Find the root cause. || Kök nedeni bulun.
+        ref: root-cause-analysis
+      - name: Act || Uygulama
+        text: Implement corrective and preventive action. || Düzeltici ve önleyici faaliyeti uygulayın.
+        ref: capa
+      - name: Verify || Doğrulama
+        text: Check the effect after a set period. || Belirlenen süre sonunda etkiyi kontrol edin.
+        ref: quality-assurance
+    systems:
+      - Quality management software || Kalite yönetim yazılımı
+    controls:
+      - Separate person verifies the effect || Etkiyi farklı bir kişi doğrular
+    risks:
+      - Closing on promises instead of evidence || Kanıt yerine sözle kapatma
+    opportunities:
+      - Trend review across cases || Vakalar arası eğilim incelemesi
+    scenario: Labels fall off in the freezer. The fix is not relabelling but a different adhesive, checked again after thirty days. || Etiketler dondurucuda düşer. Çözüm yeniden etiketlemek değil, farklı bir yapışkandır; otuz gün sonra yeniden kontrol edilir.
+    rel:
+      related:
+        - capa
+        - corrective-action
+      measuredBy:
+        - audit-score
+        - complaint-rate
+  - slug: wms-implementation-process
+    name: WMS Implementation Process || WMS Devreye Alma Süreci
+    category: project
+    sub: prj-delivery
+    def: Introducing a warehouse management system, from requirements to stable operation. || Depo yönetim sistemini ihtiyaç analizinden istikrarlı operasyona kadar devreye alma.
+    owner: Project manager || Proje yöneticisi
+    inputs:
+      - Business case || İş gerekçesi
+      - Process descriptions || Süreç tanımları
+    outputs:
+      - Live system || Canlı sistem
+      - Trained users || Eğitimli kullanıcılar
+    steps:
+      - name: Charter || Proje beratı
+        text: Agree on goals, scope and sponsor. || Hedef, kapsam ve sponsor üzerinde anlaşın.
+        ref: project-charter
+      - name: Design || Tasarım
+        text: Decide the future process before configuring. || Ayarlamadan önce gelecek süreci belirleyin.
+        ref: process-mapping
+      - name: Clean data || Veri temizliği
+        text: Correct items, units and locations. || Ürün, birim ve lokasyonları düzeltin.
+        ref: location-management
+      - name: Test || Test
+        text: Run full order cycles with real cases. || Gerçek örneklerle uçtan uca test yapın.
+        ref: pilot-implementation
+      - name: Train || Eğitim
+        text: Practise on real devices. || Gerçek cihazlarda uygulama yaptırın.
+        ref: change-management
+      - name: Go-live || Canlıya geçiş
+        text: Start in a quiet week with support on the floor. || Sakin bir haftada, sahada destekle başlayın.
+        ref: go-live
+      - name: Review || Gözden geçirme
+        text: Fix issues and compare with the business case. || Sorunları giderin, iş gerekçesiyle karşılaştırın.
+        ref: post-implementation-review
+    systems:
+      - WMS || WMS
+      - ERP interface || ERP entegrasyonu
+    controls:
+      - Written go or no-go criteria || Yazılı geç ya da bekle ölçütleri
+      - Fallback plan || Geri dönüş planı
+    risks:
+      - Poor master data || Zayıf ana veri
+      - Too much customisation || Aşırı özelleştirme
+    opportunities:
+      - Drop old workarounds || Eski geçici çözümleri bırakmak
+    scenario: The test week shows 4 percent of items without dimensions. Go-live moves by two weeks, and the first day runs without blocked putaway. || Test haftası ürünlerin yüzde 4'ünde ölçü olmadığını gösterir. Canlıya geçiş iki hafta ertelenir ve ilk gün yerleştirme tıkanmadan geçer.
+    rel:
+      related:
+        - wms
+        - change-management
+      measuredBy:
+        - inventory-accuracy
+        - picking-productivity
+  - slug: slotting-process
+    name: Slotting Process || Yerleşim (Slotting) Süreci
+    category: warehouse
+    sub: wh-storage
+    def: Giving each product the pick location that saves the most effort. || Her ürüne en çok emek tasarrufu sağlayan toplama lokasyonunu verme.
+    owner: Warehouse engineer || Depo mühendisi
+    inputs:
+      - Order history || Sipariş geçmişi
+      - Product dimensions || Ürün ölçüleri
+    outputs:
+      - New location plan || Yeni lokasyon planı
+    steps:
+      - name: Analyse || Analiz
+        text: Rank products by number of picks. || Ürünleri toplama sayısına göre sıralayın.
+        ref: abc-analysis
+      - name: Set rules || Kural belirleme
+        text: Include weight, size, family and hazard. || Ağırlık, boyut, aile ve tehlike kurallarını ekleyin.
+        ref: slotting
+      - name: Assign || Atama
+        text: Place fast movers between knee and shoulder height near packing. || Hızlı ürünleri paketlemeye yakın, diz ile omuz arası yüksekliğe koyun.
+        ref: warehouse-layout
+      - name: Move || Taşıma
+        text: Relocate in small daily groups. || Günlük küçük gruplar hâlinde taşıyın.
+        ref: re-slotting
+      - name: Measure || Ölçme
+        text: Compare pick rate before and after. || Toplama hızını öncesi ve sonrasıyla karşılaştırın.
+        ref: picking-productivity
+    systems:
+      - WMS || WMS
+      - Slotting software || Yerleşim yazılımı
+    controls:
+      - Benefit larger than the cost of moving || Taşıma maliyetini aşan fayda
+    risks:
+      - Congestion when all fast movers share one aisle || Hızlı ürünlerin tek koridorda toplanmasıyla tıkanma
+    opportunities:
+      - Re-slot before each season || Her sezon öncesi yeniden yerleşim
+    scenario: Spreading the top 50 items over three aisles instead of one removes queues and keeps most of the walking benefit. || İlk 50 ürünü tek koridor yerine üç koridora yaymak kuyruğu kaldırır ve yürüme kazancının çoğunu korur.
+    rel:
+      related:
+        - slotting
+        - re-slotting
+      measuredBy:
+        - picking-productivity
+        - space-utilization
+  - slug: dock-appointment-process
+    name: Dock Appointment Process || Rampa Randevu Süreci
+    category: logistics
+    sub: log-yard
+    def: Booking, receiving and releasing vehicles so that doors and people are used evenly. || Kapı ve çalışanların dengeli kullanılması için araçlara randevu verme, kabul ve çıkış.
+    owner: Yard coordinator || Saha koordinatörü
+    inputs:
+      - Booking requests || Randevu talepleri
+      - Door capacity || Kapı kapasitesi
+    outputs:
+      - Door plan || Kapı planı
+      - Turnaround data || Dönüş süresi verisi
+    steps:
+      - name: Book || Randevu
+        text: The carrier picks a slot by load type. || Taşıyıcı yük tipine göre saat seçer.
+        ref: dock-scheduling
+      - name: Check in || Giriş
+        text: Verify booking and documents at the gate. || Kapıda randevu ve belgeleri doğrulayın.
+        ref: yard-management
+      - name: Assign door || Kapı atama
+        text: Choose the door nearest to the storage zone. || Depolama bölgesine en yakın kapıyı seçin.
+        ref: dock-management
+      - name: Handle || Elleçleme
+        text: Secure the vehicle and work the load. || Aracı sabitleyip yükü işleyin.
+        ref: dock-leveller
+      - name: Check out || Çıkış
+        text: Record times and release. || Süreleri kaydedip çıkış verin.
+        ref: truck-turnaround-time
+    systems:
+      - YMS || YMS
+      - Booking portal || Randevu portalı
+    controls:
+      - Wheel chocks or vehicle restraint before loading || Yüklemeden önce takoz ya da araç kilidi
+    risks:
+      - No-shows || Gelmeyen araçlar
+      - Early arrivals filling the yard || Erken gelenlerin sahayı doldurması
+    opportunities:
+      - Keep a few slots for urgent loads || Acil yükler için birkaç boş saat bırakmak
+    scenario: Half of all trucks came between 08:00 and 10:00. Booking limits per hour cut average waiting without adding doors. || Araçların yarısı 08:00 ile 10:00 arasında geliyordu. Saat başına randevu sınırı, kapı eklemeden ortalama beklemeyi azaltır.
+    rel:
+      related:
+        - dock-scheduling
+        - yard-management
+      measuredBy:
+        - truck-turnaround-time
+        - dock-door-utilization
+        - detention-time
+  - slug: import-process
+    name: Import and Customs Process || İthalat ve Gümrük Süreci
+    category: logistics
+    sub: log-freight
+    def: Bringing goods from a foreign supplier through transport and customs into stock. || Yurt dışı tedarikçiden gelen ürünü taşıma ve gümrükten geçirerek stoğa alma.
+    owner: Import specialist || İthalat uzmanı
+    inputs:
+      - Purchase order with Incoterm || Teslim şekli belirtilmiş sipariş
+      - Commercial documents || Ticari belgeler
+    outputs:
+      - Cleared goods || Gümrüklenmiş ürün
+      - Landed cost || Tam ithalat maliyeti
+    steps:
+      - name: Agree on terms || Şartlarda anlaşma
+        text: Fix the Incoterm, place and responsibilities. || Teslim şeklini, yerini ve sorumlulukları netleştirin.
+        ref: incoterms
+      - name: Book || Rezervasyon
+        text: Reserve space with the forwarder. || Taşıma organizatörüyle yer ayırtın.
+        ref: freight-management
+      - name: Documents || Belgeler
+        text: Collect invoice, packing list, transport and origin documents. || Fatura, çeki listesi, taşıma ve menşe belgelerini toplayın.
+        ref: bill-of-lading
+      - name: Transit || Taşıma
+        text: Track the shipment and expected arrival. || Gönderiyi ve tahmini varışı izleyin.
+        ref: eta
+      - name: Clearance || Gümrükleme
+        text: Declare the goods, pay duty and pass checks. || Beyan edin, vergiyi ödeyin, kontrolleri geçin.
+        ref: customs-clearance
+      - name: Inland delivery || İç taşıma
+        text: Return the container within free time. || Konteyneri serbest süre içinde iade edin.
+        ref: demurrage
+    systems:
+      - ERP || ERP
+      - Customs declaration system || Gümrük beyan sistemi
+    controls:
+      - Tariff code checked before shipment || Sevkten önce GTİP kontrolü
+    risks:
+      - Document mismatch || Belge uyuşmazlığı
+      - Port storage charges || Liman ardiye ücretleri
+    opportunities:
+      - Pre-arrival declaration || Varış öncesi beyan
+    scenario: A weight difference between packing list and bill of lading holds a container for five days. A checklist before departure prevents the next case. || Çeki listesi ile konşimento arasındaki ağırlık farkı konteyneri beş gün bekletir. Kalkış öncesi kontrol listesi bir sonrakini önler.
+    rel:
+      related:
+        - incoterms
+        - customs-clearance
+      measuredBy:
+        - purchase-price-variance
+        - detention-time
+  - slug: equipment-maintenance-process
+    name: Equipment Maintenance Process || Ekipman Bakım Süreci
+    category: transport
+    sub: trn-fleet
+    def: Keeping trucks, conveyors and vehicles safe and available through planned care. || İstif araçları, konveyörler ve taşıtları planlı bakımla güvenli ve çalışır tutma.
+    owner: Maintenance manager || Bakım müdürü
+    inputs:
+      - Maintenance plan || Bakım planı
+      - Fault reports || Arıza bildirimleri
+    outputs:
+      - Safe equipment || Güvenli ekipman
+      - Service history || Bakım geçmişi
+    steps:
+      - name: Daily check || Günlük kontrol
+        text: The operator inspects before use. || Operatör kullanımdan önce kontrol eder.
+        ref: tpm
+      - name: Report || Bildirim
+        text: Log faults and stop unsafe equipment. || Arızayı kaydedin, güvensiz ekipmanı durdurun.
+        ref: incident
+      - name: Plan || Planlama
+        text: Schedule service by hours or condition. || Bakımı saat ya da duruma göre planlayın.
+        ref: preventive-maintenance
+      - name: Repair || Onarım
+        text: Fix and record the parts used. || Onarıp kullanılan parçaları kaydedin.
+        ref: mttr
+      - name: Analyse || Analiz
+        text: Find repeat failures. || Tekrarlayan arızaları bulun.
+        ref: mtbf
+    systems:
+      - Maintenance software || Bakım yazılımı
+      - Telematics || Telematik
+    controls:
+      - Legal inspections on schedule || Yasal muayenelerin zamanında yapılması
+    risks:
+      - Service skipped in peak season || Yoğun sezonda atlanan bakım
+    opportunities:
+      - Condition sensors on critical machines || Kritik makinelerde durum sensörleri
+    scenario: Telematics shows that half of the trucks run few hours. Rotating trucks evens out wear and delays two purchases. || Telematik, araçların yarısının az çalıştığını gösterir. Araçları dönüşümlü kullanmak aşınmayı dengeler ve iki alımı erteler.
+    rel:
+      related:
+        - preventive-maintenance
+        - tpm
+      measuredBy:
+        - mtbf
+        - mttr
+        - fleet-availability
+  - slug: wave-picking-process
+    name: Wave Planning and Picking Process || Dalga Planlama ve Toplama Süreci
+    category: warehouse
+    sub: wh-picking
+    def: Releasing groups of orders in timed waves that match departures and labour. || Siparişleri, araç çıkışına ve iş gücüne uygun zamanlı dalgalar hâlinde açma.
+    owner: Shift supervisor || Vardiya amiri
+    inputs:
+      - Open orders || Açık siparişler
+      - Departure plan || Çıkış planı
+    outputs:
+      - Picked orders ready for packing || Paketlemeye hazır siparişler
+    steps:
+      - name: Group || Gruplama
+        text: Combine orders by departure, zone or product. || Siparişleri çıkış, bölge ya da ürüne göre birleştirin.
+        ref: wave-picking
+      - name: Check stock || Stok kontrolü
+        text: Trigger replenishment before release. || Dalga açılmadan ikmali başlatın.
+        ref: replenishment
+      - name: Release || Dalga açma
+        text: Open the wave when people and space are free. || Çalışan ve alan uygun olunca dalgayı açın.
+        ref: wms
+      - name: Pick || Toplama
+        text: Follow the shortest path and confirm each pick. || En kısa yolu izleyip her toplamayı onaylayın.
+        ref: picking
+      - name: Handle shorts || Eksik yönetimi
+        text: Search reserve stock or inform the customer. || Yedek stoğa bakın ya da müşteriyi bilgilendirin.
+        ref: exception-management
+      - name: Close || Kapatma
+        text: Hand the complete wave to packing. || Tamamlanan dalgayı paketlemeye verin.
+        ref: packing
+    systems:
+      - WMS || WMS
+      - Voice or scan devices || Sesli ya da okutmalı cihazlar
+    controls:
+      - Wave closed before the next one opens || Yenisi açılmadan önceki dalganın kapanması
+    risks:
+      - Waves that are too large || Fazla büyük dalgalar
+      - Idle time between waves || Dalgalar arası boş süre
+    opportunities:
+      - Continuous release for small urgent orders || Küçük acil siparişlerde sürekli açma
+    scenario: Splitting one evening wave into three halves the queue at packing, since orders now arrive at the speed packing can handle. || Akşamki tek dalganın üçe bölünmesi paketleme kuyruğunu yarıya indirir; siparişler artık paketlemenin işleyebileceği hızda gelir.
+    rel:
+      partOf:
+        - outbound-logistics-process
+      measuredBy:
+        - picking-productivity
+        - picking-accuracy
+        - on-time-shipping
+      related:
+        - wave-picking

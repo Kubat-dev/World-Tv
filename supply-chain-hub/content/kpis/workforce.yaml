@@ -1,0 +1,185 @@
+items:
+  - slug: labor-productivity
+    name: Labor Productivity || İş gücü verimliliği
+    category: performance
+    sub: kpi-productivity
+    group: workforce
+    unit: per-hour
+    direction: higher
+    def: Output produced per labour hour. || Bir adam-saatte üretilen çıktı.
+    expression: output / hours
+    variables:
+      - id: output
+        name: Cases handled || İşlenen koli
+        value: 48000
+      - id: hours
+        name: Labour hours || Adam-saat
+        value: 320
+    reading: Use the same output unit over time. A change in product mix can look like a change in effort. || Zaman içinde aynı çıktı birimini kullanın. Ürün karmasındaki değişim, çaba değişimi gibi görünebilir.
+    improve:
+      - Remove waiting and walking || Bekleme ve yürümeyi azaltın
+      - Cross-train staff to follow the workload || Çalışanları iş yüküne göre kaydırabilmek için çok yönlü eğitin
+    rel:
+      related:
+        - picking-productivity
+        - orders-per-labor-hour
+        - productivity
+  - slug: absenteeism-rate
+    name: Absenteeism Rate || Devamsızlık oranı
+    category: performance
+    sub: kpi-productivity
+    group: workforce
+    unit: "%"
+    direction: lower
+    target: 4
+    def: Share of planned working days lost to unplanned absence. || Planlanan iş günlerinin plansız devamsızlıkla kaybedilen kısmı.
+    expression: absent / planned * 100
+    variables:
+      - id: planned
+        name: Planned working days || Planlanan iş günü
+        value: 7800
+      - id: absent
+        name: Days absent || Devamsız gün
+        value: 351
+    constraints:
+      - test: absent <= planned
+        message: Days absent cannot exceed planned days. || Devamsız gün, planlananı aşamaz.
+    reading: Look at patterns by shift and area. They often point to working conditions. || Vardiya ve alan bazında örüntülere bakın. Çoğu zaman çalışma koşullarına işaret eder.
+    improve:
+      - Rotate heavy tasks || Ağır işleri dönüşümlü yaptırın
+      - Publish shifts earlier || Vardiyaları daha erken duyurun
+    rel:
+      related:
+        - labor-turnover
+        - labor-productivity
+  - slug: labor-turnover
+    name: Labor Turnover Rate || Personel devir oranı
+    category: performance
+    sub: kpi-productivity
+    group: workforce
+    unit: "%"
+    direction: lower
+    target: 25
+    def: Employees who left in a period as a share of average headcount. || Dönem içinde ayrılan çalışanların ortalama çalışan sayısına oranı.
+    expression: leavers / headcount * 100
+    variables:
+      - id: leavers
+        name: Employees who left || Ayrılan çalışan
+        value: 70
+      - id: headcount
+        name: Average headcount || Ortalama çalışan sayısı
+        value: 350
+    reading: Separate the first 90 days. Early leavers point to hiring and onboarding. || İlk 90 günü ayırın. Erken ayrılanlar işe alım ve oryantasyona işaret eder.
+    improve:
+      - Give new starters a mentor || Yeni başlayana rehber çalışan verin
+    rel:
+      related:
+        - absenteeism-rate
+        - training-completion
+  - slug: overtime-rate
+    name: Overtime Rate || Fazla mesai oranı
+    category: performance
+    sub: kpi-cost
+    group: workforce
+    unit: "%"
+    direction: lower
+    target: 8
+    def: Overtime hours as a share of regular hours. || Fazla mesai saatlerinin normal çalışma saatlerine oranı.
+    expression: overtime / regular * 100
+    variables:
+      - id: overtime
+        name: Overtime hours || Fazla mesai saati
+        value: 1800
+      - id: regular
+        name: Regular hours || Normal saat
+        value: 30000
+    reading: Zero overtime can mean overstaffing. Constant overtime means the plan is wrong. || Sıfır mesai fazla kadroya, sürekli mesai ise hatalı plana işaret edebilir.
+    improve:
+      - Use flexible shifts for peaks || Yoğun dönem için esnek vardiya kullanın
+    rel:
+      related:
+        - labor-productivity
+        - labor-cost-ratio
+  - slug: labor-cost-ratio
+    name: Labor Cost Ratio || İşçilik maliyeti oranı
+    category: performance
+    sub: kpi-cost
+    group: workforce
+    unit: "%"
+    direction: lower
+    target: 55
+    def: Labour cost as a share of total warehouse operating cost. || İşçilik maliyetinin toplam depo işletme maliyetine oranı.
+    expression: labor / total * 100
+    variables:
+      - id: labor
+        name: Labour cost || İşçilik maliyeti
+        value: 352000
+      - id: total
+        name: Total operating cost || Toplam işletme maliyeti
+        value: 640000
+    constraints:
+      - test: labor <= total
+        message: Labour cost cannot exceed total cost. || İşçilik, toplam maliyeti aşamaz.
+    reading: Automation lowers the ratio but raises fixed cost. Judge by total cost per unit. || Otomasyon oranı düşürür ama sabit maliyeti artırır. Birim başına toplam maliyete göre değerlendirin.
+    improve:
+      - Target the activity with the most hours || En çok saat tüketen faaliyete odaklanın
+    rel:
+      related:
+        - warehousing-cost
+        - warehouse-automation
+  - slug: training-completion
+    name: Training Completion Rate || Eğitim tamamlama oranı
+    category: quality
+    sub: qua-safety
+    group: workforce
+    unit: "%"
+    direction: higher
+    target: 100
+    def: Share of required training that staff have completed and that is still valid. || Zorunlu eğitimlerin tamamlanmış ve geçerliliği süren kısmı.
+    expression: completed / required * 100
+    variables:
+      - id: required
+        name: Required trainings || Zorunlu eğitim
+        value: 700
+      - id: completed
+        name: Valid completed trainings || Geçerli tamamlanan eğitim
+        value: 672
+    constraints:
+      - test: completed <= required
+        message: Completed trainings cannot exceed required trainings. || Tamamlanan, zorunlu eğitimi aşamaz.
+    reading: For truck licences and safety training, anything below 100 percent is a stop sign. || Araç ehliyeti ve güvenlik eğitiminde yüzde 100'ün altı, işi durdurma nedenidir.
+    improve:
+      - Warn before a certificate expires || Belge süresi dolmadan uyarı verin
+    rel:
+      related:
+        - occupational-health-safety
+        - labor-turnover
+    src:
+      - osha-pit
+  - slug: warehouse-productivity
+    name: Warehouse Productivity || Depo verimliliği
+    category: performance
+    sub: kpi-productivity
+    group: workforce
+    unit: per-hour
+    direction: higher
+    def: Cases received plus cases shipped for every labour hour in the building. || Binadaki her adam-saate karşılık kabul edilen ve sevk edilen toplam koli.
+    expression: (received + shipped) / hours
+    variables:
+      - id: received
+        name: Cases received || Kabul edilen koli
+        value: 400000
+      - id: shipped
+        name: Cases shipped || Sevk edilen koli
+        value: 392000
+      - id: hours
+        name: Total labour hours || Toplam adam-saat
+        value: 5280
+    reading: A single building-wide figure shows the trend. Use process rates to find the cause. || Bina geneli tek değer eğilimi gösterir. Nedeni bulmak için süreç bazlı hızları kullanın.
+    improve:
+      - Compare planned and actual hours daily || Planlanan ve gerçekleşen saati her gün karşılaştırın
+    rel:
+      related:
+        - labor-productivity
+        - picking-productivity
+        - throughput

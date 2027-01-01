@@ -1,0 +1,903 @@
+category: inventory
+items:
+  - slug: inventory-management
+    name: Inventory Management || Stok yönetimi
+    sub: inv-levels
+    def: Deciding what to stock, how much, where and when to order again. || Neyin, ne kadar, nerede stoklanacağına ve ne zaman yeniden sipariş verileceğine karar verme.
+    operation: "It balances three pressures: service, cash and space. || Üç baskıyı dengeler: hizmet, nakit ve alan."
+    principle: Items are classified, targets set per class and results reviewed in cycles. || Ürünler sınıflandırılır, her sınıfa hedef konur ve sonuçlar döngüsel incelenir.
+    purpose: Have the right stock at the lowest total cost. || Doğru stoğu en düşük toplam maliyetle bulundurmak.
+    example: A spare parts dealer stops stocking 2,000 items sold once a year and orders them on request. || Bir yedek parçacı yılda bir satılan 2.000 ürünü stoklamayı bırakır, talep gelince sipariş eder.
+    pros:
+      - Frees cash || Nakdi serbest bırakır
+      - Improves availability || Bulunurluğu artırır
+    cons:
+      - Constant attention needed || Sürekli ilgi ister
+    sentence: Inventory management sets the reorder point. || Stok yönetimi sipariş noktasını belirler.
+    ind:
+      - cross-industry
+    syn:
+      - Stock management
+      - Envanter yönetimi
+    rel:
+      related:
+        - inventory-planning
+        - abc-analysis
+        - safety-stock
+      measuredBy:
+        - inventory-turnover
+        - inventory-accuracy
+    src:
+      - ascm-dictionary
+  - slug: stock-accuracy
+    name: Stock Accuracy || Stok kayıt tutarlılığı
+    sub: inv-control
+    def: In daily use, whether the quantity of an item in the system equals the quantity physically present. || Günlük kullanımda, bir ürünün sistemdeki miktarının fiziksel miktara eşit olup olmaması.
+    operation: Retail staff often say stock accuracy for one item or store, while inventory accuracy names the measured KPI for the whole site. || Perakendede bu ifade çoğunlukla tek ürün ya da mağaza için, inventory accuracy ise tüm tesisin ölçülen KPI'ı için kullanılır. Birçok şirket ikisini eş anlamlı kullanır.
+    principle: Unscanned moves, wrong units and theft pull the record away from reality. || Okutulmayan hareketler, hatalı birim ve hırsızlık kaydı gerçekten uzaklaştırır.
+    purpose: Let people and systems trust the number. || İnsanların ve sistemin rakama güvenmesini sağlamak.
+    example: The system shows 12 shampoos and the shelf holds 5. Automatic ordering waits although the shelf will be empty tomorrow. || Sistem 12 şampuan gösterir, rafta 5 vardır. Raf yarın boşalacağı hâlde otomatik sipariş bekler.
+    pros:
+      - Basis of automatic ordering || Otomatik siparişin temelidir
+    cons:
+      - Falls silently between counts || Sayımlar arasında sessizce bozulur
+    sentence: Low stock accuracy blocks automatic orders. || Düşük stok doğruluğu otomatik siparişi engeller.
+    ind:
+      - retail
+      - ecommerce
+    rel:
+      similar:
+        - stock-integrity
+      confused:
+        - inventory-accuracy
+      related:
+        - cycle-counting
+        - phantom-inventory
+      measuredBy:
+        - inventory-accuracy
+  - slug: stock-integrity
+    name: Stock Integrity || Stok bütünlüğü
+    sub: inv-control
+    def: "Stock that is correct in every respect: quantity, location, status, batch and condition. || Miktar, lokasyon, durum, parti ve fiziksel durum açısından her yönüyle doğru stok."
+    operation: A pallet can have the right quantity but fail on integrity if its batch or expiry date is wrong. || Miktarı doğru bir palet, parti ya da tarihi yanlışsa bütünlük açısından hatalıdır.
+    principle: Controls at each status change, such as quarantine or release, protect all attributes together. || Karantina ya da serbest bırakma gibi her durum değişimindeki kontroller tüm nitelikleri birlikte korur.
+    purpose: Make stock safe to promise and to sell. || Stoğu söz verilebilir ve satılabilir kılmak.
+    example: Blocked returns mixed with good stock are found in an audit, and a separate locked area is set up. || Denetimde bloke iadelerin sağlam stokla karıştığı görülür, ayrı ve kilitli alan kurulur.
+    pros:
+      - Supports recall and compliance || Geri çağırma ve uyumu destekler
+    cons:
+      - More data to maintain || Bakımı yapılacak daha çok veri
+    sentence: Stock integrity includes the correct expiry date. || Stok bütünlüğü doğru son kullanma tarihini de kapsar.
+    ind:
+      - pharma
+      - food
+      - 3pl
+    rel:
+      similar:
+        - stock-accuracy
+      related:
+        - lot-tracking
+        - traceability
+      measuredBy:
+        - inventory-accuracy
+  - slug: stock-visibility
+    name: Stock Visibility || Stok görünürlüğü
+    sub: inv-control
+    def: Being able to see current stock in all warehouses, stores and in transit from one place. || Tüm depo, mağaza ve yoldaki güncel stoğu tek yerden görebilme.
+    operation: It allows selling store stock online or moving goods between sites. || Mağaza stoğunu online satmayı ya da tesisler arası transferi mümkün kılar.
+    principle: Each site sends movements to a central record that separates available, reserved and blocked stock. || Her tesis hareketlerini; kullanılabilir, rezerve ve bloke stoğu ayıran merkezi kayda gönderir.
+    purpose: Use existing stock before buying more. || Yenisini almadan önce mevcut stoğu kullanmak.
+    example: A customer finds a size missing in one shop and reserves it in another from a phone. || Müşteri bir mağazada bulamadığı bedeni telefondan başka mağazada ayırtır.
+    pros:
+      - Fewer lost sales || Daha az satış kaybı
+    cons:
+      - Visible errors disappoint customers || Görünen hatalar müşteriyi hayal kırıklığına uğratır
+    sentence: Stock visibility covers all 120 stores. || Stok görünürlüğü 120 mağazanın tamamını kapsar.
+    ind:
+      - retail
+      - ecommerce
+      - fashion
+    rel:
+      partOf:
+        - supply-chain-visibility
+      related:
+        - omnichannel-retail
+        - stock-reservation
+      dependsOn:
+        - stock-accuracy
+      measuredBy:
+        - stock-availability
+  - slug: safety-stock
+    name: Safety Stock || Emniyet stoğu
+    abbr: SS
+    sub: inv-levels
+    def: Extra stock kept to cover uncertainty in demand and in supply time. || Talep ve tedarik süresindeki belirsizliği karşılamak için tutulan ek stok.
+    operation: It should be used sometimes. If it is never touched, it is too high. || Zaman zaman kullanılması gerekir. Hiç dokunulmuyorsa fazladır.
+    principle: Size depends on variation, lead time and the chosen service level, not on average demand alone. || Büyüklüğü yalnızca ortalama talebe değil; değişkenliğe, tedarik süresine ve hizmet seviyesine bağlıdır.
+    purpose: Protect sales from normal surprises. || Satışı olağan sürprizlerden korumak.
+    example: After a supplier cuts delivery variation from five days to one, the same service needs far less safety stock. || Tedarikçi teslim sapmasını beş günden bire indirince aynı hizmet çok daha az emniyet stoğu ister.
+    pros:
+      - Fewer stockouts || Daha az yok satma
+    cons:
+      - Ties up cash || Nakit bağlar
+      - Can hide supply problems || Tedarik sorununu gizleyebilir
+    sentence: Raise the safety stock before the holiday. || Bayram öncesi emniyet stoğunu artırın.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - buffer-stock
+      related:
+        - reorder-point
+        - inventory-planning
+      measuredBy:
+        - safety-stock-level
+        - service-level
+    src:
+      - ascm-dictionary
+  - slug: buffer-stock
+    name: Buffer Stock || Tampon stok
+    sub: inv-levels
+    def: Stock placed between two steps so that a stop in one does not stop the other. || Bir adımdaki duruşun diğerini durdurmaması için iki adım arasına konan stok.
+    operation: Many companies use the term for safety stock. In flow design it usually means decoupling stock between processes. || Birçok şirket emniyet stoğuyla eş anlamlı kullanır. Akış tasarımında ise genellikle süreçleri ayıran stoku ifade eder.
+    principle: It fills when the next step stops and empties when the step before stops. || Sonraki adım durunca dolar, önceki adım durunca boşalır.
+    purpose: Keep a bottleneck working. || Darboğazı çalışır tutmak.
+    example: Thirty minutes of cartons wait before the packing line, so a picking delay does not stop it. || Paketleme hattının önünde otuz dakikalık koli bekler; toplamadaki gecikme hattı durdurmaz.
+    pros:
+      - Separates steps with different rhythm || Farklı tempodaki adımları ayırır
+    cons:
+      - Adds lead time || Akış süresini uzatır
+    sentence: Keep a buffer stock before the bottleneck. || Darboğazdan önce tampon stok bulundurun.
+    ind:
+      - manufacturing
+      - ecommerce
+    rel:
+      confused:
+        - safety-stock
+      similar:
+        - safety-stock
+      related:
+        - theory-of-constraints
+        - bottleneck-analysis
+      measuredBy:
+        - throughput
+    src:
+      - ascm-dictionary
+  - slug: minimum-stock
+    name: Minimum Stock || Minimum stok
+    sub: inv-levels
+    def: The lowest stock level an item should reach in normal operation. || Bir ürünün normal işleyişte düşmesi gereken en düşük stok seviyesi.
+    operation: Simple systems order when stock reaches it. Others treat it as a warning line. || Basit sistemler bu seviyede sipariş verir, diğerleri uyarı çizgisi olarak kullanır.
+    principle: It is set as units or as days of sales. Days adjust by themselves when sales change. || Adet ya da satış günü olarak belirlenir. Gün bazlı değer satış değişince kendiliğinden uyum sağlar.
+    purpose: Trigger action before stock runs out. || Stok bitmeden harekete geçirmek.
+    example: A shop keeps at least one full shelf of water, so the minimum is the shelf capacity. || Bir dükkân en az bir dolu raf su bulundurur; minimum değer raf kapasitesidir.
+    pros:
+      - Easy to understand || Anlaması kolaydır
+    cons:
+      - Outdated values cause stockouts || Güncellenmeyen değer yokluğa yol açar
+    sentence: The minimum stock is 24 units. || Minimum stok 24 adettir.
+    ind:
+      - retail
+      - manufacturing
+    rel:
+      opposite:
+        - maximum-stock
+      related:
+        - reorder-point
+        - safety-stock
+      confused:
+        - safety-stock
+      measuredBy:
+        - stockout-rate
+  - slug: maximum-stock
+    name: Maximum Stock || Maksimum stok
+    sub: inv-levels
+    def: The highest stock level allowed for an item at a location. || Bir ürün için bir lokasyonda izin verilen en yüksek stok seviyesi.
+    operation: The limit comes from space, budget, shelf life or sales speed. || Sınır; alan, bütçe, raf ömrü ya da satış hızından gelir.
+    principle: In a min-max system the order brings stock back up to the maximum. || Min-maks sistemde sipariş, stoğu maksimuma tamamlar.
+    purpose: Prevent excess and waste. || Fazla stoğu ve fireyi önlemek.
+    example: Yoghurt with 20 days of life gets a maximum of eight days of sales. || 20 gün ömürlü yoğurt için maksimum, sekiz günlük satış olarak belirlenir.
+    pros:
+      - Protects cash and freshness || Nakdi ve tazeliği korur
+    cons:
+      - Blocks useful bulk buys if too strict || Çok katıysa faydalı toplu alımı engeller
+    sentence: Do not order above the maximum stock. || Maksimum stoğun üzerinde sipariş vermeyin.
+    ind:
+      - retail
+      - food
+    rel:
+      opposite:
+        - minimum-stock
+      related:
+        - overstock
+        - order-constraints
+      measuredBy:
+        - days-of-inventory
+  - slug: reorder-point
+    name: Reorder Point || Yeniden sipariş noktası
+    abbr: ROP
+    sub: inv-levels
+    def: The stock level at which a new order should be placed. || Yeni siparişin verilmesi gereken stok seviyesi.
+    operation: The system checks it after each sale or once a day. || Sistem her satıştan sonra ya da günde bir kontrol eder.
+    principle: It equals expected demand during lead time plus safety stock. || Tedarik süresindeki beklenen talep artı emniyet stoğuna eşittir.
+    purpose: Receive new goods just before they are needed. || Yeni ürünü tam ihtiyaç öncesinde almak.
+    example: With sales of 10 a day, five days of lead time and 15 safety units, the order goes out at 65. || Günlük 10 satış, beş gün tedarik süresi ve 15 emniyet stoğuyla sipariş 65 adette verilir.
+    pros:
+      - Easy to automate || Otomatikleştirmesi kolay
+    cons:
+      - Wrong when demand or lead time changes || Talep ya da süre değişince hatalı olur
+    sentence: Stock fell below the reorder point today. || Stok bugün sipariş noktasının altına düştü.
+    ind:
+      - cross-industry
+    rel:
+      dependsOn:
+        - safety-stock
+        - order-lead-time
+      related:
+        - reorder-quantity
+      similar:
+        - kanban
+      measuredBy:
+        - reorder-point-level
+    src:
+      - ascm-dictionary
+  - slug: reorder-quantity
+    name: Reorder Quantity || Yeniden sipariş miktarı
+    abbr: ROQ
+    sub: inv-levels
+    def: The amount ordered each time an item is replenished. || Bir ürün her ikmal edildiğinde sipariş edilen miktar.
+    operation: It is rounded to case, layer or pallet and limited by supplier minimums. || Koli, kat ya da palete yuvarlanır ve tedarikçi asgari miktarıyla sınırlanır.
+    principle: Large quantities mean fewer orders and more stock. Small ones mean the reverse. || Büyük miktar az sipariş ve çok stok, küçük miktar tersini getirir.
+    purpose: Balance ordering effort against storage. || Sipariş emeğini depolamayla dengelemek.
+    example: The calculation suggests 58 units, a case holds 12, so 60 are ordered. || Hesap 58 adet önerir, kolide 12 adet vardır; 60 sipariş edilir.
+    pros:
+      - Stable, simple orders || Düzenli ve basit sipariş
+    cons:
+      - Fixed values age || Sabit değerler eskir
+    sentence: The reorder quantity is one pallet. || Yeniden sipariş miktarı bir palettir.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - reorder-point
+        - economic-order-quantity
+        - minimum-order-quantity
+      measuredBy:
+        - eoq-level
+  - slug: economic-order-quantity
+    name: Economic Order Quantity || Ekonomik sipariş miktarı
+    abbr: EOQ
+    sub: inv-levels
+    def: The order size at which yearly ordering cost and holding cost together are lowest. || Yıllık sipariş verme ve elde tutma maliyeti toplamının en düşük olduğu sipariş miktarı.
+    operation: It serves as a starting value that is then adjusted for packs, transport and discounts. || Ambalaj, taşıma ve indirime göre ayarlanan bir başlangıç değeridir.
+    principle: Ordering cost falls and holding cost rises with size. The minimum lies where both are equal. || Miktar arttıkça sipariş maliyeti düşer, elde tutma maliyeti artar. En düşük nokta ikisinin eşit olduğu yerdir.
+    purpose: Replace habit with a reasoned quantity. || Alışkanlık yerine gerekçeli miktar koymak.
+    example: A company ordering monthly finds that every three weeks would be cheaper for its main item. || Aylık sipariş veren bir şirket, ana ürününde üç haftada bir siparişin daha ucuz olduğunu görür.
+    pros:
+      - Simple formula || Basit formül
+      - Not sensitive to small errors || Küçük hatalara duyarsız
+    cons:
+      - Assumes steady demand and price || Sabit talep ve fiyat varsayar
+    sentence: The EOQ for this item is 632 units. || Bu ürünün ekonomik sipariş miktarı 632 adettir.
+    ind:
+      - manufacturing
+      - retail
+    rel:
+      related:
+        - reorder-quantity
+        - ordering-cost
+        - inventory-carrying-cost
+      measuredBy:
+        - eoq-level
+    src:
+      - ascm-dictionary
+  - slug: dead-stock
+    name: Dead Stock || Ölü stok
+    sub: inv-analysis
+    def: Stock with no demand and little chance of being sold at normal price. || Talebi kalmamış, normal fiyattan satılma ihtimali çok düşük stok.
+    operation: It stays in the building, takes up space and is counted again every year. || Depoda durur, yer kaplar ve her yıl yeniden sayılır.
+    principle: It usually starts as slow stock after a product change, a wrong forecast or an unsold promotion. || Genellikle ürün değişimi, hatalı tahmin ya da satılmayan promosyon sonrası yavaş stok olarak başlar.
+    purpose: "Naming it makes a decision possible: return, discount, donate or scrap. || Adını koymak karar almayı sağlar: iade, indirim, bağış ya da hurda."
+    example: Clearing 600 pallets of dead stock delays a planned warehouse rental by a year. || 600 palet ölü stoğun temizlenmesi planlanan depo kiralamayı bir yıl erteler.
+    pros:
+      - Clearing it frees space and cash || Temizlenmesi alan ve nakit açar
+    cons:
+      - Write-off reduces profit || Silme kârı düşürür
+    sentence: This dead stock has not moved for two years. || Bu ölü stok iki yıldır hareket etmedi.
+    ind:
+      - cross-industry
+    syn:
+      - Obsolete stock
+      - Atıl stok
+    rel:
+      similar:
+        - slow-moving-stock
+      confused:
+        - slow-moving-stock
+      related:
+        - non-moving-stock
+        - markdown
+      measuredBy:
+        - obsolete-stock-ratio
+  - slug: slow-moving-stock
+    name: Slow Moving Stock || Yavaş hareket eden stok
+    sub: inv-analysis
+    def: Stock that still sells, but much more slowly than planned or than similar items. || Hâlâ satılan ama plandan ya da benzer ürünlerden çok daha yavaş satılan stok.
+    operation: It goes to less accessible locations and gets reviewed before more is ordered. || Erişimi zor lokasyonlara alınır ve yeni siparişten önce gözden geçirilir.
+    principle: A limit such as cover above 180 days marks the item. || 180 günü aşan stok süresi gibi bir sınır ürünü işaretler.
+    purpose: Act while the goods still have value. || Ürün değerini yitirmeden harekete geçmek.
+    example: A slow lamp is paired with a popular table and sells out within a month. || Yavaş satan lamba, popüler bir masayla birlikte sunulur ve bir ayda biter.
+    pros:
+      - Early warning of dead stock || Ölü stok için erken uyarı
+    cons:
+      - Seasonal items can be marked wrongly || Sezonluk ürün yanlış işaretlenebilir
+    sentence: Move slow moving stock to the upper racks. || Yavaş hareket eden stoğu üst raflara taşıyın.
+    ind:
+      - retail
+      - manufacturing
+    syn:
+      - Slow mover
+      - Yavaş dönen stok
+    rel:
+      opposite:
+        - fast-moving-stock
+      confused:
+        - dead-stock
+      related:
+        - fsn-analysis
+      measuredBy:
+        - slow-moving-ratio
+  - slug: fast-moving-stock
+    name: Fast Moving Stock || Hızlı hareket eden stok
+    sub: inv-analysis
+    def: Items with high and frequent sales. || Yüksek ve sık satışı olan ürünler.
+    operation: They get the best pick locations, frequent deliveries and tight monitoring. || En iyi toplama gözlerini, sık sevkiyatı ve yakın takibi alırlar.
+    principle: "Frequency of picks matters more than units: an item in many orders causes most walking. || Adetten çok toplama sıklığı önemlidir; çok siparişte yer alan ürün en çok yürümeyi yaratır."
+    purpose: Focus effort where most work and sales happen. || Çabayı işin ve satışın çoğunun olduğu yere yöneltmek.
+    example: Bread, milk and eggs are checked three times a day in every store. || Ekmek, süt ve yumurta her mağazada günde üç kez kontrol edilir.
+    pros:
+      - Quick return on cash || Nakdin hızlı dönüşü
+    cons:
+      - A stockout hurts at once || Yokluk hemen zarar verir
+    sentence: Fast moving stock stays near the dock. || Hızlı hareket eden stok rampaya yakın durur.
+    ind:
+      - grocery
+      - fmcg
+      - ecommerce
+    syn:
+      - Fast mover
+      - Hızlı dönen stok
+    rel:
+      opposite:
+        - slow-moving-stock
+      related:
+        - slotting
+        - abc-analysis
+      measuredBy:
+        - inventory-turnover
+  - slug: non-moving-stock
+    name: Non-Moving Stock || Hareketsiz stok
+    sub: inv-analysis
+    def: Items with no issue or sale in a defined period. || Belirli bir dönemde hiç çıkışı ya da satışı olmayan ürünler.
+    operation: The group mixes dead goods with strategic spares that are kept on purpose. || Bu grupta ölü ürünlerle bilerek tutulan stratejik yedek parçalar bir aradadır.
+    principle: The list is filtered by last movement date and then reviewed by hand. || Liste son hareket tarihine göre süzülür, ardından elle incelenir.
+    purpose: Separate waste from insurance. || İsrafı sigortadan ayırmak.
+    example: A spare motor has not moved for three years but protects a line worth far more, so it stays. || Bir yedek motor üç yıldır hareketsizdir ama çok daha değerli bir hattı korur; stokta kalır.
+    pros:
+      - Simple test || Basit test
+    cons:
+      - Needs judgement, not automatic scrapping || Otomatik hurda değil, değerlendirme ister
+    sentence: Review all non-moving stock in January. || Ocakta tüm hareketsiz stoğu inceleyin.
+    ind:
+      - manufacturing
+      - aviation
+      - retail
+    rel:
+      related:
+        - dead-stock
+        - fsn-analysis
+      similar:
+        - slow-moving-stock
+      measuredBy:
+        - slow-moving-ratio
+  - slug: overstock
+    name: Overstock || Fazla stok
+    sub: inv-levels
+    def: More stock than is needed to cover demand for a reasonable time. || Talebi makul bir süre karşılamak için gerekenden fazla stok.
+    operation: It appears after bulk buying, weak promotions or cancelled orders. || Toplu alım, zayıf promosyon ya da iptal edilen sipariş sonrası oluşur.
+    principle: Excess equals stock minus planned need until the next delivery and safety stock. || Fazlalık; stoktan, sonraki teslimata kadarki planlı ihtiyaç ve emniyet stoğunun çıkarılmasıyla bulunur.
+    purpose: Measuring it shows how much cash can be released. || Ölçülmesi ne kadar nakdin açılabileceğini gösterir.
+    example: A region with overstock supplies another that is short, so nothing new is bought. || Fazlası olan bölge, eksiği olan bölgeyi besler; yeni alım yapılmaz.
+    pros:
+      - Protects against sudden demand || Ani talebe karşı korur
+    cons:
+      - Cost, ageing and markdowns || Maliyet, eskime ve indirim
+      - Blocks space || Alanı kapatır
+    sentence: Overstock fills the aisles in January. || Ocakta fazla stok koridorları dolduruyor.
+    ind:
+      - retail
+      - fashion
+      - fmcg
+    syn:
+      - Excess stock
+      - Stok fazlası
+    rel:
+      opposite:
+        - understock
+      related:
+        - maximum-stock
+        - markdown
+      measuredBy:
+        - days-of-inventory
+  - slug: understock
+    name: Understock || Yetersiz stok
+    sub: inv-levels
+    def: Less stock than is needed to cover expected demand and safety stock. || Beklenen talebi ve emniyet stoğunu karşılamaya yetmeyen stok.
+    operation: Goods are still available, but the risk of running out is high. || Ürün hâlâ vardır ama tükenme riski yüksektir.
+    principle: Cover in days falls below lead time, so a normal order would arrive too late. || Gün bazında stok, tedarik süresinin altına düşer; normal sipariş geç kalır.
+    purpose: Recognising it leaves time to speed up supply. || Fark edilmesi tedariki hızlandırmak için zaman bırakır.
+    example: A store with two days of cover and a four-day lead time borrows stock from a neighbour. || İki günlük stoğu ve dört günlük tedarik süresi olan mağaza, komşu mağazadan ürün alır.
+    pros:
+      - Uses little cash || Az nakit kullanır
+    cons:
+      - Lost sales and rush freight || Satış kaybı ve acil navlun
+    sentence: We are understocked on batteries. || Pilde stoğumuz yetersiz.
+    ind:
+      - retail
+      - ecommerce
+    rel:
+      opposite:
+        - overstock
+      related:
+        - stockout
+      confused:
+        - stockout
+      measuredBy:
+        - stockout-rate
+  - slug: stockout
+    name: Stockout || Stok tükenmesi
+    sub: inv-levels
+    def: The event of stock reaching zero while demand continues. || Talep sürerken stoğun sıfıra inmesi durumu.
+    operation: Customers wait, choose another product or go elsewhere. || Müşteri bekler, başka ürün seçer ya da başka yere gider.
+    principle: It results from higher demand, late supply, wrong records or a missed order. || Yüksek talep, geç tedarik, hatalı kayıt ya da kaçan siparişten doğar.
+    purpose: Recording each case shows which cause to fix. || Her olayın kaydı hangi nedenin giderileceğini gösterir.
+    example: Analysis of 100 stockouts shows that 40 come from wrong stock records, not from suppliers. || 100 yokluğun analizi, 40'ının tedarikçiden değil hatalı stok kaydından geldiğini gösterir.
+    pros:
+      - A rare stockout can be cheaper than very high stock || Nadir yokluk, çok yüksek stoktan ucuz olabilir
+    cons:
+      - Lost sales and trust || Satış ve güven kaybı
+      - Distorts later forecasts || Sonraki tahminleri bozar
+    sentence: The stockout lasted three days. || Yokluk üç gün sürdü.
+    ind:
+      - retail
+      - ecommerce
+      - manufacturing
+    rel:
+      similar:
+        - out-of-stock
+      confused:
+        - out-of-stock
+      related:
+        - safety-stock
+      measuredBy:
+        - stockout-rate
+        - service-level
+    src:
+      - ascm-dictionary
+  - slug: out-of-stock
+    name: Out of Stock || Stokta yok / raf boş
+    abbr: OOS
+    sub: inv-levels
+    def: The status of an item that a customer cannot buy at this moment. || Müşterinin o anda satın alamadığı ürünün durumu.
+    operation: In stores it describes an empty shelf, even if goods are in the back room. || Mağazada, arka depoda ürün olsa bile boş rafı ifade eder.
+    principle: Stockout names the event in inventory terms; out of stock names what the customer sees. || Stockout stok açısından olayı, out of stock ise müşterinin gördüğü durumu anlatır.
+    purpose: Look at availability through the customer's eyes. || Bulunurluğa müşterinin gözünden bakmak.
+    example: Half of the empty shelves on Saturday could be filled from the store's own back room. || Cumartesi boş rafların yarısı mağazanın kendi arka deposundan doldurulabilirdi.
+    pros:
+      - Easy to observe || Gözlemlemesi kolaydır
+    cons:
+      - Cause is not visible from the gap || Boşluk, nedeni göstermez
+    sentence: The product is out of stock online. || Ürün online'da stokta yok.
+    ind:
+      - retail
+      - grocery
+      - ecommerce
+    rel:
+      similar:
+        - stockout
+      confused:
+        - stockout
+      opposite:
+        - on-shelf-availability
+      related:
+        - shelf-replenishment
+      measuredBy:
+        - on-shelf-availability
+  - slug: phantom-inventory
+    name: Phantom Inventory || Hayalet stok
+    sub: inv-control
+    def: Stock that exists in the system but not in reality. || Sistemde görünen ama gerçekte olmayan stok.
+    operation: Automatic ordering stays silent because it believes there is enough. || Otomatik sipariş yeterli ürün olduğunu sandığı için sessiz kalır.
+    principle: Theft, damage that was not recorded or wrong receiving create it. Zero sales with positive stock reveals it. || Hırsızlık, kaydedilmeyen hasar ya da hatalı kabul yaratır. Stok varken satışın sıfır olması ele verir.
+    purpose: Searching for it restores sales without buying anything. || Aranması, hiçbir şey almadan satışı geri getirir.
+    example: A weekly list of items with stock but no sales finds 60 phantom items per store. || Stoğu olup satışı olmayan ürünlerin haftalık listesi mağaza başına 60 hayalet ürün bulur.
+    pros:
+      - Simple reports can detect it || Basit raporla bulunabilir
+    cons:
+      - Invisible to normal stock reports || Normal stok raporunda görünmez
+    sentence: Phantom inventory stopped the order for weeks. || Hayalet stok siparişi haftalarca durdurdu.
+    ind:
+      - retail
+      - grocery
+    syn:
+      - Ghost stock
+      - Fiktif stok
+    rel:
+      related:
+        - stock-accuracy
+        - on-shelf-availability
+        - shrinkage
+      measuredBy:
+        - inventory-accuracy
+  - slug: shrinkage
+    name: Shrinkage || Fire (kayıp)
+    sub: inv-control
+    def: Loss of stock between receipt and sale through theft, damage, expiry or error. || Kabul ile satış arasında hırsızlık, hasar, tarih geçmesi ya da hata nedeniyle oluşan stok kaybı.
+    operation: Known shrinkage is recorded, such as damaged goods. Unknown shrinkage appears only at a count. || Bilinen fire, hasarlı ürün gibi kaydedilir. Bilinmeyen fire yalnızca sayımda ortaya çıkar.
+    principle: It is book stock minus counted stock, usually shown as a share of sales. || Kayıtlı stok eksi sayılan stoktur, genellikle satışa oranla gösterilir.
+    purpose: Direct prevention to the largest source of loss. || Önlemi en büyük kayıp kaynağına yöneltmek.
+    example: A store finds that most unknown loss is wrong weighing at the produce scale, not theft. || Bir mağaza, bilinmeyen kaybın çoğunun hırsızlık değil, manav terazisindeki hatalı tartım olduğunu bulur.
+    pros:
+      - Shows weak points in the process || Süreçteki zayıf noktaları gösterir
+    cons:
+      - Causes are hard to separate || Nedenleri ayırmak zordur
+    sentence: Shrinkage is highest in cosmetics. || Fire en çok kozmetikte.
+    ind:
+      - retail
+      - grocery
+    syn:
+      - Shrink
+      - Stok kaybı
+    rel:
+      related:
+        - loss-prevention
+        - phantom-inventory
+      measuredBy:
+        - shrinkage-rate
+  - slug: abc-analysis
+    name: ABC Analysis || ABC analizi
+    sub: inv-analysis
+    def: Dividing items into classes by importance, usually by yearly value or number of picks. || Ürünleri genellikle yıllık değer ya da toplama sayısına göre önem sınıflarına ayırma.
+    operation: A items get close control, C items get simple rules. || A ürünleri yakın takip, C ürünleri basit kurallar alır.
+    principle: Items are sorted from high to low. A common split gives A the first 80 percent of value, B the next 15 and C the last 5. || Ürünler büyükten küçüğe sıralanır. Yaygın ayrımda A değerin ilk yüzde 80'i, B sonraki 15'i, C son 5'idir.
+    purpose: Spend attention where it has the most effect. || İlgiyi en etkili olduğu yere vermek.
+    example: Of 10,000 items, 1,800 make up 80 percent of sales. They are counted monthly, and the rest once a year. || 10.000 üründen 1.800'ü satışın yüzde 80'ini yapar. Bunlar ayda bir, kalanlar yılda bir sayılır.
+    pros:
+      - Quick and clear || Hızlı ve anlaşılır
+    cons:
+      - Ignores variability and criticality || Değişkenliği ve kritikliği göz ardı eder
+    sentence: Use ABC analysis before slotting. || Yerleşimden önce ABC analizi yapın.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - xyz-analysis
+        - pareto-analysis
+        - fsn-analysis
+      usedIn:
+        - cycle-counting
+        - slotting
+      confused:
+        - xyz-analysis
+      measuredBy:
+        - inventory-turnover
+    src:
+      - ascm-dictionary
+  - slug: xyz-analysis
+    name: XYZ Analysis || XYZ analizi
+    sub: inv-analysis
+    def: Dividing items into classes by how steady and predictable their demand is. || Ürünleri talebin ne kadar düzenli ve öngörülebilir olduğuna göre sınıflara ayırma.
+    operation: Combined with ABC it gives nine groups, each with its own stock rule. || ABC ile birleşince her birinin ayrı stok kuralı olan dokuz grup verir.
+    principle: "The coefficient of variation is calculated per item: X is steady, Y varies, Z is irregular. || Her ürün için değişim katsayısı hesaplanır: X düzenli, Y değişken, Z düzensizdir."
+    purpose: Choose the right planning method for each demand pattern. || Her talep düzenine uygun planlama yöntemini seçmek.
+    example: AX items run on automatic orders, while CZ items are ordered only on customer request. || AX ürünleri otomatik siparişle yönetilir, CZ ürünleri yalnızca müşteri talebiyle sipariş edilir.
+    pros:
+      - Shows where automation is safe || Otomasyonun nerede güvenli olduğunu gösterir
+    cons:
+      - Seasonality can look like irregular demand || Mevsimsellik düzensiz talep gibi görünebilir
+    sentence: XYZ analysis marked this item as Z. || XYZ analizi bu ürünü Z olarak işaretledi.
+    ind:
+      - retail
+      - manufacturing
+      - pharma
+    rel:
+      related:
+        - abc-analysis
+        - safety-stock
+      confused:
+        - abc-analysis
+      measuredBy:
+        - forecast-accuracy
+  - slug: fsn-analysis
+    name: FSN Analysis || FSN analizi
+    sub: inv-analysis
+    def: Classifying items as fast, slow or non-moving by how often they are used. || Ürünleri kullanım sıklığına göre hızlı, yavaş ve hareketsiz olarak sınıflandırma.
+    operation: Popular in spare parts and maintenance stores. || Yedek parça ve bakım depolarında yaygındır.
+    principle: Turnover or days since the last movement decides the class. || Sınıfı devir hızı ya da son hareketten beri geçen gün belirler.
+    purpose: Decide on location, ordering and clearance. || Lokasyon, sipariş ve tasfiye kararını vermek.
+    example: N items are moved to an outside store, freeing a fifth of the main shelves. || N ürünleri dış depoya taşınır ve ana rafların beşte biri boşalır.
+    pros:
+      - Needs only movement data || Yalnızca hareket verisi ister
+    cons:
+      - Says nothing about value || Değer hakkında bilgi vermez
+    sentence: FSN analysis found 300 non-moving parts. || FSN analizi 300 hareketsiz parça buldu.
+    ind:
+      - manufacturing
+      - aviation
+    rel:
+      related:
+        - slow-moving-stock
+        - non-moving-stock
+      similar:
+        - abc-analysis
+      measuredBy:
+        - slow-moving-ratio
+  - slug: fefo
+    name: First Expired, First Out || Son kullanma tarihi yakın olan önce çıkar
+    abbr: FEFO
+    sub: inv-rotation
+    def: A rotation rule under which the goods with the nearest expiry date leave first. || Son kullanma tarihi en yakın ürünün önce çıktığı rotasyon kuralı.
+    operation: Standard for food, medicine and cosmetics, where the arrival date does not show the remaining life. || Geliş tarihinin kalan ömrü göstermediği gıda, ilaç ve kozmetikte standarttır.
+    principle: The expiry date is recorded at receiving, and the system selects the earliest suitable batch. || Tarih mal kabulde kaydedilir, sistem uygun en yakın tarihli partiyi seçer.
+    purpose: Reduce waste and protect customers. || Fireyi azaltmak ve müşteriyi korumak.
+    example: A later delivery has shorter life than stock already in the racks. FEFO ships the later one first; FIFO would not. || Sonra gelen sevkiyatın ömrü raftakinden kısadır. FEFO onu önce sevk eder, FIFO etmezdi.
+    pros:
+      - Less expiry loss || Daha az tarih geçme kaybı
+    cons:
+      - Requires date data on every batch || Her partide tarih verisi gerektirir
+    sentence: Medicine must be picked by FEFO. || İlaç FEFO'ya göre toplanmalıdır.
+    ind:
+      - pharma
+      - food
+      - grocery
+    rel:
+      similar:
+        - fifo
+      confused:
+        - fifo
+      related:
+        - shelf-life
+        - lot-tracking
+      measuredBy:
+        - expiry-loss-rate
+    src:
+      - ec-gdp
+  - slug: fifo
+    name: First In, First Out || İlk giren ilk çıkar
+    abbr: FIFO
+    sub: inv-rotation
+    def: A rule under which the goods that arrived first leave first. It is also an accounting method for valuing stock. || İlk gelen ürünün önce çıktığı kural. Aynı zamanda stok değerleme yöntemidir.
+    operation: Suits goods that age slowly and have no printed expiry date. || Yavaş eskiyen ve üzerinde tarih bulunmayan ürüne uygundur.
+    principle: Flow racks support it physically, and systems do it by receipt date. || Kayar raflar fiziksel olarak, sistemler kabul tarihiyle uygular.
+    purpose: Avoid old stock at the back. || Arkada eski stok kalmasını önlemek.
+    example: Cartons are loaded into a flow rack from behind and picked at the front, so order is kept without checking dates. || Koliler kayar rafa arkadan yüklenir, önden toplanır; tarih bakmadan sıra korunur.
+    pros:
+      - Simple || Basit
+      - Even ageing of stock || Stoğun dengeli eskimesi
+    cons:
+      - Not enough for goods with expiry dates || Son kullanma tarihli üründe yetersizdir
+    sentence: FIFO keeps the oldest goods moving. || FIFO en eski ürünün hareket etmesini sağlar.
+    ind:
+      - manufacturing
+      - retail
+      - cross-industry
+    rel:
+      opposite:
+        - lifo
+      similar:
+        - fefo
+      confused:
+        - fefo
+      measuredBy:
+        - inventory-turnover
+    src:
+      - ascm-dictionary
+  - slug: lifo
+    name: Last In, First Out || Son giren ilk çıkar
+    abbr: LIFO
+    sub: inv-rotation
+    def: A rule under which the goods that arrived last leave first. As a valuation method, IFRS does not allow it. || Son gelen ürünün önce çıktığı kural. Değerleme yöntemi olarak UFRS tarafından kabul edilmez.
+    operation: It happens physically in block stacks, drive-in racks and with goods such as sand or stone. || Blok istifte, içine girilir rafta ve kum, taş gibi üründe fiziksel olarak gerçekleşir.
+    principle: New goods are placed in front or on top and are therefore reached first. || Yeni ürün öne ya da üste konur, bu yüzden önce ona ulaşılır.
+    purpose: Use dense storage where age does not matter. || Yaşın önemli olmadığı yerde yoğun depolamadan yararlanmak.
+    example: A builder's yard takes gravel from the top of the pile, and nobody minds its age. || Bir yapı malzemesi sahası çakılı yığının üstünden alır, yaşı kimseyi ilgilendirmez.
+    pros:
+      - Dense and simple storage || Yoğun ve basit depolama
+    cons:
+      - Old stock can stay forever || Eski stok hiç çıkmayabilir
+    sentence: Drive-in racks lead to LIFO. || İçine girilir raflar LIFO'ya yol açar.
+    ind:
+      - construction
+      - manufacturing
+    rel:
+      opposite:
+        - fifo
+      related:
+        - racking-system
+      measuredBy:
+        - obsolete-stock-ratio
+  - slug: batch-management
+    name: Batch Management || Parti yönetimi
+    sub: inv-rotation
+    def: Handling goods in groups made under the same conditions, each with its own number and data. || Aynı koşullarda üretilen ürünleri, kendi numarası ve verisi olan gruplar hâlinde yönetme.
+    operation: Each batch has a status such as released, blocked or under test. || Her partinin serbest, bloke ya da testte gibi bir durumu vardır.
+    principle: The batch number follows the goods through receiving, storage and delivery. || Parti numarası ürünü kabul, depolama ve teslimat boyunca izler.
+    purpose: Apply quality decisions to the right goods only. || Kalite kararını yalnızca doğru ürüne uygulamak.
+    example: One paint batch is slightly darker. The depot ships each order from a single batch to avoid mixed shades. || Bir boya partisi biraz koyudur. Depo, renk farkını önlemek için her siparişi tek partiden karşılar.
+    pros:
+      - Limits the size of a recall || Geri çağırmanın kapsamını daraltır
+    cons:
+      - More locations and scans || Daha çok lokasyon ve okutma
+    sentence: Batch management blocked lot 4471. || Parti yönetimi 4471 numaralı partiyi bloke etti.
+    ind:
+      - pharma
+      - food
+      - chemicals
+    rel:
+      similar:
+        - lot-tracking
+      confused:
+        - lot-tracking
+      related:
+        - traceability
+        - quality-control
+      measuredBy:
+        - inventory-accuracy
+  - slug: lot-tracking
+    name: Lot Tracking || Lot takibi
+    sub: inv-rotation
+    def: Recording where each lot came from, where it is and who received it. || Her lotun nereden geldiğini, nerede olduğunu ve kime gittiğini kaydetme.
+    operation: Lot and batch mean the same in many companies. Tracking stresses the path, management the handling. || Birçok şirkette lot ve parti aynı anlamdadır. Takip izlenen yolu, yönetim ise işleyişi vurgular.
+    principle: The lot number is captured at each handover, which builds a chain forwards and backwards. || Lot numarası her teslimde kaydedilir; ileri ve geri izlenebilen bir zincir oluşur.
+    purpose: Answer within minutes who received a product. || Ürünü kimin aldığını dakikalar içinde bulmak.
+    example: A cheese recall affects 14 stores instead of 400, because the lot is known per delivery. || Lot her teslimatta bilindiği için peynir geri çağırması 400 değil 14 mağazayı etkiler.
+    pros:
+      - Precise recall || Kesin geri çağırma
+      - Proof for authorities || Yetkililer için kanıt
+    cons:
+      - A single missed scan breaks the chain || Atlanan tek okutma zinciri koparır
+    sentence: Lot tracking shows all customers in seconds. || Lot takibi tüm müşterileri saniyeler içinde gösterir.
+    ind:
+      - food
+      - pharma
+      - automotive
+    rel:
+      partOf:
+        - traceability
+      similar:
+        - batch-management
+      confused:
+        - batch-management
+      usedIn:
+        - recall-process
+    src:
+      - gs1-standards
+  - slug: expiry-date-management
+    name: Expiry Date Management || Son kullanma tarihi yönetimi
+    sub: inv-rotation
+    def: Controlling remaining product life from receiving to sale. || Kalan ürün ömrünü mal kabulden satışa kadar kontrol etme.
+    operation: Rules define the minimum life at receiving, at dispatch to stores and on the shelf. || Kurallar; kabulde, mağazaya sevkte ve rafta asgari ömrü tanımlar.
+    principle: Dates are captured once, and the system blocks, warns or reduces the price at set limits. || Tarih bir kez kaydedilir; sistem belirli sınırlarda bloke eder, uyarır ya da fiyatı düşürür.
+    purpose: Sell goods while they are good. || Ürünü iyiyken satmak.
+    example: Goods are refused at receiving if less than two thirds of their life is left. || Ömrünün üçte ikisinden azı kalan ürün mal kabulde reddedilir.
+    pros:
+      - Less waste || Daha az israf
+      - Fresh goods for customers || Müşteriye taze ürün
+    cons:
+      - Manual date entry causes errors || Elle tarih girişi hata yaratır
+    sentence: Expiry date management warns ten days before. || Tarih yönetimi on gün önceden uyarır.
+    ind:
+      - grocery
+      - pharma
+      - food
+    rel:
+      related:
+        - fefo
+        - shelf-life
+        - markdown
+      measuredBy:
+        - expiry-loss-rate
+  - slug: shelf-life
+    name: Shelf Life || Raf ömrü
+    sub: inv-rotation
+    def: The time a product stays safe and of good quality under the stated conditions. || Ürünün belirtilen koşullarda güvenli ve kaliteli kaldığı süre.
+    operation: Use-by dates concern safety, best-before dates concern quality. || Son tüketim tarihi güvenlikle, tavsiye edilen tüketim tarihi kaliteyle ilgilidir.
+    principle: Producers set it from tests. Temperature, light and packaging shorten or extend it. || Üretici testlerle belirler. Sıcaklık, ışık ve ambalaj kısaltır ya da uzatır.
+    purpose: Plan orders, rotation and transport time. || Sipariş, rotasyon ve taşıma süresini planlamak.
+    example: A salad with six days of life cannot wait two days in a central depot, so it is cross-docked. || Altı gün ömrü olan salata merkez depoda iki gün bekleyemez; çapraz sevkiyatla gider.
+    pros:
+      - Clear limit for decisions || Karar için net sınır
+    cons:
+      - Invalid after a temperature break || Sıcaklık kırılınca geçersizleşir
+    sentence: The shelf life is 24 months. || Raf ömrü 24 aydır.
+    ind:
+      - food
+      - pharma
+      - chemicals
+    rel:
+      related:
+        - fefo
+        - expiry-date-management
+        - cold-chain-management
+      measuredBy:
+        - expiry-loss-rate
+  - slug: stock-reconciliation
+    name: Stock Reconciliation || Stok mutabakatı
+    sub: inv-control
+    def: Comparing stock figures from two sources and explaining each difference. || İki kaynaktaki stok rakamını karşılaştırıp her farkı açıklama.
+    operation: The comparison may be count against system, or WMS against ERP. || Sayım ile sistem ya da WMS ile ERP karşılaştırılabilir.
+    principle: Open documents and timing differences are removed first. What remains is a real error. || Önce açık belgeler ve zaman farkları ayıklanır. Kalan, gerçek hatadır.
+    purpose: Keep systems and reality in step. || Sistemleri ve gerçeği uyumlu tutmak.
+    example: WMS and ERP differ by 40 pallets each morning. All of them are receipts waiting for an interface. || WMS ile ERP her sabah 40 palet farklıdır. Tamamı aktarım bekleyen mal kabullerdir.
+    pros:
+      - Finds interface faults early || Entegrasyon hatasını erken bulur
+    cons:
+      - Time-consuming by hand || Elle yapılırsa zaman alır
+    sentence: Stock reconciliation runs every night. || Stok mutabakatı her gece yapılır.
+    ind:
+      - 3pl
+      - retail
+      - manufacturing
+    rel:
+      related:
+        - stock-adjustment
+        - cycle-counting
+      measuredBy:
+        - inventory-accuracy
+  - slug: stock-adjustment
+    name: Stock Adjustment || Stok düzeltme
+    sub: inv-control
+    def: Changing the recorded quantity to match what is physically there. || Kayıtlı miktarı fiziksel miktara uyacak şekilde değiştirme.
+    operation: Each adjustment needs a reason code and, above a limit, approval. || Her düzeltme neden kodu ve belirli sınırın üzerinde onay gerektirir.
+    principle: It posts a gain or a loss in the accounts. || Muhasebeye kazanç ya da kayıp olarak yansır.
+    purpose: Make the record usable again. || Kaydı yeniden kullanılabilir kılmak.
+    example: Adjustments in one aisle repeat every week, which leads to a hole in the process at shift change. || Aynı koridordaki düzeltmeler her hafta tekrarlanır ve vardiya değişimindeki süreç açığını gösterir.
+    pros:
+      - Fast correction || Hızlı düzeltme
+    cons:
+      - Can hide theft if not controlled || Kontrol edilmezse hırsızlığı gizleyebilir
+    sentence: The stock adjustment needs a supervisor's approval. || Stok düzeltme amir onayı ister.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - stock-reconciliation
+        - physical-inventory
+      measuredBy:
+        - shrinkage-rate
+  - slug: stock-reservation
+    name: Stock Reservation || Stok rezervasyonu
+    sub: inv-control
+    def: Setting aside stock for one order so that it cannot be promised twice. || Stoğu, iki kez söz verilmemesi için bir siparişe ayırma.
+    operation: A soft reservation holds quantity only. A hard one fixes batch and location. || Yumuşak rezervasyon yalnızca miktarı tutar, sert rezervasyon parti ve lokasyonu sabitler.
+    principle: Available stock equals physical stock minus reserved and blocked stock. || Kullanılabilir stok; fiziksel stoktan rezerve ve bloke stok düşülerek bulunur.
+    purpose: Keep promises to customers. || Müşteriye verilen sözü korumak.
+    example: An online cart reserves the item for 15 minutes and then releases it. || Online sepet ürünü 15 dakika ayırır, sonra serbest bırakır.
+    pros:
+      - Prevents overselling || Fazla satışı önler
+    cons:
+      - Old reservations block good stock || Eski rezervasyonlar sağlam stoğu tutar
+    sentence: Ten units are reserved for this order. || Bu sipariş için on adet rezerve.
+    ind:
+      - ecommerce
+      - retail
+      - manufacturing
+    syn:
+      - Stock allocation
+      - Stok ayırma
+    rel:
+      related:
+        - order-management
+        - stock-visibility
+      measuredBy:
+        - cancellation-rate

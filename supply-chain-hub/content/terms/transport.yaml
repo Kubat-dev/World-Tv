@@ -1,0 +1,384 @@
+category: transport
+items:
+  - slug: route-planning
+    name: Route Planning || Rota planlama
+    sub: trn-planning
+    def: Deciding which vehicle visits which stops, in what order and when. || Hangi aracın hangi durağa, hangi sırayla ve ne zaman gideceğine karar verme.
+    operation: Planners consider windows, capacity, driving hours and road limits. || Planlamacı zaman aralığı, kapasite, sürüş süresi ve yol kısıtlarını dikkate alır.
+    principle: Stops are first grouped by area, then put in sequence, then checked against time and load. || Duraklar önce bölgeye göre gruplanır, sonra sıralanır, sonra süre ve yükle kontrol edilir.
+    purpose: Serve all customers with little distance and time. || Tüm müşterilere az mesafe ve zamanla hizmet vermek.
+    example: A planner gives schools the first stops, because their gates close at eight. || Planlamacı okulları ilk duraklara koyar; kapıları sekizde kapanır.
+    pros:
+      - Reliable arrival times || Güvenilir varış saatleri
+    cons:
+      - Reality changes during the day || Gün içinde koşullar değişir
+    sentence: Route planning starts at 16:00. || Rota planlama 16:00'da başlar.
+    ind:
+      - 3pl
+      - retail
+      - food
+    rel:
+      confused:
+        - route-optimization
+      related:
+        - delivery-window
+        - vehicle-routing-problem
+      usedIn:
+        - transportation-process
+      measuredBy:
+        - stops-per-route
+        - on-time-delivery
+  - slug: route-optimization
+    name: Route Optimization || Rota optimizasyonu
+    sub: trn-planning
+    def: Using algorithms to find routes with the lowest cost, time or distance under given limits. || Verilen kısıtlar altında en düşük maliyet, süre ya da mesafeli rotayı algoritmayla bulma.
+    operation: Planning creates a workable route; optimization searches for the best among very many. || Planlama uygulanabilir rota oluşturur; optimizasyon çok sayıda seçenek arasından en iyisini arar.
+    principle: Software improves an initial solution step by step by exchanging stops between routes. || Yazılım başlangıç çözümünü, rotalar arasında durak değiştirerek adım adım iyileştirir.
+    purpose: Do the same work with fewer kilometres and vehicles. || Aynı işi daha az kilometre ve araçla yapmak.
+    example: A bakery removes one of nine vans after optimizing its morning round. || Bir fırın, sabah turunu eniyileyince dokuz araçtan birini kaldırır.
+    pros:
+      - Saves fuel and time || Yakıt ve zaman tasarrufu
+    cons:
+      - Needs correct addresses and stop times || Doğru adres ve durak süresi ister
+    sentence: Route optimization saved 11 percent of distance. || Rota optimizasyonu mesafeyi yüzde 11 azalttı.
+    ind:
+      - 3pl
+      - ecommerce
+      - food
+    rel:
+      confused:
+        - route-planning
+      related:
+        - vehicle-routing-problem
+        - tms
+      measuredBy:
+        - cost-per-km
+        - empty-miles-rate
+  - slug: vehicle-routing-problem
+    name: Vehicle Routing Problem || Araç rotalama problemi
+    abbr: VRP
+    sub: trn-planning
+    def: The mathematical problem of serving many customers from a depot with several vehicles at minimum cost. || Bir depodan birkaç araçla çok sayıda müşteriye en düşük maliyetle hizmet verme matematik problemi.
+    operation: Variants add capacity, time windows, pickups or several depots. || Türevleri kapasite, zaman aralığı, toplama ya da birden çok depo ekler.
+    principle: Possible solutions grow explosively with the number of stops, so software uses heuristics that find good answers quickly. || Olası çözüm sayısı durakla birlikte patlarcasına artar; yazılım hızlı ve iyi sonuç bulan sezgisel yöntemler kullanır.
+    purpose: Give route software its scientific base. || Rota yazılımına bilimsel temel sağlamak.
+    example: With 15 stops and one vehicle there are already more than a trillion possible orders. || 15 durak ve tek araçla bile bir trilyondan fazla olası sıra vardır.
+    pros:
+      - Well-studied methods || İyi araştırılmış yöntemler
+    cons:
+      - Real traffic is hard to model || Gerçek trafiği modellemek zordur
+    sentence: This is a vehicle routing problem with time windows. || Bu, zaman aralıklı bir araç rotalama problemidir.
+    ind:
+      - 3pl
+      - ecommerce
+    rel:
+      related:
+        - route-optimization
+        - artificial-intelligence
+      measuredBy:
+        - cost-per-delivery
+  - slug: delivery-window
+    name: Delivery Window || Teslimat zaman aralığı
+    sub: trn-planning
+    def: The agreed period in which a delivery must arrive. || Teslimatın ulaşması gereken kararlaştırılmış zaman dilimi.
+    operation: Stores set windows by staffing, cities by traffic rules, and consumers by choice. || Mağaza kadroya, şehir trafik kuralına, tüketici tercihine göre belirler.
+    principle: Narrow windows force vehicles to wait or detour. || Dar aralık aracı beklemeye ya da dolanmaya zorlar.
+    purpose: Let the receiver prepare. || Alıcının hazırlanmasını sağlamak.
+    example: Widening windows from one hour to three cuts the number of routes by a tenth. || Aralığın bir saatten üçe çıkması rota sayısını onda bir azaltır.
+    pros:
+      - Predictable for the receiver || Alıcı için öngörülebilir
+    cons:
+      - Tight windows raise cost || Dar aralık maliyeti artırır
+    sentence: The delivery window is 06:00 to 08:00. || Teslimat aralığı 06:00-08:00.
+    ind:
+      - retail
+      - ecommerce
+      - food
+    syn:
+      - Time slot
+      - Teslimat penceresi
+    rel:
+      related:
+        - route-planning
+        - dock-scheduling
+      measuredBy:
+        - on-time-delivery
+  - slug: transit-time
+    name: Transit Time || Taşıma (yol) süresi
+    sub: trn-planning
+    def: The time goods spend travelling from origin to destination. || Ürünün çıkıştan varışa kadar yolda geçirdiği süre.
+    operation: Carriers quote it in days, sometimes without loading, customs or waiting. || Taşıyıcı gün olarak verir; bazen yükleme, gümrük ya da bekleme dahil değildir.
+    principle: It depends on mode, route, transfers and schedule. || Moda, güzergâha, aktarmaya ve tarifeye bağlıdır.
+    purpose: Plan order dates and stock in transit. || Sipariş tarihini ve yoldaki stoğu planlamak.
+    example: Sea takes 32 days and rail 18. For a fashion item two weeks of extra sales pay for the train. || Deniz 32, demiryolu 18 gün sürer. Moda üründe iki haftalık ek satış treni karşılar.
+    pros:
+      - Shorter time cuts stock || Kısa süre stoğu azaltır
+    cons:
+      - Averages hide delays || Ortalama gecikmeyi gizler
+    sentence: Transit time to Hamburg is five days. || Hamburg'a yol süresi beş gün.
+    ind:
+      - maritime
+      - 3pl
+      - aviation
+    rel:
+      partOf:
+        - lead-time
+      related:
+        - eta
+      confused:
+        - lead-time
+      measuredBy:
+        - on-time-delivery
+  - slug: empty-miles
+    name: Empty Miles || Boş kilometre
+    sub: trn-planning
+    def: Distance driven by a vehicle without cargo. || Aracın yüksüz gittiği mesafe.
+    operation: It arises on the way back from a delivery or on the way to the next load. || Teslimat dönüşünde ya da sonraki yüke giderken oluşur.
+    principle: Trade between regions is rarely balanced, so more loads go one way than the other. || Bölgeler arası ticaret nadiren dengelidir; bir yöne diğerinden çok yük gider.
+    purpose: Measuring it shows a chance to save cost and emissions. || Ölçülmesi maliyet ve emisyon tasarrufu fırsatını gösterir.
+    example: Two companies with opposite flows share trucks and both cut their empty distance. || Akışları ters yönde olan iki şirket araç paylaşır, ikisi de boş mesafeyi azaltır.
+    pros:
+      - Clear improvement potential || Net iyileştirme potansiyeli
+    cons:
+      - Cannot be removed completely || Tamamen ortadan kaldırılamaz
+    sentence: Empty miles fell to 14 percent. || Boş kilometre yüzde 14'e düştü.
+    ind:
+      - 3pl
+      - retail
+    syn:
+      - Deadhead
+      - Boş sefer
+    rel:
+      opposite:
+        - backhaul
+      related:
+        - milk-run
+      measuredBy:
+        - empty-miles-rate
+        - co2-per-tonne-km
+  - slug: backhaul
+    name: Backhaul || Dönüş yükü
+    sub: trn-planning
+    def: A load carried on the return trip of a vehicle. || Aracın dönüş yolunda taşıdığı yük.
+    operation: Retailers use their trucks to collect goods from suppliers after store deliveries. || Perakendeciler mağaza teslimatından sonra araçlarıyla tedarikçiden mal alır.
+    principle: The trip already happens, so the extra cost is only the detour and loading time. || Sefer zaten yapılmaktadır; ek maliyet yalnızca sapma ve yükleme süresidir.
+    purpose: Earn from a trip that would be empty. || Boş geçecek seferden kazanç sağlamak.
+    example: After visiting stores in Bursa a truck loads olive oil at a supplier there. || Bursa'daki mağazaları dolaşan araç, oradaki tedarikçiden zeytinyağı yükler.
+    pros:
+      - Lower cost per trip || Sefer başına düşük maliyet
+    cons:
+      - A late pickup delays the next route || Geciken alım sonraki rotayı aksatır
+    sentence: The truck has a backhaul from Bursa. || Aracın Bursa'dan dönüş yükü var.
+    ind:
+      - retail
+      - 3pl
+      - fmcg
+    rel:
+      opposite:
+        - empty-miles
+      related:
+        - middle-mile-logistics
+      measuredBy:
+        - empty-miles-rate
+        - vehicle-fill-rate
+  - slug: fleet-management
+    name: Fleet Management || Filo yönetimi
+    sub: trn-fleet
+    def: "Managing company vehicles over their life: purchase, use, drivers, fuel, service and sale. || Şirket araçlarını alım, kullanım, sürücü, yakıt, bakım ve satış boyunca yönetme."
+    operation: It tracks cost, safety and legal dates for each vehicle. || Her aracın maliyetini, güvenliğini ve yasal tarihlerini izler.
+    principle: Repair cost grows with age while value falls. Replacement is planned where total cost starts to rise. || Yaşla onarım maliyeti artar, değer düşer. Yenileme, toplam maliyetin artmaya başladığı noktada planlanır.
+    purpose: Have safe vehicles available at low cost. || Düşük maliyetle güvenli araç bulundurmak.
+    example: Cost per kilometre shows that vans older than seven years cost more than leasing new ones. || Km başına maliyet, yedi yaşından büyük araçların yeni kiralamadan pahalı olduğunu gösterir.
+    pros:
+      - One view of total cost || Toplam maliyete tek bakış
+    cons:
+      - Ties up capital when owned || Araç mülkiyeti sermaye bağlar
+    sentence: Fleet management runs 140 vehicles. || Filo yönetimi 140 aracı yönetiyor.
+    ind:
+      - 3pl
+      - retail
+      - construction
+    rel:
+      related:
+        - telematics
+        - preventive-maintenance
+        - driver-management
+      measuredBy:
+        - fleet-availability
+        - cost-per-km
+  - slug: fleet-productivity
+    name: Fleet Productivity || Filo verimliliği
+    sub: trn-fleet
+    def: The transport work a fleet completes per vehicle, hour or kilometre. || Filonun araç, saat ya da kilometre başına tamamladığı taşıma işi.
+    operation: Typical measures are tonnes, stops or revenue per vehicle per day. || Günlük araç başına ton, durak ya da gelir tipik ölçütlerdir.
+    principle: "Time is the base: a vehicle earns only while it moves goods, not while waiting or loading. || Temel zamandır: araç beklerken ya da yüklenirken değil, yük taşırken kazandırır."
+    purpose: Show hidden reserves before new vehicles are bought. || Yeni araç almadan önce gizli rezervi göstermek.
+    example: A second shift on ten trucks replaces four new ones. || On araçta ikinci vardiya, dört yeni aracın yerini tutar.
+    pros:
+      - Less capital per delivery || Teslimat başına daha az sermaye
+    cons:
+      - Pressure can hurt safety || Baskı güvenliği bozabilir
+    sentence: Fleet productivity is 16 stops per vehicle. || Filo verimliliği araç başına 16 duraktır.
+    ind:
+      - 3pl
+      - food
+    rel:
+      partOf:
+        - fleet-management
+      related:
+        - productivity
+      measuredBy:
+        - stops-per-route
+        - vehicle-fill-rate
+  - slug: fuel-efficiency
+    name: Fuel Efficiency || Yakıt verimliliği
+    sub: trn-fleet
+    def: How far or how much a vehicle transports with a given amount of fuel. || Aracın belirli miktarda yakıtla ne kadar mesafe ya da yük taşıdığı.
+    operation: It depends on vehicle, load, road, tyres and above all the driver. || Araca, yüke, yola, lastiğe ve özellikle sürücüye bağlıdır.
+    principle: Air resistance rises steeply with speed, and every hard braking wastes energy. || Hava direnci hızla dik biçimde artar, her sert fren enerjiyi boşa harcar.
+    purpose: Cut one of the largest transport costs. || En büyük taşıma maliyetlerinden birini azaltmak.
+    example: A limit of 85 instead of 90 km/h changes arrival times by minutes and fuel use noticeably. || 90 yerine 85 km/s sınırı, varışı dakikalarla, yakıtı belirgin biçimde değiştirir.
+    pros:
+      - Saves money and emissions || Para ve emisyon tasarrufu
+    cons:
+      - Comparisons need equal conditions || Karşılaştırma eşit koşul ister
+    sentence: Driver training improved fuel efficiency. || Sürücü eğitimi yakıt verimliliğini artırdı.
+    ind:
+      - 3pl
+      - retail
+    rel:
+      related:
+        - driver-management
+        - sustainable-supply-chain
+      measuredBy:
+        - fuel-consumption
+        - co2-per-tonne-km
+  - slug: telematics
+    name: Telematics || Telematik
+    sub: trn-fleet
+    def: Technology that collects vehicle data and sends it over a mobile network. || Araç verisini toplayıp mobil ağ üzerinden gönderen teknoloji.
+    operation: It reports position, speed, fuel, faults, temperature and driving style. || Konum, hız, yakıt, arıza, sıcaklık ve sürüş tarzını bildirir.
+    principle: A device reads satellites and the vehicle's electronics and sends values at short intervals. || Cihaz uyduları ve araç elektroniğini okur, değerleri kısa aralıklarla gönderir.
+    purpose: Manage vehicles by facts. || Aracı olgularla yönetmek.
+    example: Data shows engines idling 50 minutes a day, mostly at one customer. || Veri, motorların günde 50 dakika rölantide kaldığını, çoğunun tek müşteride olduğunu gösterir.
+    pros:
+      - Location and condition in one system || Konum ve durum tek sistemde
+    cons:
+      - Employee privacy must be respected || Çalışan gizliliğine uyulmalıdır
+    sentence: Telematics reported low tyre pressure. || Telematik düşük lastik basıncı bildirdi.
+    ind:
+      - 3pl
+      - construction
+      - cold-chain
+    rel:
+      related:
+        - gps-tracking
+        - internet-of-things
+      usedIn:
+        - fleet-management
+      measuredBy:
+        - fuel-consumption
+  - slug: gps-tracking
+    name: GPS Tracking || GPS takibi
+    sub: trn-fleet
+    def: Following the position of a vehicle or shipment by satellite signals. || Araç ya da gönderinin konumunu uydu sinyalleriyle izleme.
+    operation: Dispatchers see all vehicles on a map, and customers receive a live link. || Sevk ekibi tüm araçları haritada görür, müşteri canlı bağlantı alır.
+    principle: A receiver calculates its position from the signal times of at least four satellites. || Alıcı, konumunu en az dört uydunun sinyal süresinden hesaplar.
+    purpose: Answer where is my order at once. || Siparişim nerede sorusunu hemen yanıtlamak.
+    example: A geofence around the store sends a message ten minutes before arrival, so staff are ready. || Mağaza çevresindeki sanal sınır varıştan on dakika önce mesaj gönderir, ekip hazır olur.
+    pros:
+      - Real arrival times || Gerçek varış zamanı
+      - Theft recovery || Çalınan aracı bulma
+    cons:
+      - No signal in tunnels and halls || Tünel ve kapalı alanda sinyal yok
+    sentence: GPS tracking shows the truck near Ankara. || GPS takibi aracı Ankara yakınında gösteriyor.
+    ind:
+      - 3pl
+      - ecommerce
+      - construction
+    rel:
+      partOf:
+        - telematics
+      related:
+        - real-time-tracking
+        - eta
+      measuredBy:
+        - on-time-delivery
+  - slug: driver-management
+    name: Driver Management || Sürücü yönetimi
+    sub: trn-fleet
+    def: Planning, training, supporting and supervising drivers. || Sürücüleri planlama, eğitme, destekleme ve takip etme.
+    operation: It covers licences, working hours, health, training and feedback. || Ehliyet, çalışma süresi, sağlık, eğitim ve geri bildirimi kapsar.
+    principle: Driving and rest time rules limit each plan, so hours are checked before a route is assigned. || Sürüş ve dinlenme kuralları planı sınırlar; rota atanmadan önce saatler kontrol edilir.
+    purpose: Keep people safe and deliveries reliable. || İnsanı güvende, teslimatı güvenilir tutmak.
+    example: Fixed routes for experienced drivers cut complaints, because they know each customer. || Deneyimli sürücülere sabit rota verilmesi şikâyeti azaltır; her müşteriyi tanırlar.
+    pros:
+      - Fewer accidents and less fuel || Daha az kaza ve yakıt
+    cons:
+      - Driver shortage in many countries || Birçok ülkede sürücü açığı
+    sentence: Driver management checks licences every month. || Sürücü yönetimi ehliyetleri her ay kontrol eder.
+    ind:
+      - 3pl
+      - retail
+    rel:
+      partOf:
+        - fleet-management
+      related:
+        - occupational-health-safety
+      measuredBy:
+        - incident-rate
+        - fuel-consumption
+  - slug: preventive-maintenance
+    name: Preventive Maintenance || Önleyici bakım
+    abbr: PM
+    sub: trn-fleet
+    def: Servicing equipment at planned intervals before it fails. || Ekipmana arızalanmadan, planlı aralıklarla bakım yapma.
+    operation: Intervals follow time, distance, hours or cycles. || Aralık; zaman, mesafe, çalışma saati ya da çevrime göre belirlenir.
+    principle: Parts that wear are replaced before the typical failure point, at a time that suits operations. || Aşınan parçalar, tipik arıza noktasından önce ve operasyona uygun zamanda değiştirilir.
+    purpose: Avoid breakdowns at the worst moment. || En kötü anda arızayı önlemek.
+    example: All chargers and trucks are serviced in February, the quietest month. || Tüm şarj cihazları ve araçlar en sakin ay olan şubatta bakıma alınır.
+    pros:
+      - Plannable cost and downtime || Planlanabilir maliyet ve duruş
+    cons:
+      - Replaces some parts too early || Bazı parçaları erken değiştirir
+    sentence: Preventive maintenance is due at 500 hours. || Önleyici bakım 500 saatte yapılmalı.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - predictive-maintenance
+      similar:
+        - predictive-maintenance
+      related:
+        - tpm
+      measuredBy:
+        - mtbf
+        - fleet-availability
+  - slug: predictive-maintenance
+    name: Predictive Maintenance || Kestirimci bakım
+    abbr: PdM
+    sub: trn-fleet
+    def: Servicing equipment when data shows that a failure is approaching. || Verinin arızanın yaklaştığını gösterdiği anda bakım yapma.
+    operation: Vibration, temperature, current and oil are watched on critical machines. || Kritik makinelerde titreşim, sıcaklık, akım ve yağ izlenir.
+    principle: Values are compared with a normal pattern, and a trend gives an estimate of the remaining life. || Değerler normal düzenle karşılaştırılır, eğilim kalan ömrü tahmin ettirir.
+    purpose: Use parts fully and still avoid breakdowns. || Parçayı tam kullanıp yine de arızayı önlemek.
+    example: A sorter motor runs warmer each week. It is replaced on Sunday, before it would have stopped the Monday shift. || Ayrıştırma motoru her hafta biraz daha ısınır. Pazartesi vardiyasını durdurmadan pazar günü değiştirilir.
+    pros:
+      - Less unplanned downtime || Daha az plansız duruş
+    cons:
+      - Sensors and know-how cost money || Sensör ve uzmanlık maliyetlidir
+    sentence: Predictive maintenance warned us two weeks early. || Kestirimci bakım iki hafta önce uyardı.
+    ind:
+      - manufacturing
+      - 3pl
+      - aviation
+    rel:
+      confused:
+        - preventive-maintenance
+      similar:
+        - preventive-maintenance
+      related:
+        - internet-of-things
+        - predictive-analytics
+      measuredBy:
+        - mtbf

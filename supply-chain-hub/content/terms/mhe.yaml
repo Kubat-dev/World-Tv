@@ -1,0 +1,1282 @@
+category: mhe
+items:
+  - slug: reach-truck
+    name: Reach Truck || Yüksek raf istifleme aracı
+    abbr: RT
+    sub: mhe-trucks
+    def: An electric warehouse truck whose mast or forks reach forward into the rack, so it can stack pallets high in narrow aisles. || Direği ya da çatalları rafa doğru uzanabilen elektrikli depo aracı; dar koridorlarda paletleri yükseğe istifler.
+    operation: It does most putaway, retrieval and replenishment in pallet warehouses. It works indoors on smooth floors and usually hands pallets over at the aisle end. || Paletli depolarda yerleştirme, alma ve ikmalin çoğunu yapar. Kapalı alanda, düzgün zeminde çalışır ve paleti genellikle koridor başında devreder.
+    principle: Two support legs in front carry the load between the wheels while travelling. The mast moves forward only to place or take a pallet, so the truck needs no large counterweight. || Öndeki iki destek ayağı, sürüş sırasında yükü tekerlekler arasında taşır. Direk yalnızca paleti bırakırken ya da alırken öne uzanır; bu yüzden büyük bir karşı ağırlık gerekmez.
+    purpose: Use building height and narrow aisles without the cost of a fully automated system. || Tam otomatik sistem maliyeti olmadan bina yüksekliğini ve dar koridoru kullanmak.
+    example: A retailer replaces counterbalance trucks in its reserve racks with reach trucks, narrows the aisles at the next layout change and gains extra rack rows. || Bir perakendeci yedek raflarda denge ağırlıklı forklift yerine reach truck kullanır, bir sonraki yerleşimde koridorları daraltır ve ek raf sıraları kazanır.
+    pros:
+      - Narrower aisles than a counterbalance truck || Denge ağırlıklı forklifte göre daha dar koridor
+      - High stacking || Yüksek istifleme
+      - No exhaust gas indoors || Kapalı alanda egzoz gazı yok
+    cons:
+      - Needs a flat, clean floor || Düz ve temiz zemin ister
+      - Not suited to outdoor work or vehicle loading || Dış mekâna ve araç yüklemeye uygun değildir
+      - Needs trained operators || Eğitimli operatör gerektirir
+    sentence: The reach truck placed the pallet on the fifth level. || Reach truck paleti beşinci kata yerleştirdi.
+    ind:
+      - retail
+      - 3pl
+      - fmcg
+      - manufacturing
+    syn:
+      - Reach stacker truck
+      - Dar koridor istifleme aracı
+      - Depo istifleme aracı
+      - Retrak
+      - Uzanabilir direkli istif aracı
+    rel:
+      usedIn:
+        - putaway
+        - replenishment
+        - storage
+      dependsOn:
+        - racking-system
+        - pallet
+      measuredBy:
+        - equipment-utilization
+        - putaway-productivity
+      similar:
+        - counterbalance-forklift
+        - vna-truck
+      partOf:
+        - forklift-truck
+      confused:
+        - counterbalance-forklift
+    src:
+      - osha-pit
+      - mhi-glossary
+    equipment:
+      group: forklift
+      drawing: reach
+      safety:
+        - Only trained and authorised operators may drive || Yalnızca eğitimli ve yetkili operatör kullanmalı
+        - Travel with forks low and mast retracted || Çatal aşağıda, direk geride sürün
+        - Follow the capacity plate, since capacity falls with height || Yükseklik arttıkça kapasite düşer; yük etiketine uyun
+        - Keep pedestrians out of the working aisle || Çalışılan koridora yaya sokmayın
+      specs:
+        aisle: About 2.7 to 3.0 m || Yaklaşık 2,7-3,0 m
+        capacity: About 1.0 to 2.5 t || Yaklaşık 1,0-2,5 t
+        height: Up to about 10 to 13 m || Yaklaşık 10-13 m'ye kadar
+        maneuver: High in aisles, side-facing seat || Koridorda yüksek, yan oturma
+        space: High || Yüksek
+        efficiency: High for putaway and retrieval || Yerleştirme ve almada yüksek
+        cost: Medium to high || Orta-yüksek
+        suits: Indoor pallet warehouse with selective racks || Sırt sırta raflı kapalı palet deposu
+  - slug: forklift-truck
+    name: Forklift Truck || Forklift (çatallı istif aracı)
+    abbr: FLT
+    sub: mhe-trucks
+    def: The general name for powered trucks that lift and move loads on forks. || Yükleri çatallarla kaldırıp taşıyan motorlu araçların genel adı.
+    operation: "Forklifts link every step in a pallet operation: unloading, putaway, replenishment and loading. In daily speech the word often means the counterbalance type only. || Forkliftler paletli operasyonun tüm adımlarını bağlar: boşaltma, yerleştirme, ikmal ve yükleme. Günlük dilde çoğunlukla yalnızca denge ağırlıklı tip kastedilir."
+    principle: A hydraulic system raises the forks along a mast. The load and the truck balance around the front axle, so weight, distance and height together decide what is safe. || Hidrolik sistem çatalları direk boyunca kaldırır. Yük ve araç ön aks etrafında dengelenir; bu yüzden güvenli sınırı ağırlık, mesafe ve yükseklik birlikte belirler.
+    purpose: Move heavy unit loads quickly with one operator. || Ağır birim yükleri tek operatörle hızla taşımak.
+    example: A factory unloads raw material with forklifts and feeds the line every hour from a nearby buffer. || Bir fabrika ham maddeyi forkliftle boşaltır ve hattı her saat yakındaki tampondan besler.
+    pros:
+      - Works with almost any palletised load || Neredeyse her paletli yükle çalışır
+      - One person moves a tonne in seconds || Tek kişi bir tonu saniyeler içinde taşır
+    cons:
+      - A main source of serious warehouse accidents || Ciddi depo kazalarının başlıca kaynaklarındandır
+      - Needs charging or fuel, service and inspection || Şarj ya da yakıt, bakım ve muayene gerektirir
+    sentence: Every forklift must be checked before the shift starts. || Her forklift vardiya başlamadan kontrol edilmelidir.
+    ind:
+      - cross-industry
+    syn:
+      - Lift truck
+      - Forklift
+      - İstif aracı
+      - Çatallı kaldırıcı
+    rel:
+      usedIn:
+        - loading
+        - unloading
+        - putaway
+      dependsOn:
+        - pallet
+      measuredBy:
+        - equipment-utilization
+      related:
+        - occupational-health-safety
+        - material-handling
+    src:
+      - osha-pit
+      - mhi-glossary
+    equipment:
+      group: forklift
+      drawing: counterbalance
+      safety:
+        - Wear the seat belt and stay inside if the truck tips || Emniyet kemeri takın, araç devrilirse dışarı atlamayın
+        - Never lift people on the forks || Çatalda asla insan kaldırmayın
+        - Stay under the rated capacity || Anma kapasitesini aşmayın
+        - Give pedestrians separate routes || Yayalara ayrı yol verin
+      specs:
+        aisle: Depends on type || Tipe göre değişir
+        capacity: About 1 t to more than 10 t || Yaklaşık 1 t ile 10 t üzeri
+        height: Depends on mast || Direğe göre değişir
+        suits: All palletised operations || Tüm paletli operasyonlar
+  - slug: counterbalance-forklift
+    name: Counterbalance Forklift || Denge ağırlıklı forklift
+    sub: mhe-trucks
+    def: A forklift that carries the load in front of its wheels and balances it with a heavy weight at the rear. || Yükü tekerleklerin önünde taşıyan ve arkadaki ağır karşı ağırlıkla dengeleyen forklift.
+    operation: It is the standard truck for loading and unloading vehicles and for work in the yard, because nothing stands in front of the forks. || Çatalların önünde engel olmadığı için araç yükleme, boşaltma ve saha işlerinin standart aracıdır.
+    principle: The front axle acts as a pivot. The rear weight must outweigh the load, so capacity falls as the load centre moves away or the forks go higher. || Ön aks denge noktasıdır. Arkadaki ağırlık yükten baskın olmalıdır; yük merkezi uzaklaştıkça ya da çatal yükseldikçe kapasite düşer.
+    purpose: Handle heavy loads indoors and outdoors with one flexible machine. || Ağır yükleri iç ve dış mekânda tek ve esnek bir makineyle taşımak.
+    example: At a beverage depot, diesel trucks load trailers from the side in the yard while electric ones feed the indoor racks. || Bir içecek deposunda dizel araçlar sahada tırları yandan yüklerken elektrikliler içerideki rafları besler.
+    pros:
+      - Drives straight up to the load or vehicle || Yüke ya da araca doğrudan yanaşır
+      - Electric, diesel and gas versions || Elektrikli, dizel ve gazlı seçenek
+      - Accepts many attachments || Birçok ataşman takılabilir
+    cons:
+      - Needs wide aisles || Geniş koridor ister
+      - Limited lift height compared with reach trucks || Reach truck'a göre sınırlı kaldırma yüksekliği
+    sentence: Use the counterbalance forklift to load the trailer. || Dorseyi yüklemek için denge ağırlıklı forklifti kullanın.
+    ind:
+      - cross-industry
+    syn:
+      - Counterbalanced truck
+      - Karşı ağırlıklı forklift
+    rel:
+      partOf:
+        - forklift-truck
+      usedIn:
+        - loading
+        - unloading
+      similar:
+        - reach-truck
+      confused:
+        - reach-truck
+      measuredBy:
+        - equipment-utilization
+    src:
+      - osha-pit
+      - mhi-glossary
+    equipment:
+      group: forklift
+      drawing: counterbalance
+      safety:
+        - Keep the load low and tilted back while driving || Sürerken yükü alçakta ve geriye yatık tutun
+        - Drive in reverse if the load blocks the view || Yük görüşü kapatıyorsa geri geri sürün
+        - Never turn on a ramp || Rampada dönüş yapmayın
+      specs:
+        aisle: About 3.5 to 4.0 m || Yaklaşık 3,5-4,0 m
+        capacity: About 1.5 to 5 t, larger models exist || Yaklaşık 1,5-5 t, daha büyükleri var
+        height: Usually up to about 6 to 7 m || Genellikle yaklaşık 6-7 m'ye kadar
+        maneuver: Medium, needs turning space || Orta, dönüş alanı ister
+        space: Low to medium || Düşük-orta
+        efficiency: High for loading and short moves || Yükleme ve kısa mesafede yüksek
+        cost: Low to medium || Düşük-orta
+        suits: Docks, yards, factories and low racks || Rampa, saha, fabrika ve alçak raflar
+  - slug: vna-truck
+    name: Very Narrow Aisle Truck || Çok dar koridor istifleme aracı
+    abbr: VNA
+    sub: mhe-trucks
+    def: A truck that places pallets to either side without turning in the aisle, so aisles can be little wider than the truck. || Koridorda dönmeden paleti her iki yana yerleştirebilen araç; koridorlar araçtan biraz geniş olabilir.
+    operation: It serves high reserve racks in guided aisles. Other trucks bring pallets to a handover point at the aisle end. || Kılavuzlu koridorlarda yüksek yedek raflara hizmet eder. Paletleri koridor başındaki devir noktasına başka araçlar getirir.
+    principle: A head on the mast turns the forks left or right. Rails or a wire in the floor steer the truck, and some models lift the operator with the load. || Direkteki başlık çatalları sola ya da sağa çevirir. Aracı zemindeki ray ya da tel yönlendirir; bazı modeller operatörü yükle birlikte kaldırır.
+    purpose: Store the most pallets per square metre while every pallet stays directly accessible. || Her palete doğrudan erişimi koruyarak metrekarede en çok paleti depolamak.
+    example: A spare parts company cannot extend its building. Changing to very narrow aisles adds rack rows within the same walls. || Binasını büyütemeyen bir yedek parça firması, çok dar koridora geçerek aynı duvarlar içinde raf sırası ekler.
+    pros:
+      - Very high storage density with direct access || Doğrudan erişimle çok yüksek yoğunluk
+      - Fast travel and lift at the same time || Aynı anda sürüş ve kaldırma
+    cons:
+      - Demands a very flat floor || Çok hassas düz zemin ister
+      - Expensive and tied to its aisles || Pahalıdır ve koridoruna bağlıdır
+      - Usually one truck per aisle || Genellikle koridor başına tek araç
+    sentence: The VNA trucks work only in the guided aisles. || VNA araçları yalnızca kılavuzlu koridorlarda çalışır.
+    ind:
+      - 3pl
+      - manufacturing
+      - retail
+    syn:
+      - Turret truck
+      - Swing mast truck
+      - Dar koridor istifleme aracı
+      - Üç yönlü istif aracı
+    rel:
+      similar:
+        - reach-truck
+      dependsOn:
+        - racking-system
+        - warehouse-layout
+      usedIn:
+        - storage
+        - putaway
+      measuredBy:
+        - space-utilization
+    src:
+      - osha-pit
+      - mhi-glossary
+    equipment:
+      group: forklift
+      drawing: vna
+      safety:
+        - Keep pedestrians out with aisle-entry protection || Koridor girişini korumayla yayalara kapatın
+        - Wear fall protection on lifting cabins || Yükselen kabinde düşmeye karşı koruma kullanın
+        - Practise emergency descent || Acil iniş tatbikatı yapın
+      specs:
+        aisle: About 1.5 to 1.9 m || Yaklaşık 1,5-1,9 m
+        capacity: About 1.0 to 1.5 t || Yaklaşık 1,0-1,5 t
+        height: Up to about 14 to 17 m || Yaklaşık 14-17 m'ye kadar
+        maneuver: Low outside its aisles || Koridor dışında düşük
+        space: Very high || Çok yüksek
+        efficiency: High for full pallets in high racks || Yüksek raflarda tam palette yüksek
+        cost: High, plus floor and guidance || Yüksek; zemin ve kılavuz ek maliyet
+        suits: High-bay warehouse with costly land || Arsası pahalı yüksek depo
+  - slug: order-picker-truck
+    name: Order Picker Truck || Sipariş toplama aracı
+    sub: mhe-trucks
+    def: A truck that carries the operator, and often lifts them, to pick single items or cases from the rack. || Adet ya da koli toplamak için operatörü taşıyan, çoğu zaman yükselten araç.
+    operation: Low-level models drive along floor locations. High-level models lift the operator to slots that cannot be reached from the floor. || Alçak modeller zemin gözleri boyunca ilerler. Yüksek modeller operatörü yerden erişilemeyen gözlere kaldırır.
+    principle: The operator stands on a platform with the controls and places items on a pallet or cage carried by the truck. || Operatör kumandaların bulunduğu platformda durur ve ürünleri aracın taşıdığı palete ya da kafese koyar.
+    purpose: Pick directly from height without bringing the whole pallet down. || Paletin tamamını indirmeden yüksekten doğrudan toplamak.
+    example: A furniture parts warehouse keeps slow movers on upper levels and picks them twice a day with a high-level order picker. || Bir mobilya parçası deposu yavaş ürünleri üst katlarda tutar ve günde iki kez yüksek seviye toplama aracıyla toplar.
+    pros:
+      - Uses upper levels as pick locations || Üst katları toplama gözü olarak kullanır
+      - Less walking || Daha az yürüme
+    cons:
+      - Slow compared with picking from the floor || Zeminden toplamaya göre yavaştır
+      - Risk of falling || Düşme riski vardır
+    sentence: The order picker rose to the third level to collect two cartons. || Sipariş toplama aracı iki koli almak için üçüncü kata çıktı.
+    ind:
+      - retail
+      - ecommerce
+      - manufacturing
+    rel:
+      usedIn:
+        - picking
+        - case-picking
+      similar:
+        - reach-truck
+      measuredBy:
+        - picking-productivity
+      confused:
+        - picking
+    src:
+      - osha-pit
+      - mhi-glossary
+    equipment:
+      group: picking
+      drawing: order-picker
+      safety:
+        - Use harness and lanyard on high-level models || Yüksek modellerde kemer ve halat kullanın
+        - Never climb from the platform to the rack || Platformdan rafa geçmeyin
+      specs:
+        aisle: About 1.3 to 3 m, by model || Modele göre yaklaşık 1,3-3 m
+        capacity: About 1.0 to 2.5 t || Yaklaşık 1,0-2,5 t
+        height: Floor level up to about 10 m || Zeminden yaklaşık 10 m'ye
+        maneuver: Medium || Orta
+        space: Medium to high || Orta-yüksek
+        efficiency: High for case picking || Koli toplamada yüksek
+        cost: Medium || Orta
+        suits: Case and piece picking from racks || Raftan koli ve adet toplama
+  - slug: pallet-truck
+    name: Pallet Truck || Transpalet
+    abbr: PT
+    sub: mhe-pallet
+    def: A low machine that slides under a pallet, lifts it just off the floor and moves it. || Paletin altına girip onu yerden hafifçe kaldırarak taşıyan alçak araç.
+    operation: "It covers short horizontal moves: from truck to staging, from rack end to packing, or through a store. || Araçtan hazırlık alanına, raf başından paketlemeye ya da mağaza içinde kısa yatay taşımaları yapar."
+    principle: Rollers in the fork tips drop as the forks rise a few centimetres, enough to clear the floor but not to stack. || Çatal uçlarındaki makaralar aşağı iner, çatallar birkaç santimetre yükselir; bu, yerden kesmeye yeter ama istiflemeye yetmez.
+    purpose: Move pallets cheaply where no lifting height is needed. || Yükseğe kaldırma gerekmeyen yerde paleti ucuza taşımak.
+    example: A supermarket uses two pallet trucks to bring deliveries from the back door to the aisles before opening. || Bir süpermarket, açılıştan önce sevkiyatı arka kapıdan koridorlara iki transpaletle taşır.
+    pros:
+      - Cheap and simple || Ucuz ve basit
+      - Fits into trucks and stores || Araç ve mağaza içine sığar
+    cons:
+      - Cannot stack || İstifleme yapamaz
+      - Poor on uneven floors || Bozuk zeminde zorlanır
+    sentence: Bring a pallet truck to the dock. || Rampaya bir transpalet getirin.
+    ind:
+      - cross-industry
+    syn:
+      - Pallet jack
+      - Palet taşıma aracı
+    rel:
+      usedIn:
+        - unloading
+        - staging
+        - loading
+      dependsOn:
+        - pallet
+      similar:
+        - stacker
+      measuredBy:
+        - equipment-utilization
+    src:
+      - mhi-glossary
+    equipment:
+      group: pallet
+      drawing: pallet-jack
+      safety:
+        - Wear safety shoes || İş güvenliği ayakkabısı giyin
+        - Push rather than pull where possible || Mümkünse çekmek yerine itin
+      specs:
+        aisle: About 1.8 to 2.4 m || Yaklaşık 1,8-2,4 m
+        capacity: About 2 to 3 t || Yaklaşık 2-3 t
+        height: About 0.2 m || Yaklaşık 0,2 m
+        maneuver: Very high || Çok yüksek
+        cost: Very low to low || Çok düşük-düşük
+        suits: Short floor moves || Kısa zemin taşımaları
+  - slug: hand-pallet-truck
+    name: Hand Pallet Truck || Manuel transpalet
+    abbr: HPT
+    sub: mhe-pallet
+    def: A pallet truck that is pumped and pulled by hand, without a motor. || Motoru olmayan, elle pompalanıp çekilen transpalet.
+    operation: Used for occasional moves, in small stores and on delivery vehicles where weight and price matter. || Seyrek taşımalarda, küçük mağazalarda ve ağırlık ile fiyatın önemli olduğu dağıtım araçlarında kullanılır.
+    principle: Pumping the handle raises a hydraulic cylinder. A lever releases the pressure and lowers the load. || Kolu pompalamak hidrolik silindiri yükseltir; bir mandal basıncı boşaltıp yükü indirir.
+    purpose: Provide basic pallet movement with almost no running cost. || Neredeyse işletme gideri olmadan temel palet taşıma sağlamak.
+    example: A driver carries one on the tail lift to deliver pallets to shops that have no equipment. || Sürücü, ekipmanı olmayan dükkânlara palet teslim etmek için araçta bir tane taşır.
+    pros:
+      - No battery or licence-type training as for powered trucks || Akü ve motorlu araçlardaki gibi bir ehliyet eğitimi gerektirmez
+      - Light enough for delivery vehicles || Dağıtım aracında taşınacak kadar hafif
+    cons:
+      - Tiring over distance or on slopes || Uzun mesafe ve eğimde yorucudur
+      - Strain injuries if overused || Aşırı kullanımda zorlanma yaralanmaları
+    sentence: The hand pallet truck is enough for ten pallets a day. || Günde on palet için manuel transpalet yeterlidir.
+    ind:
+      - retail
+      - 3pl
+      - cross-industry
+    rel:
+      partOf:
+        - pallet-truck
+      similar:
+        - electric-pallet-truck
+      usedIn:
+        - delivery
+      measuredBy:
+        - damage-rate
+    src:
+      - mhi-glossary
+    equipment:
+      group: pallet
+      drawing: pallet-jack
+      safety:
+        - Do not ride on it || Üzerine binmeyin
+        - Never use it on a steep ramp without control || Dik rampada kontrolsüz kullanmayın
+      specs:
+        aisle: About 1.8 to 2.2 m || Yaklaşık 1,8-2,2 m
+        capacity: About 2 to 2.5 t || Yaklaşık 2-2,5 t
+        height: About 0.2 m || Yaklaşık 0,2 m
+        maneuver: Very high || Çok yüksek
+        efficiency: Low over distance || Uzun mesafede düşük
+        cost: Very low || Çok düşük
+        suits: Small stores, delivery vehicles || Küçük mağaza, dağıtım aracı
+  - slug: electric-pallet-truck
+    name: Electric Pallet Truck || Akülü transpalet
+    abbr: EPT
+    sub: mhe-pallet
+    def: A battery-powered pallet truck for frequent or longer horizontal moves. || Sık ya da uzun yatay taşımalar için akülü transpalet.
+    operation: Walking models suit docks and stores, while stand-on or ride-on models shuttle pallets across large buildings. || Yürüyerek kullanılan modeller rampa ve mağazaya, ayakta ya da oturarak kullanılanlar büyük binalarda palet taşımaya uygundur.
+    principle: An electric motor drives the wheel in the tiller and a small pump lifts the forks. || Elektrik motoru kumanda kolunun altındaki tekeri döndürür, küçük bir pompa çatalları kaldırır.
+    purpose: Unload vehicles faster and with less strain. || Araçları daha hızlı ve daha az zorlanmayla boşaltmak.
+    example: With ride-on pallet trucks that carry two pallets, a cross-dock clears a trailer in half as many trips. || İki palet taşıyan binmeli transpaletlerle bir çapraz sevkiyat merkezi dorseyi yarı sefer sayısıyla boşaltır.
+    pros:
+      - Fast and comfortable over distance || Uzun mesafede hızlı ve rahat
+      - Some models carry two pallets || Bazı modeller iki palet taşır
+    cons:
+      - Battery must be charged and maintained || Akü şarj ve bakım ister
+      - Foot injuries if used carelessly || Dikkatsiz kullanımda ayak yaralanması
+    sentence: The electric pallet truck carries two pallets at once. || Akülü transpalet aynı anda iki palet taşır.
+    ind:
+      - 3pl
+      - retail
+      - fmcg
+    syn:
+      - Powered pallet truck
+      - Elektrikli transpalet
+    rel:
+      partOf:
+        - pallet-truck
+      similar:
+        - hand-pallet-truck
+      usedIn:
+        - unloading
+        - cross-docking
+      measuredBy:
+        - equipment-utilization
+    src:
+      - osha-pit
+      - mhi-glossary
+    equipment:
+      group: pallet
+      drawing: electric-pallet
+      safety:
+        - Trained users only || Yalnızca eğitimli kullanıcılar
+        - Keep feet clear of the chassis || Ayakları şasiden uzak tutun
+        - Slow down at crossings || Kavşaklarda yavaşlayın
+      specs:
+        aisle: About 2 to 2.8 m || Yaklaşık 2-2,8 m
+        capacity: About 1.5 to 3 t || Yaklaşık 1,5-3 t
+        height: About 0.2 m || Yaklaşık 0,2 m
+        maneuver: High || Yüksek
+        efficiency: High for horizontal moves || Yatay taşımada yüksek
+        cost: Low to medium || Düşük-orta
+        suits: Docks, cross-docks, large stores || Rampa, çapraz sevkiyat, büyük mağaza
+  - slug: stacker
+    name: Stacker || İstif makinesi
+    sub: mhe-pallet
+    def: A light machine with a mast that lifts pallets to low or medium height, usually with the operator walking. || Direği olan, paletleri alçak ya da orta yüksekliğe kaldıran ve genellikle yürüyerek kullanılan hafif araç.
+    operation: It serves small warehouses and store back rooms where a forklift would be too large or too costly. || Forkliftin fazla büyük ya da pahalı kalacağı küçük depolarda ve mağaza arka alanlarında kullanılır.
+    principle: Support legs run under or beside the pallet, so the load stays within the base and no counterweight is needed. || Destek ayakları paletin altından ya da yanından geçer; yük taban içinde kalır ve karşı ağırlık gerekmez.
+    purpose: Add racking height at low cost. || Düşük maliyetle raf yüksekliğinden yararlanmak.
+    example: A wholesaler with 300 pallets uses one stacker for two rack levels instead of renting a forklift. || 300 paletlik bir toptancı, forklift kiralamak yerine iki katlı rafta tek bir istif makinesi kullanır.
+    pros:
+      - Small and affordable || Küçük ve uygun fiyatlı
+      - Easy to learn || Öğrenmesi kolay
+    cons:
+      - Slow for high volumes || Yüksek hacimde yavaş
+      - Support legs limit some pallet types || Destek ayakları bazı palet tiplerini sınırlar
+    sentence: A stacker is enough for our two-level racks. || İki katlı raflarımız için istif makinesi yeterli.
+    ind:
+      - retail
+      - manufacturing
+    syn:
+      - Walkie stacker
+      - Palet istifleyici
+    rel:
+      similar:
+        - pallet-truck
+        - reach-truck
+      usedIn:
+        - storage
+        - putaway
+      dependsOn:
+        - racking-system
+    src:
+      - mhi-glossary
+    equipment:
+      group: pallet
+      drawing: stacker
+      safety:
+        - Keep the load low while moving || Hareket ederken yükü alçakta tutun
+        - Check the floor before lifting high || Yükseğe kaldırmadan önce zemini kontrol edin
+      specs:
+        aisle: About 2.1 to 2.7 m || Yaklaşık 2,1-2,7 m
+        capacity: About 1.0 to 1.6 t || Yaklaşık 1,0-1,6 t
+        height: Up to about 5 to 6 m || Yaklaşık 5-6 m'ye kadar
+        maneuver: High || Yüksek
+        space: Medium || Orta
+        efficiency: Low to medium || Düşük-orta
+        cost: Low || Düşük
+        suits: Small warehouse, store back room || Küçük depo, mağaza arka alanı
+  - slug: electric-stacker
+    name: Electric Stacker || Akülü istif makinesi
+    sub: mhe-pallet
+    def: A stacker with powered drive and lift, used for regular pallet stacking without a forklift. || Yürüyüşü ve kaldırması motorlu olan, forklift olmadan düzenli palet istifleme için kullanılan araç.
+    operation: It handles steady but moderate volumes and can also feed production lines. || Düzenli ama orta hacimli işleri karşılar, üretim hatlarını da besleyebilir.
+    principle: A battery powers both the drive wheel and the hydraulic pump, controlled from a tiller arm. || Akü hem tahrik tekerini hem hidrolik pompayı çalıştırır; kumanda kolundan yönetilir.
+    purpose: Replace manual pumping where stacking happens many times a day. || İstiflemenin günde defalarca yapıldığı yerde elle pompalamanın yerini almak.
+    example: A pharmacy wholesaler stacks incoming totes on pallets and raises them to the second level with an electric stacker. || Bir ecza deposu gelen kasaları palete dizer ve akülü istif makinesiyle ikinci kata kaldırır.
+    pros:
+      - Less strain than a manual stacker || Manuel istif makinesinden daha az yorucu
+      - Quiet || Sessiz
+    cons:
+      - Slower travel than ride-on trucks || Binmeli araçlardan yavaş
+      - Battery care needed || Akü bakımı gerekir
+    sentence: Charge the electric stacker during the lunch break. || Akülü istif makinesini öğle arasında şarj edin.
+    ind:
+      - pharma
+      - retail
+      - manufacturing
+    rel:
+      partOf:
+        - stacker
+      similar:
+        - electric-pallet-truck
+      usedIn:
+        - putaway
+        - replenishment
+    src:
+      - mhi-glossary
+    equipment:
+      group: pallet
+      drawing: stacker
+      safety:
+        - Trained users only || Yalnızca eğitimli kullanıcılar
+        - Never stand under raised forks || Kalkmış çatalın altında durmayın
+      specs:
+        aisle: About 2.2 to 2.8 m || Yaklaşık 2,2-2,8 m
+        capacity: About 1.0 to 2.0 t || Yaklaşık 1,0-2,0 t
+        height: Up to about 5 to 6 m || Yaklaşık 5-6 m'ye kadar
+        maneuver: High || Yüksek
+        space: Medium || Orta
+        efficiency: Medium || Orta
+        cost: Low to medium || Düşük-orta
+        suits: Medium-volume warehouse || Orta hacimli depo
+  - slug: side-loader
+    name: Side Loader || Yandan yüklemeli forklift
+    sub: mhe-trucks
+    def: A truck that picks up and carries long loads on its side instead of in front. || Uzun yükleri önde değil, yan tarafında alıp taşıyan araç.
+    operation: It moves timber, pipes and profiles through aisles and gates that a load held across the front would not pass. || Kereste, boru ve profilleri, önde enine taşınınca geçmeyecek koridor ve kapılardan geçirir.
+    principle: The mast moves sideways to lift the load, then sets it on a bed along the truck. || Direk yana doğru hareket ederek yükü kaldırır ve aracın boyunca uzanan yatağa koyar.
+    purpose: Carry long goods safely along narrow routes. || Uzun ürünleri dar güzergâhta güvenle taşımak.
+    example: A steel service centre stores six-metre bars in cantilever racks and serves them with a side loader. || Bir çelik servis merkezi altı metrelik çubukları konsol raflarda saklar ve yandan yüklemeli forkliftle taşır.
+    pros:
+      - Long loads travel lengthwise || Uzun yük boyuna taşınır
+      - Stable with wide goods || Geniş üründe dengelidir
+    cons:
+      - Serves one side without turning || Dönmeden yalnızca bir tarafa hizmet eder
+      - Specialised and costly || Özel amaçlı ve pahalıdır
+    sentence: The side loader carried the pipes along the narrow aisle. || Yandan yüklemeli forklift boruları dar koridor boyunca taşıdı.
+    ind:
+      - construction
+      - manufacturing
+    rel:
+      partOf:
+        - forklift-truck
+      similar:
+        - counterbalance-forklift
+      dependsOn:
+        - racking-system
+      usedIn:
+        - storage
+    src:
+      - osha-pit
+      - mhi-glossary
+    equipment:
+      group: forklift
+      drawing: side-loader
+      safety:
+        - Secure long loads before moving || Hareketten önce uzun yükü sabitleyin
+        - Watch the swing of load ends || Yük uçlarının savrulmasına dikkat edin
+      specs:
+        aisle: About 2 to 2.5 m for long goods || Uzun üründe yaklaşık 2-2,5 m
+        capacity: About 2 to 8 t || Yaklaşık 2-8 t
+        height: Up to about 6 to 10 m || Yaklaşık 6-10 m'ye kadar
+        maneuver: Low || Düşük
+        space: High for long goods || Uzun üründe yüksek
+        cost: High || Yüksek
+        suits: Timber, steel and pipe yards || Kereste, çelik ve boru sahaları
+  - slug: tugger
+    name: Tow Tractor (Tugger) || Çekici araç (tugger)
+    sub: mhe-trucks
+    def: A small tractor that pulls a train of carts instead of carrying the load itself. || Yükü kendisi taşımak yerine araba dizisini çeken küçük çekici.
+    operation: It runs fixed routes that supply production lines or connect distant areas, dropping full carts and collecting empty ones. || Sabit rotalarda üretim hatlarını besler ya da uzak alanları bağlar; dolu arabayı bırakıp boşu toplar.
+    principle: The tractor only needs pulling force. Carts follow through a coupling, and good ones track the same line in bends. || Çekicinin yalnızca çekme gücüne ihtiyacı vardır. Arabalar bağlantıyla izler; iyi tasarlananlar virajda aynı çizgiyi takip eder.
+    purpose: Move many loads per trip and reduce forklift traffic. || Her seferde çok yük taşıyıp forklift trafiğini azaltmak.
+    example: An appliance factory supplies twelve stations every 30 minutes with one tugger route instead of four forklifts. || Bir beyaz eşya fabrikası on iki istasyonu dört forklift yerine 30 dakikada bir tek çekici rotasıyla besler.
+    pros:
+      - Several loads per trip || Her seferde birden çok yük
+      - Predictable supply || Öngörülebilir besleme
+    cons:
+      - Needs wide turning space || Geniş dönüş alanı ister
+      - Loads must be on carts || Yüklerin araba üzerinde olması gerekir
+    sentence: The tugger delivers parts to the line every half hour. || Çekici araç hatta yarım saatte bir parça götürür.
+    ind:
+      - automotive
+      - manufacturing
+      - aviation
+    syn:
+      - Tow tractor
+      - Tugger train
+      - Vagon çekici
+    rel:
+      related:
+        - milk-run
+        - agv
+      usedIn:
+        - material-handling
+      similar:
+        - electric-pallet-truck
+      measuredBy:
+        - equipment-utilization
+    src:
+      - osha-pit
+      - mhi-glossary
+    equipment:
+      group: technology
+      drawing: tugger
+      safety:
+        - Respect the maximum number of carts || Azami araba sayısını aşmayın
+        - Check couplings before departure || Kalkıştan önce bağlantıları kontrol edin
+      specs:
+        aisle: About 2.5 to 4 m by train length || Dizi uzunluğuna göre yaklaşık 2,5-4 m
+        capacity: Tows about 1 to 6 t || Yaklaşık 1-6 t çeker
+        height: No lifting || Kaldırma yok
+        maneuver: Medium || Orta
+        efficiency: High on fixed routes || Sabit rotada yüksek
+        cost: Low to medium || Düşük-orta
+        suits: Line supply, long distances || Hat besleme, uzun mesafe
+  - slug: agv
+    name: Automated Guided Vehicle || Otomatik yönlendirmeli araç
+    abbr: AGV
+    sub: mhe-automation
+    def: A driverless vehicle that moves loads along fixed, predefined routes. || Yükleri önceden tanımlı sabit rotalarda taşıyan sürücüsüz araç.
+    operation: It repeats the same transport many times a day, such as from palletiser to storage. || Paletleyiciden depoya gibi aynı taşımayı günde defalarca tekrarlar.
+    principle: Wires, magnets, tape or laser reflectors define the path. When something blocks it, the vehicle stops and waits. || Yolu tel, mıknatıs, bant ya da lazer reflektörleri belirler. Önüne engel çıkınca durur ve bekler.
+    purpose: Automate repeated transport with steady timing. || Tekrarlanan taşımayı düzenli bir tempoyla otomatikleştirmek.
+    example: A paper mill moves reels from the machine to the warehouse with laser-guided vehicles day and night. || Bir kâğıt fabrikası bobinleri makineden depoya gece gündüz lazer yönlendirmeli araçlarla taşır.
+    pros:
+      - Predictable and safe movement || Öngörülebilir ve güvenli hareket
+      - Works all shifts || Tüm vardiyalarda çalışır
+    cons:
+      - Changing routes takes effort || Rota değişikliği emek ister
+      - One obstacle stops the flow || Tek engel akışı durdurur
+    sentence: The AGV stops when a person crosses its path. || AGV, önünden biri geçince durur.
+    ind:
+      - manufacturing
+      - automotive
+      - food
+    rel:
+      similar:
+        - amr
+      confused:
+        - amr
+      usedIn:
+        - material-handling
+      partOf:
+        - warehouse-automation
+      measuredBy:
+        - equipment-utilization
+    src:
+      - mhi-glossary
+    equipment:
+      group: robotic
+      drawing: agv
+      safety:
+        - Keep the marked route clear || İşaretli yolu boş tutun
+        - Test bumpers and scanners regularly || Tampon ve tarayıcıları düzenli test edin
+      specs:
+        aisle: By vehicle type || Araç tipine göre
+        capacity: From small loads to several tonnes || Küçük yükten birkaç tona
+        height: Mostly none, fork models lift || Çoğunda yok, çatallı modeller kaldırır
+        maneuver: Fixed routes only || Yalnızca sabit rota
+        efficiency: High for repeated routes || Tekrarlı rotada yüksek
+        cost: High || Yüksek
+        suits: Stable high-volume flows || İstikrarlı yüksek hacimli akışlar
+  - slug: amr
+    name: Autonomous Mobile Robot || Otonom mobil robot
+    abbr: AMR
+    sub: mhe-automation
+    def: A mobile robot that plans its own route and drives around obstacles. || Rotasını kendi planlayan ve engellerin etrafından dolaşan mobil robot.
+    operation: In picking it brings shelves or carts to people, or guides them from location to location. || Toplamada rafı ya da arabayı çalışana getirir ya da çalışanı lokasyondan lokasyona yönlendirir.
+    principle: Cameras and laser scanners compare the surroundings with a digital map, and fleet software assigns tasks. || Kamera ve lazer tarayıcılar çevreyi dijital haritayla karşılaştırır, filo yazılımı görev atar.
+    purpose: Reduce walking and allow automation to grow step by step. || Yürümeyi azaltmak ve otomasyonu adım adım büyütmek.
+    example: An online retailer rents extra robots for November and returns them in January. || Bir online perakendeci kasım için ek robot kiralar, ocakta iade eder.
+    pros:
+      - No fixed installation || Sabit altyapı gerekmez
+      - Easy to add or remove units || Robot eklemek ve çıkarmak kolay
+    cons:
+      - Performance falls in crowded aisles || Kalabalık koridorda performans düşer
+      - Needs good wireless coverage || İyi kablosuz kapsama ister
+    sentence: The AMR found another way around the blocked aisle. || AMR kapalı koridorun etrafından başka bir yol buldu.
+    ind:
+      - ecommerce
+      - 3pl
+      - manufacturing
+    rel:
+      similar:
+        - agv
+      confused:
+        - agv
+      usedIn:
+        - picking
+      partOf:
+        - warehouse-automation
+        - robotics
+      measuredBy:
+        - picking-productivity
+    src:
+      - mhi-glossary
+    equipment:
+      group: robotic
+      drawing: amr
+      safety:
+        - Define shared zones and speed limits || Ortak alanları ve hız sınırlarını belirleyin
+        - Keep floors clean for sensors and wheels || Sensör ve tekerler için zemini temiz tutun
+      specs:
+        aisle: Often from about 1 m || Çoğunlukla yaklaşık 1 m'den itibaren
+        capacity: About 50 kg to 1.5 t || Yaklaşık 50 kg-1,5 t
+        height: Mostly none || Çoğunda yok
+        maneuver: Very high || Çok yüksek
+        efficiency: High where walking dominates || Yürümenin ağır bastığı yerde yüksek
+        cost: Medium to high, rental exists || Orta-yüksek, kiralama mümkün
+        suits: Changing piece-picking operations || Değişken adet toplama operasyonları
+  - slug: conveyor-system
+    name: Conveyor System || Konveyör sistemi
+    sub: mhe-conveyor
+    def: Fixed equipment that carries goods continuously between two or more points. || Ürünleri iki ya da daha fazla nokta arasında sürekli taşıyan sabit ekipman.
+    operation: It links picking, packing and shipping, and sets a common pace for these areas. || Toplama, paketleme ve sevkiyatı bağlar, bu alanlara ortak bir tempo verir.
+    principle: Belts suit small or irregular items. Driven rollers move cartons and pallets and can hold them in zones without touching. || Bantlar küçük ya da düzensiz ürüne uygundur. Tahrikli rulolar koli ve paleti taşır, bölgelerde temas ettirmeden bekletebilir.
+    purpose: Remove walking and transport trips on stable, busy routes. || İstikrarlı ve yoğun güzergâhta yürüme ve taşıma seferlerini kaldırmak.
+    example: Cartons ride from three pick zones to one packing hall, so pickers never leave their zone. || Koliler üç toplama bölgesinden tek paketleme salonuna konveyörle gider, toplayıcılar bölgelerinden ayrılmaz.
+    pros:
+      - High and constant flow || Yüksek ve sabit akış
+      - Low labour per carton || Koli başına düşük işçilik
+    cons:
+      - Fixed layout || Sabit yerleşim
+      - One fault can stop the line || Tek arıza hattı durdurabilir
+    sentence: The conveyor carries cartons from picking to packing. || Konveyör kolileri toplamadan paketlemeye taşır.
+    ind:
+      - ecommerce
+      - 3pl
+      - food
+    rel:
+      related:
+        - sortation-system
+      usedIn:
+        - sorting
+        - packing
+      measuredBy:
+        - throughput
+        - mtbf
+    src:
+      - mhi-glossary
+    equipment:
+      group: conveyor
+      drawing: conveyor
+      safety:
+        - Emergency stops within reach || Acil durdurma erişilebilir olmalı
+        - No loose clothing or hair near rollers || Rulo yakınında sarkan giysi ve açık saç olmamalı
+        - Lock out power before clearing a jam || Sıkışmayı gidermeden önce enerjiyi kilitleyin
+      specs:
+        capacity: By design, from parcels to pallets || Tasarıma göre, kargodan palete
+        maneuver: None, fixed || Yok, sabit
+        efficiency: Very high on steady flow || Sabit akışta çok yüksek
+        cost: High || Yüksek
+        suits: High volume with stable routes || Rotası istikrarlı yüksek hacim
+  - slug: sortation-system
+    name: Sortation System || Otomatik ayrıştırma sistemi
+    sub: mhe-conveyor
+    def: An automatic system that identifies items and directs each one to its destination. || Ürünleri tanıyıp her birini varış noktasına yönlendiren otomatik sistem.
+    operation: Parcel hubs sort by route, and retail centres sort cases by store. || Kargo merkezleri rotaya, perakende merkezleri mağazaya göre ayırır.
+    principle: A scanner reads the code, software picks the exit, and a shoe, tilting tray or cross belt pushes the item off at the right moment. || Tarayıcı kodu okur, yazılım çıkışı seçer; itici pabuç, eğilen tabla ya da çapraz bant ürünü doğru anda çıkışa iter.
+    purpose: Sort large volumes fast and with few errors. || Büyük hacimleri hızlı ve az hatayla ayırmak.
+    example: A fashion centre picks one batch for 200 stores and lets the sorter split it. || Bir moda merkezi 200 mağaza için tek parti toplar ve ayrımı sisteme bırakır.
+    pros:
+      - Very high throughput || Çok yüksek kapasite
+      - Allows efficient batch picking || Verimli toplu toplamaya olanak verir
+    cons:
+      - High investment || Yüksek yatırım
+      - Unreadable labels go to manual handling || Okunmayan etiket elle işlenir
+    sentence: The sortation system sends each parcel to its route. || Ayrıştırma sistemi her gönderiyi kendi rotasına yönlendirir.
+    ind:
+      - 3pl
+      - ecommerce
+      - fashion
+    syn:
+      - Sorter
+      - Sorter sistemi
+    rel:
+      usedIn:
+        - sorting
+      related:
+        - conveyor-system
+        - batch-picking
+      dependsOn:
+        - barcode
+      measuredBy:
+        - throughput
+    src:
+      - mhi-glossary
+    equipment:
+      group: conveyor
+      drawing: sorter
+      safety:
+        - Guard moving parts || Hareketli parçaları koruyun
+        - Access only in maintenance mode || Yalnızca bakım modunda girin
+      specs:
+        capacity: Thousands of items per hour || Saatte binlerce ürün
+        maneuver: None, fixed || Yok, sabit
+        efficiency: Very high || Çok yüksek
+        cost: Very high || Çok yüksek
+        suits: Parcel hubs, large fulfilment centres || Kargo merkezleri, büyük sipariş merkezleri
+  - slug: vertical-lift-module
+    name: Vertical Lift Module || Dikey depolama asansörü
+    abbr: VLM
+    sub: mhe-automation
+    def: An enclosed tower of trays with a lift that brings the needed tray to the operator. || Gereken tepsiyi operatöre getiren asansörlü, kapalı tepsi kulesi.
+    operation: It stores small parts, tools and valuable items at one access window. || Küçük parça, takım ve değerli ürünleri tek erişim penceresinde saklar.
+    principle: Trays stand on both sides of a central lift. The system measures item height and stores trays close together. || Tepsiler ortadaki asansörün iki yanında durur. Sistem ürün yüksekliğini ölçer ve tepsileri sık yerleştirir.
+    purpose: Turn unused height into safe small-parts storage. || Kullanılmayan yüksekliği güvenli küçük parça deposuna dönüştürmek.
+    example: A maintenance store replaces 120 square metres of shelving with two lift modules. || Bir bakım deposu 120 metrekarelik raf yerine iki dikey modül kullanır.
+    pros:
+      - Small footprint || Az yer kaplar
+      - Items arrive at working height || Ürün çalışma yüksekliğine gelir
+      - Controlled access || Kontrollü erişim
+    cons:
+      - One window limits speed || Tek pencere hızı sınırlar
+      - No access during a power failure || Elektrik kesilince erişim olmaz
+    sentence: The vertical lift module brings the tray in seconds. || Dikey depolama asansörü tepsiyi saniyeler içinde getirir.
+    ind:
+      - manufacturing
+      - electronics
+      - pharma
+    rel:
+      partOf:
+        - as-rs
+      usedIn:
+        - storage
+        - piece-picking
+      measuredBy:
+        - space-utilization
+    src:
+      - mhi-glossary
+    equipment:
+      group: automated
+      drawing: vlm
+      safety:
+        - Never reach past the light curtain || Işık perdesini aşmayın
+        - Respect tray load limits || Tepsi yük sınırına uyun
+      specs:
+        aisle: Not needed || Gerekmez
+        capacity: About 250 to 1000 kg per tray || Tepsi başına yaklaşık 250-1000 kg
+        height: Up to about 15 to 30 m || Yaklaşık 15-30 m'ye kadar
+        space: Very high || Çok yüksek
+        efficiency: Medium to high || Orta-yüksek
+        cost: Medium to high || Orta-yüksek
+        suits: Small parts and tools || Küçük parça ve takım
+  - slug: as-rs
+    name: Automated Storage and Retrieval System || Otomatik depolama ve geri alma sistemi
+    abbr: AS/RS
+    sub: mhe-automation
+    def: Racks served by computer-controlled machines that store and fetch loads without drivers. || Yükleri sürücüsüz koyup alan, bilgisayar kontrollü makinelerle çalışan raf sistemi.
+    operation: It works as a high-density buffer behind production or shipping and delivers loads in the required sequence. || Üretim ya da sevkiyatın arkasında yoğun bir tampon olarak çalışır, yükü istenen sırada verir.
+    principle: A crane in each aisle moves along and up at the same time, and the control system decides where each load goes. || Her koridordaki vinç aynı anda ileri ve yukarı hareket eder; kontrol sistemi her yükün yerini belirler.
+    purpose: Store many pallets on little land with reliable, labour-free movement. || Az arsada çok paleti, iş gücü gerektirmeden güvenilir biçimde depolamak.
+    example: A frozen food producer stores 25,000 pallets in an automated building at minus 25 degrees, where nobody has to work in the cold. || Bir donuk gıda üreticisi 25.000 paleti eksi 25 derecedeki otomatik binada saklar; kimsenin soğukta çalışması gerekmez.
+    pros:
+      - Very high density and accuracy || Çok yüksek yoğunluk ve doğruluk
+      - Good for cold or hazardous areas || Soğuk ve tehlikeli alanlara uygun
+    cons:
+      - High investment and long payback || Yüksek yatırım, uzun geri ödeme
+      - Crane failure blocks the aisle || Vinç arızası koridoru kapatır
+    sentence: The AS/RS releases pallets in loading order. || AS/RS paletleri yükleme sırasına göre verir.
+    ind:
+      - food
+      - cold-chain
+      - manufacturing
+      - pharma
+    syn:
+      - High-bay automated warehouse
+      - Otomatik yüksek raflı depo
+    rel:
+      partOf:
+        - warehouse-automation
+      related:
+        - shuttle-system
+        - mini-load-system
+      usedIn:
+        - storage
+      dependsOn:
+        - wms
+      measuredBy:
+        - space-utilization
+        - mtbf
+    src:
+      - mhi-glossary
+    equipment:
+      group: automated
+      drawing: asrs
+      safety:
+        - Interlocked doors stop the crane || Kilitli kapılar vinci durdurur
+        - Load checks at the entry point || Girişte yük kontrolü
+      specs:
+        aisle: About 1.5 m || Yaklaşık 1,5 m
+        capacity: About 1 to 1.5 t per pallet || Palet başına yaklaşık 1-1,5 t
+        height: Up to about 40 m || Yaklaşık 40 m'ye kadar
+        maneuver: None, fixed || Yok, sabit
+        space: Very high || Çok yüksek
+        efficiency: High and constant || Yüksek ve sabit
+        cost: Very high || Çok yüksek
+        suits: High volume with costly land or cold storage || Arsası pahalı ya da soğuk, yüksek hacimli depo
+  - slug: shuttle-system
+    name: Shuttle System || Mekik sistemi
+    sub: mhe-automation
+    def: Automated storage in which small vehicles move totes or cartons on every rack level. || Her raf katında kasa ya da kolileri küçük araçların taşıdığı otomatik depolama.
+    operation: It feeds goods-to-person stations and sequences cartons before shipping. || Ürünü insana getiren istasyonları besler ve sevkten önce kolileri sıralar.
+    principle: Shuttles run horizontally on each level while lifts connect the levels to conveyors, so many moves happen at once. || Mekikler her katta yatay hareket eder, asansörler katları konveyöre bağlar; böylece birçok hareket aynı anda yapılır.
+    purpose: Reach higher throughput than one crane per aisle. || Koridor başına tek vinçten daha yüksek kapasiteye ulaşmak.
+    example: An online grocer stores totes in a shuttle system and sends them to pickers in bag-packing order. || Bir online market kasaları mekik sisteminde saklar ve poşetleme sırasına göre toplayıcıya gönderir.
+    pros:
+      - Very high speed || Çok yüksek hız
+      - Shuttles can be added later || Sonradan mekik eklenebilir
+    cons:
+      - Lifts can become the bottleneck || Asansörler darboğaz olabilir
+      - Complex maintenance || Karmaşık bakım
+    sentence: Each level of the shuttle system has its own vehicle. || Mekik sisteminin her katında ayrı araç vardır.
+    ind:
+      - ecommerce
+      - grocery
+    rel:
+      partOf:
+        - warehouse-automation
+      similar:
+        - mini-load-system
+        - as-rs
+      confused:
+        - pallet-shuttle
+      usedIn:
+        - picking
+      measuredBy:
+        - throughput
+    src:
+      - mhi-glossary
+    equipment:
+      group: automated
+      drawing: shuttle
+      safety:
+        - Enter only with the level locked out || Yalnızca kat kilitliyken girin
+      specs:
+        aisle: About 1 to 1.5 m || Yaklaşık 1-1,5 m
+        capacity: About 30 to 50 kg per tote || Kasa başına yaklaşık 30-50 kg
+        height: Up to about 20 to 25 m || Yaklaşık 20-25 m'ye kadar
+        space: Very high || Çok yüksek
+        efficiency: Very high || Çok yüksek
+        cost: Very high || Çok yüksek
+        suits: High-volume piece picking || Yüksek hacimli adet toplama
+  - slug: pallet-shuttle
+    name: Pallet Shuttle || Palet mekiği
+    sub: mhe-automation
+    def: A motorised carriage that moves pallets inside deep rack lanes while a truck stays at the entrance. || Araç girişte kalırken paletleri derin raf kanalı içinde taşıyan motorlu platform.
+    operation: It suits many pallets of the same item, for example in cold stores and beverage depots. || Aynı üründen çok palet bulunan soğuk hava ve içecek depolarına uygundur.
+    principle: A truck places the shuttle in a lane. It drives under the pallets, lifts them slightly and carries them to the next free place. || Araç mekiği kanala koyar. Mekik paletlerin altına girer, hafifçe kaldırır ve sıradaki boş yere taşır.
+    purpose: Store pallets many deep without driving trucks into the rack. || Aracı rafın içine sokmadan paletleri derin istiflemek.
+    example: An ice cream producer stores twelve pallets deep per flavour and loads from the other end to keep rotation. || Bir dondurma üreticisi her çeşidi on iki palet derinliğinde depolar ve rotasyonu korumak için karşı uçtan yükler.
+    pros:
+      - High density || Yüksek yoğunluk
+      - Safer than drive-in racking || İçine girilir raftan güvenli
+    cons:
+      - Each lane should hold one item || Her kanal tek ürün içermelidir
+      - Depends on good pallets and batteries || Sağlam palet ve aküye bağlıdır
+    sentence: Send the pallet shuttle into lane twelve. || Palet mekiğini on ikinci kanala gönderin.
+    ind:
+      - food
+      - cold-chain
+      - fmcg
+    syn:
+      - Radio shuttle
+      - Kanal mekiği
+    rel:
+      usedIn:
+        - storage
+      dependsOn:
+        - racking-system
+        - pallet
+      confused:
+        - shuttle-system
+      measuredBy:
+        - space-utilization
+      related:
+        - reach-truck
+    src:
+      - mhi-glossary
+    equipment:
+      group: storage
+      drawing: shuttle
+      safety:
+        - Nobody enters a lane with an active shuttle || Mekik çalışırken kanala kimse girmemeli
+      specs:
+        aisle: As for the truck used || Kullanılan araca göre
+        capacity: About 1.0 to 1.5 t || Yaklaşık 1,0-1,5 t
+        space: Very high || Çok yüksek
+        efficiency: High for many equal pallets || Aynı üründen çok palette yüksek
+        cost: Medium to high || Orta-yüksek
+        suits: Few items, many pallets each || Az çeşit, çeşit başına çok palet
+  - slug: mini-load-system
+    name: Mini Load System || Mini yük depolama sistemi
+    sub: mhe-automation
+    def: An automated rack with a light crane that stores and retrieves totes, trays or cartons. || Kasa, tepsi ya da kolileri hafif bir vinçle koyup alan otomatik raf sistemi.
+    operation: It supplies assembly lines and picking stations with small goods. || Montaj hatlarına ve toplama istasyonlarına küçük ürün sağlar.
+    principle: One crane per aisle carries one or a few containers per trip and returns them after picking. || Her koridordaki vinç sefer başına bir ya da birkaç kasa taşır ve toplamadan sonra geri götürür.
+    purpose: Bring small items to people instead of sending people to shelves. || Çalışanı rafa göndermek yerine küçük ürünü çalışana getirmek.
+    example: An electronics factory keeps reels in a mini load and delivers them to the line in kit order. || Bir elektronik fabrikası bobinleri mini yük sisteminde tutar ve hatta kit sırasına göre verir.
+    pros:
+      - Accurate and compact || Doğru ve kompakt
+      - Less walking || Daha az yürüme
+    cons:
+      - Lower speed than shuttles || Mekikten yavaş
+      - Container sizes are fixed || Kasa boyutu sabittir
+    sentence: The mini load returns the tote after picking. || Mini yük sistemi toplama sonrası kasayı geri götürür.
+    ind:
+      - electronics
+      - pharma
+      - manufacturing
+    rel:
+      partOf:
+        - as-rs
+      similar:
+        - shuttle-system
+      usedIn:
+        - piece-picking
+      measuredBy:
+        - throughput
+    src:
+      - mhi-glossary
+    equipment:
+      group: automated
+      drawing: asrs
+      safety:
+        - Keep access doors interlocked || Giriş kapılarını kilit sistemiyle koruyun
+      specs:
+        aisle: About 1 m || Yaklaşık 1 m
+        capacity: About 50 to 300 kg || Yaklaşık 50-300 kg
+        height: Up to about 20 m || Yaklaşık 20 m'ye kadar
+        space: High || Yüksek
+        efficiency: High || Yüksek
+        cost: High || Yüksek
+        suits: Small goods, kitting || Küçük ürün, kitleme
+  - slug: telescopic-conveyor
+    name: Telescopic Conveyor || Teleskopik konveyör
+    sub: mhe-dock
+    def: A conveyor that extends into a vehicle so loose cartons can be loaded or unloaded at its end. || Dökme kolilerin uç noktasında yüklenip boşaltılabilmesi için araç içine uzayan konveyör.
+    operation: Used for floor-loaded containers and parcel trailers, where cartons are not on pallets. || Kolilerin paletsiz olduğu dökme yüklü konteyner ve kargo dorselerinde kullanılır.
+    principle: Nested belt sections slide out as the worker moves deeper into the vehicle. || Çalışan aracın içine ilerledikçe iç içe geçmiş bant bölümleri dışarı uzar.
+    purpose: Remove walking with cartons inside the vehicle. || Araç içinde koliyle yürümeyi ortadan kaldırmak.
+    example: Two people unload an import container with a telescopic conveyor in less time than four needed by hand. || İki kişi ithalat konteynerini teleskopik konveyörle, elle dört kişinin harcadığından kısa sürede boşaltır.
+    pros:
+      - Faster loading with less carrying || Daha az taşımayla hızlı yükleme
+      - Connects directly to sorting || Doğrudan ayrıştırmaya bağlanır
+    cons:
+      - Cartons are still lifted by hand || Koliler yine elle kaldırılır
+      - Takes space at the door || Kapı önünde yer kaplar
+    sentence: Extend the telescopic conveyor into the container. || Teleskopik konveyörü konteynerin içine uzatın.
+    ind:
+      - 3pl
+      - ecommerce
+      - fashion
+    syn:
+      - Boom conveyor
+      - Uzar bant
+    rel:
+      partOf:
+        - conveyor-system
+      usedIn:
+        - loading
+        - unloading
+      measuredBy:
+        - receiving-productivity
+    src:
+      - mhi-glossary
+    equipment:
+      group: loading
+      drawing: telescopic
+      safety:
+        - Watch pinch points between sections || Bölümler arası sıkışma noktalarına dikkat edin
+        - Light the inside of the vehicle || Araç içini aydınlatın
+      specs:
+        capacity: About 30 to 50 kg per carton || Koli başına yaklaşık 30-50 kg
+        maneuver: Extends about 6 to 18 m || Yaklaşık 6-18 m uzar
+        efficiency: High for loose cartons || Dökme kolide yüksek
+        cost: Medium || Orta
+        suits: Parcel hubs, import docks || Kargo merkezi, ithalat rampası
+  - slug: dock-leveller
+    name: Dock Leveller || Rampa dengeleyici
+    sub: mhe-dock
+    def: A hinged platform that bridges the gap and height difference between dock and vehicle. || Rampa ile araç arasındaki boşluğu ve yükseklik farkını kapatan menteşeli platform.
+    operation: It lets trucks drive in and out of trailers of different heights. || Forklift ve transpaletlerin farklı yükseklikteki dorselere girip çıkmasını sağlar.
+    principle: Hydraulics raise the plate, a lip folds out, and the lip rests on the vehicle floor and follows its movement. || Hidrolik sistem platformu kaldırır, dudak açılır ve araç zeminine oturarak hareketini izler.
+    purpose: Make loading safe and continuous. || Yüklemeyi güvenli ve kesintisiz kılmak.
+    example: After fitting levellers, a depot stops using loose steel plates that used to slip. || Rampa dengeleyici taktıran bir depo, kayan ayrı çelik plakaları kullanmayı bırakır.
+    pros:
+      - Works with many vehicle heights || Birçok araç yüksekliğine uyar
+      - Safer than loose plates || Ayrı plakalardan güvenli
+    cons:
+      - Needs yearly service || Yıllık bakım gerektirir
+      - Fixed to one door || Tek kapıya bağlıdır
+    sentence: Lower the dock leveller before driving into the trailer. || Dorseye girmeden önce rampa dengeleyiciyi indirin.
+    ind:
+      - cross-industry
+    rel:
+      usedIn:
+        - loading
+        - unloading
+      partOf:
+        - dock-management
+      related:
+        - dock-shelter
+      measuredBy:
+        - truck-turnaround-time
+    src:
+      - mhi-glossary
+    equipment:
+      group: dock
+      drawing: dock-leveller
+      safety:
+        - Secure the vehicle first || Önce aracı sabitleyin
+        - Keep feet away from the lip || Ayakları dudaktan uzak tutun
+        - Respect the load rating || Yük kapasitesine uyun
+      specs:
+        capacity: About 6 to 10 t || Yaklaşık 6-10 t
+        height: Covers about ±0.3 m || Yaklaşık ±0,3 m farkı karşılar
+        cost: Medium || Orta
+        suits: Every busy loading door || Her yoğun yükleme kapısı
+  - slug: dock-shelter
+    name: Dock Shelter || Rampa körüğü
+    sub: mhe-dock
+    def: A frame with flexible curtains that seals the space between the building door and the vehicle. || Bina kapısı ile araç arasındaki boşluğu kapatan esnek perdeli çerçeve.
+    operation: It keeps rain, dust and warm air out while the vehicle is at the door. || Araç kapıdayken yağmur, toz ve sıcak havayı dışarıda tutar.
+    principle: The vehicle backs into the curtains, which press against its sides and roof. Inflatable types close with air cushions. || Araç geri yanaşınca perdeler yan ve tavana yaslanır. Şişme tipler hava yastıklarıyla kapanır.
+    purpose: Protect goods, energy and people at the door. || Kapıda ürünü, enerjiyi ve çalışanı korumak.
+    example: A chilled depot fits inflatable shelters and sees fewer temperature alarms on summer afternoons. || Bir soğuk depo şişme körük taktırır ve yaz öğleden sonralarında daha az sıcaklık alarmı alır.
+    pros:
+      - Lower energy loss || Daha az enerji kaybı
+      - Protects the cold chain || Soğuk zinciri korur
+    cons:
+      - Curtains wear out || Perdeler yıpranır
+      - Poor seal with unusual vehicles || Farklı araçlarda sızdırmazlık zayıf
+    sentence: The dock shelter keeps cold air inside. || Rampa körüğü soğuk havayı içeride tutar.
+    ind:
+      - cold-chain
+      - food
+      - pharma
+    syn:
+      - Dock seal
+      - Kapı körüğü
+    rel:
+      related:
+        - dock-leveller
+        - cold-chain-management
+      usedIn:
+        - loading
+      partOf:
+        - dock-management
+      measuredBy:
+        - temperature-compliance
+    src:
+      - mhi-glossary
+    equipment:
+      group: dock
+      drawing: dock-shelter
+      safety:
+        - Keep people out of the gap while a vehicle reverses || Araç geri gelirken boşlukta kimse olmamalı
+      specs:
+        cost: Low to medium || Düşük-orta
+        space: No storage effect || Depolamaya etkisi yok
+        suits: Temperature-controlled and busy docks || Sıcaklık kontrollü ve yoğun rampalar
+  - slug: racking-system
+    name: Racking System || Raf sistemi
+    sub: mhe-dock
+    def: A steel structure that stores pallets or goods on several levels. || Palet ya da ürünleri birden çok katta depolayan çelik yapı.
+    operation: The rack type decides aisle width, truck type, density and how freely each pallet can be reached. || Raf tipi; koridor genişliğini, araç tipini, yoğunluğu ve her palete ne kadar serbest erişildiğini belirler.
+    principle: Beams hook into uprights and carry the pallets. Selective racks give access to each pallet, while drive-in, push-back and flow racks give up access for density. || Kirişler dikmelere takılır ve paleti taşır. Sırt sırta raf her palete erişim verir; içine girilir, geri itmeli ve kayar raflar yoğunluk için erişimden vazgeçer.
+    purpose: Use height while keeping goods safe and findable. || Ürünü güvenli ve bulunabilir tutarak yüksekliği kullanmak.
+    example: A distributor keeps mixed items in selective racks and moves ten bulk items to flow racks. || Bir dağıtıcı karışık ürünleri sırt sırta rafta tutar, hacimli on ürünü kayar rafa taşır.
+    pros:
+      - Multiplies storage per square metre || Metrekare başına depolamayı katlar
+      - Protects goods from stacking pressure || Ürünü istif basıncından korur
+    cons:
+      - Collapse risk if damaged or overloaded || Hasar ya da aşırı yükte çökme riski
+      - Layout is hard to change || Yerleşimi değiştirmek zordur
+    sentence: Inspect the racking system after every impact. || Her çarpmadan sonra raf sistemini kontrol edin.
+    ind:
+      - cross-industry
+    syn:
+      - Pallet racking
+      - Palet rafı
+      - Raf
+    rel:
+      usedIn:
+        - storage
+      dependsOn:
+        - pallet
+      related:
+        - rack-management
+        - warehouse-layout
+        - reach-truck
+      measuredBy:
+        - space-utilization
+    src:
+      - mhi-glossary
+    equipment:
+      group: storage
+      drawing: racking
+      safety:
+        - Display the load limit on every bay || Her rafta yük sınırını gösterin
+        - Protect uprights from trucks || Dikmeleri araçlara karşı koruyun
+        - Empty damaged bays at once || Hasarlı rafı hemen boşaltın
+      specs:
+        aisle: Set by the truck || Araca göre belirlenir
+        capacity: By design and beam length || Tasarım ve kiriş boyuna göre
+        height: Up to building and truck limits || Bina ve araç sınırına kadar
+        space: Medium to very high by type || Tipe göre orta-çok yüksek
+        cost: Medium || Orta
+        suits: Nearly all pallet warehouses || Neredeyse tüm palet depoları
+  - slug: pallet
+    name: Pallet || Palet
+    sub: mhe-pallet
+    def: A flat platform on which goods are stacked so they can be moved and stored as one unit. || Ürünlerin tek birim olarak taşınıp depolanması için üzerine dizildiği düz platform.
+    operation: The pallet footprint drives rack, vehicle and carton dimensions. Common sizes are 800 × 1200 mm in Europe and 1016 × 1219 mm in North America. || Palet tabanı; raf, araç ve koli ölçülerini belirler. Yaygın ölçüler Avrupa'da 800 × 1200 mm, Kuzey Amerika'da 1016 × 1219 mm'dir.
+    principle: Openings between the boards let forks enter from two or four sides. || Tahtalar arasındaki boşluklar çatalın iki ya da dört yönden girmesini sağlar.
+    purpose: Replace many single moves with one. || Çok sayıda tekil taşımanın yerine tek taşıma koymak.
+    example: A supplier changes its carton size so that eight fit one layer without overhang, and damage falls. || Bir tedarikçi koli ölçüsünü her kata sekiz koli taşmadan sığacak şekilde değiştirir ve hasar azalır.
+    pros:
+      - Fast handling || Hızlı elleçleme
+      - Reusable || Yeniden kullanılabilir
+    cons:
+      - Takes up vehicle space and weight || Araçta yer ve ağırlık tutar
+      - Exchange and return must be managed || Değişim ve iadesi yönetilmelidir
+    sentence: Each pallet holds sixty cases. || Her palette altmış koli var.
+    ind:
+      - cross-industry
+    rel:
+      usedIn:
+        - storage
+        - loading
+      related:
+        - racking-system
+        - pallet-management
+      measuredBy:
+        - pallet-utilization
+    src:
+      - mhi-glossary
+      - gs1-standards
+    equipment:
+      group: pallet
+      drawing: pallet
+      safety:
+        - Remove broken pallets from use || Kırık paletleri kullanımdan çıkarın
+        - Never stand a pallet on its edge || Paleti dik bırakmayın
+      specs:
+        capacity: About 1 to 1.5 t in use || Kullanımda yaklaşık 1-1,5 t
+        height: About 0.14 m itself || Kendisi yaklaşık 0,14 m
+        cost: Very low || Çok düşük
+        suits: All unit loads || Tüm birim yükler
+  - slug: barcode-scanner
+    name: Barcode Scanner || Barkod okuyucu
+    sub: mhe-automation
+    def: A device that reads barcodes and sends the data to a system at once. || Barkodu okuyup veriyi anında sisteme ileten cihaz.
+    operation: Handhelds guide workers through tasks, while fixed scanners read goods on conveyors. || El terminalleri çalışanı görev boyunca yönlendirir, sabit okuyucular konveyördeki ürünü okur.
+    principle: Light reflects differently from bars and spaces. A camera or laser turns the pattern into numbers and checks a control digit. || Işık çizgi ve boşluklardan farklı yansır. Kamera ya da lazer deseni sayıya çevirir ve kontrol hanesini doğrular.
+    purpose: Replace typing with fast, correct data. || Elle yazmanın yerine hızlı ve doğru veri koymak.
+    example: A store receives deliveries by scanning pallet labels, and differences appear before the driver leaves. || Bir mağaza sevkiyatı palet etiketini okutarak alır; farklar sürücü ayrılmadan görünür.
+    pros:
+      - Very few reading errors || Çok az okuma hatası
+      - Instant record || Anında kayıt
+    cons:
+      - Needs a visible, undamaged label || Görünür ve sağlam etiket ister
+      - Reads one item at a time || Tek seferde tek ürün okur
+    sentence: Scan the location with the barcode scanner first. || Önce barkod okuyucuyla lokasyonu okutun.
+    ind:
+      - cross-industry
+    syn:
+      - Handheld terminal
+      - El terminali
+    rel:
+      dependsOn:
+        - barcode
+      usedIn:
+        - picking
+        - receiving
+        - cycle-counting
+      related:
+        - rfid
+      measuredBy:
+        - picking-accuracy
+    src:
+      - gs1-standards
+    equipment:
+      group: technology
+      drawing: scanner
+      safety:
+        - Do not point lasers at eyes || Lazeri göze tutmayın
+        - Do not read the screen while driving || Sürüş sırasında ekrana bakmayın
+      specs:
+        capacity: One code per scan || Okutma başına tek kod
+        efficiency: High || Yüksek
+        cost: Low || Düşük
+        suits: Every stock movement || Her stok hareketi

@@ -1,0 +1,136 @@
+items:
+  - slug: reach-truck-vs-vna
+    name: Reach Truck vs VNA Truck || Reach Truck ve VNA farkı
+    category: mhe
+    sub: mhe-trucks
+    left: reach-truck
+    right: vna-truck
+    def: "A reach truck turns in the aisle. A VNA truck does not turn: its forks swing to the side in a very narrow aisle. || Reach truck koridorda döner. VNA dönmez; çok dar koridorda çatalı yana döner."
+    rows:
+      - aspect: Aisle || Koridor
+        left: Medium || Orta
+        right: Very narrow || Çok dar
+      - aspect: Flexibility || Esneklik
+        left: Can work in other areas || Başka alanda da çalışır
+        right: Mostly bound to its aisles || Çoğunlukla koridoruna bağlıdır
+      - aspect: Floor and guidance || Zemin ve kılavuz
+        left: Flat floor || Düz zemin
+        right: Very flat floor and guide rail or wire || Çok düz zemin, ray ya da tel kılavuz
+    example: Changing to VNA can add rows of racking in the same hall, but the floor must be levelled first. || VNA'ya geçiş aynı salona ek raf sırası getirebilir ama önce zemin düzeltilmelidir.
+    guidance: VNA pays when space is expensive and volume steady. Values depend on maker and model. || Alan pahalı ve hacim düzenliyse VNA kendini öder. Değerler üretici ve modele göre değişir.
+  - slug: forklift-vs-vna
+    name: Counterbalance Forklift vs VNA Truck || Counterbalance Forklift ve VNA farkı
+    category: mhe
+    sub: mhe-trucks
+    left: counterbalance-forklift
+    right: vna-truck
+    def: The counterbalance truck is the flexible all-rounder. The VNA truck is a specialist for dense high storage. || Denge ağırlıklı forklift esnek genel amaçlı araçtır. VNA yoğun ve yüksek depolamanın uzmanıdır.
+    rows:
+      - aspect: Aisle || Koridor
+        left: Widest || En geniş
+        right: Narrowest || En dar
+      - aspect: Places || Çalışma yeri
+        left: Inside, outside, loading || İç, dış, yükleme
+        right: Only inside its aisles || Yalnızca kendi koridoru
+      - aspect: Purchase cost || Alım maliyeti
+        left: Lower || Daha düşük
+        right: Higher || Daha yüksek
+    example: The forklift brings pallets to the aisle entrance. The VNA truck stores them. || Forklift paleti koridor girişine getirir. VNA yerleştirir.
+    guidance: They complete each other. A VNA area always needs another truck to feed it. || Birbirini tamamlarlar. VNA alanını besleyecek başka araç her zaman gerekir.
+  - slug: stacker-vs-forklift
+    name: Electric Stacker vs Counterbalance Forklift || Electric Stacker ve Forklift farkı
+    category: mhe
+    sub: mhe-trucks
+    left: electric-stacker
+    right: counterbalance-forklift
+    def: A stacker is a small walk-behind lift for light indoor work. A forklift is a ride-on truck for heavy, fast work. || Stacker hafif iç mekân işleri için yaya kumandalı küçük araçtır. Forklift ağır ve hızlı işler için binicili araçtır.
+    rows:
+      - aspect: Operator || Operatör
+        left: Walks or stands || Yürür ya da ayakta
+        right: Sits || Oturur
+      - aspect: Distance || Mesafe
+        left: Short || Kısa
+        right: Long || Uzun
+      - aspect: Outdoor use || Dış alan
+        left: Unsuitable || Uygun değil
+        right: Possible || Mümkün
+    example: A shop back room with 20 pallets a day uses a stacker. A dock with 400 needs forklifts. || Günde 20 paletlik mağaza deposu stacker kullanır. 400 paletlik rampa forklift ister.
+    guidance: Decide by pallets per day, lift height and distance. Check local licence rules for both. || Günlük palet, yükseklik ve mesafeye göre karar verin. İkisi için de yerel belge kurallarını kontrol edin.
+  - slug: hand-vs-electric-pallet-truck
+    name: Hand vs Electric Pallet Truck || Hand ve Electric Pallet Truck farkı
+    category: mhe
+    sub: mhe-pallet
+    left: hand-pallet-truck
+    right: electric-pallet-truck
+    def: Both move pallets at floor level. One uses muscle power, the other a motor. || İkisi de paleti zeminde taşır. Biri kas gücüyle, diğeri motorla çalışır.
+    rows:
+      - aspect: Effort || Efor
+        left: High with heavy loads || Ağır yükte yüksek
+        right: Low || Düşük
+      - aspect: Cost || Maliyet
+        left: Very low || Çok düşük
+        right: Higher, with charging || Daha yüksek, şarj gerekir
+      - aspect: Best distance || Uygun mesafe
+        left: A few metres || Birkaç metre
+        right: Longer trips, ramps || Uzun yol, rampa
+    example: A driver uses a hand truck inside the lorry. The depot uses electric ones for 80 metres to the dock. || Sürücü araç içinde manuel kullanır. Depo, rampaya 80 metre için akülü kullanır.
+    guidance: Go electric when people move many pallets a day or work on slopes. || Günde çok palet taşınıyor ya da eğimde çalışılıyorsa akülüyü seçin.
+  - slug: vlm-vs-asrs
+    name: VLM vs AS/RS || VLM ve AS/RS farkı
+    category: mhe
+    sub: mhe-automation
+    left: vertical-lift-module
+    right: as-rs
+    def: A VLM is a closed cabinet that brings trays to one window. An AS/RS is a large crane or shuttle system for a whole store. || VLM tepsileri tek pencereye getiren kapalı dolaptır. AS/RS tüm depo için büyük vinç ya da mekik sistemidir.
+    rows:
+      - aspect: Size || Büyüklük
+        left: One machine || Tek makine
+        right: A building section || Bina bölümü
+      - aspect: Goods || Ürün
+        left: Small parts || Küçük parça
+        right: Totes or pallets || Kasa ya da palet
+      - aspect: Start || Devreye alma
+        left: Weeks || Haftalar
+        right: Months to years || Aylar-yıllar
+    example: A workshop stores 3,000 tools in one VLM. A food producer stores 20,000 pallets in an AS/RS. || Atölye 3.000 takımı tek VLM'de saklar. Gıda üreticisi 20.000 paleti AS/RS'te saklar.
+    guidance: Add VLMs one by one for small parts. Plan an AS/RS only for stable high volume. || Küçük parça için VLM'leri tek tek ekleyin. AS/RS'i yalnızca istikrarlı yüksek hacimde planlayın.
+    src:
+      - mhi-glossary
+  - slug: shuttle-vs-mini-load
+    name: Shuttle System vs Mini Load || Shuttle System ve Mini Load farkı
+    category: mhe
+    sub: mhe-automation
+    left: shuttle-system
+    right: mini-load-system
+    def: Shuttles run on every level at the same time. A mini load crane serves one aisle alone. || Mekikler her katta aynı anda çalışır. Mini load vinci bir koridora tek başına hizmet eder.
+    rows:
+      - aspect: Speed || Hız
+        left: Very high, grows with shuttles || Çok yüksek, mekikle artar
+        right: Limited by one crane || Tek vinçle sınırlı
+      - aspect: Cost || Maliyet
+        left: Higher || Daha yüksek
+        right: Lower || Daha düşük
+      - aspect: Failure || Arıza
+        left: Other levels continue || Diğer katlar çalışır
+        right: Aisle stops || Koridor durur
+    example: An online shop with 2,000 totes an hour needs shuttles. A spare parts store with 120 uses a mini load. || Saatte 2.000 kasalı online mağaza mekik ister. 120 kasalı yedek parça deposu mini load kullanır.
+    guidance: Compare the needed totes per hour, not storage places only. || Yalnızca depolama gözünü değil, saatlik kasa ihtiyacını karşılaştırın.
+  - slug: conveyor-vs-amr
+    name: Conveyor vs AMR || Conveyor ve AMR farkı
+    category: mhe
+    sub: mhe-automation
+    left: conveyor-system
+    right: amr
+    def: A conveyor moves a constant stream on a fixed line. AMRs carry single loads on changing routes. || Konveyör sabit hatta sürekli akış taşır. AMR değişen rotada tekil yük taşır.
+    rows:
+      - aspect: Volume || Hacim
+        left: Very high || Çok yüksek
+        right: Low to medium || Düşük-orta
+      - aspect: Flexibility || Esneklik
+        left: Fixed for years || Yıllarca sabit
+        right: Changed by software || Yazılımla değişir
+      - aspect: Floor || Zemin
+        left: Blocks paths || Yolu keser
+        right: Shares paths || Yolu paylaşır
+    example: 3,000 cartons an hour to the sorter need a conveyor. 60 totes an hour to five stations suit AMRs. || Saatte 3.000 koli ayrıştırıcıya konveyör ister. Beş istasyona saatte 60 kasa AMR'ye uygundur.
+    guidance: Conveyor for one busy path, AMR for many quiet ones. || Tek yoğun hat için konveyör, çok sayıda sakin hat için AMR.

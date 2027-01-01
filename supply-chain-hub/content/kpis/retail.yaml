@@ -1,0 +1,278 @@
+items:
+  - slug: on-shelf-availability
+    name: On-Shelf Availability || Raf bulunurluğu
+    abbr: OSA
+    category: performance
+    sub: kpi-service
+    group: retail
+    unit: "%"
+    direction: higher
+    target: 95
+    def: Share of listed products that are on the shelf, in the right place and ready to buy, when checked. || Listede olan ürünlerin kontrol anında rafta, doğru yerde ve satın alınabilir durumda bulunma oranı.
+    expression: available / listed * 100
+    variables:
+      - id: listed
+        name: Products checked || Kontrol edilen ürün
+        value: 800
+      - id: available
+        name: Products available on shelf || Rafta bulunan ürün
+        value: 752
+    constraints:
+      - test: available <= listed
+        message: Available products cannot exceed checked products. || Rafta bulunan, kontrol edileni aşamaz.
+    reading: Stock in the back room does not count. The gap between system stock and OSA is the store's replenishment problem. || Arka depodaki ürün sayılmaz. Sistem stoğu ile OSA arasındaki fark, mağazanın raf ikmal sorunudur.
+    improve:
+      - Walk shelf gaps at fixed hours || Raf boşluklarını sabit saatlerde kontrol edin
+      - Align shelf capacity with daily sales || Raf kapasitesini günlük satışa uydurun
+      - Correct phantom stock the same day || Hayalet stoğu aynı gün düzeltin
+    syn:
+      - Shelf availability
+      - Raf bulunabilirliği
+    rel:
+      related:
+        - stock-availability
+        - out-of-stock
+        - phantom-inventory
+      dependsOn:
+        - shelf-replenishment
+        - planogram
+  - slug: planogram-compliance
+    name: Planogram Compliance || Planogram uyum oranı
+    category: retail
+    sub: ret-shelf
+    group: retail
+    unit: "%"
+    direction: higher
+    target: 95
+    def: Share of shelf positions where the right product has the right place and number of facings. || Doğru ürünün doğru yerde ve doğru önyüz sayısıyla durduğu raf konumlarının oranı.
+    expression: compliant / positions * 100
+    variables:
+      - id: positions
+        name: Positions checked || Kontrol edilen konum
+        value: 1200
+      - id: compliant
+        name: Compliant positions || Uygun konum
+        value: 1104
+    constraints:
+      - test: compliant <= positions
+        message: Compliant positions cannot exceed checked positions. || Uygun konum, kontrol edileni aşamaz.
+    reading: Persistent failure in one store may mean the plan does not fit its fixtures. || Bir mağazada sürekli uyumsuzluk, planın o mağazanın raflarına uymadığını gösterebilir.
+    improve:
+      - Publish planograms per fixture type || Planogramı raf tipine göre yayımlayın
+      - Confirm changes with a photo || Değişikliği fotoğrafla doğrulatın
+    rel:
+      related:
+        - planogram
+        - store-compliance
+        - facing
+  - slug: sales-per-square-metre
+    name: Sales per Square Metre || Metrekare başına satış
+    category: retail
+    sub: ret-store
+    group: retail
+    unit: money
+    direction: higher
+    def: Net sales divided by selling area in a period. || Dönem net satışının satış alanına bölümü.
+    expression: sales / area
+    variables:
+      - id: sales
+        name: Net sales || Net satış
+        value: 5400000
+      - id: area
+        name: Selling area (m²) || Satış alanı (m²)
+        value: 900
+    reading: Use selling area, not total area. Back rooms differ widely between stores. || Toplam alanı değil, satış alanını kullanın. Arka alanlar mağazadan mağazaya çok değişir.
+    improve:
+      - Give more space to categories with high return || Getirisi yüksek kategorilere daha çok alan verin
+    rel:
+      related:
+        - store-productivity
+        - space-management
+        - store-layout
+  - slug: sell-through-rate
+    name: Sell-Through Rate || Satış gerçekleşme oranı
+    category: retail
+    sub: ret-commercial
+    group: retail
+    unit: "%"
+    direction: higher
+    target: 70
+    def: Share of received stock that was sold within a period. || Teslim alınan stoğun dönem içinde satılan kısmı.
+    expression: sold / received * 100
+    variables:
+      - id: received
+        name: Units received || Teslim alınan adet
+        value: 1000
+      - id: sold
+        name: Units sold || Satılan adet
+        value: 720
+    constraints:
+      - test: sold <= received
+        message: Units sold cannot exceed units received. || Satılan adet, teslim alınanı aşamaz.
+    reading: Most useful for seasonal goods, where unsold stock must be marked down. || Satılmayan stoğun indirime girdiği sezonluk ürünlerde en yararlıdır.
+    improve:
+      - Hold back part of the buy and send it where it sells || Alımın bir kısmını elde tutup satan mağazaya gönderin
+      - Mark down early and in small steps || İndirime erken ve küçük adımlarla başlayın
+    rel:
+      related:
+        - markdown
+        - assortment-planning
+        - inventory-turnover
+  - slug: markdown-rate
+    name: Markdown Rate || İndirim oranı
+    category: retail
+    sub: ret-commercial
+    group: retail
+    unit: "%"
+    direction: lower
+    target: 12
+    def: Value of price reductions as a share of net sales. || Fiyat indirimlerinin değerinin net satışa oranı.
+    expression: markdowns / sales * 100
+    variables:
+      - id: markdowns
+        name: Markdown value || İndirim tutarı
+        value: 540000
+      - id: sales
+        name: Net sales || Net satış
+        value: 5400000
+    reading: Separate planned promotion from clearance. Only clearance signals a buying error. || Planlı promosyonu tasfiyeden ayırın. Yalnızca tasfiye, alım hatasına işaret eder.
+    improve:
+      - Buy in smaller, later quantities || Daha küçük ve geç alım yapın
+      - Use sell-through to trigger markdowns || İndirimi satış gerçekleşmesine göre başlatın
+    rel:
+      related:
+        - markdown
+        - sell-through-rate
+        - gross-margin
+  - slug: average-basket-value
+    name: Average Basket Value || Ortalama sepet tutarı
+    abbr: ABV
+    category: retail
+    sub: ret-store
+    group: retail
+    unit: money
+    direction: higher
+    def: Net sales divided by the number of transactions. || Net satışın fiş sayısına bölümü.
+    expression: sales / transactions
+    variables:
+      - id: sales
+        name: Net sales || Net satış
+        value: 5400000
+      - id: transactions
+        name: Transactions || Fiş sayısı
+        value: 36000
+    reading: Inflation raises the basket without more items. Track items per basket next to it. || Enflasyon, ürün sayısı artmadan sepeti büyütür. Sepetteki ürün sayısını da izleyin.
+    improve:
+      - Place related products together || Birlikte kullanılan ürünleri yan yana koyun
+      - Keep core items available || Temel ürünleri bulundurun
+    rel:
+      related:
+        - point-of-sale
+        - merchandising
+        - conversion-rate
+  - slug: conversion-rate
+    name: Store Conversion Rate || Mağaza dönüşüm oranı
+    category: retail
+    sub: ret-store
+    group: retail
+    unit: "%"
+    direction: higher
+    target: 30
+    def: Share of visitors who make a purchase. || Mağazaya girenlerin alışveriş yapan kısmı.
+    expression: transactions / visitors * 100
+    variables:
+      - id: visitors
+        name: Visitors || Ziyaretçi
+        value: 12000
+      - id: transactions
+        name: Transactions || Fiş sayısı
+        value: 3600
+    constraints:
+      - test: transactions <= visitors
+        message: Transactions cannot exceed visitors. || Fiş sayısı, ziyaretçiyi aşamaz.
+    reading: Door counters count staff and groups too, so follow the trend more than the level. || Kapı sayaçları personeli ve grupları da sayar; düzeyden çok eğilimi izleyin.
+    improve:
+      - Staff by visitor traffic || Personeli ziyaretçi trafiğine göre planlayın
+      - Cut checkout queues || Kasa kuyruğunu azaltın
+    rel:
+      related:
+        - average-basket-value
+        - store-productivity
+  - slug: price-accuracy
+    name: Price Accuracy || Fiyat doğruluğu
+    category: retail
+    sub: ret-store
+    group: retail
+    unit: "%"
+    direction: higher
+    target: 99.5
+    def: Share of checked items where the shelf price equals the price charged at the till. || Raf fiyatının kasada uygulanan fiyatla aynı olduğu ürünlerin oranı.
+    expression: matching / checked * 100
+    variables:
+      - id: checked
+        name: Items checked || Kontrol edilen ürün
+        value: 600
+      - id: matching
+        name: Items with matching price || Fiyatı eşleşen ürün
+        value: 594
+    constraints:
+      - test: matching <= checked
+        message: Matching items cannot exceed checked items. || Eşleşen ürün, kontrol edileni aşamaz.
+    reading: Errors against the customer are also a legal risk in many countries. || Müşteri aleyhine hatalar birçok ülkede hukuki risk de yaratır.
+    improve:
+      - Change labels before opening || Etiketleri açılıştan önce değiştirin
+      - Use electronic shelf labels || Elektronik raf etiketi kullanın
+    rel:
+      related:
+        - price-integrity
+        - store-compliance
+        - promotion-management
+  - slug: click-and-collect-ready-time
+    name: Click and Collect Ready Time || Mağazadan teslim hazırlama süresi
+    category: retail
+    sub: ret-omni
+    group: retail
+    unit: minutes
+    direction: lower
+    target: 120
+    def: Average time from online order to the ready-for-pickup message. || Online siparişten teslim almaya hazır mesajına kadar geçen ortalama süre.
+    expression: totalMinutes / orders
+    variables:
+      - id: totalMinutes
+        name: Total preparation minutes || Toplam hazırlama dakikası
+        value: 27000
+      - id: orders
+        name: Orders || Sipariş
+        value: 300
+    reading: Averages hide orders placed at closing time. Track the share ready within the promise too. || Ortalama, kapanışta verilen siparişleri gizler. Söz verilen sürede hazır olanların payını da izleyin.
+    improve:
+      - Send orders straight to a handheld || Siparişi doğrudan el terminaline düşürün
+      - Reserve stock at order time || Stoğu sipariş anında rezerve edin
+    rel:
+      related:
+        - click-and-collect
+        - order-cycle-time
+  - slug: units-per-transaction
+    name: Units per Transaction || Fiş başına ürün adedi
+    abbr: UPT
+    category: retail
+    sub: ret-store
+    group: retail
+    unit: ratio
+    direction: higher
+    def: Average number of units sold in one transaction. || Bir fişte satılan ortalama ürün adedi.
+    expression: units / transactions
+    variables:
+      - id: units
+        name: Units sold || Satılan adet
+        value: 226800
+      - id: transactions
+        name: Transactions || Fiş sayısı
+        value: 36000
+    reading: Unlike basket value it is not affected by price changes. || Sepet tutarının aksine fiyat değişiminden etkilenmez.
+    improve:
+      - Use secondary placement near the till || Kasa yakınında ikincil teşhir kullanın
+    rel:
+      related:
+        - average-basket-value
+        - merchandising

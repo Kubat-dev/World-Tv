@@ -1,0 +1,374 @@
+items:
+  - slug: barcode-vs-rfid
+    name: Barcode vs RFID || Barcode ve RFID farkı
+    category: digital
+    sub: dig-id
+    left: barcode
+    right: rfid
+    def: A barcode is read by light, one at a time. RFID is read by radio, many at once. || Barcode ışıkla ve tek tek, RFID radyo dalgasıyla ve topluca okunur.
+    rows:
+      - aspect: Line of sight || Görüş hattı
+        left: Needed || Gerekir
+        right: Not needed || Gerekmez
+      - aspect: Cost per label || Etiket maliyeti
+        left: Almost nothing || Neredeyse yok
+        right: Higher || Daha yüksek
+      - aspect: Weak point || Zayıf nokta
+        left: Dirty or damaged print || Kirli ya da hasarlı baskı
+        right: Metal and liquids || Metal ve sıvı
+    example: Reading 200 shirts takes minutes by barcode and seconds by RFID. || 200 gömleği okumak barkodla dakikalar, RFID ile saniyeler sürer.
+    guidance: Choose RFID where frequent bulk counts bring value. Otherwise barcodes are enough. || Sık ve toplu sayım değer katıyorsa RFID seçin. Aksi hâlde barkod yeterlidir.
+    src:
+      - gs1-standards
+  - slug: edi-vs-api
+    name: EDI vs API || EDI ve API farkı
+    category: digital
+    sub: dig-id
+    left: edi
+    right: api
+    def: EDI sends standard documents in batches. An API answers single requests at once. || EDI standart belgeleri toplu gönderir. API tekil isteği anında yanıtlar.
+    rows:
+      - aspect: Standard || Standart
+        left: Shared formats such as EDIFACT || EDIFACT gibi ortak biçimler
+        right: Defined by each provider || Her sağlayıcı kendi tanımlar
+      - aspect: Timing || Zamanlama
+        left: Scheduled messages || Planlı mesajlar
+        right: Immediate || Anında
+      - aspect: Typical use || Tipik kullanım
+        left: Orders, invoices, shipping notices || Sipariş, fatura, sevk bildirimi
+        right: Rates, tracking, live stock || Fiyat, takip, canlı stok
+    example: Orders go to suppliers by EDI each night. The web shop asks for delivery dates by API. || Siparişler her gece EDI ile gider. Web mağazası teslim tarihini API ile sorar.
+    guidance: Use EDI with large established partners and APIs where a live answer is needed. Both can work side by side. || Büyük ve yerleşik ortaklarla EDI, canlı yanıt gereken yerde API kullanın. İkisi birlikte çalışabilir.
+  - slug: erp-vs-wms
+    name: ERP vs WMS || ERP ve WMS farkı
+    category: digital
+    sub: dig-systems
+    left: erp
+    right: wms
+    def: The ERP knows how much stock the company owns. The WMS knows exactly where it is and who should move it. || ERP şirketin ne kadar stoğu olduğunu, WMS bu stoğun tam nerede olduğunu ve kimin taşıyacağını bilir.
+    rows:
+      - aspect: Scope || Kapsam
+        left: Whole company || Tüm şirket
+        right: One warehouse in detail || Ayrıntısıyla depo
+      - aspect: Stock detail || Stok ayrıntısı
+        left: Quantity and value per site || Tesis bazında miktar ve değer
+        right: Location, batch, status, unit || Lokasyon, parti, durum, birim
+      - aspect: Directs staff || Çalışanı yönlendirir
+        left: No || Hayır
+        right: Yes, by tasks on a terminal || Evet, terminaldeki görevlerle
+    example: The ERP shows 1,000 units. The WMS shows 14 locations, three batches and 40 blocked units. || ERP 1.000 adet gösterir. WMS 14 göz, üç parti ve 40 bloke adet gösterir.
+    guidance: A small store room can work with ERP functions. Many orders, locations or batches need a WMS. || Küçük depo ERP işlevleriyle yürür. Çok sipariş, göz ya da parti varsa WMS gerekir.
+  - slug: wes-vs-wcs
+    name: WES vs WCS || WES ve WCS farkı
+    category: digital
+    sub: dig-systems
+    left: wes
+    right: wcs
+    def: A WES decides which work starts when. A WCS makes the machines carry it out. || WES hangi işin ne zaman başlayacağına karar verir. WCS makinelerin bunu yapmasını sağlar.
+    rows:
+      - aspect: Decides on || Karar verdiği
+        left: Order release, balance of work || Sipariş açma, iş dengesi
+        right: Routes of cartons, machine commands || Kolinin yolu, makine komutu
+      - aspect: Time scale || Zaman ölçeği
+        left: Minutes || Dakikalar
+        right: Milliseconds to seconds || Milisaniyeden saniyeye
+      - aspect: Talks to || Haberleştiği
+        left: WMS, people and WCS || WMS, çalışan ve WCS
+        right: Machine controllers || Makine kontrolcüleri
+    example: The WES releases 50 orders to packing line two. The WCS opens the gate for each carton. || WES ikinci paketleme hattına 50 sipariş açar. WCS her koli için kapağı açar.
+    guidance: Simple conveyors need only a WCS. Several automated areas that share work benefit from a WES. || Basit konveyörde WCS yeter. İş paylaşan birden çok otomatik alanda WES fayda sağlar.
+  - slug: gtin-vs-sku
+    name: GTIN vs SKU || GTIN ve SKU farkı
+    category: digital
+    sub: dig-id
+    left: gtin
+    right: sku
+    def: A GTIN is a worldwide product number. A SKU is a company's own stock code. || GTIN dünya çapında ürün numarasıdır. SKU şirketin kendi stok kodudur.
+    rows:
+      - aspect: Issued by || Veren
+        left: Brand owner under GS1 rules || GS1 kurallarıyla marka sahibi
+        right: Each company itself || Şirketin kendisi
+      - aspect: Valid || Geçerli olduğu yer
+        left: For all partners || Tüm ortaklarda
+        right: Inside the company || Şirket içinde
+      - aspect: Format || Biçim
+        left: 8, 12, 13 or 14 digits || 8, 12, 13 ya da 14 hane
+        right: Free || Serbest
+    example: Three shops sell the same cola. The GTIN is equal, and each shop has a different SKU. || Üç mağaza aynı kolayı satar. GTIN aynıdır, her mağazanın SKU'su farklıdır.
+    guidance: Use GTIN with partners and SKU for internal stock. Link both in master data. || Ortaklarla GTIN, iç stokta SKU kullanın. İkisini ana veride eşleştirin.
+    src:
+      - gs1-standards
+  - slug: gtin-vs-sscc
+    name: GTIN vs SSCC || GTIN ve SSCC farkı
+    category: digital
+    sub: dig-id
+    left: gtin
+    right: sscc
+    def: A GTIN names a type of product. An SSCC names one single pallet or parcel. || GTIN ürün çeşidini, SSCC tek bir paleti ya da koliyi tanımlar.
+    rows:
+      - aspect: Identifies || Tanımladığı
+        left: Product type || Ürün çeşidi
+        right: One logistics unit || Tek lojistik birim
+      - aspect: Repeats || Tekrarı
+        left: Same on every identical item || Aynı ürünlerin tümünde aynı
+        right: Different on each unit || Her birimde farklı
+      - aspect: Used at || Kullanıldığı yer
+        left: Till, order, price || Kasa, sipariş, fiyat
+        right: Receiving, tracing || Mal kabul, izleme
+    example: Two pallets of the same juice share one GTIN but carry two SSCCs. || Aynı meyve suyunun iki paleti tek GTIN ama iki SSCC taşır.
+    guidance: Order by GTIN, receive and trace by SSCC. || GTIN ile sipariş verin, SSCC ile kabul edin ve izleyin.
+    src:
+      - gs1-standards
+  - slug: batch-picking-vs-wave-picking
+    name: Batch Picking vs Wave Picking || Batch Picking ve Wave Picking farkı
+    category: warehouse
+    sub: wh-picking
+    left: batch-picking
+    right: wave-picking
+    def: Batch picking joins several orders in one tour. Wave picking releases groups of orders at set times. They can be combined. || Batch picking birkaç siparişi tek turda birleştirir. Wave picking sipariş gruplarını belirli saatte açar. Birlikte kullanılabilir.
+    rows:
+      - aspect: Answers || Yanıtladığı soru
+        left: How many orders per tour? || Turda kaç sipariş?
+        right: When does work start? || İş ne zaman başlar?
+      - aspect: Main gain || Ana kazanç
+        left: Less walking || Daha az yürüme
+        right: Fits truck departure || Araç kalkışına uyum
+      - aspect: Extra work || Ek iş
+        left: Sorting goods by order || Ürünü siparişe ayırma
+        right: Planning of waves || Dalga planlama
+    example: Orders for the 15:00 truck form a wave. Inside it pickers take ten small orders at once. || 15:00 aracının siparişleri bir dalgadır. Dalga içinde çalışan on küçük siparişi birlikte toplar.
+    guidance: Batch for many small orders with the same items. Waves when departures fix the day. || Aynı ürünlü çok küçük siparişte batch, günü araç kalkışları belirliyorsa wave seçin.
+  - slug: zone-picking-vs-cluster-picking
+    name: Zone Picking vs Cluster Picking || Zone Picking ve Cluster Picking farkı
+    category: warehouse
+    sub: wh-picking
+    left: zone-picking
+    right: cluster-picking
+    def: In zone picking the order passes between people. In cluster picking one person carries several orders. || Zone picking'de sipariş çalışanlar arasında geçer. Cluster picking'de tek kişi birkaç siparişi birlikte taşır.
+    rows:
+      - aspect: Picker || Toplayıcı
+        left: Stays in one area || Tek bölgede kalır
+        right: Walks the whole tour || Tüm turu yürür
+      - aspect: Sorting || Ayırma
+        left: Orders are joined at the end || Siparişler sonda birleşir
+        right: Directly into each order's box || Doğrudan her siparişin kutusuna
+      - aspect: Suits || Uygun olduğu yer
+        left: Large buildings, many pickers || Büyük depo, çok çalışan
+        right: Small goods, small orders || Küçük ürün, küçük sipariş
+    example: A pharmacy supplier uses carts with 12 boxes. A large retailer divides its hall into six zones. || Bir ecza deposu 12 kutulu araba kullanır. Büyük bir perakendeci salonu altı bölgeye ayırır.
+    guidance: Choose by building size and order size, and test with one day of real orders. || Depo ve sipariş büyüklüğüne göre seçin, bir günlük gerçek siparişle deneyin.
+  - slug: piece-picking-vs-case-picking
+    name: Piece Picking vs Case Picking || Piece Picking ve Case Picking farkı
+    category: warehouse
+    sub: wh-picking
+    left: piece-picking
+    right: case-picking
+    def: Piece picking takes single units from an opened case. Case picking takes full cases. || Piece picking açılmış koliden tekil ürün, case picking tam koli alır.
+    rows:
+      - aspect: Unit || Birim
+        left: Single item || Tek ürün
+        right: Closed case || Kapalı koli
+      - aspect: Labour per unit || Birim başı emek
+        left: Highest || En yüksek
+        right: Medium || Orta
+      - aspect: Typical for || Tipik alan
+        left: Online shops, pharmacy || Online mağaza, eczane
+        right: Store supply || Mağaza sevkiyatı
+    example: "A customer buys two lipsticks: piece picking. A store orders ten cases of water: case picking. || Müşteri iki ruj alır: piece picking. Mağaza on koli su ister: case picking."
+    guidance: Keep separate areas if you serve both. Offer full cases to stores where possible. || İkisine de hizmet veriyorsanız alanları ayırın. Mümkünse mağazaya tam koli sunun.
+  - slug: cycle-counting-vs-physical-inventory
+    name: Cycle Counting vs Physical Inventory || Cycle Counting ve Physical Inventory farkı
+    category: inventory
+    sub: inv-control
+    left: cycle-counting
+    right: physical-inventory
+    def: Cycle counting checks a small part of stock all year. A physical inventory counts everything at one time. || Cycle counting stoğun küçük bölümünü yıl boyunca sayar. Physical inventory her şeyi tek seferde sayar.
+    rows:
+      - aspect: Operation || Operasyon
+        left: Continues || Sürer
+        right: Usually stops || Genellikle durur
+      - aspect: Learning || Öğrenme
+        left: Causes are fresh and can be found || Neden tazedir, bulunabilir
+        right: Causes are months old || Nedenler aylar öncesine aittir
+      - aspect: Main purpose || Ana amaç
+        left: Better accuracy || Daha iyi doğruluk
+        right: Balance sheet value || Bilanço değeri
+    example: Counting 40 locations a day covers 10,000 in a working year. || Günde 40 göz saymak, bir iş yılında 10.000 gözü kapsar.
+    guidance: Prefer cycle counting. Ask your auditor whether it can replace the yearly count. || Cycle counting tercih edin. Yıllık sayımın yerini alıp alamayacağını denetçinize sorun.
+  - slug: dead-stock-vs-slow-moving-stock
+    name: Dead Stock vs Slow Moving Stock || Dead Stock ve Slow Moving Stock farkı
+    category: inventory
+    sub: inv-analysis
+    left: dead-stock
+    right: slow-moving-stock
+    def: Slow moving stock still sells. Dead stock has no demand left. || Slow moving stock hâlâ satılır. Dead stock'un talebi kalmamıştır.
+    rows:
+      - aspect: Demand || Talep
+        left: None expected || Beklenmiyor
+        right: Low but present || Düşük ama var
+      - aspect: Action || Aksiyon
+        left: Return, donate, scrap || İade, bağış, hurda
+        right: Order less, discount, move || Az sipariş, indirim, taşıma
+      - aspect: Value || Değer
+        left: Mostly lost || Çoğu kaybedilmiş
+        right: Can be recovered || Geri kazanılabilir
+    example: Last year's calendar is dead stock. A large size that sells twice a month is slow moving. || Geçen yılın takvimi dead stock'tur. Ayda iki kez satılan büyük beden slow moving'dir.
+    guidance: Act at the slow stage, while goods still have a price. || Ürünün hâlâ fiyatı varken, yavaşlama aşamasında harekete geçin.
+  - slug: abc-vs-xyz
+    name: ABC vs XYZ Analysis || ABC ve XYZ analizi farkı
+    category: inventory
+    sub: inv-analysis
+    left: abc-analysis
+    right: xyz-analysis
+    def: ABC ranks items by importance. XYZ ranks them by how predictable demand is. || ABC ürünleri önemine, XYZ talebin öngörülebilirliğine göre sıralar.
+    rows:
+      - aspect: Measure || Ölçü
+        left: Value or picks || Değer ya da toplama sayısı
+        right: Variation of demand || Talep değişkenliği
+      - aspect: Decides || Belirlediği
+        left: Attention and location || İlgi ve lokasyon
+        right: Planning method and safety stock || Planlama yöntemi ve emniyet stoğu
+      - aspect: Blind to || Görmediği
+        left: Irregular demand || Düzensiz talep
+        right: Value || Değer
+    example: "Bread is AX: important and steady. A costly spare part is AZ: important and irregular. || Ekmek AX'tir: önemli ve düzenli. Pahalı yedek parça AZ'dir: önemli ve düzensiz."
+    guidance: Use them together as nine groups. || Dokuz grup hâlinde birlikte kullanın.
+  - slug: fifo-vs-lifo
+    name: FIFO vs LIFO || FIFO ve LIFO farkı
+    category: inventory
+    sub: inv-rotation
+    left: fifo
+    right: lifo
+    def: FIFO ships the oldest arrival first, LIFO the newest. || FIFO en eski geleni, LIFO en yeni geleni önce sevk eder.
+    rows:
+      - aspect: Storage || Depolama
+        left: Flow racks, selective racks || Kayar raf, sırt sırta raf
+        right: Block stacks, drive-in racks || Blok istif, içine girilir raf
+      - aspect: Ageing || Eskime
+        left: Even || Dengeli
+        right: Old stock can remain || Eski stok kalabilir
+      - aspect: Valuation under IFRS || UFRS'de değerleme
+        left: Allowed || Kabul edilir
+        right: Not allowed || Kabul edilmez
+    example: In a block stack only the last pallet placed can be reached. That is LIFO by design. || Blok istifte yalnızca son konan palete ulaşılır. Bu, doğal olarak LIFO'dur.
+    guidance: FIFO is the safe default. Accept LIFO only for goods that do not age. || Güvenli varsayılan FIFO'dur. LIFO'yu yalnızca eskimeyen üründe kabul edin.
+  - slug: lean-vs-six-sigma
+    name: Lean vs Six Sigma || Lean ve Six Sigma farkı
+    category: opex
+    sub: opx-methods
+    left: lean-management
+    right: six-sigma
+    def: Lean removes waste and waiting. Six Sigma reduces variation and defects. || Lean israfı ve beklemeyi, Six Sigma değişkenliği ve hatayı azaltır.
+    rows:
+      - aspect: Focus || Odak
+        left: Flow and time || Akış ve süre
+        right: Consistency || Tutarlılık
+      - aspect: Typical tools || Tipik araçlar
+        left: 5S, value stream mapping, kanban || 5S, değer akışı haritası, kanban
+        right: DMAIC, statistics, control charts || DMAIC, istatistik, kontrol grafiği
+      - aspect: Best for || En uygun olduğu sorun
+        left: Visible waste || Görünür israf
+        right: Errors with unknown causes || Nedeni bilinmeyen hata
+    example: "Orders wait two days: lean. Five percent of parcels have wrong weight and nobody knows why: Six Sigma. || Siparişler iki gün bekler: lean. Paketlerin yüzde beşinin ağırlığı yanlıştır ve nedeni bilinmez: Six Sigma."
+    guidance: Start with lean to clear the process, then use Six Sigma for what remains. Lean Six Sigma joins both. || Süreci lean ile sadeleştirin, kalan soruna Six Sigma uygulayın. Lean Six Sigma ikisini birleştirir.
+    src:
+      - asq-resources
+  - slug: pdca-vs-dmaic
+    name: PDCA vs DMAIC || PDCA ve DMAIC farkı
+    category: opex
+    sub: opx-methods
+    left: pdca
+    right: dmaic
+    def: PDCA is a short cycle for everyday improvement. DMAIC is a project path for hard problems with data. || PDCA günlük iyileştirmenin kısa döngüsüdür. DMAIC zor sorunlar için veriye dayalı proje yoludur.
+    rows:
+      - aspect: Duration || Süre
+        left: Days to weeks || Günler-haftalar
+        right: Months || Aylar
+      - aspect: Team || Ekip
+        left: Everyone || Herkes
+        right: Trained project leader || Eğitimli proje lideri
+      - aspect: Data || Veri
+        left: Simple counts || Basit sayım
+        right: Statistics || İstatistik
+    example: A new bin label is tested with PDCA in a week. Random picking errors across three sites need DMAIC. || Yeni göz etiketi PDCA ile bir haftada denenir. Üç tesisteki rastgele toplama hatası DMAIC ister.
+    guidance: Use PDCA by default. Choose DMAIC when the cause is unknown and the cost is high. || Varsayılan PDCA olsun. Neden bilinmiyor ve maliyet yüksekse DMAIC seçin.
+    src:
+      - asq-resources
+  - slug: five-why-vs-fishbone
+    name: 5 Why vs Fishbone Diagram || 5 Why ve Balık Kılçığı farkı
+    category: opex
+    sub: opx-methods
+    left: five-why
+    right: fishbone-diagram
+    def: 5 Why follows one chain of causes down. A fishbone collects many possible causes side by side. || 5 Why tek neden zincirini derinlemesine izler. Balık kılçığı birçok olası nedeni yan yana toplar.
+    rows:
+      - aspect: Shape || Biçim
+        left: A line || Çizgi
+        right: A branching picture || Dallanan şema
+      - aspect: Strength || Gücü
+        left: Depth and speed || Derinlik ve hız
+        right: Breadth, team view || Genişlik, ekip bakışı
+      - aspect: Risk || Riski
+        left: Misses other causes || Diğer nedenleri kaçırır
+        right: A long list without proof || Kanıtsız uzun liste
+    example: The fishbone shows eight ideas for late trucks. Data points to documents, and 5 Why explains why they are late. || Balık kılçığı geciken araç için sekiz fikir verir. Veri belgeyi gösterir, 5 Why belgenin neden geciktiğini açıklar.
+    guidance: Fishbone first when the cause is open, then 5 Why on the likely branch. || Neden belirsizse önce balık kılçığı, sonra olası dalda 5 Why uygulayın.
+    src:
+      - asq-resources
+  - slug: kaizen-vs-six-sigma
+    name: Kaizen vs Six Sigma || Kaizen ve Six Sigma farkı
+    category: opex
+    sub: opx-methods
+    left: kaizen
+    right: six-sigma
+    def: Kaizen makes many small changes with everyone. Six Sigma runs fewer, deeper projects with specialists. || Kaizen herkesle çok sayıda küçük değişiklik yapar. Six Sigma uzmanlarla az sayıda derin proje yürütür.
+    rows:
+      - aspect: Who || Kim
+        left: All employees || Tüm çalışanlar
+        right: Trained belts and teams || Eğitimli kuşaklar ve ekip
+      - aspect: Size of step || Adım büyüklüğü
+        left: Small || Küçük
+        right: Large || Büyük
+      - aspect: Proof || Kanıt
+        left: Before and after || Öncesi ve sonrası
+        right: Statistical test || İstatistiksel sınama
+    example: Moving the tape closer is kaizen. Cutting label errors from 4 to 0.2 percent by analysis is Six Sigma. || Bandı yaklaştırmak kaizendir. Etiket hatasını analizle yüzde 4'ten 0,2'ye indirmek Six Sigma'dır.
+    guidance: Build a kaizen culture first. It makes Six Sigma projects easier. || Önce kaizen kültürü kurun. Six Sigma projelerini kolaylaştırır.
+  - slug: process-mapping-vs-value-stream-mapping
+    name: Process Mapping vs Value Stream Mapping || Process Mapping ve Value Stream Mapping farkı
+    category: opex
+    sub: opx-process
+    left: process-mapping
+    right: value-stream-mapping
+    def: A process map shows steps and decisions. A value stream map adds time, stock and information flow for one product family. || Süreç haritası adım ve kararları gösterir. Değer akışı haritası tek ürün ailesi için süre, stok ve bilgi akışını ekler.
+    rows:
+      - aspect: Shows || Gösterdiği
+        left: Who does what || Kim ne yapar
+        right: Where goods wait and for how long || Ürün nerede, ne kadar bekler
+      - aspect: Level || Düzey
+        left: Detailed || Ayrıntılı
+        right: Whole flow || Tüm akış
+      - aspect: Result || Sonuç
+        left: Clear procedure || Net prosedür
+        right: Picture of the future state || Gelecek durum görünümü
+    example: The value stream map shows four days of waiting before packing. A process map then shows the steps that cause it. || Değer akışı haritası paketleme öncesi dört gün beklemeyi gösterir. Süreç haritası buna yol açan adımları gösterir.
+    guidance: Value stream first to find the place, process map next to fix it. || Yeri bulmak için önce değer akışı, düzeltmek için sonra süreç haritası kullanın.
+  - slug: sop-vs-standard-work
+    name: SOP vs Standard Work || SOP ve Standard Work farkı
+    category: opex
+    sub: opx-process
+    left: standard-operating-procedure
+    right: standard-work
+    def: An SOP tells how to do a task correctly. Standard work also fixes pace, sequence and stock at the workplace. || SOP işin doğru nasıl yapılacağını anlatır. Standard work ayrıca tempo, sıra ve iş yerindeki stoğu belirler.
+    rows:
+      - aspect: Form || Biçim
+        left: Controlled document || Kontrollü belge
+        right: Sheet at the workplace || İş yerindeki çizelge
+      - aspect: Time || Zaman
+        left: Usually not given || Genellikle verilmez
+        right: Based on takt time || Takt süresine dayanır
+      - aspect: Changed by || Değiştiren
+        left: Quality department || Kalite birimi
+        right: Team and supervisor || Ekip ve amir
+    example: The SOP says how to seal a carton safely. Standard work says in which order and that it takes 84 seconds. || SOP kolinin güvenli nasıl kapatılacağını söyler. Standard work sırayı ve 84 saniye sürdüğünü belirtir.
+    guidance: SOP for compliance and training, standard work for repeated manual tasks. || Uyum ve eğitim için SOP, tekrarlı el işleri için standard work kullanın.

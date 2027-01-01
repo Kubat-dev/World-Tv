@@ -1,0 +1,597 @@
+category: scm
+items:
+  - slug: supply-chain-management
+    name: Supply Chain Management || Tedarik zinciri yönetimi
+    abbr: SCM
+    sub: scm-foundations
+    def: Planning and coordinating all activities from raw material to the end customer, across company borders. || Ham maddeden son müşteriye kadar tüm faaliyetleri, şirket sınırlarını aşarak planlama ve koordine etme.
+    operation: It joins purchasing, production, logistics, sales and partners around one shared demand. || Satın alma, üretim, lojistik, satış ve iş ortaklarını tek ortak talep etrafında birleştirir.
+    principle: Goods flow mainly toward the customer, money flows back, and information must flow both ways. || Ürün ağırlıklı olarak müşteriye, para geriye, bilgi ise iki yöne akar.
+    purpose: Serve customers at the lowest total cost for the chain, not for one department. || Müşteriye tek bir birimin değil, zincirin en düşük toplam maliyetiyle hizmet etmek.
+    example: A retailer shares daily sales with a dairy. The dairy plans production better, and both throw away less milk. || Bir perakendeci günlük satışını mandırayla paylaşır. Mandıra üretimi daha iyi planlar, ikisi de daha az süt atar.
+    pros:
+      - Lower stock with better service || Daha iyi hizmetle daha düşük stok
+      - Faster reaction to change || Değişime daha hızlı tepki
+    cons:
+      - Goals of partners can conflict || Ortakların hedefleri çatışabilir
+      - Needs trust and shared data || Güven ve ortak veri ister
+    sentence: Supply chain management includes logistics but is broader. || Tedarik zinciri yönetimi lojistiği kapsar ama daha geniştir.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - logistics
+      related:
+        - supply-chain-strategy
+        - supply-chain-planning
+        - procurement
+      measuredBy:
+        - otif
+        - cash-conversion-cycle
+    src:
+      - cscmp-glossary
+      - ascm-scor
+  - slug: end-to-end-supply-chain
+    name: End-to-End Supply Chain || Uçtan uca tedarik zinciri
+    abbr: E2E
+    sub: scm-foundations
+    def: A view of the whole chain as one system, from the supplier's supplier to the customer's customer. || Tedarikçinin tedarikçisinden müşterinin müşterisine kadar tüm zinciri tek sistem olarak görme yaklaşımı.
+    operation: Decisions are tested for their effect on the full chain rather than on one site. || Kararlar tek tesise değil, zincirin tamamına etkisine göre değerlendirilir.
+    principle: Shared data and common measures show where a saving in one place creates cost in another. || Ortak veri ve ölçütler, bir yerdeki tasarrufun başka yerde nerede maliyet yarattığını gösterir.
+    purpose: Avoid improving one link at the expense of the rest. || Bir halkayı diğerlerinin zararına iyileştirmekten kaçınmak.
+    example: Larger purchase lots save 2 percent on price, but the end-to-end view shows 3 percent more storage and waste. || Büyük alım partisi fiyatta yüzde 2 kazandırır; uçtan uca bakış, depolama ve firede yüzde 3 artış olduğunu gösterir.
+    pros:
+      - Reveals hidden trade-offs || Gizli dengeleri ortaya çıkarır
+    cons:
+      - Data from partners is hard to obtain || Ortaklardan veri almak zordur
+    sentence: We measure lead time end to end. || Akış süresini uçtan uca ölçüyoruz.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - supply-chain-visibility
+        - control-tower
+      partOf:
+        - supply-chain-management
+      measuredBy:
+        - supply-chain-cost-ratio
+    src:
+      - ascm-scor
+  - slug: supply-chain-strategy
+    name: Supply Chain Strategy || Tedarik zinciri stratejisi
+    sub: scm-foundations
+    def: The long-term choice of how the supply chain will support the business, for example by low cost, speed or flexibility. || Tedarik zincirinin işi düşük maliyet, hız ya da esneklik gibi hangi yolla destekleyeceğine dair uzun vadeli seçim.
+    operation: It guides decisions on sites, suppliers, stock levels and technology. || Tesis, tedarikçi, stok seviyesi ve teknoloji kararlarına yön verir.
+    principle: Stable, cheap goods suit an efficient chain. Uncertain, fashionable goods suit a responsive one. || İstikrarlı ve ucuz ürüne verimli zincir, belirsiz ve moda ürüne hızlı tepki veren zincir uygundur.
+    purpose: Align daily decisions with what customers value. || Günlük kararları müşterinin değer verdiğiyle uyumlu kılmak.
+    example: A clothing brand makes basics in Asia and trend items nearby, because speed matters more there. || Bir giyim markası temel ürünleri Asya'da, trend ürünleri yakın bölgede üretir; çünkü orada hız daha önemlidir.
+    pros:
+      - Clear priorities when goals conflict || Hedefler çatışınca net öncelik
+    cons:
+      - Slow and costly to change || Değiştirmesi yavaş ve pahalıdır
+    sentence: Our supply chain strategy puts availability first. || Tedarik zinciri stratejimiz bulunurluğu öne koyar.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - supply-chain-management
+      related:
+        - network-optimization
+        - hoshin-kanri
+      measuredBy:
+        - supply-chain-cost-ratio
+  - slug: supply-chain-planning
+    name: Supply Chain Planning || Tedarik zinciri planlama
+    sub: scm-planning
+    def: Matching expected demand with supply, stock and capacity for a future period. || Gelecek dönem için beklenen talebi arz, stok ve kapasiteyle eşleştirme.
+    operation: "It works at several horizons: years for sites, months for capacity, days for shipments. || Farklı ufuklarda çalışır: tesis için yıllar, kapasite için aylar, sevkiyat için günler."
+    principle: Each horizon limits the next. Detail grows as the date comes closer. || Her ufuk sonrakini sınırlar. Tarih yaklaştıkça ayrıntı artar.
+    purpose: Prepare resources before they are needed. || Kaynakları ihtiyaçtan önce hazırlamak.
+    example: Seeing the Ramadan peak three months early, a food company books extra cold storage in time. || Ramazan yoğunluğunu üç ay önceden gören bir gıda şirketi ek soğuk depoyu zamanında ayırtır.
+    pros:
+      - Fewer emergencies || Daha az acil durum
+    cons:
+      - Only as good as its assumptions || Varsayımları kadar iyidir
+    sentence: Supply chain planning works with a 12-month horizon. || Tedarik zinciri planlama 12 aylık ufukla çalışır.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - supply-chain-management
+      related:
+        - demand-planning
+        - supply-planning
+      opposite:
+        - supply-chain-execution
+      measuredBy:
+        - forecast-accuracy
+    src:
+      - ascm-scor
+  - slug: supply-chain-execution
+    name: Supply Chain Execution || Tedarik zinciri yürütme
+    sub: scm-planning
+    def: "Carrying out the plan: ordering, receiving, storing, picking and delivering. || Planı hayata geçirme: sipariş, kabul, depolama, toplama ve teslimat."
+    operation: Systems such as WMS and TMS control it and report real results back to planning. || WMS ve TMS gibi sistemler yönetir ve gerçek sonuçları planlamaya bildirir.
+    principle: Work is released in short cycles, and exceptions are handled as they occur. || İş kısa çevrimlerle açılır, istisnalar oluştukça çözülür.
+    purpose: Turn plans into deliveries. || Planı teslimata dönüştürmek.
+    example: A late vessel forces execution to serve urgent orders from another depot the same day. || Geciken gemi, acil siparişlerin aynı gün başka depodan karşılanmasını gerektirir.
+    pros:
+      - Shows quickly whether a plan is realistic || Planın gerçekçi olup olmadığını hızla gösterir
+    cons:
+      - Constant firefighting if planning is weak || Planlama zayıfsa sürekli kriz yönetimi
+    sentence: Execution data goes back to the planners every night. || Yürütme verisi her gece planlamacılara döner.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - supply-chain-management
+      opposite:
+        - supply-chain-planning
+      related:
+        - wms
+        - tms
+      measuredBy:
+        - otif
+  - slug: demand-planning
+    name: Demand Planning || Talep planlama
+    sub: scm-planning
+    def: Creating an agreed view of how much customers will want, where and when. || Müşterinin ne kadar, nerede ve ne zaman isteyeceğine dair ortak bir görüş oluşturma.
+    operation: Planners combine a statistical forecast with promotions, prices and market news. || Planlamacılar istatistiksel tahmini promosyon, fiyat ve pazar bilgisiyle birleştirir.
+    principle: "The result is unconstrained demand: what could be sold if supply were unlimited. || Sonuç kısıtsız taleptir: arz sınırsız olsa satılabilecek miktar."
+    purpose: Give purchasing, production and finance one common number. || Satın alma, üretim ve finansa tek ortak rakam vermek.
+    example: Marketing plans a campaign for week 20. Demand planning adds the uplift, and the factory starts in week 14. || Pazarlama 20. haftaya kampanya koyar. Talep planlama artışı ekler, fabrika 14. haftada üretime başlar.
+    pros:
+      - Better service with less stock || Daha az stokla daha iyi hizmet
+    cons:
+      - Optimism of sales teams can distort it || Satış ekibinin iyimserliği saptırabilir
+    sentence: Demand planning expects 12,000 units in June. || Talep planlama haziranda 12.000 adet bekliyor.
+    ind:
+      - fmcg
+      - retail
+      - manufacturing
+    rel:
+      partOf:
+        - supply-chain-planning
+      related:
+        - demand-forecasting
+        - sales-and-operations-planning
+      confused:
+        - demand-forecasting
+      measuredBy:
+        - forecast-accuracy
+        - forecast-bias
+    src:
+      - ascm-dictionary
+  - slug: supply-planning
+    name: Supply Planning || Arz planlama
+    sub: scm-planning
+    def: Deciding how demand will be met from production, purchasing and stock within real limits. || Talebin gerçek kısıtlar içinde üretim, satın alma ve stokla nasıl karşılanacağına karar verme.
+    operation: It sets quantities and dates per plant, supplier and warehouse. || Fabrika, tedarikçi ve depo bazında miktar ve tarih belirler.
+    principle: Net need equals demand plus target stock minus available stock. Capacity and lead time then shape the plan. || Net ihtiyaç, talep artı hedef stok eksi mevcut stoktur. Planı kapasite ve tedarik süresi şekillendirir.
+    purpose: Deliver the demand plan at reasonable cost. || Talep planını makul maliyetle karşılamak.
+    example: A line can make 8,000 of the 10,000 units needed in July, so 2,000 are made in May. || Temmuzda gereken 10.000 adedin 8.000'i üretilebilir; 2.000 adet mayısta üretilir.
+    pros:
+      - Shows bottlenecks early || Darboğazı erken gösterir
+    cons:
+      - Changes ripple through all levels || Değişiklik tüm seviyelere yayılır
+    sentence: Supply planning moved two orders forward. || Arz planlama iki siparişi öne aldı.
+    ind:
+      - manufacturing
+      - fmcg
+    rel:
+      partOf:
+        - supply-chain-planning
+      related:
+        - production-planning
+        - mrp
+        - demand-planning
+      measuredBy:
+        - capacity-utilization
+  - slug: inventory-planning
+    name: Inventory Planning || Stok planlama
+    sub: scm-planning
+    def: Setting how much stock to hold of each item at each location. || Her üründen her lokasyonda ne kadar stok tutulacağını belirleme.
+    operation: It sets safety stock, reorder points and target days per class of item. || Ürün sınıfına göre emniyet stoğu, sipariş noktası ve hedef stok günü belirler.
+    principle: Higher service needs disproportionately more stock, so each item class gets its own target. || Hizmet seviyesi yükseldikçe stok orantısız artar; bu yüzden her sınıfın hedefi ayrıdır.
+    purpose: Put stock where it protects sales most. || Stoğu satışı en çok koruduğu yere koymak.
+    example: Cutting stock on slow C items by a third pays for better cover of the 200 best sellers. || Yavaş C ürünlerinin stoğunu üçte bir azaltmak, en çok satan 200 ürünü daha iyi korumayı finanse eder.
+    pros:
+      - Frees cash without losing service || Hizmeti bozmadan nakit açar
+    cons:
+      - Needs reliable lead time data || Güvenilir tedarik süresi verisi ister
+    sentence: Inventory planning lowered the target to 30 days. || Stok planlama hedefi 30 güne indirdi.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - supply-chain-planning
+      related:
+        - safety-stock
+        - abc-analysis
+      measuredBy:
+        - days-of-inventory
+        - service-level
+  - slug: production-planning
+    name: Production Planning || Üretim planlama
+    sub: scm-planning
+    def: Deciding what to make, how much, when and on which line. || Neyin, ne kadar, ne zaman ve hangi hatta üretileceğine karar verme.
+    operation: It balances customer dates, machine time, labour and material. || Müşteri tarihlerini, makine süresini, iş gücünü ve malzemeyi dengeler.
+    principle: Similar products are grouped to save changeovers, but large groups raise stock. || Ayar süresinden kazanmak için benzer ürünler gruplanır; ancak büyük gruplar stoğu artırır.
+    purpose: Use capacity well and deliver on time. || Kapasiteyi iyi kullanmak ve zamanında teslim etmek.
+    example: A paint maker runs from light to dark colours, which cuts cleaning time. || Bir boya üreticisi açık renkten koyuya doğru üretir, temizlik süresi kısalır.
+    pros:
+      - Stable work and supply || İstikrarlı iş ve tedarik
+    cons:
+      - Rush orders disturb the sequence || Acil siparişler sırayı bozar
+    sentence: Production planning fixed the schedule for two weeks. || Üretim planlama programı iki hafta sabitledi.
+    ind:
+      - manufacturing
+      - food
+      - chemicals
+    rel:
+      partOf:
+        - supply-chain-planning
+      related:
+        - mrp
+        - heijunka
+      measuredBy:
+        - schedule-adherence
+        - capacity-utilization
+    src:
+      - ascm-dictionary
+  - slug: distribution-planning
+    name: Distribution Planning || Dağıtım planlama
+    sub: scm-planning
+    def: Planning how stock is allocated and moved across warehouses and regions. || Stoğun depo ve bölgelere nasıl paylaştırılıp taşınacağını planlama.
+    operation: It sets transfer quantities, frequencies and priorities when stock is short. || Transfer miktarını, sıklığını ve stok yetersizken öncelikleri belirler.
+    principle: Regional needs are added up, compared with central stock and turned into shipments that fill vehicles. || Bölge ihtiyaçları toplanır, merkez stokla karşılaştırılır ve aracı dolduran sevkiyata çevrilir.
+    purpose: Keep each location supplied without moving goods twice. || Ürünü iki kez taşımadan her noktayı beslemek.
+    example: With only 70 percent of the demand in stock, fair shares go to all regions instead of everything to the first one. || Talebin yalnızca yüzde 70'i stoktayken ürün ilk isteyene değil, tüm bölgelere adil paylaştırılır.
+    pros:
+      - Fewer emergency transfers || Daha az acil transfer
+    cons:
+      - Local overrides weaken the plan || Yerel müdahaleler planı zayıflatır
+    sentence: Distribution planning sends two trucks to Adana. || Dağıtım planlama Adana'ya iki araç gönderiyor.
+    ind:
+      - fmcg
+      - retail
+      - pharma
+    rel:
+      partOf:
+        - supply-chain-planning
+      related:
+        - drp
+        - distribution-center
+      measuredBy:
+        - stock-availability
+  - slug: network-optimization
+    name: Network Optimization || Ağ optimizasyonu
+    sub: scm-foundations
+    def: Finding the best number, place and role of plants, warehouses and links between them. || Fabrika, depo ve aralarındaki bağlantıların en uygun sayısını, yerini ve rolünü bulma.
+    operation: Done every few years, or after a merger or a large change in demand. || Birkaç yılda bir ya da birleşme ve büyük talep değişimi sonrası yapılır.
+    principle: A model compares scenarios on transport, storage, stock and service. More sites cut distance but raise stock and fixed cost. || Model; senaryoları taşıma, depolama, stok ve hizmet açısından karşılaştırır. Çok tesis mesafeyi azaltır ama stok ve sabit maliyeti artırır.
+    purpose: Lower total cost at the required delivery time. || İstenen teslim süresinde toplam maliyeti düşürmek.
+    example: The model shows that two centres can serve 95 percent of customers next day, so a third is not built. || Model, iki merkezin müşterilerin yüzde 95'ine ertesi gün hizmet verebileceğini gösterir; üçüncüsü kurulmaz.
+    pros:
+      - Large and lasting savings || Büyük ve kalıcı tasarruf
+    cons:
+      - Needs much data || Çok veri gerektirir
+      - Moves affect people and contracts || Değişiklikler çalışanları ve sözleşmeleri etkiler
+    sentence: Network optimization suggested closing one depot. || Ağ optimizasyonu bir deponun kapatılmasını önerdi.
+    ind:
+      - retail
+      - fmcg
+      - 3pl
+    rel:
+      partOf:
+        - supply-chain-strategy
+      related:
+        - distribution-center
+        - route-optimization
+      measuredBy:
+        - supply-chain-cost-ratio
+  - slug: supply-chain-visibility
+    name: Supply Chain Visibility || Tedarik zinciri görünürlüğü
+    sub: scm-foundations
+    def: The ability to see orders, stock and shipments across the chain with up-to-date data. || Zincir genelinde sipariş, stok ve sevkiyatı güncel veriyle görebilme yeteneği.
+    operation: Data from carriers, warehouses and suppliers appears in one place with alerts. || Taşıyıcı, depo ve tedarikçi verisi uyarılarla tek yerde görünür.
+    principle: Events such as departed or received are matched with the plan, and deviations are raised. || Çıktı ya da teslim alındı gibi olaylar planla eşleştirilir, sapmalar bildirilir.
+    purpose: React before the customer notices. || Müşteri fark etmeden harekete geçmek.
+    example: A port strike alert lets a buyer move two urgent items to air freight on the same day. || Liman grevi uyarısı, alıcının iki acil ürünü aynı gün havayoluna almasını sağlar.
+    pros:
+      - Early warning || Erken uyarı
+      - Less safety stock || Daha az emniyet stoğu
+    cons:
+      - Seeing a problem does not solve it || Sorunu görmek çözmek değildir
+      - Data quality varies || Veri kalitesi değişkendir
+    sentence: We have full visibility from port to store. || Limandan mağazaya tam görünürlüğümüz var.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - control-tower
+        - real-time-tracking
+        - traceability
+      confused:
+        - traceability
+      measuredBy:
+        - otif
+  - slug: sales-and-operations-planning
+    name: Sales and Operations Planning || Satış ve operasyon planlama
+    abbr: S&OP
+    sub: scm-planning
+    def: A monthly decision process that balances demand and supply and agrees on one plan. || Talep ve arzı dengeleyen, tek plan üzerinde uzlaşılan aylık karar süreci.
+    operation: Sales, operations, purchasing and finance review the next 3 to 18 months at product family level. || Satış, operasyon, satın alma ve finans, gelecek 3-18 ayı ürün ailesi düzeyinde inceler.
+    principle: Demand review, supply review and reconciliation prepare choices, and management decides. || Talep ve arz gözden geçirmesi ile uzlaştırma seçenekleri hazırlar, yönetim karar verir.
+    purpose: Replace separate plans with one set of numbers. || Ayrı planların yerine tek rakam seti koymak.
+    example: S&OP chooses to build stock in spring rather than pay overtime in summer. || S&OP, yazın fazla mesai ödemek yerine ilkbaharda stok yapmayı seçer.
+    pros:
+      - Conflicts are settled early || Çatışmalar erken çözülür
+    cons:
+      - Fails without senior attention || Üst yönetim ilgisi olmadan başarısız olur
+    sentence: The S&OP meeting is on the third Thursday. || S&OP toplantısı üçüncü perşembe yapılır.
+    ind:
+      - manufacturing
+      - fmcg
+      - pharma
+    rel:
+      partOf:
+        - supply-chain-planning
+      similar:
+        - integrated-business-planning
+      confused:
+        - integrated-business-planning
+      related:
+        - demand-planning
+        - supply-planning
+      measuredBy:
+        - forecast-accuracy
+    src:
+      - ascm-dictionary
+  - slug: integrated-business-planning
+    name: Integrated Business Planning || Entegre iş planlama
+    abbr: IBP
+    sub: scm-planning
+    def: An extension of S&OP that links the operational plan fully with finance, product and strategy. || S&OP'nin, operasyon planını finans, ürün ve stratejiyle tam bağlayan genişletilmiş hâli.
+    operation: It looks 24 months or more ahead and shows each scenario in money as well as units. || 24 ay ve ötesine bakar, her senaryoyu adet yanında para olarak da gösterir.
+    principle: Product, demand and supply reviews feed a financial view, and gaps to strategy are closed by decisions. || Ürün, talep ve arz gözden geçirmeleri finansal görünümü besler; stratejiye olan fark kararlarla kapatılır.
+    purpose: Run the company on one plan. || Şirketi tek planla yönetmek.
+    example: IBP shows that a planned launch needs cash in the same quarter as a new warehouse, so the launch moves. || IBP, planlanan lansman ile yeni deponun aynı çeyrekte nakit istediğini gösterir; lansman kaydırılır.
+    pros:
+      - Ties volume to profit and cash || Hacmi kâr ve nakde bağlar
+    cons:
+      - Takes years to mature || Olgunlaşması yıllar alır
+    sentence: IBP replaced the separate yearly budget. || IBP ayrı yıllık bütçenin yerini aldı.
+    ind:
+      - manufacturing
+      - fmcg
+      - pharma
+    rel:
+      similar:
+        - sales-and-operations-planning
+      confused:
+        - sales-and-operations-planning
+      related:
+        - supply-chain-strategy
+      measuredBy:
+        - working-capital-ratio
+  - slug: mrp
+    name: Material Requirements Planning || Malzeme ihtiyaç planlaması
+    abbr: MRP
+    sub: scm-planning
+    def: A calculation of which materials are needed, in what quantity and by when, to meet a production plan. || Üretim planını karşılamak için hangi malzemenin, ne kadar ve ne zaman gerektiğinin hesaplanması.
+    operation: It suggests purchase and work orders for dependent items such as components. || Bileşen gibi bağımlı ürünler için satın alma ve iş emri önerir.
+    principle: The bill of materials is multiplied by planned output, stock is subtracted, and lead time sets the order date. || Ürün ağacı planlanan üretimle çarpılır, stok düşülür, sipariş tarihini tedarik süresi belirler.
+    purpose: Have parts ready without large stock. || Büyük stok olmadan parçaları hazır bulundurmak.
+    example: For 500 bicycles MRP needs 1,000 wheels, finds 300 in stock and orders 700 three weeks ahead. || 500 bisiklet için MRP 1.000 jant ister, 300'ünü stokta bulur ve 700'ünü üç hafta önce sipariş eder.
+    pros:
+      - Handles thousands of parts || Binlerce parçayı yönetir
+    cons:
+      - Wrong stock or bill data gives wrong orders || Hatalı stok ya da ürün ağacı hatalı sipariş üretir
+      - Ignores capacity in its basic form || Temel hâlinde kapasiteyi dikkate almaz
+    sentence: MRP runs every night. || MRP her gece çalışır.
+    ind:
+      - manufacturing
+      - automotive
+      - electronics
+    rel:
+      similar:
+        - drp
+      confused:
+        - drp
+        - erp
+      partOf:
+        - supply-planning
+      dependsOn:
+        - stock-accuracy
+      measuredBy:
+        - schedule-adherence
+    src:
+      - ascm-dictionary
+  - slug: drp
+    name: Distribution Requirements Planning || Dağıtım ihtiyaç planlaması
+    abbr: DRP
+    sub: scm-planning
+    def: A calculation of how much stock each warehouse needs over time and when it must be shipped. || Her deponun zaman içinde ne kadar stoğa ihtiyaç duyduğunu ve ne zaman sevk edileceğini hesaplama.
+    operation: It passes the needs of regional depots up to the central warehouse or plant. || Bölge depolarının ihtiyacını merkez depoya ya da fabrikaya taşır.
+    principle: It uses MRP logic with a distribution network in place of a bill of materials. || MRP mantığını ürün ağacı yerine dağıtım ağıyla kullanır.
+    purpose: Supply the network from real future needs. || Ağı gerçek gelecek ihtiyaca göre beslemek.
+    example: Three depots will need stock in week 32, so the plant sees the total already in week 28. || Üç depo 32. haftada stoğa ihtiyaç duyacaktır; fabrika toplamı daha 28. haftada görür.
+    pros:
+      - Early view for the plant || Fabrikaya erken görünüm
+    cons:
+      - Depends on regional forecasts || Bölge tahminlerine bağlıdır
+    sentence: DRP plans a transfer of 40 pallets. || DRP 40 paletlik transfer planlıyor.
+    ind:
+      - fmcg
+      - pharma
+      - retail
+    rel:
+      similar:
+        - mrp
+      confused:
+        - mrp
+      partOf:
+        - distribution-planning
+      measuredBy:
+        - stock-availability
+    src:
+      - ascm-dictionary
+  - slug: supply-chain-risk-management
+    name: Supply Chain Risk Management || Tedarik zinciri risk yönetimi
+    abbr: SCRM
+    sub: scm-risk
+    def: Finding, assessing and reducing threats to supply, from supplier failure to natural disaster. || Tedarikçi iflasından doğal afete kadar tedariki tehdit eden riskleri bulma, değerlendirme ve azaltma.
+    operation: Teams map critical suppliers and keep backup plans for each. || Ekipler kritik tedarikçileri haritalar ve her biri için yedek plan tutar.
+    principle: Risks are ranked by likelihood, impact and time to recover, then avoided, reduced, shared or accepted. || Riskler olasılık, etki ve toparlanma süresine göre sıralanır; sonra kaçınılır, azaltılır, paylaşılır ya da kabul edilir.
+    purpose: Keep supplying customers when something breaks. || Bir şey aksadığında müşteriye tedariki sürdürmek.
+    example: Mapping shows that two suppliers buy the same chip from one factory, so the company holds extra stock of it. || Haritalama, iki tedarikçinin aynı çipi tek fabrikadan aldığını gösterir; şirket bu çipten ek stok tutar.
+    pros:
+      - Faster recovery || Daha hızlı toparlanma
+    cons:
+      - Protection costs money in quiet years || Koruma, sakin yıllarda da maliyettir
+    sentence: Risk management requires a second supplier. || Risk yönetimi ikinci bir tedarikçi şart koşuyor.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - supply-chain-management
+      related:
+        - risk-assessment
+        - risk-register
+        - supplier-evaluation
+      measuredBy:
+        - supplier-lead-time-variability
+    src:
+      - ascm-scor
+  - slug: supplier-management
+    name: Supplier Management || Tedarikçi yönetimi
+    category: procurement
+    sub: prc-supplier
+    def: Guiding suppliers through selection, performance, development and exit. || Tedarikçileri seçim, performans, gelişim ve ayrılma aşamalarında yönetme.
+    operation: Suppliers are grouped by spend and risk, and attention follows importance. || Tedarikçiler harcama ve riske göre gruplanır, ilgi öneme göre dağıtılır.
+    principle: Agreed measures, regular reviews and joint actions keep results on track. || Kararlaştırılan ölçütler, düzenli görüşme ve ortak aksiyonlar sonucu yolunda tutar.
+    purpose: Get reliable quality, cost and delivery. || Güvenilir kalite, maliyet ve teslimat sağlamak.
+    example: Monthly calls with ten key suppliers solve problems that used to end as emergency orders. || On kilit tedarikçiyle aylık görüşmeler, eskiden acil siparişe dönen sorunları çözer.
+    pros:
+      - Fewer surprises || Daha az sürpriz
+    cons:
+      - Takes time from both sides || İki tarafın da zamanını alır
+    sentence: Supplier management reviews 40 partners a year. || Tedarikçi yönetimi yılda 40 ortağı değerlendirir.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - supplier-relationship-management
+        - supplier-evaluation
+        - procurement
+      measuredBy:
+        - supplier-on-time-delivery
+        - supplier-defect-rate
+    src:
+      - cips-knowledge
+  - slug: order-management
+    name: Order Management || Sipariş yönetimi
+    category: ordering
+    sub: ord-replenish
+    def: Controlling a customer order from entry to delivery and payment. || Müşteri siparişini girişten teslimat ve ödemeye kadar yönetme.
+    operation: It checks stock, price and credit, chooses the shipping point and informs the customer. || Stok, fiyat ve krediyi kontrol eder, çıkış noktasını seçer ve müşteriyi bilgilendirir.
+    principle: Every order has a status that changes with events. Exceptions go to a person. || Her siparişin olaylarla değişen bir durumu vardır. İstisnalar bir çalışana yönlendirilir.
+    purpose: Keep the promise made to the customer. || Müşteriye verilen sözü tutmak.
+    example: An order with one missing item is split automatically, so the rest arrives on time. || Bir ürünü eksik sipariş otomatik bölünür, kalanı zamanında ulaşır.
+    pros:
+      - One truth about each order || Her sipariş için tek doğru bilgi
+    cons:
+      - Many systems must be connected || Birçok sistemin bağlanması gerekir
+    sentence: Order management holds orders above the credit limit. || Sipariş yönetimi kredi limitini aşan siparişi bekletir.
+    ind:
+      - ecommerce
+      - retail
+      - manufacturing
+    rel:
+      related:
+        - oms
+        - stock-reservation
+      usedIn:
+        - order-to-cash-process
+      measuredBy:
+        - order-cycle-time
+        - cancellation-rate
+  - slug: sustainable-supply-chain
+    name: Sustainable Supply Chain || Sürdürülebilir tedarik zinciri
+    sub: scm-risk
+    def: A supply chain managed to limit harm to the environment and people while staying profitable. || Kârlı kalırken çevreye ve insanlara zararı sınırlayacak şekilde yönetilen tedarik zinciri.
+    operation: It looks at energy, packaging, transport, working conditions and sourcing. || Enerji, ambalaj, taşıma, çalışma koşulları ve kaynak seçimine bakar.
+    principle: Impacts are measured, the largest sources are reduced first, and suppliers are included. || Etkiler ölçülür, önce en büyük kaynaklar azaltılır, tedarikçiler de sürece katılır.
+    purpose: Meet laws and customer expectations, and cut waste. || Yasa ve müşteri beklentilerini karşılamak, israfı azaltmak.
+    example: Reusable crates replace cartons between depot and stores and pay back within two years. || Depo ile mağaza arasında koli yerine yeniden kullanılabilir kasa konur, iki yılda kendini öder.
+    pros:
+      - Lower energy and material cost || Daha düşük enerji ve malzeme maliyeti
+      - Stronger reputation || Daha güçlü itibar
+    cons:
+      - Data from suppliers is uncertain || Tedarikçi verisi belirsizdir
+      - Some measures cost more || Bazı önlemler daha pahalıdır
+    sentence: Our sustainable supply chain plan starts with transport. || Sürdürülebilir tedarik zinciri planımız taşımayla başlıyor.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - circular-supply-chain
+        - iso-14001
+      partOf:
+        - supply-chain-management
+      measuredBy:
+        - co2-per-tonne-km
+  - slug: circular-supply-chain
+    name: Circular Supply Chain || Döngüsel tedarik zinciri
+    sub: scm-risk
+    def: A supply chain that brings used products and materials back into use instead of waste. || Kullanılmış ürün ve malzemeyi atığa değil, yeniden kullanıma döndüren tedarik zinciri.
+    operation: It adds collection, repair, remanufacturing and recycling to the forward flow. || İleri akışa toplama, onarım, yeniden üretim ve geri dönüşümü ekler.
+    principle: The order of preference is reuse, repair, remanufacture, then recycle, because value falls at each step. || Tercih sırası yeniden kullanım, onarım, yeniden üretim, sonra geri dönüşümdür; her adımda değer azalır.
+    purpose: Keep material value in the loop. || Malzeme değerini döngüde tutmak.
+    example: An engine maker buys back old units and sells remanufactured ones with a warranty. || Bir motor üreticisi eski motorları geri alır, yenilenmişleri garantiyle satar.
+    pros:
+      - Less dependence on raw material || Ham maddeye daha az bağımlılık
+    cons:
+      - Products must be designed for it || Ürün buna göre tasarlanmalıdır
+      - Returns are irregular || Geri dönüş düzensizdir
+    sentence: Pallet pools are a simple circular supply chain. || Palet havuzu basit bir döngüsel tedarik zinciridir.
+    ind:
+      - electronics
+      - automotive
+      - fashion
+    rel:
+      related:
+        - reverse-logistics
+        - sustainable-supply-chain
+      measuredBy:
+        - return-rate
+  - slug: cold-chain-management
+    name: Cold Chain Management || Soğuk zincir yönetimi
+    sub: scm-foundations
+    def: Keeping temperature-sensitive products within their limits through storage, transport and handover. || Sıcaklığa duyarlı ürünleri depolama, taşıma ve teslim boyunca sınırları içinde tutma.
+    operation: It covers equipment, procedures, sensors and staff training. || Ekipman, prosedür, sensör ve personel eğitimini kapsar.
+    principle: Cooling equipment keeps a temperature; it is not made to cool warm goods. The weak points are the handovers. || Soğutma ekipmanı sıcaklığı korur, sıcak ürünü soğutmak için yapılmamıştır. Zayıf noktalar teslim anlarıdır.
+    purpose: Protect safety, quality and shelf life. || Güvenliği, kaliteyi ve raf ömrünü korumak.
+    example: A vaccine shipment carries a logger, and the pharmacy checks the curve before accepting it. || Aşı gönderisinde kayıt cihazı bulunur, eczane kabulden önce eğriyi kontrol eder.
+    pros:
+      - Less spoilage || Daha az bozulma
+      - Legal compliance || Yasal uyum
+    cons:
+      - High energy use || Yüksek enerji kullanımı
+      - One break can spoil everything || Tek kesinti her şeyi bozabilir
+    sentence: Cold chain management needs fast unloading. || Soğuk zincir yönetimi hızlı boşaltma ister.
+    ind:
+      - food
+      - pharma
+      - grocery
+      - cold-chain
+    rel:
+      related:
+        - cold-chain-compliance
+        - dock-shelter
+        - haccp
+      measuredBy:
+        - temperature-compliance
+    src:
+      - ec-gdp

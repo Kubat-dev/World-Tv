@@ -1,0 +1,249 @@
+items:
+  - slug: supplier-on-time-delivery
+    name: Supplier On-Time Delivery || Tedarikçi zamanında teslimat oranı
+    category: procurement
+    sub: prc-supplier
+    group: procurement
+    unit: "%"
+    direction: higher
+    target: 95
+    def: Share of purchase order lines a supplier delivers on the confirmed date. || Tedarikçinin onaylı tarihte teslim ettiği satın alma siparişi satırlarının oranı.
+    expression: onTime / lines * 100
+    variables:
+      - id: lines
+        name: Order lines due || Vadesi gelen sipariş satırı
+        value: 500
+      - id: onTime
+        name: Lines delivered on time || Zamanında teslim edilen satır
+        value: 460
+    constraints:
+      - test: onTime <= lines
+        message: On-time lines cannot exceed lines due. || Zamanında teslim, vadesi gelen satırı aşamaz.
+    reading: Early deliveries also cause trouble for the dock and for cash. Define a window on both sides. || Erken teslimat da rampayı ve nakdi zorlar. Her iki yön için tolerans belirleyin.
+    improve:
+      - Share forecasts with suppliers || Tahminleri tedarikçiyle paylaşın
+      - Review late causes together each month || Gecikme nedenlerini her ay birlikte inceleyin
+    rel:
+      related:
+        - supplier-performance
+        - supplier-lead-time
+        - otif
+  - slug: supplier-defect-rate
+    name: Supplier Defect Rate || Tedarikçi hata oranı
+    category: procurement
+    sub: prc-supplier
+    group: procurement
+    unit: "%"
+    direction: lower
+    target: 1
+    def: Share of received units that fail inspection. || Teslim alınan ürünlerin muayeneden geçmeyen kısmı.
+    expression: defective / received * 100
+    variables:
+      - id: received
+        name: Units received || Teslim alınan adet
+        value: 40000
+      - id: defective
+        name: Defective units || Hatalı adet
+        value: 320
+    constraints:
+      - test: defective <= received
+        message: Defective units cannot exceed received units. || Hatalı adet, teslim alınanı aşamaz.
+    reading: If only samples are inspected, the figure is an estimate. Note the sample size. || Yalnızca örnek kontrol ediliyorsa değer bir tahmindir. Örnek büyüklüğünü yazın.
+    improve:
+      - Agree on written quality limits || Yazılı kalite sınırlarında anlaşın
+      - Ask for a corrective action plan || Düzeltici faaliyet planı isteyin
+    rel:
+      related:
+        - supplier-evaluation
+        - quality-control
+        - corrective-action
+  - slug: purchase-price-variance
+    name: Purchase Price Variance || Satın alma fiyat farkı
+    abbr: PPV
+    category: procurement
+    sub: prc-cost
+    group: procurement
+    unit: money
+    direction: lower
+    target: 0
+    def: Difference between actual and standard price, multiplied by the quantity bought. || Gerçekleşen fiyat ile standart fiyat arasındaki farkın alınan miktarla çarpımı.
+    expression: (actual - standard) * quantity
+    variables:
+      - id: actual
+        name: Actual unit price || Gerçekleşen birim fiyat
+        value: 10.4
+      - id: standard
+        name: Standard unit price || Standart birim fiyat
+        value: 10
+      - id: quantity
+        name: Quantity || Miktar
+        value: 25000
+    reading: Positive means more was paid than planned. A saving gained by buying too much may cost more in storage. || Pozitif değer planın üzerinde ödeme demektir. Fazla alımla elde edilen tasarruf, depolamada daha pahalıya gelebilir.
+    improve:
+      - Update standard prices on a schedule || Standart fiyatları düzenli güncelleyin
+      - Split market and negotiation effects || Piyasa ve pazarlık etkisini ayırın
+    rel:
+      related:
+        - cost-reduction
+        - spend-analysis
+  - slug: procurement-savings-rate
+    name: Procurement Savings Rate || Satın alma tasarruf oranı
+    category: procurement
+    sub: prc-cost
+    group: procurement
+    unit: "%"
+    direction: higher
+    target: 5
+    def: Savings realised against a baseline price, as a share of baseline spend. || Referans fiyata göre gerçekleşen tasarrufun referans harcamaya oranı.
+    expression: (baseline - actual) / baseline * 100
+    variables:
+      - id: baseline
+        name: Baseline spend || Referans harcama
+        value: 2000000
+      - id: actual
+        name: Actual spend || Gerçekleşen harcama
+        value: 1890000
+    reading: The baseline decides the result. Agree on it with finance before the negotiation. || Sonucu referans belirler. Pazarlıktan önce finansla üzerinde anlaşın.
+    improve:
+      - Consolidate volume across sites || Tesislerin hacmini birleştirin
+      - Challenge specifications, not only prices || Yalnızca fiyatı değil, şartnameyi de sorgulayın
+    rel:
+      related:
+        - cost-reduction
+        - cost-avoidance
+        - strategic-sourcing
+  - slug: purchase-order-cycle-time
+    name: Purchase Order Cycle Time || Satın alma siparişi çevrim süresi
+    category: procurement
+    sub: prc-sourcing
+    group: procurement
+    unit: days
+    direction: lower
+    target: 3
+    def: Average days from an approved request to the order sent to the supplier. || Onaylı talepten siparişin tedarikçiye gönderilmesine kadar geçen ortalama gün.
+    expression: totalDays / orders
+    variables:
+      - id: totalDays
+        name: Total days || Toplam gün
+        value: 840
+      - id: orders
+        name: Purchase orders || Satın alma siparişi
+        value: 240
+    reading: Approval queues usually dominate. Measure waiting apart from work. || Süreye genellikle onay kuyruğu hâkimdir. Beklemeyi işten ayrı ölçün.
+    improve:
+      - Raise approval limits for repeat buys || Tekrarlanan alımlarda onay limitini yükseltin
+      - Use catalogues and framework contracts || Katalog ve çerçeve sözleşme kullanın
+    rel:
+      related:
+        - purchase-order
+        - purchasing
+        - lead-time
+  - slug: contract-compliance
+    name: Contract Compliance Rate || Sözleşmeli alım oranı
+    category: procurement
+    sub: prc-cost
+    group: procurement
+    unit: "%"
+    direction: higher
+    target: 85
+    def: Share of spend placed with contracted suppliers at contracted terms. || Harcamanın sözleşmeli tedarikçiden sözleşme şartlarıyla yapılan kısmı.
+    expression: onContract / spend * 100
+    variables:
+      - id: spend
+        name: Total addressable spend || Toplam yönetilebilir harcama
+        value: 5000000
+      - id: onContract
+        name: Spend on contract || Sözleşmeli harcama
+        value: 4100000
+    constraints:
+      - test: onContract <= spend
+        message: Contract spend cannot exceed total spend. || Sözleşmeli harcama, toplamı aşamaz.
+    reading: The rest is often called maverick spend. Look for missing contracts before blaming buyers. || Kalanı kontrolsüz harcama olarak anılır. Çalışanı suçlamadan önce eksik sözleşme arayın.
+    improve:
+      - Make the contracted option the easiest to order || Sözleşmeli seçeneği en kolay sipariş yolu yapın
+    rel:
+      related:
+        - contract-management
+        - spend-analysis
+  - slug: supplier-lead-time-variability
+    name: Supplier Lead Time Variability || Tedarik süresi değişkenliği
+    category: procurement
+    sub: prc-supplier
+    group: procurement
+    unit: "%"
+    direction: lower
+    target: 20
+    def: Standard deviation of lead time as a share of its average. || Teslim süresinin standart sapmasının ortalamasına oranı.
+    expression: deviation / average * 100
+    variables:
+      - id: average
+        name: Average lead time (days) || Ortalama teslim süresi (gün)
+        value: 14
+      - id: deviation
+        name: Standard deviation (days) || Standart sapma (gün)
+        value: 3.5
+    reading: A long but steady lead time needs less safety stock than a short, erratic one may need. || Uzun ama istikrarlı süre, kısa ama dengesiz süreye göre daha az emniyet stoğu gerektirebilir.
+    improve:
+      - Freeze the order window || Sipariş değişiklik penceresini sabitleyin
+      - Use this value in safety stock || Bu değeri emniyet stoğu hesabında kullanın
+    rel:
+      related:
+        - supplier-lead-time
+        - safety-stock
+        - safety-stock-level
+  - slug: spend-under-management
+    name: Spend Under Management || Yönetilen harcama oranı
+    abbr: SUM
+    category: procurement
+    sub: prc-sourcing
+    group: procurement
+    unit: "%"
+    direction: higher
+    target: 80
+    def: Share of external spend that procurement actively sources or controls. || Dış harcamanın satın alma birimince yönetilen kısmı.
+    expression: managed / total * 100
+    variables:
+      - id: total
+        name: Total external spend || Toplam dış harcama
+        value: 12000000
+      - id: managed
+        name: Managed spend || Yönetilen harcama
+        value: 9000000
+    constraints:
+      - test: managed <= total
+        message: Managed spend cannot exceed total spend. || Yönetilen harcama, toplamı aşamaz.
+    reading: Definitions differ between companies, so compare your own trend, not other firms. || Tanım şirketten şirkete değişir; başka firmalarla değil, kendi eğiliminizle karşılaştırın.
+    improve:
+      - Classify spend by category first || Önce harcamayı kategorilere ayırın
+    rel:
+      related:
+        - spend-analysis
+        - procurement
+        - contract-compliance
+  - slug: supplier-fill-rate
+    name: Supplier Fill Rate || Tedarikçi karşılama oranı
+    category: procurement
+    sub: prc-supplier
+    group: procurement
+    unit: "%"
+    direction: higher
+    target: 97
+    def: Share of ordered quantity that the supplier delivers on the first shipment. || Sipariş miktarının tedarikçi tarafından ilk sevkiyatta teslim edilen kısmı.
+    expression: delivered / ordered * 100
+    variables:
+      - id: ordered
+        name: Units ordered || Sipariş edilen adet
+        value: 100000
+      - id: delivered
+        name: Units delivered first time || İlk sevkiyatta teslim edilen
+        value: 96500
+    constraints:
+      - test: delivered <= ordered
+        message: Count only units that were ordered. || Yalnızca sipariş edilen adetleri sayın.
+    reading: Over-delivery on one line must not hide a shortage on another. || Bir satırdaki fazla teslimat, diğerindeki eksiği gizlememelidir.
+    improve:
+      - Ask for shortage notice before dispatch || Eksik için sevkten önce bildirim isteyin
+    rel:
+      related:
+        - fill-rate
+        - supplier-on-time-delivery

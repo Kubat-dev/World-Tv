@@ -21,7 +21,7 @@ export default async function CompareEquipment({ params, searchParams }: PagePro
       {chosen.length < 2 ? <Empty>{tr("pickTwo")}</Empty> : (
         <div className="card overflow-x-auto"><table className="w-full table-fixed" style={{ minWidth: 160 + chosen.length * 230 }}>
           <thead><tr className="border-b"><td className="w-40" />{chosen.map((e) => <th key={e.itemId} scope="col" className="px-4 py-3 text-left align-bottom"><EquipmentDrawing name={e.drawing} title={`${e.item.nameEn}: ${tr("schematic")}`} /><Link className="link" href={`/${locale}/terms/${e.item.slug}`}>{e.item.nameEn}</Link><span className="block text-sm font-normal text-soft">{e.item.nameTr}</span></th>)}</tr></thead>
-          <tbody>{Object.entries(SPEC_NAMES).map(([k, n]) => row(n[locale], (e) => (e.specs as unknown as Record<string, L>)[k]?.[locale] ?? "–"))}
+          <tbody>{Object.entries(SPEC_NAMES).map(([k, n]) => row(n[locale], (e) => ((e.specs as unknown as Record<string, L>)[k] ?? (k === "purpose" ? (e.item.term?.purpose as unknown as L | null) : null))?.[locale] ?? "–"))}
             {row(tr("pros"), (e) => <Bullets items={(e.item.term?.pros ?? []) as unknown as L[]} locale={locale} />)}{row(tr("cons"), (e) => <Bullets items={(e.item.term?.cons ?? []) as unknown as L[]} locale={locale} />)}</tbody></table></div>
       )}
     </>

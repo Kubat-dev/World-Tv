@@ -1,6 +1,6 @@
 /* NEXUS charts: dependency-free, responsive SVG with shared tooltip, legend toggles, keyboard access and drill-down. */
 (() => {
-  const { html, $, $$ } = NX, slots = new Map(), esc = NX.esc;
+  const { t, html, $, $$ } = NX, slots = new Map(), esc = NX.esc;
   let seq = 0;
   /* Views place NX.chart(cfg) in their markup; hydrate() draws it once the element is in the page */
   NX.chart = cfg => { const id = 'ch' + seq++; slots.set(id, cfg); return html`<div class="chart" data-chart="${id}" style="min-height:${cfg.h || 220}px"></div>`; };
@@ -86,7 +86,7 @@
       if (!bars) { cross.removeAttribute('hidden'); cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); }
       const rows = S.filter(s => s.values[i] != null).map(s => ({ name: s.name, color: s.colors ? s.colors[i] : s.color, value: fmt(s.values[i]) }));
       if (c.type === 'area') rows.reverse();
-      if (rows.length) showTip(px, py, c.tips?.[i] || c.x[i], rows, c.onClick && (c.hint || 'Click to open')); else hideTip();
+      if (rows.length) showTip(px, py, c.tips?.[i] || c.x[i], rows, c.onClick && (c.hint || t('Click to open'))); else hideTip();
     };
     const clear = () => { cur = -1; hideTip(); cross.setAttribute('hidden', ''); $$('.mark', svg).forEach(m => m.classList.remove('dim')); };
     const at = e => { const px = e.clientX - svg.getBoundingClientRect().left; return NX.clamp(bars ? Math.floor((px - L) / band) : Math.round((px - L) / pw * (n - 1)), 0, n - 1); };
@@ -115,7 +115,7 @@
     $$('[data-k]', el).forEach(m => {
       const k = +m.dataset.k, it = c.items[k];
       m.onpointerenter = m.onfocus = () => $$('.mark', el).forEach(x => x.classList.toggle('dim', +x.dataset.k !== k));
-      if (m.tagName === 'path') m.onpointermove = e => showTip(e.clientX, e.clientY, it.label, [{ name: c.unit, color: it.color, value: `${it.value} (${NX.pct(it.value, tot)}%)` }], c.onClick && 'Click to open');
+      if (m.tagName === 'path') m.onpointermove = e => showTip(e.clientX, e.clientY, it.label, [{ name: c.unit, color: it.color, value: `${it.value} (${NX.pc(NX.pct(it.value, tot))})` }], c.onClick && t('Click to open'));
       m.onpointerleave = m.onblur = () => { hideTip(); $$('.mark', el).forEach(x => x.classList.remove('dim')); };
       if (c.onClick) m.onclick = () => { hideTip(); c.onClick(k); };
     });
@@ -128,7 +128,7 @@
     el.innerHTML = html`${keys.length > 1 && html`<div class="legend">${keys.map(k => html`<span><i style="--c:${k.color}"></i>${k.name}</span>`)}</div>`}<div class="hbars">${c.items.map((it, k) => html`<button type="button" data-k="${k}"><span class="hl">${it.lead}${it.label}</span><span class="ht">${it.parts.map(p => p.value > 0 && html`<i style="width:${p.value / max * 100}%;background:${p.color}"></i>`)}</span><b>${it.text ?? fmt(NX.sum(it.parts, p => p.value))}</b></button>`)}</div>`;
     $$('[data-k]', el).forEach(b => {
       const it = c.items[b.dataset.k];
-      b.onpointermove = e => showTip(e.clientX, e.clientY, it.label, it.parts.map(p => ({ name: p.name, color: p.color, value: fmt(p.value) })), c.onClick && 'Click to open');
+      b.onpointermove = e => showTip(e.clientX, e.clientY, it.label, it.parts.map(p => ({ name: p.name, color: p.color, value: fmt(p.value) })), c.onClick && t('Click to open'));
       b.onpointerleave = hideTip;
       b.onclick = () => { hideTip(); c.onClick?.(+b.dataset.k); };
     });
@@ -139,11 +139,11 @@
     const m = Math.max(1, ...vals), w = 72, h = 26, p = vals.map((v, i) => `${(i / Math.max(1, vals.length - 1) * (w - 6) + 3).toFixed(1)},${(h - 3 - v / m * (h - 8)).toFixed(1)}`);
     return html`<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="M${p.join('L')}" stroke="${color}"/><circle cx="${p[p.length - 1].split(',')[0]}" cy="${p[p.length - 1].split(',')[1]}" r="2.5" fill="${color}"/></svg>`;
   };
-  NX.ring = (v, color, size = 44) => { const r = size / 2 - 4, c = 2 * Math.PI * r; return html`<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${v}%"><circle cx="${size / 2}" cy="${size / 2}" r="${r}"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" style="stroke:${color};stroke-dasharray:${c * NX.clamp(v, 0, 100) / 100} ${c}"/></svg>`; };
+  NX.ring = (v, color, size = 44) => { const r = size / 2 - 4, c = 2 * Math.PI * r; return html`<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${NX.pc(v)}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" style="stroke:${color};stroke-dasharray:${c * NX.clamp(v, 0, 100) / 100} ${c}"/></svg>`; };
 
   /* Rasterise a chart for export: computed styles are copied inline because the SVG leaves the page */
   NX.chartPng = (el, name) => {
-    const src = $('svg', el); if (!src) return NX.toast('This report has no chart image', { kind: 'warn' });
+    const src = $('svg', el); if (!src) return NX.toast(t('This report has no chart image'), { kind: 'warn' });
     const c = src.cloneNode(true), a = [src, ...$$('*', src)], b = [c, ...$$('*', c)], W = src.clientWidth || +src.getAttribute('width'), H = src.clientHeight || +src.getAttribute('height');
     a.forEach((n, i) => { const s = getComputedStyle(n); for (const p of ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'opacity', 'font-size', 'font-weight', 'fill-opacity']) b[i].style.setProperty(p, s.getPropertyValue(p)); b[i].style.fontFamily = 'sans-serif'; });
     c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');

@@ -2,7 +2,7 @@
 
 Jira alternatifi bir proje yönetim platformunun çalışan ön yüz prototipi. Derleme adımı, sunucu ya da bağımlılık yok: `index.html` dosyasını tarayıcıda açın.
 
-Veriler bu tarayıcının LocalStorage alanında durur (`nexus.v1` çalışma alanı, `nexus.ui.v1` arayüz tercihleri). Settings > Data bölümünden dışa aktarabilir, içe aktarabilir veya demo verisine dönebilirsiniz.
+Veriler bu tarayıcının LocalStorage alanında durur (`nexus.v1` çalışma alanı, `nexus.ui.v1` arayüz tercihleri). Ayarlar > Veri bölümünden dışa aktarabilir, içe aktarabilir veya demo verisine dönebilirsiniz.
 
 ## Yapı
 
@@ -10,6 +10,8 @@ Dosyalar klasik script olarak şu sırayla yüklenir ve tek bir `NX` ad alanın�
 
 | Dosya | Görev |
 |---|---|
+| `js/i18n.js` | Dil seçimi ve çeviri motoru |
+| `js/lang.tr.js` | Türkçe sözlük |
 | `js/core.js` | Kaçışlı HTML şablonları, olay yönlendirme, tarih yardımcıları |
 | `js/icons.js` | Lucide SVG ikonları |
 | `js/data.js` | Bugüne göre üretilen demo verisi |
@@ -21,6 +23,18 @@ Dosyalar klasik script olarak şu sırayla yüklenir ve tek bir `NX` ad alanın�
 | `js/app.js` | Yönlendirme, üst bar, arama, kısayollar |
 
 Yeni bir ekran, ilgili dosyada tanımlanıp `index.html` içindeki listeye eklenir. Ekrandaki düğmeler `data-act="ad"` ile işaretlenir ve `NX.on('ad', fn)` ile karşılanır.
+
+## Dil
+
+Arayüz Türkçe ve İngilizce. İlk açılışta tarayıcının dili kullanılır. Sonra üst bardaki TR/EN düğmesi, Ayarlar > Görünüm veya `L` tuşu ile değişir ve seçim hatırlanır. Kullanıcının yazdığı metinler ve demo içeriği çevrilmez.
+
+Kodda metinler İngilizce yazılır, karşılığı `js/lang.tr.js` içine eklenir:
+
+- ``html`<b>Save</b>` `` içindeki sabit metinler, `title`, `aria-label` ve `placeholder` değerleri kendiliğinden çevrilir.
+- Diğer metinler `t('Save')` ya da ``t`${key} moved to ${stage}` `` ile yazılır. İkincisinin sözlük anahtarı `{0} moved to {1}` olur.
+- Geçmişe ve bildirimlere İngilizce kayıt düşülür, ekranda `NX.say()` ile çevrilir. Bu kalıplar `NX.MSG.tr` altındadır.
+
+Yeni bir dil için `lang.tr.js` benzeri bir dosya ekleyin, `NX.LANGS` listesine yazın ve `index.html` içine dahil edin.
 
 ## Lisanslar
 

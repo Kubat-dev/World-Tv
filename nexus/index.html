@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>NEXUS</title>
-<meta name="claude:search" content="NEXUS, an interactive work management app in the manner of Jira, Linear or Asana. Plan sprints, drag cards on a Kanban board, adjust a Gantt timeline, balance team workload, read live reports and build automation rules. Dark sidebar, light or dark workspace, sample operations data in Turkish.">
+<meta name="claude:search" content="NEXUS, an interactive work management app in the manner of Jira, Linear or Asana. Plan sprints, drag cards on a Kanban board, adjust a Gantt timeline, balance team workload, read live reports and build automation rules. Dark sidebar, light or dark workspace, sample operations data in Turkish. The interface is available in Turkish and English.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="NEXUS, intelligent work management. Sample workspace that runs entirely in the browser.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -23,8 +23,10 @@
 <div id="layer"></div>
 <div id="toasts" role="status" aria-live="polite"></div>
 <div id="tip" hidden></div>
-<noscript>NEXUS needs JavaScript to run.</noscript>
+<noscript>NEXUS için JavaScript gerekli. NEXUS needs JavaScript to run.</noscript>
 <!-- Plain scripts in dependency order, so the page also opens straight from disk -->
+<script src="js/i18n.js"></script>
+<script src="js/lang.tr.js"></script>
 <script src="js/core.js"></script>
 <script src="js/icons.js"></script>
 <script src="js/data.js"></script>

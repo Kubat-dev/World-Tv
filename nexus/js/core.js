@@ -5,10 +5,10 @@ window.NX = window.NX || {};
   class Raw { constructor(s) { this.s = s; } toString() { return this.s; } }
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const part = v => v == null || v === false || v === true ? '' : v instanceof Raw ? v.s : Array.isArray(v) ? v.map(part).join('') : esc(v);
-  NX.html = (s, ...v) => new Raw(s.reduce((a, t, i) => a + t + (i < v.length ? part(v[i]) : ''), ''));
+  NX.html = (s, ...v) => { const c = NX.compile(s); return new Raw(c ? c.reduce((a, x, i) => a + (i % 2 ? part(v[x]) : x), '') : s.reduce((a, x, i) => a + x + (i < v.length ? part(v[i]) : ''), '')); };
   NX.raw = s => new Raw(s);
   NX.esc = esc;
-  const html = NX.html;
+  const html = NX.html, t = NX.t;
 
   NX.icon = (name, cls = '') => new Raw(`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${NX.ICONS[name] || ''}</svg>`);
 
@@ -17,7 +17,6 @@ window.NX = window.NX || {};
   NX.uid = (p = 'x') => p + Date.now().toString(36) + (n++).toString(36);
   /* Case- and diacritic-insensitive key, so "siparis" finds "Sipariş" and "ISTANBUL" finds "İstanbul" */
   NX.fold = s => String(s ?? '').replace(/[İIı]/g, 'i').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  NX.plural = (c, one, many = one + 's') => `${c} ${c === 1 ? one : many}`;
   NX.sum = (a, f = x => x) => a.reduce((t, x) => t + (f(x) || 0), 0);
   NX.by = (a, f) => a.reduce((m, x) => { const k = f(x); (m[k] = m[k] || []).push(x); return m; }, {});
   NX.pct = (a, b) => b ? Math.round(a / b * 100) : 0;
@@ -34,22 +33,22 @@ window.NX = window.NX || {};
     diff: (a, b) => Math.round((D.parse(b) - D.parse(a)) / D.DAY),
     monday: s => D.add(s, -((D.parse(s).getDay() + 6) % 7)),
     endOf: s => D.parse(D.add(s, 1)).getTime() - 1,
-    fmt: (s, o = { day: 'numeric', month: 'short' }) => s ? D.parse(s).toLocaleDateString('en-GB', o) : '',
+    fmt: (s, o = { day: 'numeric', month: 'short' }) => s ? D.parse(s).toLocaleDateString(NX.locale(), o) : '',
     long: s => D.fmt(s, { day: 'numeric', month: 'short', year: 'numeric' }),
     range: (a, b) => `${D.fmt(a)} – ${D.fmt(b)}`,
     days: (a, b) => { const r = []; for (let d = a; d <= b; d = D.add(d, 1)) r.push(d); return r; },
-    stamp: t => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
-    ago: t => {
-      const m = Math.round((Date.now() - t) / 6e4);
-      if (m < 1) return 'just now';
-      if (m < 60) return `${m}m ago`;
-      if (m < 1440) return `${Math.round(m / 60)}h ago`;
-      return m < 1440 * 7 ? `${Math.round(m / 1440)}d ago` : D.fmt(D.iso(t));
+    stamp: at => new Date(at).toLocaleString(NX.locale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
+    ago: at => {
+      const m = Math.round((Date.now() - at) / 6e4);
+      if (m < 1) return t('just now');
+      if (m < 60) return t`${m}m ago`;
+      if (m < 1440) return t`${Math.round(m / 60)}h ago`;
+      return m < 1440 * 7 ? t`${Math.round(m / 1440)}d ago` : D.fmt(D.iso(at));
     },
-    rel: s => { const k = D.diff(D.today(), s); return k === 0 ? 'today' : k === 1 ? 'tomorrow' : k === -1 ? 'yesterday' : k > 0 ? `in ${k} days` : `${-k} days ago`; },
+    rel: s => { const k = D.diff(D.today(), s); return k === 0 ? t('today') : k === 1 ? t('tomorrow') : k === -1 ? t('yesterday') : k > 0 ? t`in ${k} days` : t`${-k} days ago`; },
     due: s => {
       const k = D.diff(D.today(), s);
-      return k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : k === -1 ? 'Yesterday' : k < 0 ? `${-k}d overdue` : D.fmt(s);
+      return k === 0 ? t('Today') : k === 1 ? t('Tomorrow') : k === -1 ? t('Yesterday') : k < 0 ? t`${-k}d overdue` : D.fmt(s);
     }
   };
 
@@ -87,6 +86,7 @@ window.NX = window.NX || {};
   NX.CAT = ['#6366F1', '#0D9488', '#B45309', '#0284C7', '#DB2777'];
   NX.LINKS = { blocks: { name: 'Blocks', inv: 'Is blocked by' }, relates: { name: 'Relates to', inv: 'Relates to' }, duplicates: { name: 'Duplicates', inv: 'Is duplicated by' } };
   NX.list = list;
+  [NX.STATUS, NX.PRIORITY, NX.TYPE, NX.HEALTH, NX.DUE, NX.LINKS].forEach(NX.local);
 
   /* ---------- Registries ---------- */
   NX.views = {};
@@ -104,10 +104,10 @@ window.NX = window.NX || {};
     },
     status: s => html`<span class="pill" style="--c:${NX.STATUS[s].color}">${NX.icon(NX.STATUS[s].icon)}${NX.STATUS[s].name}</span>`,
     priority: (p, label = true) => html`<span class="prio" style="--c:${NX.PRIORITY[p].color}" title="${NX.PRIORITY[p].name} priority">${NX.icon(NX.PRIORITY[p].icon)}${label && NX.PRIORITY[p].name}</span>`,
-    type: (t, label = false) => html`<span class="type" style="--c:${NX.TYPE[t].color}" title="${NX.TYPE[t].name}">${NX.icon(NX.TYPE[t].icon)}${label && NX.TYPE[t].name}</span>`,
+    type: (k, label = false) => html`<span class="type" style="--c:${NX.TYPE[k].color}" title="${NX.TYPE[k].name}">${NX.icon(NX.TYPE[k].icon)}${label && NX.TYPE[k].name}</span>`,
     health: k => html`<span class="pill" style="--c:${NX.HEALTH[k].color}">${NX.icon(NX.HEALTH[k].icon)}${NX.HEALTH[k].name}</span>`,
     tag: l => html`<span class="tag">${l}</span>`,
-    bar: (v, color = 'var(--primary)', label = 'Progress') => html`<span class="bar" role="progressbar" aria-label="${label}" aria-valuenow="${Math.round(v)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${NX.clamp(v, 0, 100)}%;background:${color}"></i></span>`,
+    bar: (v, color = 'var(--primary)', label = t('Progress')) => html`<span class="bar" role="progressbar" aria-label="${label}" aria-valuenow="${Math.round(v)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${NX.clamp(v, 0, 100)}%;background:${color}"></i></span>`,
     due: (i) => {
       if (!i.due) return html`<span class="muted">–</span>`;
       const late = i.status !== 'done' && i.due < D.today(), soon = i.status !== 'done' && !late && D.diff(D.today(), i.due) <= 2;
@@ -122,7 +122,7 @@ window.NX = window.NX || {};
     tabs: (act, cur, opts) => html`<div class="tabs" role="tablist">${opts.map(([v, l, c]) => html`<button type="button" role="tab" data-act="${act}" data-v="${v}" aria-selected="${String(v === cur)}">${l}${c != null && html`<b>${c}</b>`}</button>`)}</div>`,
     card: (title, body, { sub, tools, cls = '' } = {}) => html`<section class="card ${cls}"><header><div><h2>${title}</h2>${sub && html`<p>${sub}</p>`}</div>${tools && html`<div class="tools">${tools}</div>`}</header>${body}</section>`,
     head: (title, sub, tools) => html`<div class="head"><div><h1>${title}</h1>${sub && html`<p>${sub}</p>`}</div><div class="tools">${tools}</div></div>`,
-    pager: (act, page, pages, total, size) => html`<div class="pager"><span>${total ? `${(page - 1) * size + 1}–${Math.min(total, page * size)} of ${total}` : 'No results'}</span><div>${NX.ui.iconBtn('chevron-left', act, 'Previous page', { v: Math.max(1, page - 1) })}${Array.from({ length: pages }, (_, i) => i + 1).filter(p => p === 1 || p === pages || Math.abs(p - page) < 2).map((p, i, a) => html`${i > 0 && p - a[i - 1] > 1 && html`<i>…</i>`}<button type="button" data-act="${act}" data-v="${p}" ${p === page && NX.raw('aria-current="page"')}>${p}</button>`)}${NX.ui.iconBtn('chevron-right', act, 'Next page', { v: Math.min(pages, page + 1) })}</div></div>`
+    pager: (act, page, pages, total, size) => html`<div class="pager"><span>${total ? t`${(page - 1) * size + 1}–${Math.min(total, page * size)} of ${total}` : t('No results')}</span><div>${NX.ui.iconBtn('chevron-left', act, t('Previous page'), { v: Math.max(1, page - 1) })}${Array.from({ length: pages }, (_, i) => i + 1).filter(p => p === 1 || p === pages || Math.abs(p - page) < 2).map((p, i, a) => html`${i > 0 && p - a[i - 1] > 1 && html`<i>…</i>`}<button type="button" data-act="${act}" data-v="${p}" ${p === page && NX.raw('aria-current="page"')}>${p}</button>`)}${NX.ui.iconBtn('chevron-right', act, t('Next page'), { v: Math.min(pages, page + 1) })}</div></div>`
   };
   NX.attrs = o => new Raw(Object.entries(o).filter(([, v]) => v != null).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' '));
 })();

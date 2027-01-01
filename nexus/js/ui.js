@@ -1,6 +1,6 @@
 /* NEXUS UI kit: rendering loop, menus, modals, toasts, drag and drop, filters, field pickers, file export. */
 (() => {
-  const { html, icon, ui, on } = NX, D = NX.date, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { t, html, icon, ui, on } = NX, D = NX.date, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   NX.$ = $; NX.$$ = $$;
   const layer = () => $('#layer');
 
@@ -37,14 +37,14 @@
 
   /* ---------- Toasts ---------- */
   NX.toast = (text, { action, run, kind = '', icon: ic } = {}) => {
-    const box = $('#toasts'), t = document.createElement('div');
-    t.className = 'toast ' + kind;
-    t.innerHTML = html`${icon(ic || (kind === 'warn' ? 'triangle-alert' : 'circle-check'))}<span>${text}</span>${action && html`<button type="button">${action}</button>`}<button type="button" class="ib" aria-label="Dismiss">${icon('x')}</button>`;
-    const kill = () => { t.classList.add('out'); setTimeout(() => t.remove(), 180); };
-    const b = $$('button', t);
+    const box = $('#toasts'), el = document.createElement('div');
+    el.className = 'toast ' + kind;
+    el.innerHTML = html`${icon(ic || (kind === 'warn' ? 'triangle-alert' : 'circle-check'))}<span>${text}</span>${action && html`<button type="button">${action}</button>`}<button type="button" class="ib" aria-label="Dismiss">${icon('x')}</button>`;
+    const kill = () => { el.classList.add('out'); setTimeout(() => el.remove(), 180); };
+    const b = $$('button', el);
     b.pop().onclick = kill;
     if (action) b[0].onclick = () => { kill(); run(); };
-    box.append(t);
+    box.append(el);
     while (box.children.length > 3) box.firstChild.remove();
     setTimeout(kill, action ? 7000 : 4200);
   };
@@ -68,7 +68,7 @@
     const row = (it, k) => it === 'sep' ? html`<hr>` : it.head ? html`<h4>${it.head}</h4>` : html`<button type="button" role="${multi ? 'menuitemcheckbox' : 'menuitem'}" data-k="${k}" class="${it.danger ? 'danger' : ''}" ${it.checked != null && html`aria-checked="${String(!!it.checked)}"`}>${it.lead || (it.icon && icon(it.icon))}<span>${it.label}</span>${it.hint && html`<small>${it.hint}</small>`}${it.checked && icon('check', 'tick')}</button>`;
     const draw = (f = '') => {
       const k = NX.fold(f), vis = items.map((it, n) => [it, n]).filter(([it]) => !k || (it.label && NX.fold(it.label).includes(k)));
-      $('.menu-list', el).innerHTML = vis.length ? vis.map(([it, n]) => row(it, n)).join('') : '<p class="none">No matches</p>';
+      $('.menu-list', el).innerHTML = vis.length ? vis.map(([it, n]) => row(it, n)).join('') : html`<p class="none">No matches</p>`;
     };
     el.innerHTML = content || html`${showSearch && html`<input type="search" class="menu-q" placeholder="Filter…" aria-label="Filter options">`}<div class="menu-list" role="menu"></div>${foot}`;
     layer().append(el);
@@ -127,7 +127,7 @@
   };
   NX.modalOpen = () => stack.length > 0;
   NX.escape = () => { if (menu) { NX.closeMenu(true); return true; } if (stack.length) { stack[stack.length - 1].close(); return true; } return false; };
-  NX.confirm = ({ title, text, ok = 'Confirm', danger, run }) => {
+  NX.confirm = ({ title, text, ok = t('Confirm'), danger, run }) => {
     const m = NX.modal({ title, size: 'sm', body: html`<p class="lead">${text}</p>`, foot: html`<button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn ${danger ? 'danger' : 'primary'}" id="ok" autofocus>${ok}</button>` });
     $('#ok', m.el).onclick = () => { m.close(); run(); };
   };
@@ -145,8 +145,8 @@
     fs.forEach(f => { v[f.id] = f.type === 'chips' ? $$(`[name="${f.id}"]:checked`, root).map(x => x.value) : ($(`#f-${f.id}`, root)?.value ?? '').trim(); if (f.type === 'number') v[f.id] = v[f.id] === '' ? 0 : Number(v[f.id]); });
     fs.forEach(f => {
       const box = $(`#f-${f.id}`, root), e = $(`#e-${f.id}`, root); if (!box) return;
-      let msg = f.required && (v[f.id] === '' || (Array.isArray(v[f.id]) && !v[f.id].length)) ? `${f.label} is required` : '';
-      if (!msg && f.type === 'number' && (isNaN(v[f.id]) || (f.min != null && v[f.id] < f.min) || (f.max != null && v[f.id] > f.max))) msg = `Enter a number from ${f.min} to ${f.max}`;
+      let msg = f.required && (v[f.id] === '' || (Array.isArray(v[f.id]) && !v[f.id].length)) ? t`${f.label} is required` : '';
+      if (!msg && f.type === 'number' && (isNaN(v[f.id]) || (f.min != null && v[f.id] < f.min) || (f.max != null && v[f.id] > f.max))) msg = t`Enter a number from ${f.min} to ${f.max}`;
       if (!msg && f.validate) msg = f.validate(v[f.id], v) || '';
       e.textContent = msg || f.hint || ''; e.classList.toggle('on', !!msg); box.setAttribute('aria-invalid', String(!!msg));
       if (msg && !bad) bad = box;
@@ -154,7 +154,7 @@
     if (bad) { (bad.matches('div') ? $('input', bad) : bad)?.focus(); return null; }
     return v;
   };
-  NX.form = ({ title, fields, ok = 'Save', size = '', onSubmit, extra, after }) => {
+  NX.form = ({ title, fields, ok = t('Save'), size = '', onSubmit, extra, after }) => {
     const m = NX.modal({ title, size, body: html`<form id="mform" novalidate>${NX.fields(fields)}${extra}<button type="submit" hidden></button></form>`, foot: html`<button type="button" class="btn" data-close>Cancel</button><button type="submit" form="mform" class="btn primary">${ok}</button>` });
     $('#mform', m.el).onsubmit = e => { e.preventDefault(); const v = NX.readForm(m.el, fields); if (v && onSubmit(v, m) !== false) m.close(); };
     $('#mform', m.el).addEventListener('input', e => { const f = e.target.closest('.field'); if (f && $('.err.on', f)) { $('.err', f).classList.remove('on'); $('.err', f).textContent = ''; e.target.setAttribute('aria-invalid', 'false'); } });
@@ -235,14 +235,15 @@
   const dueKey = i => !i.due ? 'none' : q.late(i) ? 'overdue' : i.due === D.today() ? 'today' : i.due > D.today() && D.diff(D.today(), i.due) <= 7 ? 'week' : 'later';
   const FILTERS = {
     project: { name: 'Project', get: i => i.project, opts: () => q.db.projects.map(p => ({ value: p.id, label: p.name, lead: html`<i class="dot" style="background:${p.color}"></i>` })) },
-    type: { name: 'Type', get: i => i.type, opts: () => NX.list(NX.TYPE).map(t => ({ value: t.id, label: t.name, lead: ui.type(t.id) })) },
-    assignee: { name: 'Assignee', get: i => i.assignee || 'none', opts: () => [...q.db.users.map(u => ({ value: u.id, label: u.name, lead: ui.avatar(u, 's') })), { value: 'none', label: 'Unassigned', lead: ui.avatar(null, 's') }] },
-    priority: { name: 'Priority', get: i => i.priority, opts: () => NX.list(NX.PRIORITY).map(t => ({ value: t.id, label: t.name, lead: ui.priority(t.id, false) })) },
-    status: { name: 'Status', get: i => i.status, opts: () => NX.list(NX.STATUS).map(t => ({ value: t.id, label: t.name, lead: html`<i class="dot" style="background:${t.color}"></i>` })) },
+    type: { name: 'Type', get: i => i.type, opts: () => NX.list(NX.TYPE).map(x => ({ value: x.id, label: x.name, lead: ui.type(x.id) })) },
+    assignee: { name: 'Assignee', get: i => i.assignee || 'none', opts: () => [...q.db.users.map(u => ({ value: u.id, label: u.name, lead: ui.avatar(u, 's') })), { value: 'none', label: t('Unassigned'), lead: ui.avatar(null, 's') }] },
+    priority: { name: 'Priority', get: i => i.priority, opts: () => NX.list(NX.PRIORITY).map(x => ({ value: x.id, label: x.name, lead: ui.priority(x.id, false) })) },
+    status: { name: 'Status', get: i => i.status, opts: () => NX.list(NX.STATUS).map(x => ({ value: x.id, label: x.name, lead: html`<i class="dot" style="background:${x.color}"></i>` })) },
     label: { name: 'Label', get: i => i.labels, opts: () => q.db.labels.map(l => ({ value: l, label: l })) },
-    sprint: { name: 'Sprint', get: i => i.sprint || 'none', opts: () => [...q.db.sprints].reverse().map(s => ({ value: s.id, label: s.name, hint: s.state === 'active' ? 'Active' : s.state === 'planned' ? 'Planned' : 'Closed' })).concat({ value: 'none', label: 'No sprint' }) },
-    due: { name: 'Due date', get: dueKey, opts: () => NX.list(NX.DUE).map(t => ({ value: t.id, label: t.name })) }
+    sprint: { name: 'Sprint', get: i => i.sprint || 'none', opts: () => [...q.db.sprints].reverse().map(s => ({ value: s.id, label: s.name, hint: s.state === 'active' ? t('Active') : s.state === 'planned' ? t('Planned') : t('Closed') })).concat({ value: 'none', label: t('No sprint') }) },
+    due: { name: 'Due date', get: dueKey, opts: () => NX.list(NX.DUE).map(x => ({ value: x.id, label: x.name })) }
   };
+  NX.local(FILTERS);
   NX.match = (i, f) => {
     if (f.q) { const k = NX.fold(f.q); if (!NX.fold(`${i.key} ${i.title} ${i.labels.join(' ')}`).includes(k)) return false; }
     return Object.entries(FILTERS).every(([k, d]) => { const s = f[k]; if (!s?.length) return true; const v = d.get(i); return Array.isArray(v) ? v.some(x => s.includes(x)) : s.includes(v); });
@@ -272,21 +273,21 @@
       case 'status': case 'priority': return simple(from(field));
       case 'type': return simple(from('type'));
       case 'project': return simple(from('project'));
-      case 'assignee': return simple([...q.db.users.map(u => ({ value: u.id, label: u.name, lead: ui.avatar(u, 's'), hint: q.active() ? `${q.load(u.id).pct}%` : '' })), { value: null, label: 'Unassigned', lead: ui.avatar(null, 's') }]);
+      case 'assignee': return simple([...q.db.users.map(u => ({ value: u.id, label: u.name, lead: ui.avatar(u, 's'), hint: q.active() ? NX.pc(q.load(u.id).pct) : '' })), { value: null, label: t('Unassigned'), lead: ui.avatar(null, 's') }]);
       case 'reporter': return simple(from('assignee').slice(0, -1));
-      case 'sprint': return simple([...q.db.sprints.filter(s => s.state !== 'done' || s.id === cur).map(s => ({ value: s.id, label: s.name, hint: s.state === 'active' ? 'Active' : D.range(s.start, s.end) })), { value: null, label: 'Backlog' }]);
-      case 'points': return simple([0, 1, 2, 3, 5, 8, 13, 20].map(p => ({ value: p, label: p ? String(p) : 'Not estimated' })));
-      case 'parent': return simple([...q.db.issues.filter(x => x.type === 'epic' && x.project === i.project && x.id !== i.id).map(x => ({ value: x.id, label: x.title, hint: x.key, lead: ui.type('epic') })), { value: null, label: 'No parent' }]);
+      case 'sprint': return simple([...q.db.sprints.filter(s => s.state !== 'done' || s.id === cur).map(s => ({ value: s.id, label: s.name, hint: s.state === 'active' ? t('Active') : D.range(s.start, s.end) })), { value: null, label: t('Backlog') }]);
+      case 'points': return simple([0, 1, 2, 3, 5, 8, 13, 20].map(p => ({ value: p, label: p ? String(p) : t('Not estimated') })));
+      case 'parent': return simple([...q.db.issues.filter(x => x.type === 'epic' && x.project === i.project && x.id !== i.id).map(x => ({ value: x.id, label: x.title, hint: x.key, lead: ui.type('epic') })), { value: null, label: t('No parent') }]);
       case 'labels': case 'components': {
         const all = field === 'labels' ? q.db.labels : q.project(i.project).components;
         return NX.menu(el, { multi: true, items: all.map(l => ({ value: l, label: l, checked: (cur || []).includes(l) })), onPick: cb });
       }
       case 'start': case 'due': {
-        const m = NX.menu(el, { cls: 'date', content: html`<div class="datebox"><label for="dpick">${NX.fieldName(field)}</label><input id="dpick" type="date" value="${cur}"><div class="row">${[['Today', 0], ['Tomorrow', 1], ['In a week', 7]].map(([l, k]) => html`<button type="button" class="chip" data-d="${D.add(D.today(), k)}">${l}</button>`)}</div><p class="err" id="derr"></p><div class="row end"><button type="button" class="btn sm" data-d="">Clear</button><button type="button" class="btn sm primary" data-ok>Apply</button></div></div>` });
+        const m = NX.menu(el, { cls: 'date', content: html`<div class="datebox"><label for="dpick">${NX.fieldName(field)}</label><input id="dpick" type="date" value="${cur}"><div class="row">${[[t('Today'), 0], [t('Tomorrow'), 1], [t('In a week'), 7]].map(([l, k]) => html`<button type="button" class="chip" data-d="${D.add(D.today(), k)}">${l}</button>`)}</div><p class="err" id="derr"></p><div class="row end"><button type="button" class="btn sm" data-d="">Clear</button><button type="button" class="btn sm primary" data-ok>Apply</button></div></div>` });
         if (!m) return;
         const apply = v => {
-          if (v && field === 'due' && i.start && v < i.start) return void (Object.assign($('#derr', m), { textContent: `Must be on or after the start date, ${D.fmt(i.start)}` }).classList.add('on'));
-          if (v && field === 'start' && i.due && v > i.due) return void (Object.assign($('#derr', m), { textContent: `Must be on or before the due date, ${D.fmt(i.due)}` }).classList.add('on'));
+          if (v && field === 'due' && i.start && v < i.start) return void (Object.assign($('#derr', m), { textContent: t`Must be on or after the start date, ${D.fmt(i.start)}` }).classList.add('on'));
+          if (v && field === 'start' && i.due && v > i.due) return void (Object.assign($('#derr', m), { textContent: t`Must be on or before the due date, ${D.fmt(i.due)}` }).classList.add('on'));
           NX.closeMenu(true); cb(v || null);
         };
         m.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) apply(b.dataset.d); else if (e.target.closest('[data-ok]')) apply($('#dpick', m).value); });
@@ -299,7 +300,7 @@
     NX.pick(el, field, i[field], v => {
       const blocked = field === 'status' && v === 'done' ? q.blockers(i) : [];
       NX.updateIssue(id, { [field]: v });
-      if (blocked.length) NX.toast(`${i.key} is done but still blocked by ${blocked.map(b => b.key).join(', ')}`, { kind: 'warn' });
+      if (blocked.length) NX.toast(t`${i.key} is done but still blocked by ${blocked.map(b => b.key).join(', ')}`, { kind: 'warn' });
       const a = menu && $(`[data-act="edit-field"][data-id="${id}"][data-field="${field}"]`); if (a) menu.anchor = a;
     }, i);
   });
@@ -310,20 +311,20 @@
     try {
       if (window.claude?.use) { /* hosted preview: downloads go through the viewer */
         const d = await window.claude.use('downloads');
-        if (d) { await d.save({ filename: name, data: blob }); return NX.toast(`${name} saved`); }
+        if (d) { await d.save({ filename: name, data: blob }); return NX.toast(t`${name} saved`); }
       }
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000); NX.toast(`${name} downloaded`);
-    } catch { NX.toast('The file was not saved', { kind: 'warn' }); }
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000); NX.toast(t`${name} downloaded`);
+    } catch { NX.toast(t('The file was not saved'), { kind: 'warn' }); }
   };
-  NX.copy = async (text, msg = 'Copied') => {
+  NX.copy = async (text, msg = t('Copied')) => {
     try { await navigator.clipboard.writeText(text); NX.toast(msg); }
-    catch { const t = Object.assign(document.createElement('textarea'), { value: text }); document.body.append(t); t.select(); const ok = document.execCommand('copy'); t.remove(); NX.toast(ok ? msg : 'Copying is blocked in this browser', { kind: ok ? '' : 'warn' }); }
+    catch { const box = Object.assign(document.createElement('textarea'), { value: text }); document.body.append(box); box.select(); const ok = document.execCommand('copy'); box.remove(); NX.toast(ok ? msg : t('Copying is blocked in this browser'), { kind: ok ? '' : 'warn' }); }
   };
   /* Semicolons and a BOM open cleanly in Turkish-locale Excel; leading = + - @ are neutralised */
   NX.csv = (cols, rows) => [cols, ...rows].map(r => r.map(c => { let s = String(c ?? ''); if (/^[=+\-@]/.test(s) && isNaN(s)) s = "'" + s; return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(';')).join('\n');
   NX.exportMenu = (el, name, cols, rows, extra = []) => NX.menu(el, { items: [
-    { label: 'Download CSV', icon: 'download', run: () => NX.save(name + '.csv', NX.csv(cols, rows), 'text/csv') },
-    { label: 'Download JSON', icon: 'file-text', run: () => NX.save(name + '.json', JSON.stringify(rows.map(r => Object.fromEntries(cols.map((c, k) => [c, r[k]]))), null, 2), 'application/json') },
-    { label: 'Copy table', icon: 'copy', run: () => NX.copy([cols, ...rows].map(r => r.join('\t')).join('\n'), 'Table copied') }, ...extra] });
+    { label: t('Download CSV'), icon: 'download', run: () => NX.save(name + '.csv', NX.csv(cols, rows), 'text/csv') },
+    { label: t('Download JSON'), icon: 'file-text', run: () => NX.save(name + '.json', JSON.stringify(rows.map(r => Object.fromEntries(cols.map((c, k) => [c, r[k]]))), null, 2), 'application/json') },
+    { label: t('Copy table'), icon: 'copy', run: () => NX.copy([cols, ...rows].map(r => r.join('\t')).join('\n'), t('Table copied')) }, ...extra] });
 })();

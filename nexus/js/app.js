@@ -1,9 +1,9 @@
 /* NEXUS shell: router, sidebar, top bar, command palette, notifications, help, theme and keyboard shortcuts. */
 (() => {
-  const { html, icon, ui, on, q, $, $$ } = NX, D = NX.date;
+  const { t, html, icon, ui, on, q, $, $$ } = NX, D = NX.date;
   const NAV = [
     ['Work', [['overview', 'Overview', 'layout-dashboard'], ['my-work', 'My Work', 'user-check'], ['projects', 'Projects', 'folder-kanban'], ['board', 'Kanban Board', 'square-kanban'], ['issues', 'Issues', 'list-checks']]],
-    ['Plan', [['backlog', 'Backlog', 'layers'], ['sprints', 'Sprint Planning', 'target'], ['timeline', 'Timeline / Roadmap', 'chart-gantt'], ['calendar', 'Calendar', 'calendar-days']]],
+    ['Plan', [['backlog', 'Backlog|list', 'layers'], ['sprints', 'Sprint Planning', 'target'], ['timeline', 'Timeline / Roadmap', 'chart-gantt'], ['calendar', 'Calendar', 'calendar-days']]],
     ['Manage', [['team', 'Team Management', 'users'], ['workload', 'Workload Management', 'gauge'], ['reports', 'Reports & Analytics', 'chart-column'], ['automation', 'Automation', 'zap'], ['activity', 'Activity Log', 'history'], ['preferences', 'Settings', 'settings']]]
   ];
   const FLAT = NAV.flatMap(g => g[1]);
@@ -22,7 +22,7 @@
     const prev = NX.route, r = parse(); NX.route = r; NX.closeMenu(); document.body.classList.remove('nav-open');
     if (NX.drawer.id && !r.issue && prev.name !== r.name) NX.closeIssue();
     NX.clearSelection(); NX.render(true);
-    if (r.issue) NX.openIssue(r.issue); if (r.missing) NX.toast(`${r.missing} does not exist in this workspace`, { kind: 'warn' });
+    if (r.issue) NX.openIssue(r.issue); if (r.missing) NX.toast(t`${r.missing} does not exist in this workspace`, { kind: 'warn' });
   };
 
   NX.render = (fresh) => {
@@ -32,7 +32,7 @@
     NX.hideTip();
     NX.paint(el, v.render(NX.route.args)); v.after?.();
     el.scrollTop = fresh ? 0 : top;
-    document.title = `${NX.route.title || v.title} · NEXUS`;
+    document.title = `${NX.route.title || t(v.title)} · NEXUS`;
     shell(); if (NX.drawer.id || !$('#drawer').hidden) NX.renderDrawer();
   };
 
@@ -43,13 +43,14 @@
     const badge = { 'my-work': w.filter(i => i.assignee === me && i.status !== 'done' && i.sprint === s?.id).length, backlog: w.filter(i => !i.sprint && i.status !== 'done').length };
     const sw = s ? w.filter(i => i.sprint === s.id) : [], pc = NX.pct(NX.sum(sw.filter(q.done), i => i.points), NX.sum(sw, i => i.points));
     NX.paint($('#side'), html`<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#6366F1"/><path d="M9 23V9l14 14V9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>NEXUS</b><small>${q.db.settings.workspace}</small></div></div>
-      <nav aria-label="Main" data-scroll="nav">${NAV.map(([g, l]) => html`<h2>${g}</h2>${l.map(([id, t, ic]) => html`<a href="#${id}" title="${t}" ${id === cur && NX.raw('aria-current="page"')}>${icon(ic)}<span>${t}</span>${badge[id] > 0 && html`<b>${badge[id]}</b>`}</a>`)}`)}</nav>
-      ${s && html`<button type="button" class="side-sprint" data-act="go" data-to="sprints"><span><b>${s.name}</b><em>${pc}%</em></span><span class="bar"><i style="width:${pc}%"></i></span><small>${D.diff(D.today(), s.end) >= 0 ? NX.plural(D.diff(D.today(), s.end), 'day') + ' left' : 'Past its end date'}</small></button>`}
+      <nav aria-label="Main" data-scroll="nav">${NAV.map(([g, l]) => html`<h2>${t(g)}</h2>${l.map(([id, n, ic]) => html`<a href="#${id}" title="${t(n)}" ${id === cur && NX.raw('aria-current="page"')}>${icon(ic)}<span>${t(n)}</span>${badge[id] > 0 && html`<b>${badge[id]}</b>`}</a>`)}`)}</nav>
+      ${s && html`<button type="button" class="side-sprint" data-act="go" data-to="sprints"><span><b>${s.name}</b><em>${pc}%</em></span><span class="bar"><i style="width:${pc}%"></i></span><small>${D.diff(D.today(), s.end) >= 0 ? t`${NX.plural(D.diff(D.today(), s.end), 'day')} left` : t('Past its end date')}</small></button>`}
       <button type="button" class="collapse" data-act="side-toggle" title="Collapse or expand the sidebar">${icon('chevrons-left')}<span>Collapse</span></button>`);
     const n = unread(), dark = document.documentElement.dataset.mode === 'dark';
     NX.paint($('#top'), html`<button type="button" class="ib burger" data-act="nav-open" aria-label="Open menu">${icon('menu')}</button><button type="button" class="gsearch" data-act="palette">${icon('search')}<span>Search issues, projects, people</span><kbd>Ctrl K</kbd></button><span class="grow"></span>
       <button type="button" class="btn primary" data-act="quick-create" aria-haspopup="menu">${icon('plus')}<span>Create</span>${icon('chevron-down')}</button>
-      ${ui.iconBtn(dark ? 'sun' : 'moon', 'theme', dark ? 'Switch to light theme' : 'Switch to dark theme')}${ui.iconBtn('circle-help', 'help', 'Help center')}
+      ${ui.iconBtn(dark ? 'sun' : 'moon', 'theme', dark ? t('Switch to light theme') : t('Switch to dark theme'))}${ui.iconBtn('circle-help', 'help', t('Help center'))}
+      <button type="button" class="ib langb" data-act="lang-menu" title="Dil / Language" aria-label="Dil / Language" aria-haspopup="menu">${NX.LANGS[NX.lang()].short}</button>
       <button type="button" class="ib" data-act="notifs" title="Notifications" aria-label="Notifications, ${n} unread">${icon('bell')}${n > 0 && html`<b class="count">${n > 99 ? '99+' : n}</b>`}</button>
       <button type="button" class="me" data-act="profile" aria-label="Account: ${q.me().name}">${ui.avatar(q.me(), 'm')}</button>`);
     document.body.classList.toggle('slim', NX.prefs.sidebar);
@@ -59,30 +60,36 @@
   on('skip', () => $('#view').focus());
   on('nav-close', () => document.body.classList.remove('nav-open'));
 
+  /* Open views repaint in place, so filters, drafts and the open issue survive a language change */
+  NX.switchLang = l => { NX.prefs.lang = l; NX.savePrefs(); NX.setLang(l); NX.render(); NX.toast(t('Language changed')); };
+  on('lang-menu', el => NX.menu(el, { search: false, items: Object.entries(NX.LANGS).map(([k, l]) => ({ value: k, label: l.label, checked: k === NX.lang() })), onPick: NX.switchLang }));
+  on('set-lang', el => NX.switchLang(el.dataset.v));
+  const otherLang = () => NX.switchLang(NX.lang() === 'tr' ? 'en' : 'tr');
+
   const mq = matchMedia('(prefers-color-scheme: dark)');
   NX.applyTheme = () => { const s = q.db.settings, r = document.documentElement; r.dataset.mode = s.theme === 'system' ? (mq.matches ? 'dark' : 'light') : s.theme; r.dataset.density = s.density; shell(); NX.redraw(); };
   mq.addEventListener('change', NX.applyTheme);
   on('theme', () => { const d = document.documentElement.dataset.mode === 'dark'; NX.mutate(db => { db.settings.theme = d ? 'light' : 'dark'; }); NX.applyTheme(); });
 
   on('quick-create', el => NX.menu(el, { search: false, items: [
-    { label: 'Issue', icon: 'square-check-big', hint: 'C', run: () => NX.issueForm() }, { label: 'Epic', icon: 'zap', run: () => NX.issueForm(null, { type: 'epic', status: 'progress' }) }, { label: 'Project', icon: 'folder-kanban', run: () => NX.actions['project-new']() }, { label: 'Sprint', icon: 'target', run: () => NX.actions['sprint-new']() },
-    { label: 'Milestone', icon: 'milestone', run: () => NX.actions['g-mile']({ dataset: {} }) }, { label: 'Automation rule', icon: 'zap', run: () => { NX.go('automation'); setTimeout(() => NX.actions['rule-new']()); } }, { label: 'Team member', icon: 'user-plus', run: () => NX.memberForm() }
+    { label: t('Issue'), icon: 'square-check-big', hint: 'C', run: () => NX.issueForm() }, { label: t('Epic'), icon: 'zap', run: () => NX.issueForm(null, { type: 'epic', status: 'progress' }) }, { label: t('Project'), icon: 'folder-kanban', run: () => NX.actions['project-new']() }, { label: t('Sprint'), icon: 'target', run: () => NX.actions['sprint-new']() },
+    { label: t('Milestone'), icon: 'milestone', run: () => NX.actions['g-mile']({ dataset: {} }) }, { label: t('Automation rule'), icon: 'zap', run: () => { NX.go('automation'); setTimeout(() => NX.actions['rule-new']()); } }, { label: t('Team member'), icon: 'user-plus', run: () => NX.memberForm() }
   ] }));
 
   /* ---------- Notifications ---------- */
   on('notifs', el => {
     const all = () => q.db.notifs.filter(n => n.user === q.db.me).sort((a, b) => b.at - a.at); let only = false;
-    const body = () => { const l = all().filter(n => !only || !n.read).slice(0, 40); return html`<header><h3>Notifications</h3><button type="button" class="link" data-n="all">Mark all as read</button></header><div class="seg"><button type="button" data-n="0" aria-pressed="${String(!only)}">All</button><button type="button" data-n="1" aria-pressed="${String(only)}">Unread</button></div><div class="nlist">${l.map(n => { const i = q.issue(n.issue); return i && html`<button type="button" class="nt ${n.read ? '' : 'new'}" data-id="${n.id}">${NX.whoAv(n.by, 'm')}<span><span><b>${NX.who(n.by)}</b> ${n.text}</span><small>${i.key} ${i.title}</small></span><time>${D.ago(n.at)}</time></button>`; })}${!l.length && html`<p class="muted pad">You are all caught up.</p>`}</div>`; };
+    const body = () => { const l = all().filter(n => !only || !n.read).slice(0, 40); return html`<header><h3>Notifications</h3><button type="button" class="link" data-n="all">Mark all as read</button></header><div class="seg"><button type="button" data-n="0" aria-pressed="${String(!only)}">All</button><button type="button" data-n="1" aria-pressed="${String(only)}">Unread</button></div><div class="nlist">${l.map(n => { const i = q.issue(n.issue); return i && html`<button type="button" class="nt ${n.read ? '' : 'new'}" data-id="${n.id}">${NX.whoAv(n.by, 'm')}<span><span><b>${NX.who(n.by)}</b> ${NX.say(n.text)}</span><small>${i.key} ${i.title}</small></span><time>${D.ago(n.at)}</time></button>`; })}${!l.length && html`<p class="muted pad">You are all caught up.</p>`}</div>`; };
     const m = NX.menu(el, { cls: 'notifs', content: body() }); if (!m) return;
     m.addEventListener('click', e => {
-      const b = e.target.closest('[data-n]'), t = e.target.closest('.nt');
+      const b = e.target.closest('[data-n]'), row = e.target.closest('.nt');
       if (b) { if (b.dataset.n === 'all') { NX.mutate(db => db.notifs.forEach(n => { if (n.user === db.me) n.read = true; })); } else only = b.dataset.n === '1'; m.innerHTML = body(); }
-      if (t) { const n = q.db.notifs.find(x => x.id === t.dataset.id); NX.closeMenu(); NX.mutate(() => { n.read = true; }); NX.openIssue(n.issue); }
+      if (row) { const n = q.db.notifs.find(x => x.id === row.dataset.id); NX.closeMenu(); NX.mutate(() => { n.read = true; }); NX.openIssue(n.issue); }
     });
   });
 
-  on('profile', el => { const u = q.me(); NX.menu(el, { search: false, items: [{ head: html`${u.name}` }, { label: 'My profile', icon: 'user-check', run: () => NX.memberPanel(u.id) }, { label: 'My work', icon: 'list-checks', run: () => NX.go('my-work') }, { label: 'Settings', icon: 'settings', run: () => NX.go('preferences') }, 'sep',
-    { label: 'View as another person', icon: 'users', run: () => NX.menu($('[data-act="profile"]'), { items: q.db.users.map(x => ({ value: x.id, label: x.name, hint: x.dept, lead: ui.avatar(x, 's'), checked: x.id === u.id })), onPick: id => { NX.mutate(db => { db.me = id; }); NX.toast(`You are now ${q.me().name}`); } }) }] }); });
+  on('profile', el => { const u = q.me(); NX.menu(el, { search: false, items: [{ head: html`${u.name}` }, { label: t('My profile'), icon: 'user-check', run: () => NX.memberPanel(u.id) }, { label: t('My work'), icon: 'list-checks', run: () => NX.go('my-work') }, { label: t('Settings'), icon: 'settings', run: () => NX.go('preferences') }, 'sep',
+    { label: t('View as another person'), icon: 'users', run: () => NX.menu($('[data-act="profile"]'), { items: q.db.users.map(x => ({ value: x.id, label: x.name, hint: t(x.dept), lead: ui.avatar(x, 's'), checked: x.id === u.id })), onPick: id => { NX.mutate(db => { db.me = id; }); NX.toast(t`You are now ${q.me().name}`); } }) }] }); });
 
   /* ---------- Help center ---------- */
   const HELP = [
@@ -96,10 +103,10 @@
     ['Where the data lives', 'Everything stays in this browser. Export a JSON copy from Settings, Data before clearing site data or changing device.'],
     ['Undo a change', 'Moves, deletions and bulk edits show an Undo button. Press Z to undo the most recent one.']
   ];
-  const KEYS = [['Ctrl K', 'Search and commands'], ['C', 'Create issue'], ['B', 'Open board'], ['O', 'Open overview'], ['M', 'Open my work'], ['T', 'Switch theme'], ['Z', 'Undo last change'], ['?', 'Open help'], ['Esc', 'Close panel or dialog']];
+  const KEYS = [['Ctrl K', 'Search and commands'], ['C', 'Create issue'], ['B', 'Open board'], ['O', 'Open overview'], ['M', 'Open my work'], ['T', 'Switch theme'], ['L', 'Switch language'], ['Z', 'Undo last change'], ['?', 'Open help'], ['Esc', 'Close panel or dialog']];
   on('help', () => {
-    const m = NX.modal({ title: 'Help center', size: 'lg', body: html`<input type="search" id="hq" placeholder="Search help" aria-label="Search help"><div class="helpb"><div id="hl"></div><aside><h3>Keyboard shortcuts</h3><dl class="keys">${KEYS.map(([k, t]) => html`<div><dt>${k.split(' ').map(x => html`<kbd>${x}</kbd>`)}</dt><dd>${t}</dd></div>`)}</dl></aside></div>` });
-    const draw = () => { const k = NX.fold($('#hq', m.el).value), l = HELP.filter(h => NX.fold(h.join(' ')).includes(k)); $('#hl', m.el).innerHTML = l.length ? l.map(([t, b], n) => html`<details ${(k || n === 0) && NX.raw('open')}><summary>${t}</summary><p>${b}</p></details>`).join('') : '<p class="muted">No article matches. Try a shorter word.</p>'; };
+    const m = NX.modal({ title: t('Help center'), size: 'lg', body: html`<input type="search" id="hq" placeholder="Search help" aria-label="Search help"><div class="helpb"><div id="hl"></div><aside><h3>Keyboard shortcuts</h3><dl class="keys">${KEYS.map(([k, d]) => html`<div><dt>${k.split(' ').map(x => html`<kbd>${x}</kbd>`)}</dt><dd>${t(d)}</dd></div>`)}</dl></aside></div>` });
+    const draw = () => { const k = NX.fold($('#hq', m.el).value), l = HELP.map(h => h.map(x => t(x))).filter(h => NX.fold(h.join(' ')).includes(k)); $('#hl', m.el).innerHTML = l.length ? l.map(([h, b], n) => html`<details ${(k || n === 0) && NX.raw('open')}><summary>${h}</summary><p>${b}</p></details>`).join('') : html`<p class="muted">No article matches. Try a shorter word.</p>`; };
     draw(); $('#hq', m.el).oninput = draw;
   });
 
@@ -108,13 +115,13 @@
     if ($('.palette')) return;
     const m = NX.modal({ title: '', cls: 'palette', size: 'md', body: html`<div class="pq">${icon('search')}<input id="pal" type="text" placeholder="Search issues, projects, people or type a command" aria-label="Search everything" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="pal-l"></div><div id="pal-l" role="listbox"></div><div class="pfoot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>` });
     let it = [], k = 0;
-    const cmds = [{ t: 'Create issue', i: 'plus', r: () => NX.issueForm() }, { t: 'Create sprint', i: 'target', r: () => NX.actions['sprint-new']() }, { t: 'Create project', i: 'folder-kanban', r: () => NX.actions['project-new']() }, { t: 'Switch theme', i: 'moon', r: () => NX.actions.theme() }, { t: 'Open help center', i: 'circle-help', r: () => NX.actions.help() }, ...FLAT.map(([id, t, i]) => ({ t: `Go to ${t}`, i, r: () => NX.go(id) }))];
+    const cmds = [{ t: t('Create issue'), i: 'plus', r: () => NX.issueForm() }, { t: t('Create sprint'), i: 'target', r: () => NX.actions['sprint-new']() }, { t: t('Create project'), i: 'folder-kanban', r: () => NX.actions['project-new']() }, { t: t('Switch theme'), i: 'moon', r: () => NX.actions.theme() }, { t: t('Switch language'), i: 'message-square', r: otherLang }, { t: t('Open help center'), i: 'circle-help', r: () => NX.actions.help() }, ...FLAT.map(([id, n, i]) => ({ t: t`Go to ${t(n)}`, i, r: () => NX.go(id) }))];
     const draw = () => {
-      const s = NX.fold($('#pal', m.el).value.trim()), ok = t => s.split(/\s+/).every(x => NX.fold(t).includes(x)), rank = i => NX.fold(i.key) === s ? 0 : NX.fold(i.key).startsWith(s) ? 1 : NX.fold(i.title).startsWith(s) ? 2 : 3;
-      const G = s ? [['Issues', q.db.issues.filter(i => ok(`${i.key} ${i.title} ${i.labels.join(' ')} ${i.desc}`)).sort((a, b) => rank(a) - rank(b)).slice(0, 8).map(i => ({ lead: ui.type(i.type), t: i.title, h: i.key, st: i.status, r: () => NX.openIssue(i.id) }))], ['Projects', q.db.projects.filter(p => ok(`${p.name} ${p.code} ${p.desc}`)).map(p => ({ lead: html`<i class="dot" style="background:${p.color}"></i>`, t: p.name, h: p.code, r: () => NX.go(`project-${p.id}-overview`) }))], ['People', q.db.users.filter(u => ok(`${u.name} ${u.role} ${u.dept}`)).slice(0, 5).map(u => ({ lead: ui.avatar(u, 's'), t: u.name, h: u.role, r: () => NX.memberPanel(u.id) }))], ['Commands', cmds.filter(c => ok(c.t)).slice(0, 5).map(c => ({ lead: icon(c.i), ...c }))]]
-        : [['Recently updated', q.activity().filter(a => a.issue).map(a => a.issue).filter((x, n, a) => a.indexOf(x) === n).slice(0, 5).map(q.issue).map(i => ({ lead: ui.type(i.type), t: i.title, h: i.key, st: i.status, r: () => NX.openIssue(i.id) }))], ['Commands', cmds.slice(0, 8).map(c => ({ lead: icon(c.i), ...c }))]];
+      const s = NX.fold($('#pal', m.el).value.trim()), ok = x => s.split(/\s+/).every(w => NX.fold(x).includes(w)), rank = i => NX.fold(i.key) === s ? 0 : NX.fold(i.key).startsWith(s) ? 1 : NX.fold(i.title).startsWith(s) ? 2 : 3;
+      const G = s ? [[t('Issues'), q.db.issues.filter(i => ok(`${i.key} ${i.title} ${i.labels.join(' ')} ${i.desc}`)).sort((a, b) => rank(a) - rank(b)).slice(0, 8).map(i => ({ lead: ui.type(i.type), t: i.title, h: i.key, st: i.status, r: () => NX.openIssue(i.id) }))], [t('Projects'), q.db.projects.filter(p => ok(`${p.name} ${p.code} ${p.desc}`)).map(p => ({ lead: html`<i class="dot" style="background:${p.color}"></i>`, t: p.name, h: p.code, r: () => NX.go(`project-${p.id}-overview`) }))], [t('People'), q.db.users.filter(u => ok(`${u.name} ${t(u.role)} ${t(u.dept)}`)).slice(0, 5).map(u => ({ lead: ui.avatar(u, 's'), t: u.name, h: t(u.role), r: () => NX.memberPanel(u.id) }))], [t('Commands'), cmds.filter(c => ok(c.t)).slice(0, 5).map(c => ({ lead: icon(c.i), ...c }))]]
+        : [[t('Recently updated'), q.activity().filter(a => a.issue).map(a => a.issue).filter((x, n, a) => a.indexOf(x) === n).slice(0, 5).map(q.issue).map(i => ({ lead: ui.type(i.type), t: i.title, h: i.key, st: i.status, r: () => NX.openIssue(i.id) }))], [t('Commands'), cmds.slice(0, 8).map(c => ({ lead: icon(c.i), ...c }))]];
       it = G.flatMap(g => g[1]); k = NX.clamp(k, 0, Math.max(0, it.length - 1)); let n = 0;
-      $('#pal-l', m.el).innerHTML = it.length ? G.filter(g => g[1].length).map(([t, l]) => html`<h4>${t}</h4>${l.map(x => { const me = n++; return html`<button type="button" role="option" id="po-${me}" data-n="${me}" aria-selected="${String(me === k)}">${x.lead}<span>${x.t}</span>${x.h && html`<small>${x.h}</small>`}${x.st && html`<i class="dot" style="background:${NX.STATUS[x.st].color}"></i>`}</button>`; })}`).join('') : '<p class="muted pad">Nothing found. Try a key such as OPS-101 or part of a name.</p>';
+      $('#pal-l', m.el).innerHTML = it.length ? G.filter(g => g[1].length).map(([h, l]) => html`<h4>${h}</h4>${l.map(x => { const me = n++; return html`<button type="button" role="option" id="po-${me}" data-n="${me}" aria-selected="${String(me === k)}">${x.lead}<span>${x.t}</span>${x.h && html`<small>${x.h}</small>`}${x.st && html`<i class="dot" style="background:${NX.STATUS[x.st].color}"></i>`}</button>`; })}`).join('') : html`<p class="muted pad">Nothing found. Try a key such as OPS-101 or part of a name.</p>`;
       $('#pal', m.el).setAttribute('aria-activedescendant', 'po-' + k); $(`#po-${k}`, m.el)?.scrollIntoView({ block: 'nearest' });
     };
     const run = n => { const x = it[n]; if (x) { m.close(); x.r(); } };
@@ -134,11 +141,12 @@
       return NX.closeIssue();
     }
     if (field || e.ctrlKey || e.metaKey || e.altKey || NX.modalOpen() || $('.menu')) return;
-    const r = { c: () => NX.issueForm(), b: () => NX.go('board'), o: () => NX.go('overview'), m: () => NX.go('my-work'), t: () => NX.actions.theme(), z: () => NX.undo(), '?': () => NX.actions.help(), '/': () => NX.actions.palette() }[e.key.toLowerCase()];
+    const r = { c: () => NX.issueForm(), b: () => NX.go('board'), o: () => NX.go('overview'), m: () => NX.go('my-work'), t: () => NX.actions.theme(), l: otherLang, z: () => NX.undo(), '?': () => NX.actions.help(), '/': () => NX.actions.palette() }[e.key.toLowerCase()];
     if (r) { e.preventDefault(); r(); }
   });
 
   /* ---------- Start ---------- */
+  NX.setLang(NX.prefs.lang || NX.firstLang());
   NX.load(); NX.applyTheme(); NX.onChange(() => NX.render());
   addEventListener('hashchange', route); route();
   NX.runOverdue();

@@ -1,13 +1,13 @@
 /* NEXUS store: persisted state, queries, mutations, undo, notifications and the automation engine. */
 (() => {
-  const KEY = 'nexus.v1', UIKEY = 'nexus.ui.v1', D = NX.date;
+  const KEY = 'nexus.v1', UIKEY = 'nexus.ui.v1', D = NX.date, t = NX.t;
   let db, depth = 0, undoStack = [], persistent = true;
 
   const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 
   /* ---------- View preferences (filters, tabs, collapsed groups) ---------- */
-  NX.prefs = Object.assign({ filters: {}, tab: {}, collapsed: {}, sidebar: false }, read(UIKEY) || {});
+  NX.prefs = Object.assign({ filters: {}, tab: {}, collapsed: {}, sidebar: false, lang: null }, read(UIKEY) || {});
   NX.savePrefs = () => write(UIKEY, NX.prefs);
   NX.tab = (k, d) => NX.prefs.tab[k] ?? d;
   NX.setTab = (k, v) => { NX.prefs.tab[k] = v; NX.savePrefs(); };
@@ -28,7 +28,7 @@
     work: pid => db.issues.filter(i => i.type !== 'epic' && (!pid || i.project === pid)),
     children: id => db.issues.filter(i => i.parent === id),
     done: i => i.status === 'done',
-    late: (i, t = D.today()) => i.status !== 'done' && i.due && i.due < t,
+    late: (i, day = D.today()) => i.status !== 'done' && i.due && i.due < day,
     blockers: i => db.issues.filter(x => x.status !== 'done' && x.links.some(l => l.type === 'blocks' && l.to === i.id)),
     progress: pid => {
       const w = q.work(pid), d = w.filter(q.done);
@@ -74,14 +74,14 @@
   };
 
   const FIELD = { title: 'Summary', desc: 'Description', type: 'Type', status: 'Status', priority: 'Priority', assignee: 'Assignee', reporter: 'Reporter', sprint: 'Sprint', points: 'Story points', start: 'Start date', due: 'Due date', labels: 'Labels', components: 'Components', parent: 'Parent', project: 'Project', subtasks: 'Subtasks', files: 'Attachments', links: 'Links' };
-  NX.fieldName = f => FIELD[f] || f;
+  NX.fieldName = f => t(FIELD[f] || f);
   NX.fieldValue = (f, v) => {
-    if (v == null || v === '' || (Array.isArray(v) && !v.length)) return 'None';
+    if (v == null || v === '' || (Array.isArray(v) && !v.length)) return t('None');
     switch (f) {
       case 'status': return NX.STATUS[v]?.name; case 'priority': return NX.PRIORITY[v]?.name; case 'type': return NX.TYPE[v]?.name;
-      case 'assignee': case 'reporter': return q.user(v)?.name || 'Unknown';
-      case 'sprint': return q.sprint(v)?.name || 'Removed sprint'; case 'project': return q.project(v)?.name || 'Removed project';
-      case 'parent': return q.issue(v)?.key || 'Removed issue';
+      case 'assignee': case 'reporter': return q.user(v)?.name || t('Unknown');
+      case 'sprint': return q.sprint(v)?.name || t('Removed sprint'); case 'project': return q.project(v)?.name || t('Removed project');
+      case 'parent': return q.issue(v)?.key || t('Removed issue');
       case 'start': case 'due': return D.long(v);
       default: return Array.isArray(v) ? v.join(', ') : String(v);
     }
@@ -90,7 +90,7 @@
   /* ---------- Mutations ---------- */
   const listeners = [];
   NX.onChange = f => listeners.push(f);
-  const save = () => { const ok = write(KEY, db); if (!ok && persistent) { persistent = false; NX.toast?.('Changes cannot be stored in this browser. They will last until you close the page.', { kind: 'warn' }); } return ok; };
+  const save = () => { const ok = write(KEY, db); if (!ok && persistent) { persistent = false; NX.toast?.(t('Changes cannot be stored in this browser. They will last until you close the page.'), { kind: 'warn' }); } return ok; };
   /* Every change goes through mutate(); nested calls are folded into the outermost one */
   NX.mutate = (fn, { undo } = {}) => {
     const snap = undo && depth === 0 ? JSON.stringify(db) : null;
@@ -99,14 +99,14 @@
     try { r = fn(db); } finally { depth--; }
     if (depth === 0) {
       save(); listeners.forEach(f => f());
-      if (snap) { undoStack.push(snap); undoStack = undoStack.slice(-20); NX.toast(undo, { action: 'Undo', run: NX.undo }); }
+      if (snap) { undoStack.push(snap); undoStack = undoStack.slice(-20); NX.toast(undo, { action: t('Undo'), run: NX.undo }); }
     }
     return r;
   };
   NX.undo = () => {
     const s = undoStack.pop();
-    if (!s) return NX.toast('Nothing to undo');
-    db = JSON.parse(s); save(); listeners.forEach(f => f()); NX.toast('Change undone');
+    if (!s) return NX.toast(t('Nothing to undo'));
+    db = JSON.parse(s); save(); listeners.forEach(f => f()); NX.toast(t('Change undone'));
   };
   const log = (text, project) => db.log.push({ id: NX.uid('l'), at: Date.now(), by: db.me, text, project: project || null });
   NX.log = log;
@@ -137,24 +137,24 @@
       if (f === 'status') {
         i.resolved = v === 'done' ? Date.now() : null;
         events.push(['status', { to: v, from }]);
-        i.watchers.forEach(u => notify(u, 'status', id, `moved this to ${NX.STATUS[v].name}`, by));
+        i.watchers.forEach(u => notify(u, 'status', id, `moved this to ${NX.STATUS[v].en}`, by));
       }
       if (f === 'assignee') { notify(v, 'assigned', id, 'assigned this to you', by); if (v && !i.watchers.includes(v)) i.watchers.push(v); events.push(['assignee', { to: v }]); }
       if (f === 'priority') events.push(['priority', { to: v }]);
     }
-    if (by !== 'automation') events.forEach(([t, x]) => runRules(t, i, x));
+    if (by !== 'automation') events.forEach(([k, x]) => runRules(k, i, x));
     return i;
   }, { undo });
 
   NX.nextOrder = () => Math.max(0, ...db.issues.map(i => i.order)) + 1;
   NX.createIssue = (data) => NX.mutate(() => {
-    const t = Date.now(), id = NX.uid('i');
-    const i = { id, key: 'OPS-' + db.seq++, order: NX.nextOrder(), title: '', type: 'task', status: 'backlog', priority: 'medium', project: db.projects[0].id, assignee: null, reporter: db.me, sprint: null, points: 0, start: null, due: null, labels: [], components: [], parent: null, desc: '', subtasks: [], comments: [], files: [], links: [], created: t, resolved: null, ...data };
+    const now = Date.now(), id = NX.uid('i');
+    const i = { id, key: 'OPS-' + db.seq++, order: NX.nextOrder(), title: '', type: 'task', status: 'backlog', priority: 'medium', project: db.projects[0].id, assignee: null, reporter: db.me, sprint: null, points: 0, start: null, due: null, labels: [], components: [], parent: null, desc: '', subtasks: [], comments: [], files: [], links: [], created: now, resolved: null, ...data };
     if (i.sprint && i.status === 'backlog') i.status = 'todo';
     if (!i.sprint && i.status !== 'backlog' && i.type !== 'epic' && q.active()) i.sprint = q.active().id;
-    if (i.status === 'done') i.resolved = t;
+    if (i.status === 'done') i.resolved = now;
     i.watchers = [...new Set([db.me, i.assignee].filter(Boolean))];
-    i.history = [{ id: NX.uid('h'), at: t, by: db.me, field: 'created', from: null, to: i.status === 'backlog' ? null : i.status }];
+    i.history = [{ id: NX.uid('h'), at: now, by: db.me, field: 'created', from: null, to: i.status === 'backlog' ? null : i.status }];
     db.issues.push(i);
     notify(i.assignee, 'assigned', id, 'assigned this to you', db.me);
     runRules('created', i, {});
@@ -165,7 +165,7 @@
     db.issues = db.issues.filter(i => !ids.includes(i.id));
     db.issues.forEach(i => { i.links = i.links.filter(l => !ids.includes(l.to)); if (ids.includes(i.parent)) i.parent = null; });
     db.notifs = db.notifs.filter(n => !ids.includes(n.issue));
-  }, { undo: `${NX.plural(ids.length, 'issue')} deleted` });
+  }, { undo: t`${NX.plural(ids.length, 'issue')} deleted` });
 
   NX.addComment = (id, text, by = db.me) => NX.mutate(() => {
     const i = q.issue(id);
@@ -194,13 +194,14 @@
       project: { name: 'Project', opts: () => db.projects }, assignee: { name: 'Assignee', opts: () => db.users }, label: { name: 'Label', opts: () => db.labels.map(l => ({ id: l, name: l })) }
     },
     actions: {
-      notify: { name: 'Notify', icon: 'bell', opts: () => [{ id: 'lead', name: 'Project manager' }, { id: 'assignee', name: 'Assignee' }, { id: 'reporter', name: 'Reporter' }, ...db.users] },
-      assign: { name: 'Assign to', icon: 'user-plus', opts: () => [{ id: 'lead', name: 'Project manager' }, ...db.users] },
+      notify: { name: 'Notify', icon: 'bell', opts: () => [{ id: 'lead', name: t('Project manager') }, { id: 'assignee', name: t('Assignee') }, { id: 'reporter', name: t('Reporter') }, ...db.users] },
+      assign: { name: 'Assign to', icon: 'user-plus', opts: () => [{ id: 'lead', name: t('Project manager') }, ...db.users] },
       priority: { name: 'Set priority to', icon: 'flag', opts: () => NX.list(NX.PRIORITY) }, status: { name: 'Move to', icon: 'arrow-right', opts: () => NX.list(NX.STATUS) },
-      label: { name: 'Add label', icon: 'tag', opts: () => db.labels.map(l => ({ id: l, name: l })) }, sprint: { name: 'Schedule in', icon: 'calendar', opts: () => [{ id: 'active', name: 'Active sprint' }, { id: 'none', name: 'Backlog' }] },
+      label: { name: 'Add label', icon: 'tag', opts: () => db.labels.map(l => ({ id: l, name: l })) }, sprint: { name: 'Schedule in', icon: 'calendar', opts: () => [{ id: 'active', name: t('Active sprint') }, { id: 'none', name: t('Backlog') }] },
       comment: { name: 'Add comment', icon: 'message-square', text: true }
     }
   };
+  NX.local(NX.AUTO);
   const fieldOf = (i, f) => f === 'label' ? i.labels : [i[f]];
   NX.ruleMatches = (r, i) => r.conditions.every(c => fieldOf(i, c.field).includes(c.value) === (c.op === 'is'));
   const resolveUser = (v, i) => v === 'lead' ? q.project(i.project)?.lead : v === 'assignee' ? i.assignee : v === 'reporter' ? i.reporter : v;
@@ -210,8 +211,8 @@
       const set = patch => NX.updateIssue(i.id, patch, { by: 'automation' });
       if (a.type === 'notify') { const u = resolveUser(a.value, i); if (u) { if (db.settings.notify.automation) db.notifs.unshift({ id: NX.uid('n'), user: u, type: 'automation', issue: i.id, by: 'automation', text: `Rule: ${r.name}`, at: Date.now(), read: false }); did.push(`Notified ${q.user(u)?.name}`); } }
       if (a.type === 'assign') { const u = resolveUser(a.value, i); set({ assignee: u }); did.push(`Assigned to ${q.user(u)?.name}`); }
-      if (a.type === 'priority') { set({ priority: a.value }); did.push(`Priority set to ${NX.PRIORITY[a.value].name}`); }
-      if (a.type === 'status') { set({ status: a.value }); did.push(`Moved to ${NX.STATUS[a.value].name}`); }
+      if (a.type === 'priority') { set({ priority: a.value }); did.push(`Priority set to ${NX.PRIORITY[a.value].en}`); }
+      if (a.type === 'status') { set({ status: a.value }); did.push(`Moved to ${NX.STATUS[a.value].en}`); }
       if (a.type === 'label') { if (!i.labels.includes(a.value)) set({ labels: [...i.labels, a.value] }); did.push(`Label ${a.value} added`); }
       if (a.type === 'sprint') { const s = a.value === 'active' ? q.active()?.id || null : null; set({ sprint: s }); did.push(s ? `Scheduled in ${q.sprint(s).name}` : 'Moved to backlog'); }
       if (a.type === 'comment') { NX.addComment(i.id, a.value, 'automation'); did.push('Comment added'); }
@@ -223,7 +224,7 @@
   function runRules(type, i, x) {
     db.rules.filter(r => r.enabled && r.trigger.type === type && (!r.trigger.to || r.trigger.to === x.to) && NX.ruleMatches(r, i)).forEach(r => {
       const did = applyRule(r, i);
-      setTimeout(() => NX.toast(`${did.join(', ')} for ${i.key}`, { icon: 'zap' }), 0);
+      setTimeout(() => NX.toast(`${i.key}: ${did.map(NX.say).join(', ')}`, { icon: 'zap' }), 0);
     });
   }
   /* Due-date rules run once per issue and due date, when the app opens */

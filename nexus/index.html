@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<title>NEXUS</title>
+<meta name="claude:search" content="NEXUS, an interactive work management app in the manner of Jira, Linear or Asana. Plan sprints, drag cards on a Kanban board, adjust a Gantt timeline, balance team workload, read live reports and build automation rules. Dark sidebar, light or dark workspace, sample operations data in Turkish.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NEXUS, intelligent work management. Sample workspace that runs entirely in the browser.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <a class="skip" href="#view" data-act="skip">Skip to content</a>
+  <aside id="side"></aside>
+  <button type="button" class="scrim" data-act="nav-close" aria-label="Close menu" tabindex="-1"></button>
+  <div class="frame">
+    <header id="top"></header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <aside id="drawer" tabindex="-1" role="complementary" hidden></aside>
+</div>
+<div id="layer"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="tip" hidden></div>
+<noscript>NEXUS needs JavaScript to run.</noscript>
+<!-- Plain scripts in dependency order, so the page also opens straight from disk -->
+<script src="js/core.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/issue.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/kanban.js"></script>
+<script src="js/planning.js"></script>
+<script src="js/timeline.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/work.js"></script>
+<script src="js/people.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/automation.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

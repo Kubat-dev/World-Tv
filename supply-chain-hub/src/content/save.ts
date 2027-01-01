@@ -95,15 +95,57 @@ async function resolve(tx: Tx, slugs: string[]): Promise<Map<string, string>> {
   return ids;
 }
 
+/** Written links plus those implied by process steps, compared items and course material. */
+export function edges(i: Item): Partial<Record<RelationKey, string[]>> {
+  const out: Partial<Record<RelationKey, string[]>> = { ...i.rel };
+  const add = (key: RelationKey, slugs: string[]) => { if (slugs.length) out[key] = [...new Set([...(out[key] ?? []), ...slugs])]; };
+  if (i.kind === "PROCESS") add("hasStep", i.detail.steps.flatMap((s) => s.ref ?? []));
+  if (i.kind === "COMPARISON") add("related", [i.detail.left, i.detail.right]);
+  if (i.kind === "COURSE") add("related", [...i.detail.cards, ...i.detail.lessons.flatMap((l) => l.refs)]);
+  return out;
+}
+
 /** Replaces the item's outgoing graph edges and its citations. */
 export async function saveLinks(tx: Tx, i: Item): Promise<void> {
-  const ids = await resolve(tx, [...new Set([i.slug, ...(Object.values(i.rel).flat() as string[])])]);
+  const links = edges(i);
+  const ids = await resolve(tx, [...new Set([i.slug, ...Object.values(links).flat()])]);
   const fromId = ids.get(i.slug)!;
   await tx.relation.deleteMany({ where: { fromId } });
   await tx.relation.createMany({
-    data: (Object.entries(i.rel) as [RelationKey, string[]][]).flatMap(([key, targets]) =>
+    data: (Object.entries(links) as [RelationKey, string[]][]).flatMap(([key, targets]) =>
       [...new Set(targets)].map((t) => ({ fromId, toId: ids.get(t)!, type: RELATIONS[key] }))),
   });
   await tx.citation.deleteMany({ where: { itemId: fromId } });
   await tx.citation.createMany({ data: [...new Set(i.src)].map((sourceId) => ({ itemId: fromId, sourceId })) });
+}
+
+/** The item without any link to `slug`, or null when it cannot exist without it (a comparison side). */
+export function withoutRef(i: Item, slug: string): Item | null {
+  const keep = (list: string[]) => list.filter((s) => s !== slug);
+  const rel = Object.fromEntries(Object.entries(i.rel).map(([k, v]) => [k, keep(v)]).filter(([, v]) => v!.length)) as Item["rel"];
+  if (i.kind === "COMPARISON") return i.detail.left === slug || i.detail.right === slug ? null : { ...i, rel };
+  if (i.kind === "PROCESS") return { ...i, rel, detail: { ...i.detail, steps: i.detail.steps.map(({ ref, ...s }) => (ref && ref !== slug ? { ...s, ref } : s)) } };
+  if (i.kind === "COURSE") return { ...i, rel, detail: { ...i.detail, cards: keep(i.detail.cards), lessons: i.detail.lessons.map((l) => ({ ...l, refs: keep(l.refs) })) } };
+  return { ...i, rel };
+}
+
+/** Deletes an item and removes links to it from everything that pointed there. */
+export async function deleteItem(tx: Tx, slug: string): Promise<void> {
+  const row = await tx.knowledgeItem.findUnique({
+    where: { slug },
+    include: { incoming: { select: { from: { select: { slug: true, versions: { orderBy: { version: "desc" }, take: 1 } } } } } },
+  });
+  if (!row) throw new ContentError(`Unknown item: ${slug}`);
+  const linkers = new Map(row.incoming.map(({ from }) => [from.slug, itemSchema.parse(from.versions[0]!.snapshot)]));
+  const changed: Item[] = [];
+  for (const [from, i] of linkers) {
+    const next = withoutRef(i, slug);
+    if (!next) throw new ContentError(`The comparison ${from} needs this item. Delete or change the comparison first.`);
+    changed.push(next);
+  }
+  for (const i of changed) {
+    await saveItem(tx, i, { admin: true, note: `link to deleted ${slug} removed` });
+    await saveLinks(tx, i);
+  }
+  await tx.knowledgeItem.delete({ where: { slug } });
 }

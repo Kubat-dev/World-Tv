@@ -21,7 +21,7 @@ export type Kind = (typeof KINDS)[number];
 /** Key used in content files → edge type in the graph. */
 export const RELATIONS = {
   related: "RELATED_TO", partOf: "PART_OF", usedIn: "USED_IN", measuredBy: "MEASURED_BY",
-  dependsOn: "DEPENDS_ON", similar: "SIMILAR_TO", opposite: "OPPOSITE_OF", stepOf: "PROCESS_STEP",
+  dependsOn: "DEPENDS_ON", similar: "SIMILAR_TO", opposite: "OPPOSITE_OF", hasStep: "PROCESS_STEP",
   equipmentIn: "EQUIPMENT_USED_IN", confused: "CONFUSED_WITH",
 } as const;
 export type RelationKey = keyof typeof RELATIONS;

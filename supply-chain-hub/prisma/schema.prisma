@@ -95,6 +95,8 @@ model KnowledgeItem {
   /// Set when an admin edits the item, so re-seeding never overwrites that work.
   editedInAdmin    Boolean      @default(false)
   version          Int          @default(1)
+  /// Reader visits, for the "popular" lists.
+  views            Int          @default(0)
   createdAt        DateTime     @default(now())
   updatedAt        DateTime     @default(now())
 
@@ -119,6 +121,8 @@ model KnowledgeItem {
   @@index([subcategoryId])
   @@index([kind, publishState, nameEn])
   @@index([updatedAt])
+  @@index([kind, createdAt])
+  @@index([kind, views])
 }
 
 model TermDetail {

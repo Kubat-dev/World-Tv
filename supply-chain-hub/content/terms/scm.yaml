@@ -31,6 +31,9 @@ items:
     src:
       - cscmp-glossary
       - ascm-scor
+    verified:
+      date: "2027-01-01"
+      note: "Definition and scope compared with the CSCMP definition of supply chain management. Examples and advice are our own. || Tanım ve kapsam, CSCMP'nin tedarik zinciri yönetimi tanımıyla karşılaştırıldı. Örnek ve öneriler bize aittir."
   - slug: end-to-end-supply-chain
     name: End-to-End Supply Chain || Uçtan uca tedarik zinciri
     abbr: E2E

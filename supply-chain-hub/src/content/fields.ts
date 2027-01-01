@@ -67,7 +67,7 @@ export const itemFields = (kind: Kind): Field[] => [
   ] } as Field] : []),
   { key: "rel", type: "group", label: l("Links", "Bağlantılar"), fields: (Object.keys(RELATIONS) as RelationKey[]).map((k) => ({ key: k, type: "slugs", label: RELATION_LABELS[k] })) },
   f("src", "strings", "Sources", "Kaynaklar"),
-  { key: "verified", type: "group", optional: true, label: l("Verification", "Doğrulama"), help: l("Add only after comparing the text with a cited source.", "Yalnızca metni atanan bir kaynakla karşılaştırdıktan sonra ekleyin."), fields: [f("date", "date", "Checked on", "Kontrol tarihi"), f("note", "string", "What was checked", "Ne kontrol edildi")] },
+  { key: "verified", type: "group", optional: true, label: l("Verification", "Doğrulama"), help: l("Add only after comparing the text with a cited source.", "Yalnızca metni atanan bir kaynakla karşılaştırdıktan sonra ekleyin."), fields: [f("date", "date", "Checked on", "Kontrol tarihi"), f("note", "string", "What was checked", "Ne kontrol edildi", l("For both languages write: English || Türkçe", "İki dil için: English || Türkçe"))] },
 ];
 export const CATEGORY_FIELDS: Field[] = [
   f("id", "string", "Id", "Kod", l("Lowercase letters and hyphens. It cannot change later.", "Küçük harf ve tire. Sonradan değişmez.")), f("name", "text", "Name", "Ad"), f("description", "long", "Description", "Açıklama"), f("icon", "string", "Icon", "Simge"),

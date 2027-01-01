@@ -23,6 +23,9 @@ type Detail<T extends z.ZodType> = z.infer<T>;
 const text = (v: unknown) => v as L | null;
 const list = (v: unknown) => (v ?? []) as L[];
 
+/** A note may hold both languages as "English || Türkçe". */
+const noteIn = (note: string | null, locale: Locale) => { const parts = note?.split("||").map((p) => p.trim()); return parts?.[1] && locale === "tr" ? parts[1] : parts?.[0]; };
+
 /** `otif / total * 100` with readable names and signs. */
 export function readable(expression: string, variables: { id: string; name: L }[], locale: Locale): string {
   const names = new Map(variables.map((v) => [v.id, v.name[locale]]));
@@ -97,7 +100,7 @@ async function Frame({ item, locale, links, children }: { item: FullItem; locale
               {fact(tr("version"), item.version)}
             </dl></div>
           <div className="card p-4"><h2 className="font-semibold">{tr("sources")}</h2>
-            {item.citations.length ? <><p className="mb-2 text-sm text-soft">{item.verification === "VERIFIED" ? item.verificationNote ?? tr("sourcesChecked") : tr("sourcesPending")}</p>
+            {item.citations.length ? <><p className="mb-2 text-sm text-soft">{item.verification === "VERIFIED" ? <>{noteIn(item.verificationNote, locale) ?? tr("sourcesChecked")}{item.verifiedAt && <span className="block">{formatDate(locale, item.verifiedAt)}</span>}</> : tr("sourcesPending")}</p>
               <ul className="space-y-2 text-sm">{item.citations.map(({ source }) => <li key={source.id}><a className="link" href={source.url} rel="noopener noreferrer" target="_blank">{source.title}</a><span className="block text-soft">{source.publisher}</span></li>)}</ul></>
               : <p className="mt-1 text-sm text-soft">{tr("noSources")}</p>}</div>
         </aside>

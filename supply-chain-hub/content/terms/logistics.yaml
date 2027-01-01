@@ -27,6 +27,9 @@ items:
         - otif
     src:
       - cscmp-glossary
+    verified:
+      date: "2027-01-01"
+      note: "Definition and scope compared with the CSCMP definition of logistics management. Examples and advice are our own. || Tanım ve kapsam, CSCMP'nin lojistik yönetimi tanımıyla karşılaştırıldı. Örnek ve öneriler bize aittir."
   - slug: inbound-logistics
     name: Inbound Logistics || Giriş lojistiği
     sub: log-flows

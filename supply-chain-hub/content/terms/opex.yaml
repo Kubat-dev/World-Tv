@@ -225,6 +225,9 @@ items:
         - takt-time-kpi
     src:
       - lean-lexicon
+    verified:
+      date: "2027-01-01"
+      note: "Definition and calculation compared with the Lean Enterprise Institute page on takt time. Examples and advice are our own. || Tanım ve hesap, Lean Enterprise Institute'un takt time sayfasıyla karşılaştırıldı. Örnek ve öneriler bize aittir."
   - slug: cycle-time
     name: Cycle Time || Çevrim süresi
     sub: opx-flow

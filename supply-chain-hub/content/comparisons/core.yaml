@@ -20,6 +20,9 @@ items:
     guidance: Say logistics for physical flow. Say supply chain when planning, suppliers or production are involved. || Fiziksel akış için logistics, planlama, tedarikçi ya da üretim işin içindeyse supply chain deyin.
     src:
       - cscmp-glossary
+    verified:
+      date: "2027-01-01"
+      note: "The boundary between the two compared with the CSCMP definitions of both. Examples and advice are our own. || İki kavramın sınırı, CSCMP'nin iki tanımıyla karşılaştırıldı. Örnek ve öneriler bize aittir."
   - slug: efficiency-vs-effectiveness
     name: Efficiency vs Effectiveness || Efficiency ve Effectiveness farkı
     category: opex

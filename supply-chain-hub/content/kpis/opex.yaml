@@ -72,6 +72,9 @@ items:
         - standard-work
     src:
       - lean-lexicon
+    verified:
+      date: "2027-01-01"
+      note: "Formula compared with the Lean Enterprise Institute page on takt time. Examples and advice are our own. || Formül, Lean Enterprise Institute'un takt time sayfasıyla karşılaştırıldı. Örnek ve öneriler bize aittir."
   - slug: process-cycle-efficiency
     name: Process Cycle Efficiency || Süreç çevrim etkinliği
     abbr: PCE

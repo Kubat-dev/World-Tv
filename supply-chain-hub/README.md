@@ -28,7 +28,7 @@ Yönetim paneli `/tr/admin` adresindedir. `ADMIN_PASSWORD` (en az 8 karakter) ve
 
 Doğrulanmış bir metin değişirse panel, doğrulama yenilenmeden ya da kaldırılmadan kaydetmez.
 
-**Şu an 555 kaydın tamamı "Kaynak bekliyor" durumunda.** Sayfalardaki kaynak listesi, metnin karşılaştırılacağı yerleri gösterir; karşılaştırıldığı anlamına gelmez.
+**Şu an 555 kaydın 12'si "Doğrulanmış", 543'ü "Kaynak bekliyor" durumunda.** Doğrulananlar Lean Enterprise Institute ve CSCMP sayfalarıyla karşılaştırıldı; neyin karşılaştırıldığı kaydın sayfasında yazar. Diğer sayfalardaki kaynak listesi, metnin karşılaştırılacağı yerleri gösterir; karşılaştırıldığı anlamına gelmez.
 
 ## Modüller
 
@@ -45,7 +45,7 @@ Doğrulanmış bir metin değişirse panel, doğrulama yenilenmeden ya da kaldı
 
 ### Kalan işler
 
-- İçeriği kaynaklarla karşılaştırıp doğrulamak
+- Kalan 543 kaydı kaynaklarla karşılaştırmak. 1 Ocak 2027 denemesinde ISO siteye otomatik erişimi reddetti, Wikipedia istek sınırı koydu, CSCMP sözlüğünün PDF'i yayından kalkmıştı. ASCM, MHI, ASQ, GS1 ve CIPS siteleri geliştirme ortamının ağ izinlerinde kapalıydı.
 - Kullanıcı hesapları: favori ve eğitim ilerlemesini cihazlar arasında taşımak, yöneticilere ayrı yetki vermek
 - Kurumlar ve kısaltma anlamları için panel ekranı (şimdilik `content/organizations.yaml` ve `content/abbreviations.yaml`)
 - Terim sayısını 325'ten 10.000'e doğru artırmak

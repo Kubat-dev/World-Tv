@@ -44,6 +44,9 @@ items:
         - order-cycle-time
     src:
       - lean-lexicon
+    verified:
+      date: "2027-01-01"
+      note: "Definition and the five principles compared with the Lean Enterprise Institute page on lean thinking; the history was not. Examples and advice are our own. || Tanım ve beş ilke, Lean Enterprise Institute'un yalın düşünce sayfasıyla karşılaştırıldı; tarihçe karşılaştırılmadı. Örnek ve öneriler bize aittir."
   - slug: six-sigma
     name: Six Sigma || Altı Sigma
     def: A data-driven method for reducing variation and defects in a process. || Bir süreçteki değişkenliği ve hataları azaltan, veriye dayalı yöntem.
@@ -163,6 +166,9 @@ items:
         - kaizen-implementation-rate
     src:
       - lean-lexicon
+    verified:
+      date: "2027-01-01"
+      note: "Definition and the 1986 Imai origin compared with the Lean Enterprise Institute page on kaizen. Examples and advice are our own. || Tanım ve 1986 Imai bilgisi, Lean Enterprise Institute'un kaizen sayfasıyla karşılaştırıldı. Örnek ve öneriler bize aittir."
   - slug: five-s
     name: 5S Workplace Organization || 5S İşyeri Düzeni
     abbr: 5S
@@ -238,7 +244,11 @@ items:
       similar:
         - dmaic
     src:
+      - lean-lexicon
       - asq-resources
+    verified:
+      date: "2027-01-01"
+      note: "The four steps and the history compared with the Lean Enterprise Institute page on PDCA. Examples and advice are our own. || Dört adım ve tarihçe, Lean Enterprise Institute'un PDCA sayfasıyla karşılaştırıldı. Örnek ve öneriler bize aittir."
   - slug: dmaic
     name: DMAIC || DMAIC (Tanımla, Ölç, Analiz Et, İyileştir, Kontrol Et)
     abbr: DMAIC
@@ -315,6 +325,9 @@ items:
     src:
       - asq-resources
       - lean-lexicon
+    verified:
+      date: "2027-01-01"
+      note: "Definition and method compared with the Lean Enterprise Institute page on 5 Whys; the history was not. Examples and advice are our own. || Tanım ve yöntem, Lean Enterprise Institute'un 5 Whys sayfasıyla karşılaştırıldı; tarihçe karşılaştırılmadı. Örnek ve öneriler bize aittir."
   - slug: fishbone-diagram
     name: Fishbone Diagram || Balık Kılçığı Diyagramı
     def: A diagram that groups the possible causes of one problem into branches such as people, method, machine and material. || Bir sorunun olası nedenlerini insan, yöntem, makine, malzeme gibi dallarda gruplayan diyagram.
@@ -423,6 +436,9 @@ items:
         - process-cycle-efficiency
     src:
       - lean-lexicon
+    verified:
+      date: "2027-01-01"
+      note: "Definition, Toyota origin and current/future state method compared with the Lean Enterprise Institute page; the 1999 date was not. Examples and advice are our own. || Tanım, Toyota kökeni ve mevcut/gelecek durum yöntemi, Lean Enterprise Institute sayfasıyla karşılaştırıldı; 1999 tarihi karşılaştırılmadı. Örnek ve öneriler bize aittir."
   - slug: gemba-walk
     name: Gemba Walk || Gemba Yürüyüşü
     def: A planned visit by a leader to the place where the work happens, to see, ask and learn. || Yöneticinin görmek, sormak ve öğrenmek için işin yapıldığı yere planlı ziyareti.
@@ -722,6 +738,9 @@ items:
         - labor-productivity
     src:
       - lean-lexicon
+    verified:
+      date: "2027-01-01"
+      note: "The seven wastes and the role of overproduction compared with the Lean Enterprise Institute page; the eighth waste was not. Examples and advice are our own. || Yedi israf ve fazla üretimin rolü, Lean Enterprise Institute sayfasıyla karşılaştırıldı; sekizinci israf karşılaştırılmadı. Örnek ve öneriler bize aittir."
   - slug: a3-problem-solving
     name: A3 Problem Solving || A3 Problem Çözme
     abbr: A3
@@ -757,6 +776,9 @@ items:
         - five-why
     src:
       - lean-lexicon
+    verified:
+      date: "2027-01-01"
+      note: "Definition, origin and content compared with the Lean Enterprise Institute page on the A3 report. Examples and advice are our own. || Tanım, köken ve içerik, Lean Enterprise Institute'un A3 raporu sayfasıyla karşılaştırıldı. Örnek ve öneriler bize aittir."
   - slug: hoshin-kanri
     name: Hoshin Kanri || Hoshin Kanri (strateji yayılımı)
     def: Turning a few company goals into aligned plans at every level, with regular review. || Az sayıda şirket hedefini her düzeyde uyumlu planlara dönüştürüp düzenli gözden geçirme.

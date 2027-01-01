@@ -275,7 +275,7 @@ Doğrudan projene ya da bir dashboard’a düşmek istersen yan menüde ilgili �
 !dc Data Center’da giriş sayfası genellikle **System Dashboard**’dur. Profil menüsünden “My Jira Home” ile Dashboard, Boards veya Issue Navigator seçilebilir.
 `, ['Geçen hafta düzenlediğin ama anahtarını unuttuğun bir kaydı nerede ararsın?', 'For you sayfasındaki Worked on bölümünde', 'Audit log’da', 'Permission scheme’de', 'Profil fotoğrafında', 'Worked on son değiştirdiğin kayıtları listeler.']);
 
-t('dashboard-mantigi', 'Dashboard mantığı', 6, `
+t('dashboard-mantigi', 'Gösterge paneli mantığı (Dashboard)', 6, `
 **Dashboard (gösterge paneli)**, farklı projelerden gelen bilgileri küçük kutular hâlinde tek ekranda toplayan sayfadır. Her kutuya **gadget** denir.
 
 ## Board ile dashboard karıştırılmamalı
@@ -451,7 +451,7 @@ Company-managed proje açmak **Administer Jira** yetkisi ister. Team-managed pro
 /* ------------------------------------------------------------------ */
 module({ id: 'concepts', key: 'KAV', level: 1, title: 'Jira Temel Kavramları', desc: 'Jira’nın sözlüğü. Yirmi altı kavramın her biri ayrı sayfada: tanımı, kullanımı, şeması, örneği ve sık yapılan hatalarıyla.' });
 
-k('project', 'Project (Proje)', {
+k('project', 'Proje (Project)', {
 tanim: 'Proje, ortak bir amacı olan issue’ların toplandığı kaptır. Her projenin bir adı, bir **anahtarı (Key)**, üyeleri, izinleri, issue tipleri ve iş akışları vardır. Cloud arayüzünde 2025 sonundan beri **Space** adıyla görünür.',
 ise: '- İşleri birbirinden ayırır: mobil ekibin kartları İK’nın listesine karışmaz.\n- Yetki sınırı çizer: kim görebilir, kim düzenleyebilir?\n- Her ekibe kendi sürecini kurma imkânı verir.',
 nerede: 'Yan menüdeki **Spaces** altında; JQL’de ^project = ABC^ olarak; issue anahtarının ön ekinde (ABC-11); dashboard ve otomasyon kurallarının kapsamında.',
@@ -461,7 +461,7 @@ ornek: 'Bir e-ticaret şirketi “Mobil”, “Web” ve “Depo Operasyonu” i
 hata: '- **Her küçük iş için proje açmak.** İki haftalık bir kampanya çoğu zaman proje değil Epic’tir.\n- **Kişi adıyla proje açmak.** Kişi ayrılınca proje sahipsiz kalır; ekip veya ürün adı kullan.\n- **Bütün şirketi tek projeye koymak.** Panolar okunmaz, izinler yönetilemez olur.' },
 ['Aşağıdakilerden hangisi yeni proje açmak için en iyi gerekçedir?', 'Ekip, süreç ve erişim ihtiyacının farklı olması', 'Bir kişinin iki işinin olması', 'Yeni bir sprint başlaması', 'Bir hatanın bulunması', 'Proje bir ekip/süreç/yetki sınırıdır. Büyük bir iş kümesi için Epic yeterlidir.']);
 
-k('space', 'Space (Alan)', {
+k('space', 'Alan (Space)', {
 tanim: '**Space**, Atlassian’ın Jira Cloud’da “project” için kullanmaya başladığı yeni addır. Değişiklik Eylül 2025’te başladı, yıl sonunda bütün planlara yayıldı. **Yalnızca ad ve simge değişti**; verin, ayarların ve adreslerin aynıdır.',
 ise: 'Atlassian değişikliği iki gerekçeyle açıkladı: bitiş tarihi olmayan sürekli ekip çalışmalarına “proje” demek yanıltıcıydı ve ad, Confluence’taki “space” ile uyumlu hâle geldi.\n\n| Ürün | Space neyi tutar? |\n| Jira | Issue’ları (work item) |\n| Confluence | Sayfaları |\n| Atlassian Projects (ayrı özellik) | Ekipler üstü hedef ve durum güncellemeleri |',
 nerede: 'Yan menü, ayarlar ve oluşturma ekranlarında. Şuralarda **project** adı sürer: JQL (^project = ABC^), otomasyon (^{{project.key}}^), REST API uç noktaları ve Data Center.',
@@ -471,7 +471,7 @@ ornek: 'Şirketteki eğitim belgesi “Projects menüsünden Create project” d
 hata: '- **Space’i Confluence alanıyla karıştırmak.** Jira space’inde sayfa değil iş bulunur.\n- **Filtreleri bozuldu sanmak.** ^project^ koşulu aynen çalışır.\n- **Atlassian Projects ile aynı sanmak.** O, hedef takibi için ayrı bir üst katmandır.' },
 ['Jira Cloud’da “Space” neyin yeni adıdır?', 'Project', 'Epic', 'Dashboard', 'Sprint', 'Yalnızca terminoloji değişti; JQL’de project kullanımı sürer.']);
 
-k('issue', 'Issue (Work item)', {
+k('issue', 'İş Kaydı (Issue / Work item)', {
 tanim: 'Issue, Jira’da takip edilen **tek bir iş birimidir**. Cloud’da yeni adı **work item**. Bir özellik, hata, görev, talep ya da onay olabilir; ne olduğunu **Issue Type** söyler.',
 ise: 'Bir işle ilgili her şeyi tek adreste toplar: ne yapılacağı, kimin yaptığı, hangi aşamada olduğu, konuşmalar, dosyalar ve geçmiş.',
 nerede: 'Backlog’da satır, panoda kart, aramada sonuç, raporda sayı olarak görünür. Her birinin ^ABC-11^ gibi değişmez bir adresi vardır.',
@@ -481,7 +481,7 @@ ornek: 'Zeynep test sırasında tutarın yanlış para biriminde göründüğün
 hata: '- **“Ödeme” gibi belirsiz özetler.** İyi özet sonucu söyler: “Kayıtlı kartla ödeme yapılabilsin”.\n- **Bir issue’ya üç ayrı iş koymak.** Biri bitince kartın durumu belirsizleşir.\n- **İşi önce yapıp issue’yu sonradan açmak.** Panonun gerçeği göstermediği ilk an budur.' },
 ['İyi bir issue özeti hangisidir?', 'Kullanıcı kayıtlı kartıyla ödeme yapabilmeli', 'Ödeme', 'Acil!!!', 'Mert’in işi', 'Özet, açmadan anlaşılacak kadar somut olmalı ve sonucu anlatmalıdır.']);
 
-k('epic', 'Epic', {
+k('epic', 'Büyük İş (Epic)', {
 tanim: 'Epic, **birden çok issue’yu ortak bir hedef altında toplayan büyük iş parçasıdır**. Genellikle birkaç hafta ile birkaç ay sürer ve tek sprintte bitmez.',
 ise: '- Küçük işlerin hangi hedefe hizmet ettiğini gösterir.\n- Timeline’da çubuk olarak ilerlemeyi anlatır.\n- Yönetime “40 kartın durumu” yerine “ödeme deneyimi %60” demeyi sağlar.',
 nerede: 'Backlog’daki Epic panelinde, Timeline görünümünde, kartların üzerindeki renkli etikette ve çocuk issue’ların **Parent** alanında.',
@@ -492,7 +492,7 @@ hata: '- **Bitmeyen Epic.** “İyileştirmeler” Epic değil, çöp kutusudur.
 ['Aşağıdakilerden hangisi iyi bir Epic’tir?', 'Mobil ödeme deneyimi', 'Backend', 'Buton rengini değiştir', 'Çeşitli düzeltmeler', 'Epic’in bir hedefi ve sonu vardır. “Backend” bir component, buton rengi ise küçük bir görevdir.'],
 ['Bir Story’yi Epic’e bağlamak için hangi alan kullanılır?', 'Parent', 'Labels', 'Resolution', 'Reporter', 'Cloud’da eski Epic Link alanının yerini Parent aldı.']);
 
-k('story', 'Story (Kullanıcı Hikâyesi)', {
+k('story', 'Kullanıcı Hikâyesi (Story)', {
 tanim: 'Story, **kullanıcıya değer katan bir ihtiyacı kullanıcının gözünden** anlatan issue tipidir. Bir sprint içinde bitecek büyüklüktedir.',
 ise: 'Ekibi “ne kodlayacağız”dan önce “kimin hangi sorununu çözüyoruz” sorusuna getirir. Test ve kabul ölçütleri doğrudan bu cümleden çıkar.',
 nerede: 'Yazılım projelerinde backlog’un ana malzemesidir. Genellikle bir Epic’in altında durur ve Story Points ile tahmin edilir.',
@@ -502,7 +502,7 @@ ornek: '“Kart tablosu oluştur” bir Story değildir; kullanıcı tabloyu gö
 hata: '- **Teknik işi Story kılığına sokmak.** “Geliştirici olarak veritabanını taşımak istiyorum” yerine Task aç.\n- **Kabul kriteri yazmamak.** “Bitti mi?” tartışması sprint sonuna kalır.\n- **Çok büyük Story.** Bir sprinte sığmıyorsa kullanıcı adımlarına göre böl.' },
 ['Story’yi Task’tan ayıran nedir?', 'Kullanıcıya sağlanan değeri kullanıcının gözünden anlatması', 'Her zaman daha uzun sürmesi', 'Yalnızca yöneticinin açabilmesi', 'Workflow’unun olmaması', 'Task yapılacak işi, Story kullanıcı ihtiyacını tanımlar.']);
 
-k('task', 'Task (Görev)', {
+k('task', 'Görev (Task)', {
 tanim: 'Task, **yapılması gereken herhangi bir iştir**. Kullanıcı ihtiyacı anlatmak zorunda değildir; teknik, idari ya da operasyonel olabilir.',
 ise: 'Story ya da Bug kalıbına uymayan işleri kayda alır: sözleşme hazırlamak, sunucu güncellemek, toplantı düzenlemek.',
 nerede: 'Bütün proje türlerinde bulunur. İş projelerinde varsayılan, çoğu zaman tek tiptir. Hiyerarşide Story ve Bug ile aynı düzeydedir.',
@@ -512,7 +512,7 @@ ornek: 'Mobil ekip yeni ödeme sağlayıcısına geçecek. “Sağlayıcı ile s
 hata: '- **Her şeyi Task açmak.** Hataları Task olarak girersen “kaç hatamız var?” sorusuna cevap veremezsin.\n- **Ucu açık görevler.** “Performansa bak” yerine “Açılış süresini ölç ve raporla”.\n- **Task altına Story koymaya çalışmak.** İkisi aynı düzeydedir; altına yalnızca Sub-task girer.' },
 ['“Sunucu sertifikasını yenile” işi hangi tipe uygundur?', 'Task', 'Story', 'Epic', 'Sprint', 'Kullanıcı ihtiyacı değil, tek parça teknik bir iştir.']);
 
-k('subtask', 'Sub-task (Alt Görev)', {
+k('subtask', 'Alt Görev (Sub-task)', {
 tanim: 'Sub-task, bir Story, Task veya Bug’ı **yapılabilir parçalara bölen** en alt düzey issue’dur. Her zaman bir üst kayda (Parent) bağlıdır, tek başına var olamaz.',
 ise: '- Aynı iş üzerinde birden çok kişinin paralel çalışmasını gösterir.\n- Günlük toplantıda “%80 bitti” yerine “dört adımdan üçü tamam” demeyi sağlar.',
 nerede: 'Üst issue’nun **Subtasks** bölümünde; panoda swimlane kullanılıyorsa üst işin altında ayrı kart olarak.',
@@ -522,7 +522,7 @@ ornek: 'ABC-11 “Kayıtlı kartla ödeme” için üç alt görev: “Kart list
 hata: '- **Sprint’e yalnızca alt görevi almak.** Alt görev her zaman üst işin sprintindedir.\n- **Yapılacaklar listesi kadar ufalamak.** 15 dakikalık adımlar için açıklamada kontrol listesi yeter.\n- **Alt göreve Story Points vermek.** Puan üst kayda verilir; alt görevde puan velocity’ye katılmaz.' },
 ['Sub-task hakkında hangisi doğrudur?', 'Mutlaka bir üst issue’ya bağlıdır', 'Epic içerebilir', 'Kendi sprintini seçebilir', 'Atanamaz', 'Alt görev üst kaydın sprintini izler ve tek başına var olamaz.']);
 
-k('bug', 'Bug (Hata)', {
+k('bug', 'Hata (Bug)', {
 tanim: 'Bug, **beklenen ile gerçekleşen davranış arasındaki farkı** kaydeden issue tipidir. Özellik isteği değildir: çalışması gereken bir şey çalışmıyordur.',
 ise: 'Hataları ayrı tiple tutmak kalite ölçümünü mümkün kılar: bu ay kaç hata açıldı, kaçı kapandı, ortalama kaç günde çözüldü?',
 nerede: 'Test ve destek süreçlerinde. [Created vs Resolved](#created-vs-resolved) gibi raporların temel verisidir.',
@@ -533,7 +533,7 @@ hata: '- **Yeniden üretme adımlarını yazmamak.** En çok zamanı bu kaybetti
 ['Bir hata kaydında en çok zaman kazandıran bilgi hangisidir?', 'Yeniden üretme adımları', 'Raporlayanın unvanı', 'Uzun bir başlık', 'Emoji', 'Geliştirici hatayı üretemezse düzeltemez ve düzelttiğini doğrulayamaz.'],
 ['“Karanlık tema da olsun” isteği hangi tiptir?', 'Story', 'Bug', 'Sub-task', 'Version', 'Bozuk bir davranış yok, yeni bir ihtiyaç var.']);
 
-k('sprint', 'Sprint', {
+k('sprint', 'Koşu Dönemi (Sprint)', {
 tanim: 'Sprint, ekibin belirli bir iş kümesini bitirmeyi hedeflediği **sabit süreli dönemdir**; genellikle iki hafta. Scrum’ın kalp atışıdır.',
 ise: 'Belirsiz uzun planı kısa sözlere böler. Her sprint sonunda çalışan bir sonuç ve gerçek bir hız ölçümü oluşur.',
 nerede: 'Scrum projelerinin **Backlog** görünümünde planlanır, **Board**’da yürütülür, **Burndown** ile izlenir. JQL’de ^sprint in openSprints()^.',
@@ -543,7 +543,7 @@ ornek: 'Mobil ekip iki haftalık sprintte 11 puanlık iş alır. Üçüncü gün
 hata: '- **Sprint sürerken sürekli iş eklemek.** Burndown anlamını yitirir.\n- **Süreyi uzatmak.** İş bitmediyse sprint uzamaz, iş backlog’a döner.\n- **Hedefsiz sprint.** Hedef yoksa önceliklendirme tartışması her gün yeniden başlar.' },
 ['Sprint bitti ama iki iş yarım kaldı. Ne yapılır?', 'Sprint kapatılır, işler backlog’a veya sonraki sprinte taşınır', 'Sprint bir hafta uzatılır', 'İşler Done yapılır', 'İşler silinir', 'Sürenin sabit kalması velocity ölçümünü anlamlı kılar.']);
 
-k('backlog', 'Backlog', {
+k('backlog', 'İş Listesi (Backlog)', {
 tanim: 'Backlog, **henüz başlanmamış işlerin öncelik sırasına dizilmiş listesidir**. Üstteki daha önemli ve daha ayrıntılı, alttaki daha belirsizdir.',
 ise: '“Sıradaki iş ne?” sorusunun tek cevabıdır. Yeni istekler kafalarda veya mesajlarda kaybolmaz, sıraya girer.',
 nerede: 'Scrum projelerinde her zaman, Kanban projelerinde özellik açıldığında **Backlog** sekmesinde.',
@@ -553,7 +553,7 @@ ornek: 'Satış ekibi bir müşteri için “taksit” istiyor. Deniz işi backl
 hata: '- **Hiç temizlenmeyen backlog.** Altı aydır bakılmayan 400 kayıt liste değil, arşivdir. Kapatmaktan çekinme; gerekirse yine açılır.\n- **Her şeye High vermek.** Sıra zaten önceliği söyler.\n- **Üstteki işleri netleştirmeden planlamaya girmek.** Planlama toplantısı analiz toplantısına döner.' },
 ['Backlog’da işin önemini ne gösterir?', 'Listedeki sırası (Rank)', 'Anahtar numarası', 'Oluşturulma saati', 'Kart rengi', 'Üstteki iş önce ele alınır.']);
 
-k('board', 'Board (Pano)', {
+k('board', 'Pano (Board)', {
 tanim: 'Board, issue’ları **durumlarına göre kolonlara dizilmiş kartlar** hâlinde gösteren ekrandır. İş ilerledikçe kart sağa taşınır.',
 ise: 'Ekibin aynı anda neyle meşgul olduğunu ve işin nerede biriktiğini bir bakışta gösterir. Kartı taşımak, issue’nun durumunu değiştirmenin en hızlı yoludur.',
 nerede: 'Projenin **Board** sekmesinde. Scrum board yalnızca aktif sprinti, Kanban board sürekli akışı gösterir.',
@@ -563,7 +563,7 @@ ornek: 'Günlük toplantıda ekip panoyu sağdan sola okur: önce bitmeye en yak
 hata: '- **Kartı panoda bulamayıp silindi sanmak.** Çoğu zaman pano filtresi veya sprint dışında kalmıştır ya da statüsü hiçbir kolona eşlenmemiştir.\n- **Her kişiye bir kolon açmak.** Kolon aşamadır; kişi için [swimlane](#swimlanes) veya avatar filtresi kullan.\n- **On iki kolon.** Yana kaydırılan pano günlük toplantıda işe yaramaz.' },
 ['Bir kart panoda görünmüyor ama aramada bulunuyor. En olası neden nedir?', 'Statüsü bir kolona eşlenmemiş veya pano filtresi/sprinti dışında', 'Issue silinmiş', 'Lisans bitmiş', 'Tarayıcı eski', 'Pano yalnızca filtresine giren ve kolonu olan issue’ları gösterir.']);
 
-k('workflow', 'Workflow (İş Akışı)', {
+k('workflow', 'İş Akışı (Workflow)', {
 tanim: 'Workflow, bir issue’nun **hangi durumlardan geçebileceğini ve bir durumdan diğerine nasıl geçileceğini** tanımlayan süreçtir. Durumlar (Status) ve geçişlerden (Transition) oluşur.',
 ise: '- Süreci herkes için aynı yapar.\n- “İncelemeden geçmeden bitti denemez” gibi kuralları zorunlu kılar.\n- Hangi aşamada ne kadar beklendiğini ölçülebilir hâle getirir.',
 nerede: 'Issue ekranındaki durum düğmesinin arkasında, pano kolonlarının temelinde. Yapılandırması proje ayarlarında veya yönetim ekranındadır.',
@@ -573,7 +573,7 @@ ornek: 'Ekip, test edilmeden kapatılan işler yüzünden canlıda hata yaşar. 
 hata: '- **İlk günden karmaşık akış.** Üç durumla başla, ihtiyaç kanıtlanınca ekle.\n- **Geri dönüş yolu koymamak.** Testten dönen iş gidecek yer bulamaz.\n- **Durumu kişi adıyla kurmak.** “Mert’te” bir durum değildir; Assignee bunun içindir.' },
 ['Workflow hangi iki öğeden oluşur?', 'Status ve Transition', 'Epic ve Story', 'Board ve Sprint', 'Label ve Component', 'Durumlar ve aralarındaki geçişler akışı oluşturur.']);
 
-k('status', 'Status (Durum)', {
+k('status', 'Durum (Status)', {
 tanim: 'Status, issue’nun iş akışında **şu anda bulunduğu aşamadır**. Bir issue aynı anda yalnızca tek bir statüdedir.',
 ise: 'Ekibin “bu iş ne durumda?” sorusunu sormasına gerek bırakmaz. Her statü ayrıca üç kategoriden birine aittir ve raporlar bu kategoriyi kullanır.\n\n| Kategori | Renk | Örnek statüler |\n| To Do | Gri | To Do, Backlog, Open |\n| In Progress | Mavi | In Progress, In Review, Testing, Blocked |\n| Done | Yeşil | Done, Closed, Cancelled |',
 nerede: 'Issue’nun sağ üstündeki düğmede, panonun kolonlarında, JQL’de ^status^ ve ^statusCategory^ alanlarında.',
@@ -583,7 +583,7 @@ ornek: 'Dashboard’da “kalan iş” sayısını bulmak isteyen yönetici, her
 hata: '- **Yanlış kategori.** “Cancelled” To Do kategorisinde kalırsa iptal edilen işler sonsuza dek açık görünür.\n- **Benzer adlar.** “In Review”, “Review”, “Reviewing” aynı anda varsa filtreler eksik sonuç verir.\n- **Status ile Resolution’ı aynı sanmak.** Biri nerede olduğunu, öteki nasıl sonuçlandığını söyler.' },
 ['Farklı projelerdeki bütün bitmemiş işleri tek koşulla bulmak için ne kullanılır?', 'statusCategory != Done', 'status = ALL', 'priority = Low', 'labels is EMPTY', 'Kategori, statü adlarından bağımsızdır.']);
 
-k('resolution', 'Resolution (Çözüm)', {
+k('resolution', 'Çözüm (Resolution)', {
 tanim: 'Resolution, bir issue’nun **neden ve nasıl kapandığını** söyler: Done, Won’t Do, Duplicate, Cannot Reproduce gibi. Boşsa ekranda **Unresolved** yazar.',
 ise: 'Jira bir işin “çözülmüş” sayılıp sayılmadığına **statüye değil bu alana** bakarak karar verir. Çözülmüş kaydın anahtarı listelerde üstü çizili görünür; Created vs Resolved gibi raporlar bu alanı sayar.',
 nerede: 'Company-managed projelerde issue’nun Details bölümünde; JQL’de ^resolution is EMPTY^ veya ^resolution = Unresolved^.',
@@ -594,7 +594,7 @@ hata: '- **Done’da Resolution atamamak.** Biten iş açık raporlarda görünm
 ['“Done” statüsündeki bir iş neden açık işler raporunda çıkabilir?', 'Resolution alanı boş kaldığı için', 'Story Points girilmediği için', 'Etiketi olmadığı için', 'Rapor bozuk olduğu için', 'Jira çözülmüşlüğü Resolution alanından anlar.'],
 ['Aynı hatanın ikinci kaydı nasıl kapatılmalı?', 'Resolution: Duplicate ve asıl kayda bağlantı', 'Silinerek', 'Resolution: Done', 'Açık bırakılarak', 'Hem bilgi korunur hem istatistikler doğru kalır.']);
 
-k('priority', 'Priority (Öncelik)', {
+k('priority', 'Öncelik (Priority)', {
 tanim: 'Priority, issue’nun **diğerlerine göre ne kadar önce ele alınması gerektiğini** belirtir. Varsayılan değerler: Highest, High, Medium, Low, Lowest.',
 ise: 'Aynı anda gelen işler arasında seçim yapmayı kolaylaştırır, otomasyon ve bildirimlere eşik sağlar.',
 nerede: 'Kartın üzerindeki ok simgesinde, issue’nun Details bölümünde, JQL’de ^priority >= High^ gibi karşılaştırmalarda.',
@@ -624,7 +624,7 @@ ornek: 'Destek uzmanı Can, telefonda bildirilen bir sorunu kaydeder ve Reporter
 hata: '- **Başkası adına açıp Reporter’ı değiştirmemek.** Sorular sana gelir.\n- **Reporter ile Assignee’yi karıştırmak.** Biri isteyen, diğeri yapandır.\n- **İşten ayrılan Reporter.** Açık işlerin Reporter’ı güncellenmezse doğrulama yapacak kimse kalmaz.' },
 ['Kaydı açan kişi sonradan değiştirilemeyen hangi alanda görünür?', 'Creator', 'Reporter', 'Assignee', 'Watcher', 'Reporter değiştirilebilir; Creator sabittir.']);
 
-k('component', 'Component (Bileşen)', {
+k('component', 'Bileşen (Component)', {
 tanim: 'Component, proje içindeki işleri **ürünün parçalarına göre** ayıran tanımlı bir listedir: Ödeme Servisi, Bildirim, Mobil Arayüz. Yalnızca proje yöneticisi ekleyebilir.',
 ise: '- “Hatalar en çok nerede çıkıyor?” sorusunu cevaplar.\n- Seçilen bileşenin sorumlusuna **otomatik atama** yapar.',
 nerede: 'Issue’da **Components** alanında, panoda quick filter olarak, JQL’de ^component = "Ödeme Servisi"^.',
@@ -634,7 +634,7 @@ ornek: 'Test ekibi hatayı açarken “Ödeme Servisi” seçer, iş doğrudan M
 hata: '- **Label yerine component, component yerine label.** Kalıcı ve yönetilen ayrım component, geçici ve serbest işaret label’dır.\n- **Kırk bileşen.** Seçmek zorlaşır, boş bırakılır. 5–12 arası çoğu projeye yeter.\n- **Ayrılan kişiyi lead bırakmak.** Yeni işler kimseye gitmez ya da oluşturma hatası çıkar.' },
 ['Component’i label’dan ayıran nedir?', 'Proje yöneticisinin tanımladığı ve sorumlusu olabilen sabit liste olması', 'Herkesin serbestçe yazabilmesi', 'Yalnızca Epic’te bulunması', 'JQL’de aranamaması', 'Label serbest metindir, component yönetilen listedir.']);
 
-k('version', 'Version (Sürüm)', {
+k('version', 'Sürüm (Version)', {
 tanim: 'Version, ürünün **belirli bir yayınını** temsil eder: 2.4.0, “Mart 2027 sürümü”. İssue’lar sürümlere iki alanla bağlanır: **Fix version** ve **Affects version**.',
 ise: 'Bir yayına nelerin girdiğini, ne kadarının bittiğini ve hangi sürümde hangi hatanın bulunduğunu gösterir.',
 nerede: 'Projenin **Releases** sayfasında ve issue alanlarında. Cloud’da arayüz çoğunlukla “release”, veri alanı “version” adını kullanır.',
@@ -644,7 +644,7 @@ ornek: '2.4.0 sayfasında 18 işten 15’inin bittiği görünür. Yayın günü
 hata: '- **İki alanı karıştırmak.** Affects: hata nerede var? Fix: nerede düzelecek?\n- **Yayınlanan sürümü işaretlememek.** ^unreleasedVersions()^ eski sürümleri de getirir.\n- **Tarihsiz sürüm.** Gecikme uyarısı çalışmaz.' },
 ['2.3.0’da bulunan ve 2.4.0’da düzeltilecek hata için doğru giriş hangisidir?', 'Affects version: 2.3.0, Fix version: 2.4.0', 'Affects version: 2.4.0, Fix version: 2.3.0', 'İkisi de 2.4.0', 'Yalnızca Label: 2.3.0', 'Affects hatanın bulunduğu, Fix düzeltileceği sürümdür.']);
 
-k('fix-version', 'Fix Version (Düzeltme Sürümü)', {
+k('fix-version', 'Düzeltme Sürümü (Fix Version)', {
 tanim: 'Fix version, işin **hangi sürümle kullanıcıya ulaşacağını** (ya da ulaştığını) gösteren alandır. Adında “fix” geçse de yalnızca hatalar için değil, Story ve Task için de kullanılır.',
 ise: 'Releases sayfasındaki ilerleme çubuğunu, sürüm notlarını ve Version Report’u besler. Destek ekibi “Bu düzeltme bende var mı?” sorusunu bu alanla cevaplar.',
 nerede: 'Issue’nun Details bölümünde **Fix versions**; JQL’de ^fixVersion = "2.4.0"^ veya ^fixVersion in unreleasedVersions()^.',
@@ -654,7 +654,7 @@ ornek: 'Sürüm sabahı Deniz şu sorguyu çalıştırır ve iki engel kalan iş
 hata: '- **Planlanan ile gerçekleşeni karıştırmak.** İş yetişmediyse alan güncellenmeli; yoksa sürüm notu yanlış çıkar.\n- **Birden fazla sürüm seçmek.** Yalnızca düzeltme gerçekten iki sürüme de gidiyorsa (ör. 2.3.1 ve 2.4.0) doğrudur.\n- **Her işe zorunlu yapmak.** Analiz işinin sürümü olmaz.' },
 ['fixVersion = "2.4.0" AND statusCategory != Done sorgusu neyi bulur?', '2.4.0’a girmesi planlanan ama bitmemiş işleri', '2.4.0’da bulunan hataları', 'Yayınlanmış bütün sürümleri', 'Silinmiş işleri', 'Sürüm öncesi kontrol için en yararlı sorgudur.']);
 
-k('labels', 'Labels (Etiketler)', {
+k('labels', 'Etiketler (Labels)', {
 tanim: 'Label, issue’ya eklenen **serbest metinli işarettir**. Önceden tanımlamak gerekmez, boşluk içeremez ve bütün sitede ortaktır.',
 ise: 'Alanlarla ifade edilemeyen, projeler arası ya da geçici ayrımlar için hızlı çözümdür: ^müşteri-isteği^, ^teknik-borç^, ^q1-hedef^.',
 nerede: 'Details bölümünde **Labels**; JQL’de ^labels = mobil^ veya ^labels in (seo, web)^; quick filter ve dashboard’larda.',
@@ -664,7 +664,7 @@ ornek: 'Üç ekip, müşteriden gelen işlere ^müşteri-isteği^ etiketi koyar.
 hata: '- **Yazım çeşitliliği.** ^mobil^, ^Mobil^, ^mobile^ üç ayrı etikettir. Küçük harf ve tire kuralı koyun, listeyi bir yerde yazılı tutun.\n- **Kalıcı alan yerine label.** Her işe girilen ve raporlanan bilgi özel alanı hak eder.\n- **labels != mobil sorgusu.** Hiç etiketi olmayan işleri getirmez; ^(labels != mobil OR labels is EMPTY)^ yazılmalıdır.' },
 ['labels != mobil sorgusu neden eksik sonuç verir?', 'Etiketi hiç olmayan işleri getirmez', 'Label aranamaz', 'Büyük harf ister', 'Yalnızca Epic’leri arar', 'Jira’da != boş alanları kapsamaz; ayrıca is EMPTY koşulu gerekir.']);
 
-k('story-points', 'Story Points (Hikâye Puanı)', {
+k('story-points', 'Hikâye Puanı (Story Points)', {
 tanim: 'Story Points, bir işin **saat olarak süresini değil, diğer işlere göre büyüklüğünü** ifade eden sayıdır. Emek, karmaşıklık ve belirsizlik birlikte düşünülür. Genellikle 1, 2, 3, 5, 8, 13 dizisi kullanılır.',
 ise: 'Bir sprinte ne kadar iş sığacağını geçmiş hıza bakarak kestirmeyi sağlar. Kişiden bağımsızdır: kıdemli de yeni başlayan da aynı işe 5 der, yalnızca süreleri farklıdır.',
 nerede: 'Backlog satırlarında, kartlarda, burndown ve velocity raporlarında. Alan adı company-managed projelerde **Story Points**, team-managed projelerde **Story point estimate** olur.',
@@ -674,7 +674,7 @@ ornek: 'Ekip “şifre sıfırlama metnini değiştir” işini 1 puan kabul ede
 hata: '- **1 puan = 1 gün demek.** O zaman saat kullanmak daha dürüsttür; puanın göreli olma avantajı kaybolur.\n- **Ekipleri puanla kıyaslamak.** Her ekibin cetveli farklıdır.\n- **Tek kişinin puan vermesi.** Tahmin, işi yapacak ekibin ortak sözüdür.' },
 ['Story Points neyi ölçer?', 'İşin diğer işlere göre büyüklüğünü', 'Kişinin performansını', 'Kaç saat süreceğini', 'İşin önceliğini', 'Göreli büyüklüktür; süreye velocity üzerinden ulaşılır.']);
 
-k('issue-type', 'Issue Type (İş Tipi)', {
+k('issue-type', 'İş Tipi (Issue Type)', {
 tanim: 'Issue type, kaydın **ne tür bir iş olduğunu** belirler. Cloud arayüzündeki yeni adı **Work type**. Simge, alanlar, workflow ve hiyerarşideki yer bu seçime bağlıdır.',
 ise: 'Aynı projede farklı işlere farklı form ve süreç vermeyi sağlar: Bug’da “Adımlar” alanı zorunlu, Story’de Story Points görünür olabilir.\n\n| Düzey | Tipler |\n| 1 | Epic |\n| 0 | Story, Task, Bug ve özel tipler |\n| -1 | Sub-task |',
 nerede: 'Create ekranında, kart simgesinde, JQL’de ^issuetype = Bug^.',
@@ -684,7 +684,7 @@ ornek: 'Satın alma ekibi “Satın Alma Talebi” tipini açar: Tutar ve Tedari
 hata: '- **Her durum için tip açmak.** “Acil Bug” tip değil, önceliktir.\n- **Yirmi tip.** Kullanıcı seçemez ve hep ilkini seçer.\n- **Tipi değiştirince kaybolan alan.** Yeni tipin ekranında olmayan alan gizlenir, veri durur; yine de önce kontrol et.' },
 ['Yeni bir issue type açmanın doğru gerekçesi nedir?', 'Farklı alan veya iş akışı gerektirmesi', 'Daha acil olması', 'Başka kişiye atanacak olması', 'Başka renkte görünmesinin istenmesi', 'Aciliyet için Priority, kişi için Assignee vardır.']);
 
-k('issue-key', 'Issue Key (İş Anahtarı)', {
+k('issue-key', 'İş Anahtarı (Issue Key)', {
 tanim: 'Issue key, her issue’nun **benzersiz kimliğidir**: proje anahtarı + tire + sıra numarası. ^ABC-11^, ABC projesinde açılan 11. kayıttır.',
 ise: 'Bir işten söz etmenin en kısa ve kesin yoludur. Toplantıda “şu ödeme işi” yerine “ABC-11” denir; sohbette, commit’te ve e-postada bağlantıya dönüşür.',
 nerede: 'Kartta, tarayıcı adresinde (^/browse/ABC-11^), branch ve commit adlarında, JQL’de ^key = ABC-11^.',
@@ -694,7 +694,7 @@ ornek: 'Elif pull request başlığına “ABC-11: kayıtlı kartla ödeme” ya
 hata: '- **Numaradan büyüklük çıkarmak.** ABC-500’e ulaşmış proje 500 işi bitirmiş demek değildir; numaralar yeniden kullanılmaz.\n- **Uzun proje anahtarı.** MOBILUYGULAMA-11 kimsenin diline yerleşmez.\n- **Commit’te anahtarı yanlış yazmak.** ABC-11 yerine ABC 11 bağlantı kurmaz.' },
 ['ABC-11 taşınıp XYZ-40 oldu. Eski bağlantı ne olur?', 'Yeni anahtara yönlenir', 'Hata verir', 'Başka bir issue açar', 'Yeni proje oluşturur', 'Jira taşınan kayıtların eski anahtarını yönlendirir.']);
 
-k('issue-link', 'Issue Link (İş Bağlantısı)', {
+k('issue-link', 'İş Bağlantısı (Issue Link)', {
 tanim: 'Issue link, iki issue arasındaki **anlamlı ilişkidir**. Her bağlantı iki yönde okunur: ABC-16 “blocks” ABC-11 ise ABC-11 “is blocked by” ABC-16’dır.',
 ise: 'Farklı projelerdeki işleri bile birbirine bağlar; engelleri, tekrarları ve bağımlılıkları görünür kılar.\n\n| Bağlantı | Ne zaman? |\n| blocks / is blocked by | Biri bitmeden diğeri başlayamıyorsa |\n| duplicates / is duplicated by | Aynı iş iki kez açıldıysa |\n| relates to | Bilmekte yarar varsa |\n| clones / is cloned by | Kopyalanarak oluşturulduysa |',
 nerede: 'Issue’da **Linked work items** bölümünde, Plans’ta bağımlılık çizgisi olarak, JQL’de ^issueLinkType = "is blocked by"^.',
@@ -704,7 +704,7 @@ ornek: 'Mobil ödeme işi, arka uç ekibinin başka projedeki işine bağlıdır
 hata: '- **Yönü ters kurmak.** “Bu iş şunu engelliyor” cümlesini sesli oku.\n- **Her şeyi relates to ile bağlamak.** Bilgi taşımaz.\n- **Hiyerarşi için link kullanmak.** Üst-alt ilişkisi [Parent](#parent-child) alanıdır.' },
 ['ABC-11’in başlaması için ABC-16’nın bitmesi gerekiyor. ABC-11 ekranında hangi ilişki görünmelidir?', 'is blocked by ABC-16', 'blocks ABC-16', 'duplicates ABC-16', 'clones ABC-16', 'Engellenen taraf ABC-11’dir.']);
 
-k('parent-child', 'Parent / Child (Üst / Alt İlişki)', {
+k('parent-child', 'Üst / Alt İlişki (Parent / Child)', {
 tanim: 'Parent/Child, issue’ların **hiyerarşik** bağıdır. Üstteki (Parent) kapsar, alttaki (Child) onun parçasıdır. Her issue’nun en çok bir üstü olur.',
 ise: 'Büyük hedeften günlük işe kadar tek zincir kurar. Üst kaydın ilerlemesi altındakilerden hesaplanır.',
 nerede: 'Issue’da **Parent** alanı ve yol izi; üst kayıtta **Child work items** listesi; Timeline’da açılır satırlar; JQL’de ^parent = ABC-10^.',

@@ -46,7 +46,7 @@ Share settings with an existing space=ABC Mobil (isteğe bağlı)
 !dc Data Center’da **Projects → Create project** yolu kullanılır ve team-managed seçeneği yoktur. Proje açmak **Jira Administrators** yetkisi ister.
 `, ['“Share settings with an existing space” seçeneğinin sonucu nedir?', 'İki proje aynı şemaları ortak kullanır', 'Issue’lar kopyalanır', 'Kullanıcılar silinir', 'Proje arşivlenir', 'Ortak kullanım olduğu için birinde yapılan şema değişikliği diğerini de etkiler.']);
 
-t('company-managed', 'Company-managed project', 6, `
+t('company-managed', 'Şirket yönetimli proje (Company-managed)', 6, `
 Company-managed (eski adıyla **classic**) projelerde ayarlar **site düzeyindeki şemalardan** gelir ve Jira yöneticisi tarafından yönetilir. Birden çok projenin aynı süreci paylaşması için tasarlanmıştır.
 
 ## Yapı: proje şemalara bağlanır
@@ -77,7 +77,7 @@ XYZ Web Sitesi
 !dikkat Ortak şemayı düzenlemeden önce **kaç projenin kullandığına** bak. Şema listesinde bağlı projeler yazar. Yalnızca bir proje için farklılık gerekiyorsa şemayı kopyala, kopyayı düzenle.
 `, ['Ortak bir workflow’da yaptığın değişiklik neyi etkiler?', 'O workflow’u kullanan bütün projeleri', 'Yalnızca açtığın projeyi', 'Yalnızca yeni issue’ları', 'Hiçbir şeyi', 'Şemalar paylaşılır; bu hem en büyük gücü hem en büyük riskidir.']);
 
-t('team-managed', 'Team-managed project', 6, `
+t('team-managed', 'Ekip yönetimli proje (Team-managed)', 6, `
 Team-managed (eski adıyla **next-gen**) projede bütün ayarlar **projenin içindedir**. Proje yöneticisi, Jira yöneticisini beklemeden issue tipi, alan, workflow ve erişimi değiştirir. Yalnızca Cloud’da vardır.
 
 ## Company-managed ile karşılaştırma
@@ -207,7 +207,7 @@ Role*=Member
 5. Yalnızca bazı kayıtlar görünmüyorsa [issue security](#issue-security) düzeyi olabilir.
 `, ['Kullanıcı siteye girebiliyor ama projeyi göremiyor. En olası eksik nedir?', 'Projede rolü veya Browse Projects izni yok', 'Profil fotoğrafı yok', 'Sprint başlamamış', 'Tarayıcısı eski', 'Ürün erişimi ile proje erişimi ayrı adımlardır.']);
 
-t('roller', 'Roller', 6, `
+t('roller', 'Roller (Roles)', 6, `
 **Proje rolü**, kişilerin o projedeki görevidir. Aynı kişi ABC’de yönetici, XYZ’de yalnızca izleyici olabilir. Roller, izinleri tek tek kişilere değil göreve bağlamayı sağlar.
 
 ## Hazır roller
@@ -244,7 +244,7 @@ Permission scheme: **Edit work items** izni
 !dikkat Herkesi Administrator yapma. Bir kişinin iyi niyetle sildiği statü, bütün ekibin panosunu değiştirir. İki yönetici yeterlidir: biri izinliyken diğeri müdahale eder.
 `, ['İzni kişiye değil role vermenin yararı nedir?', 'Aynı şema birçok projede farklı kişilerle kullanılabilir', 'Sayfa daha hızlı açılır', 'Lisans ücretsiz olur', 'Issue’lar silinemez', 'Şema sabit kalır; her proje role kendi kişilerini koyar.']);
 
-t('proje-izinler', 'İzinler', 7, `
+t('proje-izinler', 'İzinler (Permissions)', 7, `
 Jira’da üç izin katmanı vardır. Sorunu doğru katmanda aramak zaman kazandırır.
 
 | Katman | Örnek | Kim ayarlar? |
@@ -316,7 +316,7 @@ Yönetici aynı işi proje listesinden de yapabilir.
 - Bir projenin yalnızca **bir** kategorisi olabilir; ikinci bir boyut gerekiyorsa adlandırma kuralı kullan.
 `, ['Kategori atanınca projede ne değişir?', 'Yalnızca gruplanması ve aranması kolaylaşır', 'İzinleri değişir', 'Workflow’u değişir', 'Issue’ları taşınır', 'Kategori yalnızca sınıflandırmadır.']);
 
-t('bilesenler', 'Bileşenlerin yönetimi', 5, `
+t('bilesenler', 'Bileşenlerin yönetimi (Components)', 5, `
 Kavramı [Component](#component) sayfasında gördün; burada proje yöneticisi olarak bileşen listesini nasıl kurup yaşatacağın anlatılıyor.
 
 ## Bileşen oluşturma
@@ -355,7 +355,7 @@ project = ABC AND component = "Bildirim" AND created >= -90d
 !not Atlassian, yazılım bileşenlerini ayrı ürünü **Compass** ile de yönetir. Sitende Compass bağlıysa Components sayfası oradaki kataloğu gösterebilir; proje içi bileşenlere dönmek ayardan mümkündür.
 `, ['Bir bileşeni silerken bağlı issue’lar için ne yapabilirsin?', 'Başka bir bileşene aktarabilirsin', 'Hiçbir şey, issue’lar silinir', 'Otomatik Done olurlar', 'Epic’e dönüşürler', 'Silme penceresi hedef bileşen seçmene izin verir.']);
 
-t('surumler', 'Sürümler', 6, `
+t('surumler', 'Sürümler (Versions)', 6, `
 Sürümler (**Releases** sayfası), “Bu yayında ne var ve hazır mıyız?” sorusunu cevaplar. Kavram için [Version](#version), alan için [Fix Version](#fix-version) sayfalarına bak.
 
 ## Sürüm açma
@@ -391,7 +391,7 @@ Sürüm sayfasındaki **Release notes** seçeneği işleri tipe göre listeler. 
 !dikkat Yanlışlıkla **Release** dediysen panik yapma: sürümün **…** menüsünden **Unrelease** seçilir.
 `, ['Yayın anında açık kalan işler için Jira ne önerir?', 'Sonraki sürüme taşımayı ya da bırakmayı', 'Silmeyi', 'Otomatik Done yapmayı', 'Projeyi arşivlemeyi', 'Release penceresi açık işler için karar ister.']);
 
-t('proje-arsivleme', 'Proje arşivleme', 5, `
+t('proje-arsivleme', 'Proje arşivleme (Archive)', 5, `
 Arşivleme, biten bir projeyi **silmeden ortadan kaldırmaktır**. Kayıtlar korunur, listelerden ve aramadan çıkar. Cloud’da **Premium ve Enterprise** planlarda bulunur.
 
 ## Arşivlenince ne olur?
@@ -428,7 +428,7 @@ Arşiv düğmesi yoktur. Yaklaşık aynı sonucu şöyle alırsın:
 !dc Data Center’da proje arşivleme de issue arşivleme de Data Center lisansıyla gelir; System yöneticisi proje listesinden yapar.
 `, ['Arşivlenen projenin issue’ları için hangisi doğrudur?', 'Aramada çıkmaz ama bağlantısıyla okunabilir', 'Kalıcı silinir', 'Düzenlenmeye devam eder', 'Başka projeye taşınır', 'Veri korunur, salt okunur olur ve geri yüklenebilir.']);
 
-t('proje-silme', 'Proje silme', 4, `
+t('proje-silme', 'Proje silme (Delete)', 4, `
 Silme, projeyle birlikte **bütün issue’ları, yorumları, ekleri, bileşen ve sürümleri** kaldırır. Cloud’da proje önce çöp kutusuna (**Trash**) gider, **60 gün** sonra kalıcı olarak silinir.
 
 ## Önce sor: gerçekten silmeli miyim?
@@ -460,7 +460,7 @@ Team-managed projeyi proje yöneticisi de silebilir.
 /* ------------------------------------------------------------------ */
 module({ id: 'issues', key: 'ISS', level: 2, title: 'Görev (Issue) Yönetimi', desc: 'Jira’da geçirdiğin zamanın çoğu burada. On sekiz işlem; her biri senaryosu, adımları ve püf noktasıyla.' });
 
-t('issue-olusturma', 'Issue oluşturma', 6, `
+t('issue-olusturma', 'İş kaydı oluşturma (Create issue)', 6, `
 !ornek **Senaryo:** Elif toplantıdan çıktı; kullanıcıların kayıtlı kartla ödeme yapabilmesi kararlaştırıldı. İşi unutmadan, başkasının da anlayacağı biçimde kaydetmesi gerekiyor.
 
 ## Create penceresiyle
@@ -499,7 +499,7 @@ Priority=High
 !ipucu Zorunlu alan yıldızla (*) işaretlidir. Zorunlu alanlar fazlaysa kullanıcılar “.” yazıp geçer. Proje yöneticisiysen zorunlu alanı, raporda gerçekten kullandıklarınla sınırla.
 `, ['Özet alanına hangisi yazılmalıdır?', 'Ödeme: 3D Secure dönüşünde boş ekran', 'ACİL HATA', 'Test', 'Bugünkü toplantıda konuştuğumuz konu', 'Yer ve belirti birlikte verildiğinde kayıt açılmadan anlaşılır.']);
 
-t('issue-duzenleme', 'Issue düzenleme', 4, `
+t('issue-duzenleme', 'İş kaydı düzenleme (Edit issue)', 4, `
 !ornek **Senaryo:** Açılan Story’nin kapsamı değişti: süresi dolan kartlar listede gri görünecek. Kayıt güncellenmeli ve ekip fark etmeli.
 
 ## Yerinde düzenleme
@@ -524,7 +524,7 @@ Cloud’da ayrı bir “düzenle” ekranına gerek yoktur; alanın üstüne tı
 !dc Data Center’da **Edit** (kısayol ^e^) bütün alanları tek formda açar; yerinde düzenleme de vardır.
 `, ['Kapsamı değiştirdiğinde ekibin fark etmesini en iyi ne sağlar?', 'Yorum yazıp ilgilileri @ ile anmak', 'Sayfayı yenilemek', 'Özeti büyük harf yapmak', 'Issue’yu silip yeniden açmak', 'Anılan kişiye doğrudan bildirim gider ve karar kayda geçer.']);
 
-t('issue-silme', 'Issue silme', 4, `
+t('issue-silme', 'İş kaydı silme (Delete issue)', 4, `
 !ornek **Senaryo:** Can yanlışlıkla aynı hatayı iki kez açtı. Fazla kaydı ortadan kaldırmak istiyor.
 
 ## Önce: silmek yerine kapat
@@ -553,7 +553,7 @@ Seçenek görünmüyorsa **Delete work items** iznin yoktur. Bu genellikle bilin
 !ipucu Premium planlarda tek tek issue **arşivlenebilir**. Panodan ve aramadan kalkar, geri getirilebilir. Silmeye en iyi seçenek budur.
 `, ['İki kez açılan bir hata kaydı için en doğru işlem nedir?', 'Birini Duplicate olarak kapatıp asılına bağlamak', 'İkisini de silmek', 'İkisini de açık bırakmak', 'Yeni bir Epic açmak', 'Bilgi kaybolmaz ve tekrar açılma oranı ölçülebilir kalır.']);
 
-t('issue-kopyalama', 'Issue kopyalama (Clone)', 4, `
+t('issue-kopyalama', 'İş kaydı kopyalama (Clone)', 4, `
 !ornek **Senaryo:** Her ay aynı on maddelik “ay sonu kapanışı” işi açılıyor. Zeynep sıfırdan yazmak istemiyor.
 
 ## Clone adımları
@@ -584,7 +584,7 @@ Her ay elle kopyalamak yerine bir şablon issue tut ve [otomasyon](#automation-n
 !dikkat Kopyadaki eski tarihleri, sprinti ve Fix version’ı kontrol et. Mart tarihli bir Nisan işi, açıldığı an “gecikmiş” görünür.
 `, ['Clone işleminde hangisi kopyalanmaz?', 'Yorumlar', 'Açıklama', 'Öncelik', 'Etiketler', 'Yorum ve geçmiş asıl kayda aittir.']);
 
-t('issue-tasima', 'Issue taşıma (Move)', 5, `
+t('issue-tasima', 'İş kaydı taşıma (Move)', 5, `
 !ornek **Senaryo:** Bir müşteri hatası Web projesine (XYZ) açılmış ama sorun mobil uygulamada. Kaydın ABC projesine geçmesi gerekiyor.
 
 ## Move adımları
@@ -617,7 +617,7 @@ Proje ve tip, Statü eşleme, Alanlar, Onay
 !ipucu Yüzlerce kaydı taşıyacaksan önce iki kayıtla dene; kaybolan alanı baştan görürsün.
 `, ['Taşınan issue’nun yorumlarına ne olur?', 'Korunur', 'Silinir', 'Eski projede kalır', 'PDF olarak eklenir', 'Yorum, ek ve geçmiş kayıtla birlikte gelir; component ve version eşleme ister.']);
 
-t('issue-atama', 'Issue atama', 4, `
+t('issue-atama', 'İş kaydı atama (Assign)', 4, `
 !ornek **Senaryo:** Pazartesi sabahı panoda dört sahipsiz kart var. Scrum Master Can, herkesin ne yapacağının belli olmasını istiyor.
 
 ## Atama yolları
@@ -646,7 +646,7 @@ project = ABC AND sprint in openSprints() AND assignee is EMPTY
 !dikkat Atama, kişinin işi kabul ettiği anlamına gelmez. Başka ekipten birine iş atıyorsan önce konuş; yoksa kart haftalarca bekler.
 `, ['Aradığın kişi Assignee listesinde yoksa ilk neye bakarsın?', 'Projede rolü ve Assignable User izni var mı', 'Kartın rengi', 'Sprintin adı', 'Tarayıcı geçmişi', 'Liste yalnızca atanabilir kullanıcıları gösterir.']);
 
-t('oncelik-degistirme', 'Öncelik değiştirme', 4, `
+t('oncelik-degistirme', 'Öncelik değiştirme (Priority)', 4, `
 !ornek **Senaryo:** “Medium” açılan hata, müşteri destek verisine göre ödemelerin %10’unu etkiliyor. Önceliğin yükseltilmesi ve nedeninin görünmesi gerekiyor.
 
 ## Adımlar
@@ -676,7 +676,7 @@ priority >= High AND resolution is EMPTY AND updated <= -14d
 !not Service Management projelerinde öncelik, **Impact** ve **Urgency** alanlarından otomatik hesaplanabilir.
 `, ['Priority değişince kartın backlog sırası ne olur?', 'Kendiliğinden değişmez, ayrıca taşınmalıdır', 'En üste çıkar', 'En alta iner', 'Kart silinir', 'Sırayı Rank belirler; öncelik ayrı bir alandır.']);
 
-t('durum-degistirme', 'Durum değiştirme', 5, `
+t('durum-degistirme', 'Durum değiştirme (Status)', 5, `
 !ornek **Senaryo:** Elif kartı bitirdi, incelemeye gönderecek. Panoda kartı sürüklediğinde bazı kolonlar kabul etmiyor.
 
 ## Üç yol
@@ -705,7 +705,7 @@ TO DO, IN PROGRESS, IN REVIEW, DONE
 !dikkat Kartı geri taşımak ayıp değildir. Testten dönen işi “Testing”de bırakıp yorumla düzeltmek, sürenin nerede geçtiğini gizler.
 `, ['Kartı sürüklerken hedef kolon kabul etmiyorsa en olası neden nedir?', 'Workflow’da o geçiş tanımlı değildir', 'Kart çok eskidir', 'Özet kısadır', 'Sprint hedefi yoktur', 'Pano yalnızca iş akışının izin verdiği geçişleri yapar.']);
 
-t('aciklama-yazma', 'Açıklama yazma', 5, `
+t('aciklama-yazma', 'Açıklama yazma (Description)', 5, `
 !ornek **Senaryo:** Mert sprintin ilk günü üç kart açıyor. İkisinde açıklama boş, üçüncüsünde “Toplantıda konuştuğumuz gibi” yazıyor. Toplantıda o yoktu.
 
 Açıklama, **o toplantıda olmayan birinin** işi yapabilmesi için yazılır.
@@ -748,7 +748,7 @@ Bitti sayılma koşulu
 !dikkat Parola, kart numarası, müşteri kimlik bilgisi açıklamaya yazılmaz. Alan temizlense bile eski hâli History’de kalır.
 `, ['Hangisi doğrulanabilir bir kabul kriteridir?', 'Kart listesi 2 saniye içinde açılır', 'Kullanıcı dostu olmalı', 'Hızlı çalışmalı', 'Güzel görünmeli', 'Ölçülebilen ölçüt “bitti mi?” tartışmasını bitirir.']);
 
-t('yorum-ekleme', 'Yorum ekleme', 4, `
+t('yorum-ekleme', 'Yorum ekleme (Comment)', 4, `
 !ornek **Senaryo:** Mert, kartın süresi dolmuşsa ne gösterileceğini bilmiyor. Sohbetten sorsa cevap kaybolacak.
 
 ## Adımlar
@@ -774,7 +774,7 @@ Yorumlarda netleşen karar **açıklamaya** da işlenmeli. Kırk yorumun yirmi �
 !ipucu Activity bölümünde sıralamayı “Newest first” yaparsan uzun tartışmalarda son duruma hemen ulaşırsın.
 `, ['Yorumlarda alınan önemli bir kararla ne yapılmalı?', 'Açıklamaya da işlenmeli', 'Yorumda bırakılmalı', 'Yeni proje açılmalı', 'Silinmeli', 'Açıklama işin güncel hâlini, yorumlar oraya nasıl gelindiğini anlatır.']);
 
-t('dosya-ekleme', 'Dosya ekleme', 4, `
+t('dosya-ekleme', 'Dosya ekleme (Attachment)', 4, `
 !ornek **Senaryo:** Zeynep’in bulduğu hata yalnızca bazı cihazlarda oluyor. On satır anlatmak yerine 20 saniyelik ekran kaydı ekleyecek.
 
 ## Ekleme yolları
@@ -802,7 +802,7 @@ Yaşayan belgeyi ek olarak koyma: “teklif_son_v3_final.docx” altı ay sonra 
 !dikkat Ekran görüntüsünde müşteri adı, e-posta veya kart bilgisi varsa eklemeden önce kapat. Ek silindiğinde de dosya adı History’de görünmeye devam eder.
 `, ['Sürekli güncellenen bir tasarım dosyası issue’ya nasıl eklenmeli?', 'Bağlantı olarak', 'Her gün yeni ek olarak', 'Ekran görüntüsü olarak', 'Özete yazılarak', 'Bağlantı her zaman son sürümü gösterir.']);
 
-t('etiket-ekleme', 'Etiket ekleme', 4, `
+t('etiket-ekleme', 'Etiket ekleme (Labels)', 4, `
 !ornek **Senaryo:** Üç ayrı projede müşteriden gelen istekler var. Deniz bunları tek listede görmek istiyor ama yeni alan açtırmak istemiyor.
 
 ## Adımlar
@@ -838,7 +838,7 @@ Sözlüğü projenin açıklamasında veya Confluence’ta tut.
 !dikkat Aynı etiketin büyük-küçük harfli iki yazımı listede ayrı görünür. Yanlış yazımı düzeltmek için o etiketi taşıyan kayıtları bulup toplu değiştir.
 `, ['Toplu etiket eklerken eskilerin korunması için ne seçilir?', 'Add to existing', 'Replace all', 'Clear field', 'Delete', 'Replace all bütün eski etiketleri siler.']);
 
-t('alt-gorev-olusturma', 'Alt görev oluşturma', 4, `
+t('alt-gorev-olusturma', 'Alt görev oluşturma (Sub-task)', 4, `
 !ornek **Senaryo:** “Kayıtlı kartla ödeme” işinde arka uç, arayüz ve test ayrı kişilerde. Günlük toplantıda kimin nerede olduğu anlaşılmıyor.
 
 ## Adımlar
@@ -867,7 +867,7 @@ Swimlane ayarını **Stories** (company-managed) ya da **Group by: Subtask** (te
 !dikkat Alt görevlerin hepsi bitince üst iş kendiliğinden “Done” olmaz. Bu bilinçlidir, çünkü son kontrol gerekir. İstersen otomasyonla ilerletebilirsin: “All subtasks are done → transition parent”.
 `, ['Bütün alt görevler Done olunca üst iş ne olur?', 'Kendiliğinden değişmez; elle ya da otomasyonla ilerletilir', 'Otomatik Done olur', 'Silinir', 'Epic’e dönüşür', 'Varsayılan davranış üst işi olduğu gibi bırakır.']);
 
-t('issue-baglama', 'Görevleri birbirine bağlama', 4, `
+t('issue-baglama', 'Görevleri birbirine bağlama (Link)', 4, `
 !ornek **Senaryo:** Elif’in işi, Mert’in düzelteceği hata bitmeden test edilemiyor. Bu bağımlılık planlama toplantısında görünmezse iş sprinte alınır ve takılır.
 
 ## Bağlantı kurma
@@ -930,7 +930,7 @@ project = ABC AND fixVersion = "2.4.0" AND statusCategory != Done
 `, ['Toplu işlemden önce bildirim seli nasıl önlenir?', 'Send notification kutusu kapatılarak', 'Tarayıcı kapatılarak', 'Issue’lar silinerek', 'Proje arşivlenerek', 'Sihirbazdaki bu seçenek her değişiklik için e-posta gönderimini belirler.'],
 ['Cloud’da bir seferde en çok kaç kayıt toplu değiştirilebilir?', '1000', '50', '250', 'Sınırsız', 'Daha fazlası için sorguyu parçalara böl ya da otomasyon/API kullan.']);
 
-t('issue-history', 'Issue History (Geçmiş)', 4, `
+t('issue-history', 'İş kaydı geçmişi (Issue History)', 4, `
 !ornek **Senaryo:** Bir işin bitiş tarihi iki kez ertelenmiş. Yönetici “Kim, ne zaman, neden?” diye soruyor.
 
 ## Geçmişi açma
@@ -961,7 +961,7 @@ status CHANGED FROM Testing TO "In Progress"
 !dikkat History suçlu bulma aracı değildir. Aynı değişiklik sık sık oluyorsa (ör. tarihler hep erteleniyorsa) kişiye değil sürece bak.
 `, ['History’de bir satırı kim silebilir?', 'Hiç kimse', 'Assignee', 'Reporter', 'Proje yöneticisi', 'Geçmiş değiştirilemez; bu yüzden denetimde güvenilirdir.']);
 
-t('watchers', 'Watchers (İzleyenler)', 3, `
+t('watchers', 'İzleyenler (Watchers)', 3, `
 !ornek **Senaryo:** Müşteri temsilcisi Deniz, ödeme hatasını kendisi düzeltmeyecek ama düzeldiği an müşteriyi arayacak.
 
 **Watcher**, bir issue’dan sorumlu olmayan ama **gelişmelerden haberdar olmak isteyen** kişidir. Assignee’nin aksine sayısı sınırsızdır.
@@ -991,7 +991,7 @@ watcher = currentUser() AND resolution is EMPTY
 !ipucu E-posta kalabalığının baş nedeni **Autowatch**’tır. Personal settings’ten kapatırsan yalnızca kendin seçtiklerini izlersin.
 `, ['Sorumlu olmayan ama sonucu öğrenmek isteyen kişi ne olarak eklenir?', 'Watcher', 'Assignee', 'Component lead', 'Epic', 'Watcher bildirim alır, sorumluluk almaz.']);
 
-t('voters', 'Voters (Oy verenler)', 3, `
+t('voters', 'Oy verenler (Voters)', 3, `
 !ornek **Senaryo:** Aynı istek on farklı kişiden geliyor. Herkes “bende de var” yorumu yazınca konuşma okunmaz hâle geliyor.
 
 **Vote**, “bu benim için de önemli” demenin sessiz yoludur. Yorum üretmez, sayı üretir.
@@ -1023,7 +1023,7 @@ Oy, **Jira’ya girebilen** kişilerin ilgisini ölçer; müşterilerin değil. 
 /* ===== Scrum ve Agile ===== */
 (() => {
 const { module, topic: t } = JA;
-module({ id: 'scrum', key: 'SCR', level: 2, title: 'Scrum ve Agile Yönetimi', desc: 'Scrum’ı tanımlarla değil, ABC Mobil ekibinin iki haftalık gerçekçi sprinti üzerinden öğren: backlog’dan velocity’ye.' });
+module({ id: 'scrum', key: 'SCR', level: 2, title: 'Scrum ve Çevik (Agile) Yönetim', desc: 'Scrum’ı tanımlarla değil, ABC Mobil ekibinin iki haftalık gerçekçi sprinti üzerinden öğren: backlog’dan velocity’ye.' });
 
 t('scrum-nedir', 'Scrum nedir?', 6, `
 Scrum, karmaşık işleri **kısa ve sabit süreli dönemlerde** teslim etmeye yarayan hafif bir çerçevedir. Ne yapılacağını değil, nasıl birlikte çalışılacağını tarif eder: az sayıda rol, toplantı ve çıktı.
@@ -1057,7 +1057,7 @@ Bu modül boyunca **ABC Mobil** ekibini izleyeceğiz: ürün sahibi Deniz, Scrum
 `, ['Backlog’un sırasından kim sorumludur?', 'Product Owner', 'Scrum Master', 'Test uzmanı', 'Jira yöneticisi', 'Ürünün değerinden ve önceliklerden Product Owner sorumludur.'],
 ['Scrum hangi işe en az uygundur?', 'Saatlik gelen destek talepleri', 'Yeni ürün geliştirme', 'Mobil uygulama özellikleri', 'Kademeli web sitesi yenilemesi', 'Sabit dönem planı, öngörülemeyen anlık işte tutmaz.']);
 
-t('agile-nedir', 'Agile nedir?', 5, `
+t('agile-nedir', 'Çevik çalışma nedir? (Agile)', 5, `
 Agile (çeviklik), belirsizliği yüksek işlerde **küçük adımlarla ilerleyip geri bildirimle yön bulma** anlayışıdır. 2001’de yazılan Agile Manifestosu dört tercih sıralar; sağdakiler değersiz değildir ama soldakiler önce gelir.
 
 | Öncelik verilen | Karşısındaki |
@@ -1120,7 +1120,7 @@ Kural basittir: işi küçük parçalayabiliyorsan kısalt. Süreyi seçtikten s
 !dikkat Sprint’i “mini şelale” yapma: ilk hafta kodla, ikinci hafta test et. Test son iki güne yığılır. İşleri tek tek sona kadar götür.
 `, ['Sprint uzunluğu neden sık değiştirilmemelidir?', 'Velocity karşılaştırması anlamsızlaşır', 'Jira izin vermez', 'Issue’lar silinir', 'Lisans ücreti artar', 'Aynı sürede biten işler kıyaslanınca hız ölçümü işe yarar.']);
 
-t('product-backlog', 'Product Backlog', 6, `
+t('product-backlog', 'Ürün İş Listesi (Product Backlog)', 6, `
 Product Backlog, ürün için gereken her şeyin **tek ve sıralı listesidir**. Hiçbir zaman “tamamlanmaz”; ürün yaşadıkça değişir. Sahibi Product Owner’dır.
 
 ## İyi bir backlog: DEEP
@@ -1159,7 +1159,7 @@ project = ABC AND sprint is EMPTY AND statusCategory = "To Do" AND updated <= -1
 :::
 `, ['Refinement’ın hedefi nedir?', 'Sıradaki bir-iki sprintlik işi hazır hâle getirmek', 'Bütün backlog’u ayrıntılandırmak', 'Sprinti kapatmak', 'Performans değerlendirmek', 'Uzaktaki işler değişeceği için erken ayrıntı israftır.']);
 
-t('sprint-backlog', 'Sprint Backlog', 4, `
+t('sprint-backlog', 'Sprint İş Listesi (Sprint Backlog)', 4, `
 Sprint Backlog üç şeyin toplamıdır: **sprint hedefi** (neden), **seçilen işler** (ne) ve **plan** (nasıl). Product Backlog ürün sahibinin, Sprint Backlog geliştiricilerindir.
 
 :::backlog Jira’da sprint kutusu hedefiyle birlikte
@@ -1192,7 +1192,7 @@ Sprint Backlog donmuş değildir; iş öğrenildikçe alt görev eklenir. Ancak 
 !ipucu Her sprintte kapasitenin %15–20’sini boş bırakmak, sürpriz işlere karşı en ucuz sigortadır.
 `, ['Sprint Backlog hangi üç parçadan oluşur?', 'Hedef, seçilen işler, plan', 'Epic, Story, Task', 'Burndown, velocity, CFD', 'Rol, izin, şema', 'Neden, ne ve nasıl sorularının cevabıdır.']);
 
-t('sprint-planning', 'Sprint Planning', 7, `
+t('sprint-planning', 'Sprint Planlama (Sprint Planning)', 7, `
 Sprint Planning, sprinti başlatan toplantıdır. İki haftalık sprint için en çok **4 saat**; iyi hazırlanmış backlog ile 1,5 saat yeter. Üç soruya cevap verir.
 
 ## 1. Neden? Sprint hedefi
@@ -1230,7 +1230,7 @@ Ekip ilk birkaç günün işlerini alt görevlere böler. Hepsini ayrıntıland�
 !dikkat Kapasiteyi yöneticinin “bir tane daha sığar” baskısıyla aşma. Taşan iş ekstra teslim değil, yarım iş demektir.
 `, ['Sprint’e alınacak iş miktarı neye göre belirlenir?', 'Geçmiş velocity ve o sprintteki gerçek kapasiteye göre', 'Backlog’daki iş sayısına göre', 'Yöneticinin isteğine göre', 'Takvimdeki gün sayısına göre', 'Geçmiş hız, izin ve tatillere göre uyarlanır.']);
 
-t('daily-scrum', 'Daily Scrum', 4, `
+t('daily-scrum', 'Günlük Toplantı (Daily Scrum)', 4, `
 Daily Scrum, geliştiricilerin sprint hedefine göre **günü yeniden planladığı** 15 dakikadır. Yöneticiye rapor toplantısı değildir.
 
 ## Jira panosuyla 15 dakika
@@ -1267,7 +1267,7 @@ Panoyu yürürken işi olmayan kişi görünmez kalabilir; sonda “kartı geçm
 !ipucu Dağıtık ekiplerde yazılı daily işe yarar: herkes saat 10’a kadar kartına tek satır yorum yazar.
 `, ['Daily Scrum’da panoyu sağdan sola yürümenin nedeni nedir?', 'Bitmeye en yakın işleri öne almak', 'Kartların daha güzel görünmesi', 'Jira’nın zorunlu kılması', 'Yeni iş eklemek', 'Yeni işe başlamak yerine süreni bitirmeye odaklanılır.']);
 
-t('sprint-review', 'Sprint Review', 4, `
+t('sprint-review', 'Sprint Değerlendirme (Sprint Review)', 4, `
 Sprint Review’da ekip, sprint sonunda ortaya çıkan **çalışan ürünü** paydaşlara gösterir ve geri bildirime göre backlog’u uyarlar. Sunum değil, çalışma toplantısıdır. İki haftalık sprintte en çok 2 saat.
 
 ## Hazırlık (Jira’da 10 dakika)
@@ -1295,7 +1295,7 @@ Toplantı sırasında biri backlog’da **+ Create** ile not alır. “Kart son 
 !dikkat %90 biten iş gösterilmez, “neredeyse bitti” denmez. Yarım iş backlog’a döner. Aksi hâlde paydaşlar yakında kullanabileceklerini sanır.
 `, ['Review’da hangi işler gösterilir?', 'Yalnızca tamamen biten işler', '%90’ı biten işler', 'Bütün backlog', 'Gelecek sprint planı', 'Yarım işi göstermek yanlış beklenti yaratır.']);
 
-t('sprint-retrospective', 'Sprint Retrospective', 5, `
+t('sprint-retrospective', 'Geriye Bakış (Sprint Retrospective)', 5, `
 Retrospektif, ekibin **nasıl çalıştığına** baktığı toplantıdır. Ürün değil, süreç konuşulur. Sonucu bir-iki somut iyileştirmedir; iki haftalık sprintte en çok 1,5 saat.
 
 ## Veriyle başla
@@ -1328,7 +1328,7 @@ Retro kararlarının çoğu, kimse sahiplenmediği için uygulanmaz.
 !ipucu Aynı format üç retrodan sonra körleştirir. Arada “yelkenli” (rüzgâr, çapa, kayalık) ya da zaman çizelgesi gibi farklı bir yöntem dene.
 `, ['Retro kararının uygulanma ihtimalini en çok ne artırır?', 'Sahibi olan bir iş olarak sonraki sprinte almak', 'Toplantı notuna yazmak', 'Çok sayıda karar almak', 'Yöneticiye e-posta atmak', 'Sahipsiz ve plansız karar genellikle unutulur.']);
 
-t('sprint-olusturma', 'Sprint oluşturma', 4, `
+t('sprint-olusturma', 'Sprint oluşturma (Create sprint)', 4, `
 ## Ön koşullar
 - Proje Scrum şablonuyla açılmış olmalı ya da sprint özelliği açık olmalı.
   - Team-managed: Space settings → **Features** → **Sprints**
@@ -1362,7 +1362,7 @@ Sprint goal=Kullanıcı kayıtlı kartıyla güvenle ödeyebilsin
 !dikkat Sprint **panoya**, issue ise **projeye** aittir. İki projeyi kapsayan panoda açılan sprint iki projenin işlerini de alabilir. “Bu sprint nereden geldi?” sorusunun nedeni genelde budur.
 `, ['“Create sprint” düğmesi görünmüyorsa company-managed projede ne kontrol edilir?', 'Scrum board ve Manage sprints izni', 'Profil fotoğrafı', 'Story Points değeri', 'Label listesi', 'Kanban panosunda sprint yoktur; izin eksikse düğme de görünmez.']);
 
-t('sprint-baslatma', 'Sprint başlatma', 4, `
+t('sprint-baslatma', 'Sprint başlatma (Start sprint)', 4, `
 Sprint başlayana kadar işler yalnızca Backlog’dadır. **Start sprint** dediğinde Board’a gelir ve burndown ölçümü başlar.
 
 ## Başlatmadan önce son kontrol
@@ -1397,7 +1397,7 @@ Aynı projede iki ekip çalışıyorsa yönetici **Parallel sprints** özelliği
 !ipucu Başlangıç tarihi ileri alınsa da ölçüm düğmeye bastığın an başlar. Pazartesi planladıysan cuma akşamından başlatma.
 `, ['Tahmini olmayan bir iş burndown’ı nasıl etkiler?', 'Puanı olmadığı için grafikte görünmez', 'Grafiği sıfırlar', 'Sprinti kapatır', 'Çift sayılır', 'Burndown, kalan puanları toplar; puansız iş katkı yapmaz.']);
 
-t('sprint-tamamlama', 'Sprint tamamlama', 4, `
+t('sprint-tamamlama', 'Sprint tamamlama (Complete sprint)', 4, `
 Sprint süresi dolunca kendiliğinden kapanmaz; biri **Complete sprint** demelidir. Bu an, velocity’ye yazılacak puanı belirler.
 
 ## Kapatmadan önce
@@ -1487,7 +1487,7 @@ Ekip aynı anda üç üründe çalışıyorsa tek hedef zorlanır. Dürüst çö
 !ipucu Daily Scrum’da panoya bakmadan önce hedefi sesli oku. On saniye sürer, yan işlere kaymayı azaltır.
 `, ['En iyi sprint hedefi hangisidir?', 'Kullanıcı kayıtlı kartıyla güvenle ödeyebilsin', 'Beş işi bitirmek', 'Backend işleri', 'Daha çok çalışmak', 'Değeri anlatır ve ulaşılıp ulaşılmadığı doğrulanabilir.']);
 
-t('story-point-hesaplama', 'Story Point hesaplama', 7, `
+t('story-point-hesaplama', 'Hikâye puanı hesaplama (Story Points)', 7, `
 Story Point “hesaplanmaz”, **karşılaştırılır**. Yöntem: bir referans iş seç, diğerlerini ona göre konumlandır.
 
 ## Üç boyut
@@ -1525,7 +1525,7 @@ Puanlar üst işe (Story, Task, Bug) girilir, alt göreve girilmez. Alanın gör
 `, ['Bir iş 21 puan gibi görünüyorsa ne yapılmalı?', 'Daha küçük işlere bölünmeli', 'En iyi geliştiriciye verilmeli', '13’e yuvarlanmalı', 'Puansız bırakılmalı', 'Büyük tahmin, işin yeterince anlaşılmadığını gösterir.'],
 ['Hangi üçlü Story Point’i belirler?', 'Emek, karmaşıklık, belirsizlik', 'Saat, maliyet, kâr', 'Öncelik, etiket, sürüm', 'Kıdem, maaş, deneyim', 'Kişiden bağımsız, işe ait üç boyuttur.']);
 
-t('estimation', 'Estimation (Tahminleme)', 5, `
+t('estimation', 'Tahminleme (Estimation)', 5, `
 Tahminin amacı geleceği bilmek değil, **ekipte ortak anlayış** oluşturmaktır. İki kişinin aynı işe 2 ve 8 demesi, en değerli bilgidir: biri diğerinin görmediği bir şeyi görmüştür.
 
 ## Planning Poker
@@ -1553,7 +1553,7 @@ Zamanla tahmin yapılacaksa **Time tracking** alanları kullanılır: ^2d 4h^ bi
 !dikkat Tahmini sonradan gerçekleşene uydurma. 3 dediğin iş 8 çıktıysa 3 bırak; farkı retrospektifte konuş. Düzeltilen tahmin, öğrenmeyi siler.
 `, ['Planning Poker’da herkesin aynı anda açmasının nedeni nedir?', 'İlk söyleyenin diğerlerini etkilemesini önlemek', 'Oyunu hızlandırmak', 'Jira’nın kuralı olması', 'Puanları gizlemek', 'Çapa etkisi önlenir, gerçek görüş ayrılıkları görünür olur.']);
 
-t('velocity', 'Velocity (Ekip hızı)', 5, `
+t('velocity', 'Ekip hızı (Velocity)', 5, `
 Velocity, ekibin bir sprintte **tamamladığı** puanların toplamıdır. Yarım işin puanı sayılmaz. Tek sprint bir şey söylemez; son 3–5 sprintin ortalaması söyler.
 
 :::chart velocity Taahhüt ile tamamlanan zamanla birbirine yaklaşıyor
@@ -1637,7 +1637,7 @@ XYZ-10 bug - Elif | Mobil menü kapanmıyor
 `, ['Lead time neyi ölçer?', 'İsteğin açılmasından bitmesine kadar geçen süreyi', 'Yalnızca kodlama süresini', 'Sprint süresini', 'Toplantı süresini', 'Müşterinin beklediği toplam süredir.'],
 ['Kanban’da yeni iş ne zaman alınır?', 'Kolonda yer açıldığında', 'Her pazartesi', 'Sprint başında', 'Yönetici istediğinde', 'Çekme (pull) sistemi: kapasite boşalınca sıradaki çekilir.']);
 
-t('kanban-board-olusturma', 'Kanban Board oluşturma', 5, `
+t('kanban-board-olusturma', 'Kanban panosu oluşturma (Kanban Board)', 5, `
 ## Yeni projeyle birlikte
 1. **Create space** → **Kanban** şablonu → **Use template**.
 2. Yönetim biçimini seç, ad ve key ver.
@@ -1669,7 +1669,7 @@ project in (ABC, XYZ) AND issuetype = Bug ORDER BY priority DESC
 4. Done’daki kartların ne zaman kaybolacağını ayarla: company-managed Kanban’da biten işler iki hafta sonra panodan gizlenir (**Hide completed work items older than** ayarı).
 `, ['Company-managed bir panoda hangi kartların görüneceğini ne belirler?', 'Panonun JQL filtresi', 'Kart rengi', 'Oluşturanın unvanı', 'Sprint hedefi', 'Pano, kayıtlı bir filtrenin görsel hâlidir.']);
 
-t('kolon-olusturma', 'Kolon oluşturma', 5, `
+t('kolon-olusturma', 'Kolon oluşturma (Columns)', 5, `
 Kolon, işin **bir aşamasını** gösterir. Kolonlar ekibin gerçek adımlarını yansıttığında tıkanma görünür olur.
 
 ## Company-managed
@@ -1702,7 +1702,7 @@ TO DO, IN PROGRESS, READY FOR REVIEW, IN REVIEW, DONE
 !ornek ABC ekibi ayrımı yaptığında kartların ortalama 2,5 gün “Ready for Review”da beklediğini, incelemenin ise yalnızca 1 saat sürdüğünü görür. Sorun hız değil, sıradır.
 `, ['“Unmapped statuses” alanında kalan bir statünün kartları ne olur?', 'Panoda görünmez', 'Silinir', 'Done sayılır', 'En sola düşer', 'Kolona eşlenmemiş statüler panoda yer almaz.']);
 
-t('kolon-workflow', 'Workflow bağlantısı', 4, `
+t('kolon-workflow', 'İş akışı bağlantısı (Workflow mapping)', 4, `
 Pano ile workflow ayrı şeylerdir: **workflow kuralı koyar, pano gösterir.** Kartı bir kolona bıraktığında aslında arka planda bir geçiş (Transition) çalıştırırsın.
 
 :::tree Üç katman
@@ -1733,7 +1733,7 @@ Company-managed projede pano “Simplified workflow” kullanıyorsa kolon eklem
 Denemek için: [Workflow Lab](#workflow-lab).
 `, ['Workflow’a yeni statü ekledin; kartlar panodan kayboldu. Neden?', 'Statü bir kolona eşlenmedi', 'Lisans bitti', 'Kartlar silindi', 'Filtre paylaşıldı', 'Yeni statüyü Board settings → Columns altında bir kolona sürüklemek gerekir.']);
 
-t('wip-limit', 'WIP Limit', 6, `
+t('wip-limit', 'Devam eden iş sınırı (WIP Limit)', 6, `
 **WIP (Work in Progress) limiti**, bir kolonda aynı anda bulunabilecek iş sayısının üst sınırıdır. Kanban’ın motorudur: sınır yoksa pano yalnızca renkli bir listedir.
 
 ## Neden az iş daha hızlı biter?
@@ -1778,7 +1778,7 @@ Yeni iş başlatılmaz; **sağdaki kolona yardım edilir**. Yukarıdaki panoda �
 `, ['“In Review” kolonu limitini aştı. Boşta kalan geliştirici ne yapmalı?', 'Bekleyen incelemelere yardım etmeli', 'Yeni bir iş başlatmalı', 'Limiti yükseltmeli', 'Kartları geri taşımalı', 'Amaç yeni iş açmak değil, tıkanmayı gidermektir.'],
 ['Günde 2 iş bitiren ekipte 10 açık iş varsa ortalama cycle time kaçtır?', '5 gün', '2 gün', '10 gün', '20 gün', 'Little yasası: 10 ÷ 2 = 5.']);
 
-t('swimlanes', 'Swimlanes (Kulvarlar)', 4, `
+t('swimlanes', 'Kulvarlar (Swimlanes)', 4, `
 Swimlane, panoyu **yatay satırlara** böler. Kolon “hangi aşamada”, kulvar “hangi gruba ait” sorusunu cevaplar.
 
 ## Seçenekler
@@ -1805,7 +1805,7 @@ Swimlane, panoyu **yatay satırlara** böler. Kolon “hangi aşamada”, kulvar
 !dikkat Kulvarlar sırayla değerlendirilir: bir kart **ilk eşleştiği** kulvara düşer. Geniş bir sorguyu üste koyarsan alttaki kulvarlar boş kalır.
 `, ['Bir kart iki kulvarın sorgusuna da uyuyorsa nerede görünür?', 'Üstteki ilk eşleşen kulvarda', 'İkisinde birden', 'Hiçbirinde', 'Everything else kulvarında', 'Sorgular yukarıdan aşağıya değerlendirilir.']);
 
-t('quick-filters', 'Quick Filters (Hızlı filtreler)', 4, `
+t('quick-filters', 'Hızlı filtreler (Quick Filters)', 4, `
 Quick filter, panonun üstünde duran ve tıklayınca kartları **geçici olarak süzen** düğmedir. Panoyu değiştirmez, yalnızca o an gördüğünü daraltır. Yalnızca seni etkiler.
 
 ## Hazır süzgeçler
@@ -1835,7 +1835,7 @@ Birden çok filtreye tıklarsan **AND** ile birleşir: “Benim işlerim” + �
 Aynı ekip, geçici bakış: quick filter. Farklı ekip, farklı kolonlar: ayrı pano.
 `, ['İki quick filter birlikte seçilirse nasıl birleşir?', 'AND ile', 'OR ile', 'Yalnızca sonuncusu geçerli olur', 'Birbirini iptal eder', 'Her filtre listeyi biraz daha daraltır.']);
 
-t('card-layout', 'Card Layout (Kart düzeni)', 4, `
+t('card-layout', 'Kart düzeni (Card Layout)', 4, `
 Kart, issue’nun vitrinidir. Doğru iki-üç bilgi, karta tıklama ihtiyacını azaltır; fazlası panoyu okunmaz yapar.
 
 ## Kartta varsayılan olarak
@@ -1866,7 +1866,7 @@ Board settings → **Card colors** ile renkler issue tipine, önceliğe, kişiye
 !dikkat Rengi **tek bir anlam** için kullan. Tip, öncelik ve ekip aynı anda renklenirse kimse ne demek olduğunu hatırlamaz. Rengi göremeyenler için aynı bilgi kartta yazı olarak da bulunmalı.
 `, ['Company-managed panoda karta en çok kaç ek alan eklenebilir?', '3', '1', '10', 'Sınırsız', 'Kartın okunur kalması için sınır üçtür; backlog ve pano ayrı ayarlanır.']);
 
-t('board-ayarlari', 'Board ayarları', 5, `
+t('board-ayarlari', 'Pano ayarları (Board settings)', 5, `
 **Board settings**, company-managed panonun kontrol odasıdır: panoda **…** → **Board settings**. Değiştirmek için pano yöneticisi olmak gerekir.
 
 ## Bölümler
@@ -1899,7 +1899,7 @@ Team-managed’da karşılığı Space settings → **Board** ve panodaki **View
 `, ['Panoda kartlar sürüklenerek sıralanamıyorsa neye bakılır?', 'Board filter’ın ORDER BY Rank ile bitmesine', 'Kart rengine', 'Assignee’ye', 'Epic adına', 'Sıra Rank alanında tutulur; başka sıralama varsa sürükleme çalışmaz.'],
 ['Pano silinirse issue’lara ne olur?', 'Hiçbir şey olmaz', 'Silinirler', 'Arşivlenirler', 'Unassigned olurlar', 'Pano yalnızca bir görünümdür.']);
 
-t('kanban-raporlari', 'Kanban raporları', 5, `
+t('kanban-raporlari', 'Kanban raporları (Reports)', 5, `
 Kanban’da soru “Kaç puan bitirdik?” değil, “**İş ne kadar sürede akıyor ve nerede bekliyor?**”dur.
 
 ## Üç temel ölçü
@@ -1929,7 +1929,7 @@ Ortalama 4 gün diyorsan işlerin yarıya yakını bunu aşar. Bunun yerine: “
 !dikkat Kartlar geç güncelleniyorsa bütün bu raporlar yanlıştır. Ölçüme başlamadan önce iki hafta yalnızca kart disiplinine odaklan.
 `, ['“İşlerin %85’i 6 günde biter” demek neden ortalamadan iyidir?', 'Aşma riskini de anlattığı için daha güvenilir söz verir', 'Daha küçük sayı olduğu için', 'Jira böyle istediği için', 'Ortalama hesaplanamadığı için', 'Ortalama, işlerin büyük kısmının onu aşabileceğini gizler.']);
 
-t('cfd', 'Cumulative Flow Diagram', 6, `
+t('cfd', 'Kümülatif Akış Diyagramı (Cumulative Flow Diagram)', 6, `
 Cumulative Flow Diagram (CFD), her günün sonunda **hangi statüde kaç iş olduğunu** üst üste şeritler hâlinde gösterir. Tıkanıklığı en erken haber veren grafiktir.
 
 :::chart cfd Ortadaki In Progress şeridi 13 Mart’a kadar genişliyor, sonra daralıyor

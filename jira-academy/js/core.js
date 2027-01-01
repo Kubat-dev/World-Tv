@@ -2,10 +2,10 @@
    İçerik dosyaları JA.module(...) ve JA.topic(...) ile kendini kaydeder. */
 window.JA = (() => {
   const LEVELS = [
-    { n: 1, id: 'beginner', name: 'Beginner', tr: 'Başlangıç', desc: 'Jira’yı hiç görmemiş biri için: arayüz, kavramlar ve ilk proje.' },
-    { n: 2, id: 'intermediate', name: 'Intermediate', tr: 'Orta seviye', desc: 'Günlük işi yürütmek: proje, issue, sprint ve Kanban panosu yönetimi.' },
-    { n: 3, id: 'advanced', name: 'Advanced', tr: 'İleri seviye', desc: 'Sistemi kendine çalıştırmak: workflow, JQL, dashboard ve otomasyon.' },
-    { n: 4, id: 'expert', name: 'Expert', tr: 'Uzman', desc: 'Jira’yı kuran kişi olmak: şemalar, API, güvenlik ve yönetim.' }
+    { n: 1, id: 'beginner', name: 'Başlangıç (Beginner)', desc: 'Jira’yı hiç görmemiş biri için: arayüz, kavramlar ve ilk proje.' },
+    { n: 2, id: 'intermediate', name: 'Orta Seviye (Intermediate)', desc: 'Günlük işi yürütmek: proje, issue, sprint ve Kanban panosu yönetimi.' },
+    { n: 3, id: 'advanced', name: 'İleri Seviye (Advanced)', desc: 'Sistemi kendine çalıştırmak: workflow, JQL, dashboard ve otomasyon.' },
+    { n: 4, id: 'expert', name: 'Uzman (Expert)', desc: 'Jira’yı kuran kişi olmak: şemalar, API, güvenlik ve yönetim.' }
   ];
   const modules = [], topics = [], byId = {};
   let current = null;

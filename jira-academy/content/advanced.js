@@ -2,9 +2,9 @@
 (() => {
 const { module, topic: t, query: q } = JA;
 
-module({ id: 'workflow', key: 'WFL', level: 3, title: 'Jira Workflow', desc: 'Sürecini Jira’nın anlayacağı dile çevir: durumlar, geçişler, kurallar, şemalar. Doğru ve hatalı akış örnekleriyle.' });
+module({ id: 'workflow', key: 'WFL', level: 3, title: 'Jira İş Akışı (Workflow)', desc: 'Sürecini Jira’nın anlayacağı dile çevir: durumlar, geçişler, kurallar, şemalar. Doğru ve hatalı akış örnekleriyle.' });
 
-t('workflow-nedir', 'Workflow nedir?', 7, `
+t('workflow-nedir', 'İş akışı nedir? (Workflow)', 7, `
 Workflow, bir işin **doğumundan kapanışına kadar izleyebileceği yolların haritasıdır**. Kavram sayfasını okuduysan şimdi bir adım ileri gidiyoruz: bir workflow’un parçaları ve iyi tasarlanmış olanı nasıl tanırsın?
 
 :::flow Referans akış: TO DO → IN PROGRESS → IN REVIEW → TESTING → DONE
@@ -64,7 +64,7 @@ Bu akışları kendin yürütmek ve hatalarını denetletmek için [Workflow Lab
 `, ['Aşağıdakilerden hangisi iyi bir workflow’un özelliğidir?', 'Her statüden bitişe giden bir yol bulunması', 'En az on beş statü olması', 'Statülerin kişi adı taşıması', 'Geri dönüş yolu olmaması', 'Çıkışı olmayan statüde iş sıkışır.'],
 ['Testten dönen iş için hangi geçiş gereklidir?', 'TESTING → IN PROGRESS', 'DONE → TESTING', 'TO DO → DONE', 'IN REVIEW → DONE', 'Hata bulunduğunda iş geliştirmeye geri gitmelidir.']);
 
-t('workflow-status', 'Status nedir? (Tasarım gözüyle)', 5, `
+t('workflow-status', 'Durum nedir? Tasarım gözüyle (Status)', 5, `
 Status’ü kullanıcı gözüyle [kavramlar](#status) modülünde gördün. Tasarlarken üç karar verirsin: **ad**, **kategori**, **gereklilik**.
 
 ## 1. Ad: durumu anlat, eylemi değil
@@ -100,7 +100,7 @@ Bir statüye özellik ekleyerek davranış değiştirilebilir. En bilineni, kapa
 !dc Statü özellikleri Data Center’da klasik editörden, Cloud’da workflow editöründe statü seçiliyken eklenir.
 `, ['“CANCELLED” statüsü hangi kategoride olmalıdır?', 'Done', 'To Do', 'In Progress', 'Kategorisiz', 'Yapılacak iş kalmamıştır; aksi hâlde açık iş sayılır.']);
 
-t('transition', 'Transition (Durum Geçişi)', 5, `
+t('transition', 'Durum Geçişi (Transition)', 5, `
 Transition, iki statü arasındaki **tek yönlü yoldur**. Gidiş ve dönüş iki ayrı geçiştir. Kullanıcı ekranda statü adını değil, çoğu zaman **geçişin adını** görür.
 
 ## Geçişin anatomisi
@@ -132,7 +132,7 @@ Beş statüde her yöne geçiş 20 yol demektir; kullanıcı her seferinde dört
 !ornek ABC ekibinde testten sonra üç düğme görünür: “Testi geçti”, “Hata bulundu”, “İptal et”. Zeynep ne yapacağını düşünmez; düğmeler süreci ona anlatır.
 `, ['Hangi geçiş için “Any status” (global) uygundur?', 'İptal et → CANCELLED', 'Testi geçti → DONE', 'Onayla → TESTING', 'İncelemeye gönder → IN REVIEW', 'Ana yolda global geçiş kuralları atlatır; yan durumlar için uygundur.']);
 
-t('workflow-scheme', 'Workflow Scheme', 5, `
+t('workflow-scheme', 'İş Akışı Şeması (Workflow Scheme)', 5, `
 Workflow tek başına hiçbir projede çalışmaz. **Workflow Scheme**, “bu projede **hangi issue tipi hangi akışı** izleyecek?” sorusunu cevaplayan eşleme tablosudur.
 
 :::tree Bir şema, üç akış
@@ -168,7 +168,7 @@ ABC ve XYZ projeleri
 `, ['Workflow scheme neyi belirler?', 'Hangi issue tipinin hangi workflow’u kullanacağını', 'Kimin giriş yapacağını', 'Dashboard düzenini', 'Sprint süresini', 'Şema, tip ile akış arasındaki eşlemedir.'],
 ['Bir projenin kaç workflow scheme’i olabilir?', 'Bir', 'İki', 'Her tip için bir', 'Sınırsız', 'Tek şema vardır ama içinde tip başına farklı akış bulunabilir.']);
 
-t('status-scheme', 'Status Scheme ve statü yönetimi', 4, `
+t('status-scheme', 'Durum Şeması ve yönetimi (Status Scheme)', 4, `
 Jira’da menüde **“Status Scheme” adlı ayrı bir yapılandırma yoktur**. Bu terimi eğitimlerde veya danışman belgelerinde görürsen kastedilen üç şeyden biridir. Hangisi olduğunu bilmek, olmayan bir menüyü aramaktan kurtarır.
 
 | Kastedilen | Gerçek yeri |
@@ -200,7 +200,7 @@ Siteler büyüdükçe “Review”, “In Review”, “Code Review”, “Revie
 !not Team-managed projelerin statüleri projeye özeldir; aynı adı taşısalar da site genelindeki statüden ayrı kayıtlardır. JQL’de ^status = "In Review"^ yazınca ada göre hepsi gelir.
 `, ['Jira’da sitedeki bütün statüler nereden görülür?', 'Settings → Work items → Statuses', 'Status Scheme menüsü', 'Profil ayarları', 'Dashboard', '“Status Scheme” adında ayrı bir menü bulunmaz.']);
 
-t('conditions', 'Transition Conditions (Geçiş koşulları)', 6, `
+t('conditions', 'Geçiş Koşulları (Transition Conditions)', 6, `
 Condition, bir geçişin **görünüp görünmeyeceğini** belirler. Sağlanmıyorsa düğme hiç çıkmaz. Kullanıcı hata almaz; seçeneği görmez.
 
 !degisti Cloud’un yeni workflow editöründe bu kuralların adı **Restrict transition** grubudur. Klasik editör 2026’da kapatıldı; var olan kurallar çalışmaya devam eder, yalnızca adları değişti.
@@ -233,7 +233,7 @@ Klasik editörde koşullar **ALL (hepsi)** veya **ANY (herhangi biri)** gruplar�
 `, ['Condition sağlanmadığında kullanıcı ne görür?', 'Geçiş düğmesi hiç görünmez', 'Kırmızı hata mesajı', 'Form açılır', 'Issue silinir', 'Koşul, geçişi gizler. Mesaj göstermek için Validator gerekir.'],
 ['“Yalnızca test ekibi kapatabilsin” için yeni editörde hangi kural seçilir?', 'Restrict who can move a work item', 'Validate a field', 'Show a screen', 'Trigger a webhook', 'Kişi, rol ve grup koşulları bu tek kuralda toplandı.']);
 
-t('validators', 'Validators (Doğrulayıcılar)', 5, `
+t('validators', 'Doğrulayıcılar (Validators)', 5, `
 Validator, kullanıcı geçişe bastıktan **sonra**, statü değişmeden **önce** çalışır. Şart sağlanmıyorsa geçiş iptal olur, kullanıcıya mesaj gösterilir ve sonraki işlemler (post function) hiç çalışmaz.
 
 !degisti Yeni editörde grup adı **Validate details**’tir. Örneğin eski “Field Required Validator” artık **Validate a field** kuralıdır.
@@ -270,7 +270,7 @@ Validator bir alanı zorunlu kılar ama geçişte ekran açılmıyorsa, kullanı
 `, ['Validator başarısız olursa post function’lar ne olur?', 'Çalışmaz', 'Yine çalışır', 'İki kez çalışır', 'Ertesi gün çalışır', 'Geçiş iptal edildiği için sonraki işlemler tetiklenmez.'],
 ['Zorunlu kılınan alan için ayrıca ne gerekir?', 'Alanın geçiş ekranında bulunması', 'Yeni bir proje', 'Alanın gizlenmesi', 'Bir Epic', 'Kullanıcı alanı dolduracağı bir form görmelidir.']);
 
-t('post-functions', 'Post Functions (Geçiş sonrası işlemler)', 6, `
+t('post-functions', 'Geçiş Sonrası İşlemler (Post Functions)', 6, `
 Post function, geçiş **başarıyla tamamlandığında** Jira’nın kendiliğinden yaptığı iştir: alan doldurmak, kişi değiştirmek, dış sisteme haber vermek.
 
 !degisti Yeni editörde grubun adı **Perform actions**’tır. “Update Issue Field” ve “Clear Field Value” artık **Update a work item field**; “Trigger a Webhook” adı benzer biçimde sürer.
@@ -315,7 +315,7 @@ Geçişin ayrılmaz parçasıysa (Resolution gibi) post function; duruma göre d
 `, ['DONE’dan geri dönen geçişte hangi işlem yapılmalıdır?', 'Resolution temizlenmeli', 'Resolution = Done atanmalı', 'Issue silinmeli', 'Sprint kapatılmalı', 'Yoksa üzerinde çalışılan iş çözülmüş görünür.'],
 ['Belirli bir saatte çalışması gereken kural nereye kurulur?', 'Automation', 'Post function', 'Validator', 'Condition', 'Post function yalnızca geçiş anında çalışır.']);
 
-t('workflow-resolution', 'Resolution yönetimi', 5, `
+t('workflow-resolution', 'Çözüm alanı yönetimi (Resolution)', 5, `
 Workflow tasarımında en çok atlanan ve raporları en çok bozan konudur. Kavram için [Resolution](#resolution), uygulama için bu sayfa.
 
 ## Sorun nasıl oluşur?
@@ -357,7 +357,7 @@ Settings → Work items → **Resolutions**. Az ve ayırt edici tut:
 `, ['“statusCategory != Done AND resolution is not EMPTY” sonucu doluysa ne anlama gelir?', 'Yeniden açılan işlerde Resolution temizlenmiyor', 'Her şey yolunda', 'Sprint kapanmamış', 'Kullanıcı eksik', 'Açık görünen işte çözüm değeri kalmıştır.'],
 ['“Unresolved” adlı bir resolution değeri eklemek neden hatadır?', 'Seçilen her değer işi çözülmüş sayar', 'İngilizce olduğu için', 'Çok uzun olduğu için', 'Jira izin vermediği için', 'Çözülmemişlik alanın boş olmasıdır, bir değer değildir.']);
 
-t('workflow-olusturma', 'Workflow oluşturma', 7, `
+t('workflow-olusturma', 'İş akışı oluşturma (Create workflow)', 7, `
 Editörü açmadan önce **kâğıt üzerinde** çiz. En iyi workflow’lar beyaz tahtada, ekiple birlikte doğar.
 
 ## 1. Tasarla (30 dakika, ekiple)
@@ -396,7 +396,7 @@ Canlı projeye bağlamadan önce bir deneme projesinde şu listeyi işaretle:
 Taslağını hızlıca çizip denetletmek için [Workflow Lab](#workflow-lab)’i kullan.
 `, ['Workflow tasarımında ilk adım nedir?', 'Ekibin gerçek iş adımlarını çıkarmak', 'Editörde on statü açmak', 'Bütün alanları zorunlu kılmak', 'Dashboard hazırlamak', 'Akış gerçek çalışmayı yansıtmalıdır; araç sonra gelir.']);
 
-t('workflow-duzenleme', 'Workflow düzenleme', 5, `
+t('workflow-duzenleme', 'İş akışı düzenleme (Edit workflow)', 5, `
 Yaşayan bir akışı değiştirmek, trafiğe açık yolda çalışmaya benzer. Değişikliğin kendisi kolay, **üzerindeki kayıtlar** zordur.
 
 ## Başlamadan üç soru
@@ -427,7 +427,7 @@ Klasik ekranda **Diagram** ve **Text** görünümü vardı; kuralları topluca o
 !dc Data Center’da etkin workflow düzenlenince bir **draft** oluşur; **Publish Draft** derken eski sürümün yedeğini saklama seçeneği sunulur. “Yes, save a backup” seç. Etkin akışta statü silmek kısıtlıdır: kopyala, düzenle, şemayı değiştir.
 `, ['Ortak bir workflow yalnızca tek projede değişecekse ne yapılır?', 'Kopyalanıp kopya düzenlenir', 'Doğrudan düzenlenir', 'Proje silinir', 'Statü adı değiştirilir', 'Doğrudan düzenleme bütün projeleri etkiler.']);
 
-t('workflow-yayinlama', 'Workflow yayınlama', 4, `
+t('workflow-yayinlama', 'İş akışı yayınlama (Publish workflow)', 4, `
 Editörde yaptığın değişiklik, yayımlanana kadar taslaktır. Yayımlama düğmesi yeni editörde **Update workflow**, klasik ekranda **Publish**’tir.
 
 ## Yayımlama adımları
@@ -466,7 +466,7 @@ Cloud’da tek tuşla geri alma yoktur. Bu yüzden büyük değişiklikten önce
 !ipucu Premium planda önce **sandbox** üzerinde yayımla; statü eşlemesinin kayıtlara etkisini gerçek veriyle görürsün.
 `, ['Yayımlamadan sonra ilk bakılacak yer neresidir?', 'Panodaki Unmapped statuses alanı', 'Profil ayarları', 'Lisans sayfası', 'Kart renkleri', 'Yeni statü eşlenmemişse kartlar panodan kaybolmuş görünür.']);
 
-t('workflow-issue-type', 'Workflow ile Issue Type ilişkisi', 5, `
+t('workflow-issue-type', 'İş akışı ile iş tipi ilişkisi (Workflow / Issue Type)', 5, `
 Farklı iş türleri farklı yollar izler. Hata yeniden üretilmeli, satın alma onaylanmalı, toplantı ise yalnızca yapılmalıdır. Hepsini aynı akışa zorlamak ya herkesi yorar ya kuralları gevşetir.
 
 ## Aynı projede üç akış
@@ -507,9 +507,9 @@ Task’ı Bug’a çevirdiğinde yeni tipin akışında bulunduğu statü yoksa 
 `, ['Issue tipini değiştirdiğinde Jira neden yeni statü sorabilir?', 'Yeni tipin akışında mevcut statü bulunmayabilir', 'Lisans gerektiği için', 'Özet değiştiği için', 'Her zaman sorar', 'Her tip farklı workflow kullanabilir; statü eşlenmelidir.']);
 
 /* ------------------------------------------------------------------ */
-module({ id: 'jql', key: 'JQL', level: 3, title: 'JQL: Jira Query Language', desc: 'Tek koşuldan geçmiş sorgularına. Her sayfadaki sonuç, örnek veri üzerinde o anda çalıştırılır; sorguyu Playground’da değiştirebilirsin.' });
+module({ id: 'jql', key: 'JQL', level: 3, title: 'Sorgu Dili (JQL)', desc: 'Tek koşuldan geçmiş sorgularına. Her sayfadaki sonuç, örnek veri üzerinde o anda çalıştırılır; sorguyu Playground’da değiştirebilirsin.' });
 
-t('jql-nedir', 'JQL nedir ve nasıl kullanılır?', 8, `
+t('jql-nedir', 'JQL nedir ve nasıl kullanılır? (Jira Query Language)', 8, `
 **JQL (Jira Query Language)**, Jira’ya “bana şu koşullara uyan issue’ları getir” demenin yoludur. SQL’e benzer ama yalnızca **okur**; veri değiştirmez. Yani deneyerek öğrenmek güvenlidir.
 
 ## Bir sorgunun yapısı
@@ -555,7 +555,7 @@ Aynı dil; pano filtresi, quick filter, gadget, otomasyon koşulu ve REST API’
 `, ['JQL ile hangisi yapılamaz?', 'Issue’ların önceliğini değiştirmek', 'Issue aramak', 'Sonuçları sıralamak', 'Pano filtresi tanımlamak', 'JQL yalnızca okur. Değişiklik için Bulk change veya otomasyon gerekir.'],
 ['status = In Progress neden hata verir?', 'Boşluk içeren değer tırnak ister', 'status alanı yoktur', 'Büyük harf kullanılmıştır', 'ORDER BY eksiktir', 'Doğrusu: status = "In Progress".']);
 
-q('jql-project', 'project = ABC', 'project = ABC', {
+q('jql-project', 'Projeye göre: project = ABC', 'project = ABC', {
 aciklama: 'Yalnızca **ABC** projesindeki issue’ları getirir. Değer olarak proje anahtarı, adı veya kimliği yazılabilir; anahtar en güvenlisidir, çünkü ad değişebilir.',
 amac: 'Hemen her sorgunun ilk koşuludur. Kapsamı daraltır, hem okunur hem hızlı sorgu sağlar.',
 ornek: '| Sorgu | Anlamı |\n| ^project = ABC^ | ABC’nin bütün kayıtları |\n| ^project = ABC AND statusCategory != Done^ | ABC’nin açık işleri |\n| ^project != ABC^ | ABC dışındaki her şey |',
@@ -563,7 +563,7 @@ sonuc: 'Projenin Epic’ten alt göreve **bütün tipleri**, açık ve kapalı b
 senaryo: 'Yeni katılan Can projeyi tanımak ister. Önce ^project = ABC AND issuetype = Epic^ ile büyük hedefleri, sonra ^project = ABC AND updated >= -7d^ ile son hafta konuşulanları okur. On dakikada bağlam edinir.\n\n!dikkat Görmeye iznin olmayan projeyi yazarsan Jira “değer yok” der. Anahtar doğruysa sorun yetkidir.' },
 ['Proje adı yerine anahtarı kullanmak neden daha güvenlidir?', 'Ad değişse de sorgu çalışmaya devam eder', 'Daha renkli görünür', 'Ad yazılamaz', 'Anahtar herkese açıktır', 'Kaydedilmiş filtrelerde anahtar daha kalıcıdır.']);
 
-q('jql-assignee', 'assignee = currentUser()', 'assignee = currentUser()', {
+q('jql-assignee', 'Bana atananlar: assignee = currentUser()', 'assignee = currentUser()', {
 aciklama: '^currentUser()^, sorguyu **o anda çalıştıran kişidir**. Aynı filtreyi Elif açınca Elif’in, Mert açınca Mert’in işleri gelir. (Playground’da oturum açan kişi Elif’tir.)',
 amac: 'Kişisel iş listesi ve herkesin kullanabileceği **tek bir ortak filtre** hazırlamak.',
 ornek: '| Sorgu | Anlamı |\n| ^assignee = currentUser() AND resolution is EMPTY^ | Açık işlerim |\n| ^reporter = currentUser()^ | Benim açtıklarım |\n| ^assignee != currentUser()^ | Başkalarına atanmış işler (sahipsizler gelmez) |',
@@ -571,7 +571,7 @@ sonuc: 'Kapalı olanlar dahil sana atanmış her kayıt. Gün planı için ^reso
 senaryo: 'Takım lideri dashboard’a “Açık işlerim” gadget’ı koyar. Filtrede ad değil ^currentUser()^ olduğu için sekiz kişi aynı dashboard’da kendi listesini görür; sekiz ayrı filtre gerekmez.' },
 ['Ekipte herkesin kendi işini gördüğü ortak filtre için ne kullanılır?', 'currentUser()', 'Kişi adı', 'membersOf()', 'labels', 'Fonksiyon, sorguyu açan kişiye göre hesaplanır.']);
 
-q('jql-status', 'status = "In Progress"', 'status = "In Progress"', {
+q('jql-status', 'Duruma göre: status = "In Progress"', 'status = "In Progress"', {
 aciklama: 'Şu anda tam olarak **In Progress** statüsünde duran kayıtları getirir. Ad boşluk içerdiği için tırnak zorunludur.',
 amac: 'Belirli bir aşamadaki işleri görmek: kaç iş açık, kim üzerinde, ne kadardır orada?',
 ornek: '| Sorgu | Anlamı |\n| ^status in ("In Review", Testing)^ | İki aşamadaki işler |\n| ^status != Done^ | Done dışındaki bütün statüler |\n| ^statusCategory = "In Progress"^ | Kategorisi In Progress olan her statü (Review ve Testing dahil) |',
@@ -579,7 +579,7 @@ sonuc: 'Yalnızca adı birebir eşleşen statü. “In Review” gelmez; ona da 
 senaryo: 'Can günlük toplantıdan önce ^status = "In Progress" AND updated <= -3d^ çalıştırır. Üç gündür dokunulmamış “sürüyor” işleri aslında bekliyordur; toplantıda yalnızca bunları sorar.' },
 ['status ile statusCategory arasındaki fark nedir?', 'Kategori, aynı gruptaki bütün statüleri kapsar', 'Fark yoktur', 'status yalnızca Epic’te çalışır', 'statusCategory tarih alanıdır', 'Kategori; To Do, In Progress ve Done olmak üzere üç gruptur.']);
 
-q('jql-priority', 'priority = High', 'priority = High', {
+q('jql-priority', 'Önceliğe göre: priority = High', 'priority = High', {
 aciklama: 'Önceliği tam **High** olan kayıtları getirir. Öncelikler sıralı olduğu için ^>=^ ve ^<^ da çalışır: ^priority >= High^, High ve Highest’ı kapsar.',
 amac: 'Acil iş listeleri, bildirim kuralları ve yönetici özeti hazırlamak.',
 ornek: '| Sorgu | Anlamı |\n| ^priority >= High^ | High ve Highest |\n| ^priority in (High, Highest)^ | Aynı sonuç, açık yazım |\n| ^priority = High AND assignee is EMPTY^ | Sahipsiz acil işler |',
@@ -587,7 +587,7 @@ sonuc: 'Highest **gelmez**; eşitlik tek değerdir. “Acil her şey” istiyors
 senaryo: 'Yönetici özetinde ^priority = High^ kullanılmış, canlı ödeme hatası (Highest) listede çıkmamıştır. Filtre ^priority >= High^ olarak düzeltilir. Küçük bir operatör, büyük bir kör noktadır.' },
 ['Highest önceliği de kapsamak için doğru sorgu hangisidir?', 'priority >= High', 'priority = High', 'priority < High', 'priority ~ High', 'Öncelikler sıralıdır; >= üst değerleri de alır.']);
 
-q('jql-created', 'created >= -7d', 'created >= -7d', {
+q('jql-created', 'Son 7 günde açılanlar: created >= -7d', 'created >= -7d', {
 aciklama: '^-7d^ göreli tarihtir: **şu andan tam 7 gün öncesi**. Birimler: ^m^ dakika, ^h^ saat, ^d^ gün, ^w^ hafta. Ay için ^startOfMonth(-1)^ gibi fonksiyonlar kullanılır.',
 amac: 'Her gün güncel kalan filtreler yazmak. Sabit tarih yazılan filtre yarın eskir.',
 ornek: '| Sorgu | Anlamı |\n| ^created >= -24h^ | Son 24 saat |\n| ^created >= startOfWeek()^ | Bu hafta başından beri |\n| ^created >= "2027-01-01" AND created < "2027-02-01"^ | Ocak 2027 |\n| ^created >= startOfDay(-7d)^ | Yedi gün önceki günün başından beri |',
@@ -595,7 +595,7 @@ sonuc: 'Son yedi günde açılan kayıtlar. Saat 15.00’te çalıştırırsan y
 senaryo: 'Zeynep her pazartesi yeni hataları ayıklar: ^created >= -7d AND issuetype = Bug ORDER BY priority DESC^. Filtreyi e-posta aboneliğine bağlar; liste toplantıdan önce gelen kutusundadır.' },
 ['created >= -7d ile created >= startOfDay(-7d) farkı nedir?', 'İkincisi o günün başından itibaren alır', 'Aynıdır', 'İlki gelecek haftayı verir', 'İkincisi hata verir', '-7d saat hassasiyetindedir, startOfDay günü baştan alır.']);
 
-q('jql-updated', 'updated >= -1d', 'updated >= -1d', {
+q('jql-updated', 'Son 1 günde güncellenenler: updated >= -1d', 'updated >= -1d', {
 aciklama: 'Son 24 saatte **herhangi bir biçimde** değişen kayıtlar: alan değişikliği, yorum, ek, durum geçişi.',
 amac: 'Hareketi izlemek; tersine çevrildiğinde (^<=^) unutulmuş işleri bulmak.',
 ornek: '| Sorgu | Anlamı |\n| ^updated >= startOfDay()^ | Bugün hareket görenler |\n| ^updated <= -30d AND resolution is EMPTY^ | Bir aydır dokunulmamış açık işler |\n| ^updated >= -1d AND assignee = currentUser()^ | Dün bende değişenler |',
@@ -603,7 +603,7 @@ sonuc: 'Değişikliğin türünü ayırt etmez. Yalnızca statü değişimini is
 senaryo: 'Uzaktan çalışan Deniz güne ^project = ABC AND updated >= -1d ORDER BY updated DESC^ ile başlar. Farklı saat dilimindeki ekip arkadaşlarının gece yaptığı her şey tek listededir.\n\n!dikkat Toplu güncelleme ya da otomasyon bütün kayıtların updated değerini tazeler. “30 gündür dokunulmayan” listen bir gecede boşaldıysa nedeni budur.' },
 ['30 gündür hiç dokunulmamış açık işler nasıl bulunur?', 'updated <= -30d AND resolution is EMPTY', 'updated >= -30d', 'created = -30d', 'due <= 30d', '<= işareti “o tarihten önce” anlamı verir.']);
 
-q('jql-resolution', 'resolution is EMPTY', 'resolution is EMPTY', {
+q('jql-resolution', 'Çözülmemişler: resolution is EMPTY', 'resolution is EMPTY', {
 aciklama: 'Çözüm alanı boş olan, yani Jira’ya göre **henüz çözülmemiş** kayıtlar. ^resolution = Unresolved^ aynı sonucu verir.',
 amac: '“Açık işler” demenin, statü adlarından bağımsız klasik yolu.',
 ornek: '| Sorgu | Anlamı |\n| ^resolution is not EMPTY^ | Çözülmüş kayıtlar |\n| ^resolution is EMPTY AND issuetype = Bug^ | Açık hatalar |\n| ^resolved >= -7d^ | Son yedi günde çözülenler |',
@@ -611,7 +611,7 @@ sonuc: 'Workflow doğru kurulduysa ^statusCategory != Done^ ile aynı liste geli
 senaryo: 'Yönetici raporunda “açık iş” 212 görünür, ekip ise 140 der. ^statusCategory = Done AND resolution is EMPTY^ sorgusu 72 kayıt bulur: kapanmış ama çözümü yazılmamış işler. Sorun ekipte değil, workflow’dadır.' },
 ['resolution is EMPTY ile statusCategory != Done farklı sonuç veriyorsa neden nedir?', 'Workflow Resolution’ı doğru atamıyor veya temizlemiyor', 'JQL bozuktur', 'Saat dilimi yanlıştır', 'Filtre paylaşılmamıştır', 'Doğru kurguda iki sorgu aynı listeyi verir.']);
 
-q('jql-due', 'due <= endOfDay()', 'due <= endOfDay()', {
+q('jql-due', 'Süresi bugün dolan ve geçenler: due <= endOfDay()', 'due <= endOfDay()', {
 aciklama: 'Bitiş tarihi **bugün veya daha önce** olan kayıtlar. ^endOfDay()^ bugünün 23.59.59 anıdır. Alan ^due^ ya da ^duedate^ olarak yazılır.',
 amac: 'Bugün teslim edilecekleri ve gecikenleri birlikte görmek.',
 ornek: '| Sorgu | Anlamı |\n| ^due < startOfDay() AND resolution is EMPTY^ | **Yalnızca gecikenler** |\n| ^due >= startOfDay() AND due <= endOfDay()^ | Yalnızca bugün bitecekler |\n| ^due >= startOfWeek() AND due <= endOfWeek()^ | Bu hafta bitecekler |\n| ^due is EMPTY^ | Tarihi girilmemişler |',
@@ -620,7 +620,7 @@ calistir: 'due <= endOfDay() AND resolution is EMPTY ORDER BY due ASC',
 senaryo: 'Pazarlama ekibi her sabah 9’da ^due <= endOfDay() AND resolution is EMPTY ORDER BY due ASC^ listesine bakar. Üstte en çok gecikenler, altta bugünküler vardır. Ekip, işlerin sırasını tartışmak yerine listeyi yukarıdan aşağıya eritir.' },
 ['Yalnızca gecikmiş açık işleri veren sorgu hangisidir?', 'due < startOfDay() AND resolution is EMPTY', 'due <= endOfDay()', 'due is EMPTY', 'due >= startOfDay()', 'startOfDay() bugünü dışarıda bırakır; resolution koşulu bitenleri eler.']);
 
-q('jql-sprint', 'sprint in openSprints()', 'sprint in openSprints()', {
+q('jql-sprint', 'Açık sprinttekiler: sprint in openSprints()', 'sprint in openSprints()', {
 aciklama: '^openSprints()^ başlamış ve henüz kapanmamış sprintleri döndürür. Liste döndürdüğü için ^=^ değil ^IN^ ile kullanılır.',
 amac: 'Sprint adını her iki haftada bir değiştirmek zorunda kalmadan aktif sprinti izlemek.',
 ornek: '| Sorgu | Anlamı |\n| ^sprint in futureSprints()^ | Planlanmış sprintlerdekiler |\n| ^sprint in closedSprints() AND resolution is EMPTY^ | Eski sprintten sarkanlar |\n| ^sprint is EMPTY AND statusCategory = "To Do"^ | Backlog’da bekleyenler |\n| ^sprint = "ABC Sprint 12"^ | Belirli bir sprint |',
@@ -629,7 +629,7 @@ calistir: 'project = ABC AND sprint in openSprints() ORDER BY status ASC',
 senaryo: 'Can’ın dashboard’undaki “Sprintte sahipsiz işler” gadget’ı ^project = ABC AND sprint in openSprints() AND assignee is EMPTY^ kullanır. Sprint 12 kapanıp 13 başladığında filtreye dokunmadan çalışmaya devam eder.' },
 ['openSprints() neden IN ile kullanılır?', 'Birden çok sprint döndürebildiği için', 'Kısa olduğu için', 'Tarih olduğu için', '= yasak olduğu için', 'Fonksiyon bir liste verir; listeler IN ister.']);
 
-q('jql-issuetype', 'issuetype = Bug', 'issuetype = Bug', {
+q('jql-issuetype', 'İş tipine göre: issuetype = Bug', 'issuetype = Bug', {
 aciklama: 'Yalnızca **Bug** tipindeki kayıtlar. Alan adı ^issuetype^ veya kısaca ^type^ olarak yazılır. Alt görevleri topluca seçmek için ^issuetype in subTaskIssueTypes()^ vardır.',
 amac: 'Hata takibi, kalite raporu ve tipe göre ayrılmış panolar.',
 ornek: '| Sorgu | Anlamı |\n| ^issuetype in (Story, Task)^ | Yeni iş, hata değil |\n| ^issuetype != Sub-task^ | Alt görevler hariç |\n| ^issuetype = Bug AND priority = Highest AND resolution is EMPTY^ | Kritik açık hatalar |',
@@ -637,7 +637,7 @@ sonuc: 'Açık-kapalı bütün hatalar. Tip adı sitendeki adla birebir aynı ol
 senaryo: 'Sürüm toplantısında tek soru vardır: “Çıkmamızı engelleyen hata var mı?” ^issuetype = Bug AND fixVersion = "2.4.0" AND priority >= High AND resolution is EMPTY^ sıfır sonuç veriyorsa sürüm çıkar.' },
 ['Alt görevler hariç bütün işleri getiren koşul hangisidir?', 'issuetype != Sub-task', 'issuetype = Epic', 'parent is not EMPTY', 'type is EMPTY', 'Tip eşitsizliği alt görevleri dışarıda bırakır.']);
 
-q('jql-project-in', 'project in (ABC, XYZ)', 'project in (ABC, XYZ)', {
+q('jql-project-in', 'Birden çok proje: project in (ABC, XYZ)', 'project in (ABC, XYZ)', {
 aciklama: 'Projesi listedekilerden **herhangi biri** olan kayıtlar. ^project = ABC OR project = XYZ^ ile aynıdır ama kısa ve hatasızdır.',
 amac: 'Birden çok ekibi tek raporda veya panoda birleştirmek.',
 ornek: '| Sorgu | Anlamı |\n| ^project in (ABC, XYZ) AND issuetype = Bug^ | İki projenin hataları |\n| ^project not in (IK)^ | İK hariç bütün projeler |\n| ^category = "Ürün Geliştirme"^ | Kategorideki bütün projeler |',
@@ -646,7 +646,7 @@ calistir: 'project in (ABC, XYZ) AND issuetype = Bug ORDER BY priority DESC',
 senaryo: 'Mobil ve web ekibi aynı ödeme servisini kullanıyor. Deniz, ^project in (ABC, XYZ) AND labels = ödeme AND resolution is EMPTY^ filtresiyle iki ekibin ödeme işlerini tek panoda izler.\n\n!ipucu Proje listesi uzuyorsa [kategori](#proje-kategorileri) kullan; yeni proje açılınca filtreyi değiştirmen gerekmez.' },
 ['project = ABC AND project = XYZ neden sonuç vermez?', 'Bir issue aynı anda iki projede olamaz', 'XYZ yoktur', 'AND kullanılamaz', 'Tırnak eksiktir', 'Seçeneklerden biri anlamı için OR veya IN gerekir.']);
 
-q('jql-and', 'AND operatörü', 'project = ABC AND issuetype = Bug AND resolution is EMPTY', {
+q('jql-and', 'VE operatörü (AND)', 'project = ABC AND issuetype = Bug AND resolution is EMPTY', {
 aciklama: '**AND**, bütün koşulların **aynı anda** sağlanmasını ister. Her eklenen AND listeyi daraltır ya da aynı bırakır, asla büyütmez.',
 amac: 'Geniş listeden işe yarar listeye inmek.',
 ornek: 'Adım adım daralt ve her adımda sayıya bak:\n\n1. ^project = ABC^\n2. ^project = ABC AND issuetype = Bug^\n3. ^project = ABC AND issuetype = Bug AND resolution is EMPTY^\n4. … ^AND assignee is EMPTY^',
@@ -654,7 +654,7 @@ sonuc: 'Üç koşulu birden sağlayan kayıtlar: ABC’nin açık hataları.',
 senaryo: 'Karmaşık sorgu yazarken bir anda hepsini ekleme. Mert dört koşullu sorgusunda 0 sonuç alınca sondan başlayarak koşulları siler; suçlunun “Testing” yerine “Test” yazması olduğunu bir dakikada bulur.' },
 ['Sorguya AND ile yeni koşul eklemek sonuç sayısını nasıl etkiler?', 'Azaltır veya aynı bırakır', 'Artırır', 'Her zaman sıfırlar', 'İkiye katlar', 'AND kesişim alır; küme büyüyemez.']);
 
-q('jql-or', 'OR operatörü', 'project = ABC AND (priority = Highest OR labels = canlı) AND resolution is EMPTY', {
+q('jql-or', 'VEYA operatörü (OR)', 'project = ABC AND (priority = Highest OR labels = canlı) AND resolution is EMPTY', {
 aciklama: '**OR**, koşullardan **en az birinin** sağlanmasını ister. AND ile birlikte kullanıldığında **parantez** anlamı belirler: JQL’de AND, OR’dan önce işlenir.',
 amac: 'Farklı nedenlerle ilgilendiğin kayıtları tek listede toplamak.',
 ornek: '| Yazım | Jira nasıl okur? |\n| ^project = ABC AND priority = Highest OR labels = canlı^ | (ABC ve Highest) **veya** (herhangi bir projede canlı) |\n| ^project = ABC AND (priority = Highest OR labels = canlı)^ | ABC’de olup Highest **ya da** canlı etiketli |',
@@ -662,7 +662,7 @@ sonuc: 'Yalnızca ABC’den, ikisinden en az birine uyan açık kayıtlar. Paran
 senaryo: 'Nöbetçi ekibin panosu “en yüksek öncelikli ya da canlıyı etkileyen” işleri gösterir. Parantez unutulduğunda İK projesindeki “canlı yayın eğitimi” işi nöbet panosunda çıkmıştı; parantez eklenince kayboldu.\n\n!ipucu Aynı alanın değerleri arasında OR yerine IN kullan: ^status in (Testing, "In Review")^.' },
 ['AND ve OR birlikte kullanıldığında beklenmedik sonuçtan kaçınmak için ne yapılır?', 'OR koşulları paranteze alınır', 'Tırnak eklenir', 'ORDER BY yazılır', 'Büyük harf kullanılır', 'Parantez olmazsa AND önce işlenir.']);
 
-q('jql-not', 'NOT operatörü', 'project = ABC AND NOT (status = Done OR priority = Low)', {
+q('jql-not', 'DEĞİL operatörü (NOT)', 'project = ABC AND NOT (status = Done OR priority = Low)', {
 aciklama: '**NOT**, kendinden sonraki koşulu ya da parantezi **tersine çevirir**.',
 amac: 'Listeden istisnaları çıkarmak; “şunlar dışında hepsi” demek.',
 ornek: '| Sorgu | Anlamı |\n| ^NOT assignee = Mert^ | Mert’e ait olmayanlar |\n| ^assignee != Mert^ | Birine atanmış ve o kişi Mert değil |\n| ^NOT (labels = seo)^ | seo etiketi taşımayanlar |',
@@ -670,7 +670,7 @@ sonuc: 'ABC’de ne bitmiş ne de düşük öncelikli olan kayıtlar.',
 senaryo: 'Planlama öncesi Deniz, “bitmemiş ve düşük öncelikli olmayan” işleri listeler. Koşulları tek tek tersine çevirmek yerine ikisini parantezde toplayıp başına NOT koyar; okuyan herkes ne elendiğini görür.\n\n!dikkat Jira’da boş alan davranışı şaşırtıcıdır: ^!=^ ve ^NOT IN^ boş alanlı kayıtları **getirmez**. Sahipsizleri de istiyorsan açıkça yaz: ^(assignee != Mert OR assignee is EMPTY)^.' },
 ['assignee != Mert sorgusunda sahipsiz işler gelir mi?', 'Hayır, ayrıca OR assignee is EMPTY yazılmalıdır', 'Evet, her zaman', 'Yalnızca Epic’ler gelir', 'Yalnızca Done olanlar gelir', 'JQL’de != boş değerleri kapsamaz.']);
 
-q('jql-in', 'IN operatörü', 'status in ("In Review", Testing)', {
+q('jql-in', 'Listede olanlar (IN)', 'status in ("In Review", Testing)', {
 aciklama: '**IN**, alanın değeri listedekilerden biriyse eşleşir. Liste parantez içinde virgülle ayrılır; içinde fonksiyon da olabilir.',
 amac: 'Uzun OR zincirlerini tek, okunur koşula indirmek.',
 ornek: '| Sorgu | Anlamı |\n| ^assignee in (Elif, Mert)^ | İki kişiden birinin işleri |\n| ^key in (ABC-11, ABC-16, XYZ-5)^ | Belirli kayıtlar |\n| ^assignee in membersOf("jira-developers")^ | Grubun üyeleri |\n| ^assignee in (currentUser(), EMPTY)^ | Benim ve sahipsizler |',
@@ -678,7 +678,7 @@ sonuc: 'İki statüden herhangi birindeki kayıtlar.',
 senaryo: 'Test ekibinin iş listesi ^status in ("In Review", Testing) ORDER BY priority DESC^ filtresidir. “Ready for Test” statüsü eklendiğinde listeye bir kelime eklemek yeter; üç ayrı OR’u düzenlemek gerekmez.\n\n!not Toplantıda konuşulan işleri tek listede açmak için anahtarları yapıştır: ^key in (ABC-11, ABC-12, ABC-16)^.' },
 ['status = Testing OR status = "In Review" sorgusunun kısa hâli hangisidir?', 'status in (Testing, "In Review")', 'status = (Testing, "In Review")', 'status ~ Testing', 'status is Testing', 'IN, aynı alan için OR zincirinin kısaltmasıdır.']);
 
-q('jql-not-in', 'NOT IN operatörü', 'project = ABC AND issuetype not in (Epic, Sub-task)', {
+q('jql-not-in', 'Listede olmayanlar (NOT IN)', 'project = ABC AND issuetype not in (Epic, Sub-task)', {
 aciklama: '**NOT IN**, listedeki değerlerin **hiçbirini** taşımayan kayıtları getirir. Alanı boş olanlar sonuca girmez.',
 amac: 'Birkaç değeri dışarıda bırakıp geri kalanı görmek.',
 ornek: '| Sorgu | Anlamı |\n| ^status not in (Done, "In Review")^ | Diğer statüler |\n| ^labels not in (seo)^ | Etiketi olup seo taşımayanlar |\n| ^(labels not in (seo) OR labels is EMPTY)^ | Etiketsizler dahil |',
@@ -686,7 +686,7 @@ sonuc: 'Ekibin günlük çalıştığı düzey: Story, Task ve Bug.',
 senaryo: 'Ekip iş sayısını raporlarken Epic ve alt görevleri de saydığı için toplam iki katı çıkıyordu. ^issuetype not in (Epic, Sub-task)^ eklenince sayı gerçeğe iner. Aynı koşul throughput raporlarının da temelidir.\n\n!dikkat “Hangi değer eklenirse eklensin dışarıda kalsın” istiyorsan NOT IN kırılgandır: yarın yeni bir tip açılırsa listeye kendiliğinden girer. Kesin liste istiyorsan **IN** ile neyi istediğini say.' },
 ['Etiketi olmayan kayıtları da getirmek için labels not in (seo) nasıl tamamlanır?', 'OR labels is EMPTY eklenir', 'AND labels is EMPTY eklenir', 'ORDER BY eklenir', 'Tırnak eklenir', 'NOT IN boş alanları getirmez; OR ile eklenmelidir.']);
 
-q('jql-is-empty', 'IS EMPTY', 'assignee is EMPTY AND resolution is EMPTY', {
+q('jql-is-empty', 'Boş alanlar (IS EMPTY)', 'assignee is EMPTY AND resolution is EMPTY', {
 aciklama: '**IS EMPTY**, alanın hiç değer taşımadığını sorgular. ^IS NULL^ aynı anlamdadır. ^= ""^ yazmak işe yaramaz.',
 amac: 'Eksik bilgiyi bulmak: sahipsiz, tarihsiz, tahminsiz işler.',
 ornek: '| Sorgu | Bulduğu eksik |\n| ^due is EMPTY^ | Tarihi yok |\n| ^"Story Points" is EMPTY AND issuetype = Story^ | Tahmini yok |\n| ^fixVersion is EMPTY AND status = Done^ | Hangi sürümde çıktığı bilinmiyor |\n| ^parent is EMPTY AND issuetype = Story^ | Epic’e bağlanmamış |',
@@ -694,7 +694,7 @@ sonuc: 'Kimseye atanmamış ve çözülmemiş işler.',
 senaryo: 'Planlama toplantısından 10 dakika önce Can “hazırlık kontrolü” filtresini açar: ^sprint in futureSprints() AND ("Story Points" is EMPTY OR description is EMPTY)^. Liste boşsa toplantı zamanında başlar.' },
 ['Tahmini girilmemiş Story’leri bulan sorgu hangisidir?', 'issuetype = Story AND "Story Points" is EMPTY', 'issuetype = Story AND "Story Points" = 0', 'Story Points is EMPTY', '"Story Points" = ""', 'Boşluklu alan adı tırnak ister; 0 ile boş farklıdır.']);
 
-q('jql-is-not-empty', 'IS NOT EMPTY', 'due is not EMPTY AND resolution is EMPTY ORDER BY due ASC', {
+q('jql-is-not-empty', 'Dolu alanlar (IS NOT EMPTY)', 'due is not EMPTY AND resolution is EMPTY ORDER BY due ASC', {
 aciklama: '**IS NOT EMPTY**, alanı **dolu** olan kayıtları getirir; değerin ne olduğu önemli değildir.',
 amac: 'Bir alanın kullanıldığı kayıtları ayırmak ve doluluk oranını ölçmek.',
 ornek: '| Sorgu | Anlamı |\n| ^sprint is not EMPTY^ | En az bir sprinte girmiş |\n| ^assignee is not EMPTY^ | Sahibi olan |\n| ^labels is not EMPTY^ | En az bir etiketi olan |\n| ^attachments is not EMPTY^ | Eki olan (gerçek Jira’da) |',
@@ -702,7 +702,7 @@ sonuc: 'Tarihi olan açık işler, en yakın tarih üstte.',
 senaryo: 'Yönetici “Müşteri” alanını kaldırmayı düşünür. ^"Müşteri" is not EMPTY AND created >= -180d^ sorgusu altı ayda yalnızca 4 kayıt bulur. Karar veriyle alınır: alan kaldırılır.' },
 ['Bir özel alanın hiç kullanılıp kullanılmadığını en iyi hangi koşul gösterir?', 'is not EMPTY', 'is EMPTY', '= 0', '~ "*"', 'Dolu kayıtların sayısı kullanım oranını verir.']);
 
-q('jql-was', 'WAS operatörü', 'status WAS "In Review"', {
+q('jql-was', 'Geçmişte olanlar (WAS)', 'status WAS "In Review"', {
 aciklama: '**WAS**, kaydın **şu anda veya geçmişte herhangi bir zamanda** o değeri taşıyıp taşımadığına bakar. Jira’nın History kaydını kullanır.\n\nEkleyebileceğin süzgeçler: ^AFTER^, ^BEFORE^, ^ON^, ^DURING (t1, t2)^, ^BY kişi^. Çeşitleri: ^WAS NOT^, ^WAS IN^, ^WAS NOT IN^.',
 amac: 'Bugünkü duruma değil, yaşanan sürece soru sormak.',
 ornek: '| Sorgu | Anlamı |\n| ^status WAS "In Review" AND status != "In Review"^ | İncelemeden geçip ayrılmış |\n| ^status WAS NOT "In Review" AND status = Done^ | **İncelemesiz kapatılmış** |\n| ^status WAS Testing BY Zeynep^ | Zeynep’in teste aldığı |\n| ^assignee WAS Mert AND assignee != Mert^ | Mert’ten devralınan (gerçek Jira’da) |',
@@ -711,7 +711,7 @@ senaryo: 'Denetçi, “inceleme yapılmadan canlıya çıkan iş var mı?” diy
 ['İncelemeden geçmeden kapatılan işleri bulan sorgu hangisidir?', 'status = Done AND status WAS NOT "In Review"', 'status = "In Review"', 'status != Done', 'status CHANGED', 'WAS NOT, geçmişte hiç o statüde bulunmamış olanları verir.'],
 ['status = Testing ile status WAS Testing farkı nedir?', 'WAS geçmişte bulunmuş olanları da getirir', 'WAS yalnızca silinmişleri getirir', 'Fark yoktur', '= daha yavaştır', '= yalnızca şu anki değere bakar.']);
 
-q('jql-changed', 'CHANGED operatörü', 'status CHANGED TO Done AFTER -7d', {
+q('jql-changed', 'Değişenler (CHANGED)', 'status CHANGED TO Done AFTER -7d', {
 aciklama: '**CHANGED**, değerin **değiştiği anı** yakalar. ^FROM^, ^TO^, ^BY^, ^AFTER^, ^BEFORE^, ^ON^, ^DURING^ ile daraltılır. WAS “orada bulundu mu?”, CHANGED “ne zaman, neyden neye geçti?” sorusudur.',
 amac: 'Haftalık kapananlar, geri dönenler, değişen öncelikler gibi **olayları** listelemek.',
 ornek: '| Sorgu | Anlamı |\n| ^status CHANGED FROM Testing TO "In Progress"^ | Testten dönenler |\n| ^status CHANGED BY Elif AFTER startOfDay()^ | Elif’in bugün ilerlettikleri |\n| ^NOT status CHANGED AFTER -5d AND statusCategory = "In Progress"^ | 5 gündür kıpırdamayanlar |\n| ^priority CHANGED AFTER -1w^ | Önceliği değişenler (gerçek Jira’da) |',
@@ -719,7 +719,7 @@ sonuc: 'Son yedi günde Done’a **geçen** kayıtlar. Sonradan yeniden açılm�
 senaryo: 'Retrospektife hazırlanan Can, testten dönen işleri listeler. Aynı iş iki kez dönmüşse kabul kriteri muhtemelen eksikti. Tartışma “kim hata yaptı”dan “neyi baştan yazmadık”a döner.' },
 ['Son bir haftada testten geliştirmeye dönen işleri hangi sorgu verir?', 'status CHANGED FROM Testing TO "In Progress" AFTER -7d', 'status = Testing', 'status WAS Testing', 'updated >= -7d', 'FROM…TO geçişi, AFTER ise zamanı sınırlar.']);
 
-q('jql-order-by', 'ORDER BY', 'resolution is EMPTY ORDER BY priority DESC, due ASC', {
+q('jql-order-by', 'Sıralama (ORDER BY)', 'resolution is EMPTY ORDER BY priority DESC, due ASC', {
 aciklama: '**ORDER BY** sonuçları sıralar; süzme yapmaz ve her zaman **en sonda** yazılır. ^ASC^ küçükten büyüğe, ^DESC^ büyükten küçüğe. Virgülle birden çok ölçüt verilir.',
 amac: 'Listeyi karar sırasına dizmek: önce en acil, eşitlikte en yakın tarih.',
 ornek: '| Sıralama | Sonuç |\n| ^ORDER BY created DESC^ | En yeni üstte |\n| ^ORDER BY due ASC^ | En yakın tarih üstte |\n| ^ORDER BY Rank ASC^ | Backlog sırası |\n| ^ORDER BY assignee ASC, priority DESC^ | Kişi kişi, kendi içinde acilden başlayarak |',
@@ -728,7 +728,7 @@ senaryo: 'Destek ekibi listeyi “en yeni üstte” kullandığı için eski tal
 ['ORDER BY sorgunun neresinde yazılır?', 'En sonda', 'En başta', 'AND’den önce', 'Parantez içinde', 'Bütün koşullardan sonra gelir.'],
 ['priority DESC, created ASC ne anlama gelir?', 'Önce yüksek öncelik; eşitlikte en eski üstte', 'Önce en yeni', 'Önce düşük öncelik', 'Yalnızca bugün açılanlar', 'İkinci ölçüt yalnızca birincide eşitlik varsa devreye girer.']);
 
-q('jql-startofday', 'startOfDay()', 'updated >= startOfDay()', {
+q('jql-startofday', 'Günün başı: startOfDay()', 'updated >= startOfDay()', {
 aciklama: '**startOfDay()** bugünün 00.00’ıdır. İçine kaydırma yazılabilir: ^startOfDay(-1d)^ dünün başı, ^startOfDay(1)^ yarının başı. Kardeşleri: ^startOfWeek()^, ^startOfMonth()^, ^startOfYear()^.',
 amac: 'Takvim gününe göre çalışmak. ^-1d^ saat bazlı kayar, ^startOfDay()^ güne sabitlenir.',
 ornek: '| Sorgu | Anlamı |\n| ^created >= startOfDay()^ | Bugün açılanlar |\n| ^created >= startOfDay(-1d) AND created < startOfDay()^ | **Yalnızca dün** |\n| ^resolved >= startOfMonth()^ | Bu ay çözülenler |\n| ^created >= startOfMonth(-1) AND created < startOfMonth()^ | Geçen ay |',
@@ -736,7 +736,7 @@ sonuc: 'Gece yarısından beri değişen kayıtlar. Saat dilimi olarak **senin p
 senaryo: 'Aylık rapor her ayın ilk günü hazırlanır. Tarihleri elle yazmak yerine ^startOfMonth(-1)^ ve ^startOfMonth()^ kullanan filtre on iki ay boyunca değişmeden doğru sonucu verir.\n\n!dikkat Haftanın ilk günü site diline göre pazar ya da pazartesi olabilir. ^startOfWeek()^ beklediğinden bir gün önce başlıyorsa ^startOfWeek(1d)^ ile kaydır. Playground pazar gününü başlangıç alır.' },
 ['Yalnızca dün açılan kayıtlar nasıl sorgulanır?', 'created >= startOfDay(-1d) AND created < startOfDay()', 'created >= -1d', 'created = -1d', 'created <= startOfDay()', 'Alt ve üst sınır gerekir; -1d son 24 saati verir, dünü değil.']);
 
-q('jql-endofday', 'endOfDay()', 'due >= startOfDay() AND due <= endOfDay("+3d")', {
+q('jql-endofday', 'Günün sonu: endOfDay()', 'due >= startOfDay() AND due <= endOfDay("+3d")', {
 aciklama: '**endOfDay()** bugünün 23.59.59’udur. ^endOfDay("+3d")^ üç gün sonrasının sonudur. Kardeşleri: ^endOfWeek()^, ^endOfMonth()^, ^endOfYear()^. Artı işaretli değerlerde tırnak kullanmak güvenlidir.',
 amac: 'Yaklaşan teslimleri görmek: bugün, bu hafta, ay sonu.',
 ornek: '| Sorgu | Anlamı |\n| ^due <= endOfDay() AND resolution is EMPTY^ | Bugün ve gecikenler |\n| ^due <= endOfWeek() AND resolution is EMPTY^ | Hafta sonuna kadar bitmesi gerekenler |\n| ^due > endOfMonth()^ | Gelecek aya sarkanlar |',
@@ -744,7 +744,7 @@ sonuc: 'Bugünden başlayarak üç gün içinde teslim edilecek kayıtlar; gecik
 senaryo: 'Ekip cuma öğleden sonraları sürprizle karşılaşmak istemez. Çarşamba sabahı ^due <= endOfWeek() AND resolution is EMPTY^ listesi e-postayla gelir; yetişmeyecekler iki gün önceden konuşulur.' },
 ['due <= endOfWeek() AND resolution is EMPTY neyi kapsar?', 'Gecikmiş ve hafta sonuna kadar bitecek açık işleri', 'Yalnızca gelecek haftayı', 'Biten işleri', 'Tarihsiz işleri', 'Alt sınır olmadığı için geçmiş tarihliler de gelir.']);
 
-q('jql-membersof', 'membersOf()', 'assignee in membersOf("jira-developers") AND resolution is EMPTY', {
+q('jql-membersof', 'Grup üyeleri: membersOf()', 'assignee in membersOf("jira-developers") AND resolution is EMPTY', {
 aciklama: '**membersOf("grup")**, bir Jira **kullanıcı grubunun** o anki üyelerini döndürür. Kullanıcı alanlarında (assignee, reporter, voter…) IN ve NOT IN ile kullanılır.',
 amac: 'Kişi adlarını yazmadan ekip bazında sorgulamak.',
 ornek: '| Sorgu | Anlamı |\n| ^reporter in membersOf("jira-testers")^ | Test ekibinin açtıkları |\n| ^assignee not in membersOf("jira-developers")^ | Geliştirici dışındakilere atanmışlar |\n| ^assignee in membersOf("jira-developers") AND updated <= -5d^ | Ekibin beklettikleri |',
@@ -756,9 +756,9 @@ senaryo: 'Sekiz kişilik ekibin filtresinde sekiz ad yazılıydı. Biri ayrıld�
 /* ===== Dashboard ve raporlama ===== */
 (() => {
 const { module, topic: t } = JA;
-module({ id: 'dashboards', key: 'DSH', level: 3, title: 'Dashboard ve Raporlama', desc: 'Dashboard kurmayı, paylaşmayı ve her gadget’ın hangi soruya cevap verdiğini öğren. Grafikler örnek veriyle çizilmiştir; üzerine gelince değerleri görürsün.' });
+module({ id: 'dashboards', key: 'DSH', level: 3, title: 'Gösterge Paneli (Dashboard) ve Raporlama', desc: 'Dashboard kurmayı, paylaşmayı ve her gadget’ın hangi soruya cevap verdiğini öğren. Grafikler örnek veriyle çizilmiştir; üzerine gelince değerleri görürsün.' });
 
-t('dashboard-olusturma', 'Dashboard oluşturma', 5, `
+t('dashboard-olusturma', 'Gösterge paneli oluşturma (Create dashboard)', 5, `
 Gadget eklemeden önce tek cümle yaz: “Bu sayfaya bakan **kişi**, hangi **kararı** verecek?” Cevap yoksa dashboard da gerekmiyordur.
 
 ## Adımlar
@@ -796,7 +796,7 @@ Gadget’ların çoğu kayıtlı filtreyle çalışır. Dashboard’dan önce ş
 !ipucu Sıfırdan başlamak yerine benzer bir dashboard’u **… → Copy** ile çoğaltıp filtreleri değiştirmek daha hızlıdır.
 `, ['Dashboard oluştururken ilk soru ne olmalıdır?', 'Bakan kişi hangi kararı verecek?', 'Kaç gadget sığar?', 'Hangi renk kullanılacak?', 'Kaç proje var?', 'Karara bağlanmayan ekran kısa sürede kullanılmaz olur.']);
 
-t('dashboard-duzenleme', 'Dashboard düzenleme', 4, `
+t('dashboard-duzenleme', 'Gösterge paneli düzenleme (Edit dashboard)', 4, `
 ## Düzenleme modu
 1. Dashboard’u aç, sağ üstteki **Edit** düğmesine bas. Görünmüyorsa editör değilsindir.
 2. **Gadget taşı:** başlığından tutup sürükle.
@@ -823,7 +823,7 @@ Ayrıntı listesi|Aksiyon alınacak işlerin listesi en altta|w
 !dikkat Paylaşılan dashboard’u düzenlediğinde **herkes** yeni hâlini görür. Deneme yapacaksan önce kopyala.
 `, ['Gadget başlığını nasıl adlandırmak en yararlıdır?', 'Cevapladığı soruyla', 'Gadget türünün adıyla', 'Oluşturan kişinin adıyla', 'Tarihle', 'Başlık soru olduğunda grafik kendini açıklar.']);
 
-t('dashboard-paylasma', 'Dashboard paylaşma', 5, `
+t('dashboard-paylasma', 'Gösterge paneli paylaşma (Share dashboard)', 5, `
 Dashboard’un doğru görünmesi için **üç ayrı kapı** açık olmalıdır. Biri kapalıysa kullanıcı boş kutu ya da hata görür.
 
 :::flow Üç kapı
@@ -850,7 +850,7 @@ Dashboard izni, Filtre izni, Proje izni, Veri görünür
 Dashboard’un kendisi e-postayla zamanlanamaz. Ama içindeki **filtreye abone** olunabilir: filtre sayfası → **…** → **Manage subscriptions** → saat ve alıcı grubu.
 `, ['İki kişi aynı gadget’ta farklı sayı görüyorsa en olası neden nedir?', 'Görebildikleri projeler veya kayıtlar farklıdır', 'Tarayıcıları farklıdır', 'Gadget bozuktur', 'Sprint kapanmıştır', 'JQL sonuçları kişinin izinlerine göre süzülür.']);
 
-t('gadget-ekleme', 'Gadget ekleme', 4, `
+t('gadget-ekleme', 'Bilgi kutusu ekleme (Gadget)', 4, `
 Gadget, dashboard’daki tek bir bilgi kutusudur: liste, grafik, sayı ya da metin.
 
 ## Adımlar
@@ -879,7 +879,7 @@ Bir dashboard’da 4–6 gadget idealdir. Yavaş açılıyorsa iki neden vardır
 !dc Gadget adları Cloud ve Data Center’da çoğunlukla aynıdır. Data Center’da ek olarak dış gadget adresi (OpenSocial) tanımlanan eski sürümler vardır.
 `, ['“İşler birikiyor mu?” sorusuna en iyi hangi gadget cevap verir?', 'Created vs Resolved', 'Pie Chart', 'Assigned to Me', 'Text', 'Gelen ile çözülenin farkı birikimi gösterir.']);
 
-t('gadget-ayarlari', 'Gadget ayarları', 4, `
+t('gadget-ayarlari', 'Bilgi kutusu ayarları (Gadget settings)', 4, `
 Aynı gadget, ayarına göre ya karar verdirir ya yanıltır. Formlarda tekrar eden alanlar şunlardır:
 
 | Ayar | Anlamı | Öneri |
@@ -911,7 +911,7 @@ Auto refresh=Every 15 minutes
 - **Ham sayı:** 10 hatanın 2’si ile 200 hatanın 40’ı aynı orandır. Büyüklüğü de göster.
 `, ['Gadget kaynağı olarak neden kayıtlı filtre önerilir?', 'Kapsam tek yerden ve denetlenebilir biçimde değiştirilir', 'Daha renkli olur', 'Proje seçilemez', 'Filtre ücretsizdir', 'Ayrıca alt görev ve Epic gibi istenmeyen tipler elenir.']);
 
-t('filter-results', 'Filter Results', 4, `
+t('filter-results', 'Filtre Sonuçları (Filter Results)', 4, `
 **Cevapladığı soru:** “Tam olarak hangi işler?” Grafikler durumu gösterir, bu gadget **yapılacak işi** verir. Çoğu dashboard’un en yararlı kutusudur.
 
 ## Görünüm
@@ -939,7 +939,7 @@ Sıralama gadget’tan değil **filtrenin ORDER BY** bölümünden gelir.
 !dikkat Sürekli dolu ve uzun bir liste göz ardı edilir. Filtreyi, en çok 10 kayıt çıkacak kadar daralt.
 `, ['Filter Results’ta satırların sırası nereden belirlenir?', 'Filtrenin ORDER BY bölümünden', 'Dashboard düzeninden', 'Profil ayarından', 'Issue numarasından', 'Gadget, filtrenin sıralamasını kullanır.']);
 
-t('pie-chart', 'Pie Chart', 4, `
+t('pie-chart', 'Pasta Grafik (Pie Chart)', 4, `
 **Cevapladığı soru:** “Bir bütün, parçalara nasıl bölünüyor?”
 
 :::chart pie Açık sprintte 30 iş: yarısı bitmiş
@@ -973,7 +973,7 @@ Göz, benzer büyüklükteki dilimleri ayırt edemez. %18 ile %21’i pastada se
 !ornek Kapanan hataların pastasında “Duplicate” dilimi %30 çıkar. Ekip hata açma ekranına “Önce arama yaptım” onayı ekler; sonraki ay oran %12’ye iner.
 `, ['Pasta grafik hangi durumda zayıf kalır?', 'Benzer büyüklükte çok sayıda dilim varsa', 'Üç dilim varsa', 'Bir dilim çok büyükse', 'Toplam biliniyorsa', 'Göz yakın açıları ayırt edemez; tablo ya da çubuk kullan.']);
 
-t('created-vs-resolved', 'Created vs Resolved', 4, `
+t('created-vs-resolved', 'Oluşturulan ve Çözülen (Created vs Resolved)', 4, `
 **Cevapladığı soru:** “Gelen işi eritebiliyor muyuz?”
 
 :::chart cvr Altıncı haftada çözülen toplamı, oluşturulanı geçiyor
@@ -1002,7 +1002,7 @@ t('created-vs-resolved', 'Created vs Resolved', 4, `
 !dikkat Bu grafik statüye değil **Resolution** alanına bakar. Pano DONE dolu ama çizgi düzse önce [Resolution yönetimi](#workflow-resolution) sayfasına git.
 `, ['Çözülen çizgisi düz ama panoda Done kartları var. Neden?', 'Resolution alanı atanmıyor', 'Dönem kısadır', 'Filtre özeldir', 'Renkler karışmıştır', 'Gadget, çözülmüş saymak için Resolution tarihine bakar.']);
 
-t('average-age', 'Average Age Chart', 4, `
+t('average-age', 'Ortalama Yaş Grafiği (Average Age Chart)', 4, `
 **Cevapladığı soru:** “Açık işler ne kadar zamandır bekliyor?” Her çubuk, o dönemde **çözülmemiş** kayıtların ortalama yaşını gün olarak gösterir.
 
 :::chart age Nisan’da 26 güne çıkan ortalama, temizlikten sonra 18’e inmiş
@@ -1035,7 +1035,7 @@ resolution is EMPTY AND issuetype = Bug ORDER BY created ASC
 !ornek Ekip “2 yıldır açık” 40 hatayı tek toplantıda inceler: 31’i artık geçerli değildir. Kapatılır, ortalama 26 günden 18’e iner. Daha önemlisi, listede kalan dokuz iş artık gerçekten iştir.
 `, ['Average Age düştü. Tek başına iyileşme kanıtı mıdır?', 'Hayır, çok sayıda yeni iş de ortalamayı düşürür', 'Evet, her zaman', 'Evet, ekip büyümüştür', 'Hayır, gadget yalnızca Epic sayar', 'Yeni kayıtların yaşı sıfır olduğu için ortalamayı aşağı çeker.']);
 
-t('burndown-gadget', 'Sprint Burndown', 5, `
+t('burndown-gadget', 'Sprint Kalan İş Grafiği (Sprint Burndown)', 5, `
 **Cevapladığı soru:** “Bu hızla sprint sonunda biter mi?”
 
 :::chart burndown Gerçek çizgi ilk yarıda idealin üstünde, sonra yaklaşıyor
@@ -1068,7 +1068,7 @@ Ayrıntılı rapor: proje → **Reports → Burndown chart**. Burada hangi işin
 `, ['Burndown’ın üç gün düz gitmesi genellikle ne anlatır?', 'İşler başlamış ama hiçbiri bitmiyor', 'Ekip tatilde değilse hızlanıyor', 'Sprint bitti', 'Puanlar yanlış renkte', 'Puan yalnızca iş tamamen bitince düşer.'],
 ['Çizginin aniden yukarı çıkmasının nedeni nedir?', 'Sprinte yeni iş eklenmesi', 'Bir işin bitmesi', 'Sprintin kapanması', 'Gadget yenilenmesi', 'Kalan iş toplamı artmıştır: kapsam değişikliği.']);
 
-t('velocity-gadget', 'Velocity Chart', 4, `
+t('velocity-gadget', 'Ekip Hızı Grafiği (Velocity Chart)', 4, `
 **Cevapladığı soru:** “Gelecek sprinte ne kadar iş alabiliriz?” Kavram ve hesap [Velocity](#velocity) sayfasında; burada raporun kurulumu ve okunması var.
 
 :::chart velocity Her sprint için iki çubuk: söz verilen ve biten
@@ -1097,7 +1097,7 @@ Sprint **başlatıldığı anda** içinde olan işlerin puanıdır. Sonradan ekl
 !dikkat Board’un tahmin ölçütünü (Story Points ↔ saat) değiştirirsen eski sprintlerle karşılaştırma anlamsızlaşır.
 `, ['Completed değeri Commitment’ı nasıl geçebilir?', 'Sprint sırasında eklenen işler de bitirilirse', 'Hesap hatasıyla', 'Alt görevler iki kez sayılırsa', 'Geçemez', 'Commitment başlangıç anında sabitlenir.']);
 
-t('control-chart', 'Control Chart', 5, `
+t('control-chart', 'Kontrol Grafiği (Control Chart)', 5, `
 **Cevapladığı soru:** “Bir iş başlandıktan sonra kaç günde bitiyor ve bu ne kadar öngörülebilir?” Yatay eksen bitiş tarihi, dikey eksen süre. Her nokta bir iş ya da iş kümesidir.
 
 :::chart control Çoğu iş 3–5 günde bitmiş; 12 günlük nokta araştırılmalı
@@ -1126,7 +1126,7 @@ t('control-chart', 'Control Chart', 5, `
 !dikkat Kartları topluca cuma günü taşıyan ekipte tüm noktalar cumaya dizilir ve süreler uzun çıkar. Rapor değil, alışkanlık yanlıştır.
 `, ['Noktaların dar bir bantta toplanması ne anlama gelir?', 'Sürecin öngörülebilir olduğu', 'İşlerin zor olduğu', 'Ekibin küçük olduğu', 'Verinin eksik olduğu', 'Dağılım ne kadar darsa verilen söz o kadar güvenilirdir.']);
 
-t('cfd-gadget', 'Cumulative Flow Diagram gadget’ı', 3, `
+t('cfd-gadget', 'Kümülatif Akış kutusu (Cumulative Flow gadget)', 3, `
 **Cevapladığı soru:** “İş hangi aşamada birikiyor?” Grafiğin okunuşu [Kanban modülünde](#cfd) ayrıntılıdır; burada dashboard’a yerleştirme ve hızlı yorum var.
 
 :::chart cfd Dashboard’daki görünüm
@@ -1153,7 +1153,7 @@ t('cfd-gadget', 'Cumulative Flow Diagram gadget’ı', 3, `
 !ipucu İki grafiği yan yana koy: burndown “yetişmiyoruz” der, CFD “çünkü testte 6 iş bekliyor” diye tamamlar.
 `, ['CFD’nin burndown’a göre ek olarak gösterdiği nedir?', 'Tıkanmanın hangi aşamada olduğu', 'Kişilerin performansı', 'Bütçe', 'Sürüm notları', 'Şeritler statülere ayrıldığı için birikim yeri görünür.']);
 
-t('two-dimensional', 'Two Dimensional Filter Statistics', 4, `
+t('two-dimensional', 'İki Boyutlu Filtre İstatistiği (Two Dimensional Filter Statistics)', 4, `
 **Cevapladığı soru:** “İki özelliğe göre birlikte bakınca dağılım nasıl?” Basit ama en çok bilgi veren gadget’lardan biridir: bir pivot tablo.
 
 :::chart two Kişi × statü: Mert’in bekleyen işi diğerlerinden fazla
@@ -1186,9 +1186,9 @@ Zeynep’in Done’ı 0’dır; ama Zeynep test yapar, işler başkasının adı
 /* ===== Jira Automation ===== */
 (() => {
 const { module, topic: t } = JA;
-module({ id: 'automation', key: 'OTO', level: 3, title: 'Jira Automation', desc: 'Tekrarlayan işleri kurallara bırak. Parçaları öğren, sonra altı hazır kuralı kendi projene uyarlayarak kur.' });
+module({ id: 'automation', key: 'OTO', level: 3, title: 'Jira Otomasyonu (Automation)', desc: 'Tekrarlayan işleri kurallara bırak. Parçaları öğren, sonra altı hazır kuralı kendi projene uyarlayarak kur.' });
 
-t('automation-nedir', 'Automation nedir?', 7, `
+t('automation-nedir', 'Otomasyon nedir? (Automation)', 7, `
 Jira Automation, **kod yazmadan** kural kurmanı sağlar: “Şu olduğunda, koşul uyuyorsa, şunu yap.” Hatırlamaya dayanan işleri insanların omzundan alır.
 
 :::rule Bir kuralın okunuşu
@@ -1232,7 +1232,7 @@ Haklar kuruluşta ortak havuzda toplanır. Jira Service Management’ın haklar�
 `, ['Bir kuralda hangi iki parça zorunludur?', 'Trigger ve Action', 'Condition ve Branch', 'Branch ve Trigger', 'Condition ve Action', 'Ne zaman ve ne yapılacağı belli olmalıdır; koşul ve dal isteğe bağlıdır.'],
 ['Adım tasarrufu için ne yapılmalıdır?', 'Koşulları mümkün olduğunca başa koymak', 'Daha çok eylem eklemek', 'Her kuralı global yapmak', 'Audit log’u kapatmak', 'Koşul sağlanmazsa kural durur, sonraki adımlar sayılmaz.']);
 
-t('automation-trigger', 'Trigger (Tetikleyici)', 5, `
+t('automation-trigger', 'Tetikleyici (Trigger)', 5, `
 Trigger, kuralı **başlatan olaydır**. Her kuralda tam bir tane bulunur ve kuralın hangi issue ile çalışacağını belirler.
 
 ## Sık kullanılan tetikleyiciler
@@ -1265,7 +1265,7 @@ A: Add comment|Bitiş tarihi geçti.
 !ipucu “Work item transitioned” ile “Field value changed: Status” benzer çalışır. İlkini seç: from/to alanları sayesinde kural gereksiz yere başlamaz.
 `, ['Bitiş tarihi geçen işleri yakalamak için hangi tetikleyici gerekir?', 'Scheduled', 'Work item created', 'Manual trigger', 'Work item commented', 'Tarihin geçmesi bir kullanıcı olayı değildir; düzenli kontrol gerekir.']);
 
-t('automation-condition', 'Condition (Koşul)', 5, `
+t('automation-condition', 'Koşul (Condition)', 5, `
 Condition, kuralın **devam edip etmeyeceğine** karar veren kapıdır. Sağlanmazsa kural o noktada sessizce durur; Audit log’da “No actions performed” görünür.
 
 ## Koşul türleri
@@ -1304,7 +1304,7 @@ project = ABC AND issuetype = Bug AND priority >= High AND assignee is EMPTY
 !dikkat Koşul, kuralın **o anki** değerine bakar. Önceki eylemde değişen alanı kontrol edeceksen araya **Re-fetch work item data** eylemi koy; yoksa eski değeri görür.
 `, ['Önceki eylemin değiştirdiği değeri koşulda görmek için ne eklenir?', 'Re-fetch work item data', 'Scheduled', 'İkinci bir trigger', 'Delete work item', 'Kural başta okuduğu veriyi kullanır; yeniden okutmak gerekir.']);
 
-t('automation-branch', 'Branch (Dal)', 5, `
+t('automation-branch', 'Dal (Branch)', 5, `
 Branch, eylemleri tetikleyen kayıttan **başka kayıtlara** uygulamanı sağlar: üst iş, alt görevler, bağlantılı işler ya da bir JQL’in sonucu.
 
 :::rule Üst iş kapanınca alt görevleri kapat
@@ -1335,7 +1335,7 @@ B: For: Subtasks|Her alt görev için ayrı ayrı
 !dikkat JQL dalı 200 kayıt döndürüyorsa içindeki her eylem 200 kez çalışır ve adım kotasına öyle yansır. Dal sorgusunu dar tut.
 `, ['Dal içinde tetikleyen kayda nasıl ulaşılır?', '{{triggerIssue}}', '{{issue}}', '{{parent}}', '{{user}}', 'Dal içinde {{issue}} daldaki kaydı temsil eder.']);
 
-t('automation-action', 'Action (Eylem)', 4, `
+t('automation-action', 'Eylem (Action)', 4, `
 Action, kuralın **yaptığı iştir**. Bir kuralda birden çok eylem olabilir, yukarıdan aşağıya çalışır.
 
 ## Eylem aileleri
@@ -1380,7 +1380,7 @@ Her kayıt için ayrı e-posta yerine tek özet: okuyanın gelen kutusu da kotan
 !dikkat Eylemler, kuralın **Rule actor** kullanıcısının yetkisiyle çalışır (varsayılan: Automation for Jira). Bu kullanıcının projede izni yoksa eylem hata verir.
 `, ['“fields” ile labels yazmanın riski nedir?', 'Var olan etiketleri siler', 'Issue’yu siler', 'E-posta gönderir', 'Risk yoktur', 'Üzerine yazar. Eklemek için “update … add” kullanılır.']);
 
-t('rule-olusturma', 'Rule oluşturma', 5, `
+t('rule-olusturma', 'Kural oluşturma (Create rule)', 5, `
 Uygulama: “Bug açıldığında önceliği Highest ise ekibe haber ver.”
 
 ## Adımlar
@@ -1416,7 +1416,7 @@ Kuralı Türkçe tek cümleyle söyle. “ve” kelimesi üçten fazla geçiyors
 !ipucu Cloud’da kuralı doğal dille tarif edip taslak ürettiren yapay zekâ desteği bulunabilir. Ürettiği kuralı açmadan önce kapsamını ve koşullarını satır satır oku.
 `, ['“Allow rule trigger” neden varsayılan olarak kapalı tutulmalıdır?', 'Kuralların birbirini sonsuz tetiklemesini önlemek için', 'Lisans gerektirdiği için', 'E-postaları durdurduğu için', 'Kuralı sildiği için', 'Başka kuralların yaptığı değişiklikle çalışmak döngüye yol açabilir.']);
 
-t('rule-duzenleme', 'Rule düzenleme', 4, `
+t('rule-duzenleme', 'Kural düzenleme (Edit rule)', 4, `
 ## Düzenleme
 1. Automation → kurala tıkla.
 2. Bir bileşene tıklayınca sağda ayarı açılır; değiştir, **Next/Save**.
@@ -1450,7 +1450,7 @@ Yılda birkaç kez Automation listesini tara:
 !dikkat Statü, alan ya da proje adı değişince kurallar sessizce bozulabilir. Workflow değişikliği yaptığın gün Audit log’a bak.
 `, ['Çalışan bir kuralı değiştirmenin en güvenli yolu nedir?', 'Kopyalayıp dar kapsamda denedikten sonra değiştirmek', 'Canlıda doğrudan değiştirmek', 'Silip yeniden yazmak', 'Bütün kuralları kapatmak', 'Deneme, etkilenecek kayıt sayısını sınırlar.']);
 
-t('rule-calistirma', 'Rule çalıştırma ve test', 4, `
+t('rule-calistirma', 'Kural çalıştırma ve test (Run rule)', 4, `
 Kuralın doğru çalıştığını varsayma; **küçük bir alanda kanıtla**.
 
 ## Çalıştırma yolları
@@ -1484,7 +1484,7 @@ Bulunan: {{lookupIssues.size}}
 !dikkat Scheduled kuralı denemek için **Run rule** dediğinde gerçek kayıtlar değişir. Önce JQL’i arama ekranında çalıştırıp kaç kayıt geldiğini gör, eylemi geçici olarak **Log action** yap.
 `, ['Kuralı kimseye bildirim göndermeden denemek için hangi eylem kullanılır?', 'Log action', 'Send email', 'Delete work item', 'Transition', 'Log action değerleri yalnızca Audit log’a yazar.']);
 
-t('automation-audit-log', 'Audit Log (Kural günlüğü)', 4, `
+t('automation-audit-log', 'Kural günlüğü (Audit Log)', 4, `
 Her kural çalıştığında günlüğe bir satır düşer. “Kural neden çalışmadı?” sorusunun cevabı hemen her zaman buradadır: Automation → **Audit log** ya da kuralın kendi **Audit log** sekmesi.
 
 ## Durumlar
@@ -1516,7 +1516,7 @@ Kayıt var mı?, Koşul geçti mi?, Eylem hata verdi mi?, Düzelt
 !not Günlük sınırlı süre saklanır. Uzun süreli kanıt gerekiyorsa kurala yorum veya özel alan yazan bir eylem ekle.
 `, ['Audit log’da hiç kayıt yoksa ilk ihtimal nedir?', 'Tetikleyici çalışmadı ya da kapsam dışında', 'Koşul sağlanmadı', 'Eylem hata verdi', 'Kota doldu ama eylem çalıştı', 'Koşul sağlanmadığında bile “No actions performed” satırı düşer.']);
 
-t('smart-values', 'Smart Values', 7, `
+t('smart-values', 'Akıllı Değerler (Smart Values)', 7, `
 Smart value, kuralın çalıştığı anda **gerçek veriyle değişen yer tutucudur**. Çift süslü parantezle yazılır: ^{{issue.key}}^ → ABC-11.
 
 ## Temel değerler
@@ -1641,7 +1641,7 @@ Açık kaldığı süre: {{issue.created.diff(now).hours}} saat
 Uçtan uca uygulaması: [Senaryo 5](#senaryo-otomasyon).
 `, ['Aynı iş için tekrar tekrar bildirim gitmesi nasıl önlenir?', 'İlk bildirimde etiket ekleyip koşulda kontrol ederek', 'Kuralı her gün kapatıp açarak', 'Issue’yu silerek', 'Alıcıyı kaldırarak', 'Etiket, “haber verildi” işareti olarak kullanılır.']);
 
-t('oto-gecikme', 'Örnek kural: Due date geçtiğinde uyarı', 4, `
+t('oto-gecikme', 'Örnek kural: Bitiş tarihi (Due date) geçtiğinde uyarı', 4, `
 **İhtiyaç:** Bitiş tarihi geçen işler fark edilmiyor. Atanan kişi uyarılsın, takım lideri günde **tek** özet alsın.
 
 ## Kural 1: kişiye yorum
@@ -1681,7 +1681,7 @@ A: Edit work item|Labels: “gecikme-uyarıldı” kaldır
 !dikkat Yorumla uyarmak sorunu çözmez, görünür kılar. Aynı işler sürekli gecikiyorsa tarihler tahmin değil dilektir; planlamayı konuş.
 `, ['Günde tek özet e-postası için JQL nereye yazılır?', 'Lookup work items eylemine', 'Scheduled tetikleyicisine', 'E-posta konusuna', 'Rule adına', 'Tetikleyicide JQL olursa kural her kayıt için ayrı çalışır.']);
 
-t('oto-epic', 'Örnek kural: İşler bitince Epic’i güncelleme', 4, `
+t('oto-epic', 'Örnek kural: İşler bitince üst işi (Epic) güncelleme', 4, `
 **İhtiyaç:** Altındaki bütün işler bittiği hâlde Epic’ler aylarca “In Progress” kalıyor.
 
 :::rule ABC · Son iş bitince Epic’i ilerlet

@@ -10,7 +10,7 @@ PHP 8.1+ (`pdo_mysql`, `mbstring`, `openssl`), MariaDB 10.4+, Apache `mod_rewrit
    `.htaccess` gizli dosyadır: dosya yöneticisinde gizli dosyaları göster ve ana klasöre geldiğinden emin ol. Hostingin koyduğu yer tutucu `index.html` dosyasını sil.
 2. Boş bir veritabanı (`utf8mb4`) ve kullanıcı oluştur.
 3. Siteyi aç, sihirbazı doldur. **Yükledikten hemen sonra yap:** kurulum bitene kadar sihirbaz herkese açıktır, bitince kapanır.
-4. `config/config.php` içinde `mail` bölümünü doldur (`smtp` önerilir).
+4. *Yönetim → Site adresi ve e-posta* altından SMTP bilgilerini gir ve test e-postası gönder. Aynı ayarlar `config/config.php` içindedir.
 5. Hatırlatmalar için zamanlanmış görev ekle: `*/5 * * * * php /yol/planner/bin/console.php cron`
 
 Komut satırından: `php bin/console.php install --db-name=… --db-user=… --db-pass=… --url=https://… --name=… --email=… --password=…`

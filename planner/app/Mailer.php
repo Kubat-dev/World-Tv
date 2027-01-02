@@ -3,6 +3,11 @@ declare(strict_types=1);
 
 final class Mailer
 {
+    public const DEFAULTS = ['driver' => 'mail', 'from' => '', 'host' => '', 'port' => 587, 'user' => '', 'pass' => '', 'secure' => 'tls'];
+
+    /** Son gönderim hatası; yalnızca yöneticiye gösterilir. */
+    public static string $error = '';
+
     /** Gönderilemezse false döner ve günlüğe yazar; çağıran akışı bozmaz. */
     public static function send(string $to, string $subject, string $text, ?array $button = null): bool
     {
@@ -18,13 +23,17 @@ final class Mailer
             'Date: ' . date(DATE_RFC2822), 'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . (explode('@', $from)[1] ?? 'localhost') . '>'];
         $part = fn(string $t, string $s) => "--$b\r\nContent-Type: $t; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($s));
         $body = $part('text/plain', $plain) . $part('text/html', $html) . "--$b--\r\n";
+        self::$error = '';
         try {
-            return match (cfg('mail.driver', 'mail')) {
+            $ok = match (cfg('mail.driver', 'mail')) {
                 'smtp' => self::smtp($from, $to, implode("\r\n", ["To: <$to>", 'Subject: ' . $enc($subject), ...$head]) . "\r\n\r\n" . $body),
                 'log'  => self::log($to, $subject, $plain),
-                default => mail($to, $enc($subject), $body, implode("\r\n", $head)),
+                default => @mail($to, $enc($subject), $body, implode("\r\n", $head)),
             };
+            if (!$ok) throw new RuntimeException('Sunucunun kendi posta servisi e-postayı kabul etmedi.');
+            return true;
         } catch (Throwable $e) {
+            self::$error = $e->getMessage();
             error_log('Planner e-posta hatası: ' . $e->getMessage());
             return false;
         }
@@ -39,9 +48,20 @@ final class Mailer
 
     private static function smtp(string $from, string $to, string $msg): bool
     {
-        $c = cfg('mail');
-        $s = stream_socket_client(($c['secure'] === 'ssl' ? 'ssl://' : '') . $c['host'] . ':' . $c['port'], $no, $err, 15);
-        if (!$s) throw new RuntimeException("SMTP bağlantısı kurulamadı: $err");
+        $c = cfg('mail') + self::DEFAULTS;
+        // OpenSSL'in asıl nedeni (ör. sertifika adı uyuşmazlığı) yalnızca PHP uyarısında yazar.
+        $warn = [];
+        $ctx = stream_context_create(['ssl' => ['peer_name' => $c['host']]]);
+        set_error_handler(function (int $n, string $m) use (&$warn): bool { $warn[] = preg_replace('/^.*?\(\): /', '', str_replace("\n", ' ', $m)); return true; });
+        try { return self::talk($c, $ctx, $from, $to, $msg); }
+        catch (RuntimeException $e) { throw new RuntimeException($e->getMessage() . ($warn ? ' (' . $warn[0] . ')' : '')); }
+        finally { restore_error_handler(); }
+    }
+
+    private static function talk(array $c, mixed $ctx, string $from, string $to, string $msg): bool
+    {
+        $s = stream_socket_client(($c['secure'] === 'ssl' ? 'ssl://' : 'tcp://') . $c['host'] . ':' . $c['port'], $no, $err, 15, STREAM_CLIENT_CONNECT, $ctx);
+        if (!$s) throw new RuntimeException('SMTP sunucusuna bağlanılamadı');
         stream_set_timeout($s, 15);
         $cmd = function (?string $line, int $want) use ($s): void {
             if ($line !== null) fwrite($s, $line . "\r\n");

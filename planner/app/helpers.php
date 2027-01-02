@@ -9,11 +9,7 @@ class AppError extends RuntimeException
 
 function cfg(?string $path = null, mixed $default = null): mixed
 {
-    static $c = null;
-    if ($c === null) {
-        $f = ROOT . '/config/config.php';
-        $c = is_file($f) ? require $f : [];
-    }
+    $c = $GLOBALS['planner_cfg'] ??= is_file($f = ROOT . '/config/config.php') ? require $f : [];
     if ($path === null) return $c;
     $v = $c;
     foreach (explode('.', $path) as $k) {
@@ -21,6 +17,19 @@ function cfg(?string $path = null, mixed $default = null): mixed
         $v = $v[$k];
     }
     return $v;
+}
+
+/** config.php'yi yarım kalmayacak şekilde yeniden yazar. */
+function cfg_save(array $c): void
+{
+    $f = ROOT . '/config/config.php';
+    $tmp = ROOT . '/config/config.' . bin2hex(random_bytes(6)) . '.php';
+    if (@file_put_contents($tmp, "<?php\nreturn " . var_export($c, true) . ";\n", LOCK_EX) === false || !@chmod($tmp, 0640) || !@rename($tmp, $f)) {
+        @unlink($tmp);
+        throw new AppError('config/config.php yazılamadı. Klasörün yazma iznini kontrol et ya da ayarı dosyadan değiştir.');
+    }
+    if (function_exists('opcache_invalidate')) @opcache_invalidate($f, true);
+    $GLOBALS['planner_cfg'] = $c;
 }
 
 function e(mixed $s): string { return htmlspecialchars((string) $s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }

@@ -199,6 +199,7 @@ final class Account
         if ($post) self::form('/yonetim', function (): void {
             $id = (int) input('id');
             $t = Db::one('SELECT * FROM users WHERE id=?', [$id]);
+            if (input('action') === 'site') { self::saveSite(); redirect('/yonetim#eposta'); }
             if (input('action') !== 'registration') {
                 if (!$t) throw new AppError('Kullanıcı bulunamadı.');
                 if ($id === Auth::id()) throw new AppError('Kendi hesabını buradan değiştiremezsin.');
@@ -215,6 +216,47 @@ final class Account
         page('admin', ['title' => 'Yönetim', 'users' => Db::all('SELECT id,name,email,role,active,created_at,last_login_at FROM users ORDER BY id LIMIT 500'), 'open' => setting('registration') === '1',
             'hol' => Db::all('SELECT * FROM holidays ORDER BY date, id'), 'log' => Db::all('SELECT a.*, u.email FROM audit_log a LEFT JOIN users u ON u.id=a.user_id ORDER BY a.id DESC LIMIT 50'),
             'stats' => Db::one('SELECT (SELECT COUNT(*) FROM users) u, (SELECT COUNT(*) FROM users WHERE last_login_at > ?) a, (SELECT COUNT(*) FROM tasks) t, (SELECT COUNT(*) FROM events) e', [utc('-30 days')])]);
+    }
+
+    /** Site adresi ve e-posta ayarları: config.php'ye yazılır, veritabanına ve yedeklere girmez. */
+    private static function saveSite(): void
+    {
+        $c = cfg();
+        $old = ($c['mail'] ?? []) + Mailer::DEFAULTS;
+        $url = rtrim(input('url'), '/');
+        if (!filter_var($url, FILTER_VALIDATE_URL) || !preg_match('#^https?://#', $url)) throw new AppError('Site adresi https:// ile başlayan tam bir adres olmalı.');
+        if (!in_array(input('driver'), ['smtp', 'mail', 'log'], true)) throw new AppError('Gönderim yöntemini seç.');
+        if (!filter_var(input('from'), FILTER_VALIDATE_EMAIL)) throw new AppError('Gönderen için geçerli bir e-posta adresi yaz.');
+        $pass = is_string($_POST['pass'] ?? null) ? $_POST['pass'] : '';
+        $m = ['driver' => input('driver'), 'from' => input('from'), 'host' => input('host'), 'port' => (int) input('port'), 'user' => input('user'),
+            'pass' => $pass !== '' ? $pass : $old['pass'], 'secure' => in_array(input('secure'), ['ssl', 'tls'], true) ? input('secure') : ''];
+        if ($m['driver'] === 'smtp') {
+            if (!preg_match('/^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/i', $m['host'])) throw new AppError('SMTP sunucusunu mail.ornek.com gibi yaz.');
+            if ($m['port'] < 1 || $m['port'] > 65535) throw new AppError('Port 1 ile 65535 arasında olmalı.');
+            // Kayıtlı şifre, yeniden yazılmadan başka bir sunucuya gönderilmesin
+            if ($pass === '' && $old['pass'] !== '' && ($m['host'] !== $old['host'] || $m['user'] !== $old['user'])) throw new AppError('Sunucu ya da kullanıcı değişti. E-posta şifresini yeniden yaz.');
+        }
+        $c['app']['url'] = $url;
+        $c['mail'] = $m;
+        cfg_save($c);
+        audit('yonetim_site', $m['driver'] . ' ' . $m['host']);
+        if (!isset($_POST['test'])) { flash('Ayarlar kaydedildi.'); return; }
+        throttle('mailtest:' . Auth::id(), 10, 600);
+        $to = Auth::user()['email'];
+        if (!Mailer::send($to, 'Test e-postası', 'Bu e-postayı görüyorsan planlayıcının e-posta ayarları çalışıyor.', ['Planlayıcıyı aç', abs_url('/')]))
+            throw new AppError('Ayarlar kaydedildi ama test e-postası gönderilemedi. ' . self::mailHint(Mailer::$error) . ' Sunucunun yanıtı: ' . Mailer::$error);
+        flash($m['driver'] === 'log' ? 'Ayarlar kaydedildi. Bu yöntem e-posta göndermez, storage/mail.log dosyasına yazar.' : "Ayarlar kaydedildi, test e-postası $to adresine gönderildi. Gelmediyse spam klasörüne bak.");
+    }
+
+    private static function mailHint(string $e): string
+    {
+        return match (true) {
+            (bool) preg_match('/SMTP yanıtı: 53\d/', $e) => 'Kullanıcı adı ya da şifre yanlış. Kullanıcı adı çoğunlukla e-posta adresinin tamamıdır.',
+            (bool) preg_match('/did not match expected|certificate/i', $e) => 'Sunucu adı güvenlik sertifikasıyla uyuşmuyor. Hosting panelinde yazan sunucu adını kullan.',
+            (bool) preg_match('/getaddrinfo|resolve/i', $e) => 'Bu adda bir sunucu bulunamadı. Yazımını kontrol et.',
+            (bool) preg_match('/SMTP yanıtı: 55\d/', $e) => 'Sunucu gönderen adresini kabul etmedi. Gönderen, kullanıcı adıyla aynı olsun.',
+            default => 'Sunucu adını, portu ve güvenlik türünü kontrol et: 465 için SSL, 587 için TLS.',
+        };
     }
 
     public static function install(bool $post): never

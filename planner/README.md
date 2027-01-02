@@ -7,6 +7,7 @@ PHP 8.1+ (`pdo_mysql`, `mbstring`, `openssl`), MariaDB 10.4+, Apache `mod_rewrit
 
 ## Kurulum
 1. `planner/` klasörünü sunucuya yükle. Mümkünse sitenin kökünü `public/` klasörüne yönlendir; paylaşımlı hostingde gerekmez, kökteki `.htaccess` bunu yapar.
+   `.htaccess` gizli dosyadır: dosya yöneticisinde gizli dosyaları göster ve ana klasöre geldiğinden emin ol. Hostingin koyduğu yer tutucu `index.html` dosyasını sil.
 2. Boş bir veritabanı (`utf8mb4`) ve kullanıcı oluştur.
 3. Siteyi aç, sihirbazı doldur. **Yükledikten hemen sonra yap:** kurulum bitene kadar sihirbaz herkese açıktır, bitince kapanır.
 4. `config/config.php` içinde `mail` bölümünü doldur (`smtp` önerilir).

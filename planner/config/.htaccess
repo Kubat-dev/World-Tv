@@ -1,0 +1,2 @@
+# Kök .htaccess eksik olsa bile bu klasör dışarı açılmasın.
+Require all denied

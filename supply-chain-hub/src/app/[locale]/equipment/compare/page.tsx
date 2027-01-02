@@ -2,15 +2,15 @@ import Link from "next/link";
 import { EquipmentDrawing } from "@/components/equipment-drawing";
 import { EquipmentPicker } from "@/components/pickers";
 import { Bullets, Empty, one, PageHeader } from "@/components/ui";
-import { db } from "@/lib/db";
 import { SPEC_NAMES, translator } from "@/lib/i18n";
+import { getEquipment } from "@/lib/items";
 import { type PageProps, titled } from "@/lib/page";
 import type { L } from "@/lib/text";
 
 export const generateMetadata = titled("compareEquipment");
 export default async function CompareEquipment({ params, searchParams }: PageProps) {
   const { locale } = await params, tr = translator(locale);
-  const all = await db.equipmentDetail.findMany({ where: { item: { publishState: "PUBLISHED" } }, include: { item: { include: { term: true } } }, orderBy: { item: { nameEn: "asc" } } });
+  const all = await getEquipment();
   const asked = [...new Set((one((await searchParams).items) ?? "").split(","))];
   const chosen = asked.flatMap((s) => all.filter((e) => e.item.slug === s)).slice(0, 4);
   const row = (name: string, cell: (e: (typeof chosen)[number]) => React.ReactNode) => <tr key={name} className="border-b align-top last:border-0"><th scope="row" className="px-4 py-3 text-left font-medium text-soft">{name}</th>{chosen.map((e) => <td key={e.itemId} className="px-4 py-3">{cell(e)}</td>)}</tr>;

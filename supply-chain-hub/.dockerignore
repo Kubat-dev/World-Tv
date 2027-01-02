@@ -5,3 +5,4 @@ src/generated
 content-export
 *.tsbuildinfo
 preview
+php

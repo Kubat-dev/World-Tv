@@ -2,7 +2,7 @@
  * Stands in for the database in the single-file preview. Answers the small part
  * of the Prisma query language that the public pages use, from rows in memory.
  */
-import { RelationType } from "../generated/prisma/enums";
+import { RelationType } from "../../generated/prisma/enums";
 
 /** PostgreSQL sorts an enum in the order it was declared. */
 const TYPES = Object.values(RelationType) as string[];

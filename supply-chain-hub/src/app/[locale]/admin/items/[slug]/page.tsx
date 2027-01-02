@@ -3,10 +3,9 @@ import { ItemEditor, type Version } from "@/components/admin-editor";
 import type { Values } from "@/components/admin-form";
 import { adminText } from "@/components/admin-text";
 import { PageHeader, StatusBadge } from "@/components/ui";
-import { same } from "@/content/save";
-import { itemChoices } from "@/lib/admin-data";
+import { same } from "@/lib/text";
+import { adminItem, itemChoices } from "@/lib/admin-data";
 import { requireAdmin } from "@/lib/auth";
-import { db } from "@/lib/db";
 import type { PageProps } from "@/lib/page";
 
 /** Top-level fields, and for the content one level deeper, that differ from the version before. */
@@ -19,7 +18,7 @@ function changes(now: Values, before: Values | undefined): string[] {
 export default async function EditItem({ params }: PageProps<{ slug: string }>) {
   const { locale, slug } = await params;
   await requireAdmin(locale);
-  const item = await db.knowledgeItem.findUnique({ where: { slug }, include: { versions: { orderBy: { version: "desc" }, take: 51 } } });
+  const item = await adminItem(slug);
   if (!item) notFound();
   const a = adminText(locale), snapshot = (i: number) => item.versions[i]?.snapshot as Values | undefined;
   const versions: Version[] = item.versions.slice(0, 50).map((v, i) => ({ version: v.version, date: v.createdAt.toISOString(), note: v.note, snapshot: v.snapshot as Values, changed: changes(v.snapshot as Values, snapshot(i + 1)) }));

@@ -8,8 +8,7 @@ import type { z } from "zod";
 import type * as schema from "@/content/schema";
 import type { ItemKind } from "@/generated/prisma/enums";
 import { EQUIPMENT_GROUP_NAMES, formatDate, href, INDUSTRY_NAMES, KPI_GROUP_NAMES, LEVEL_NAMES, PATHS, SPEC_NAMES, translator, UNIT_NAMES } from "@/lib/i18n";
-import { db } from "@/lib/db";
-import { type FullItem, getCards, getIndirect, getItem, getLinks, type Link as ItemLink } from "@/lib/items";
+import { type FullItem, getCards, getIndirect, getItem, getLinks, getMeasures, type Link as ItemLink } from "@/lib/items";
 import type { L, Locale } from "@/lib/text";
 import { Calculator, type Kpi } from "./calculator";
 import { Course } from "./course";
@@ -187,10 +186,7 @@ async function ProcessBody({ item, locale }: { item: FullItem; locale: Locale })
   const d = item.process as unknown as Detail<typeof schema.process>;
   const refs = d.steps.flatMap((s) => s.ref ?? []);
   const cards = await getCards(refs);
-  const measured = await db.relation.findMany({
-    where: { type: "MEASURED_BY", from: { slug: { in: refs } }, to: { kind: "KPI", publishState: "PUBLISHED" } },
-    select: { from: { select: { slug: true } }, to: { select: { slug: true, kind: true, nameEn: true } } },
-  });
+  const measured = await getMeasures(refs);
   const steps = d.steps.map((s) => {
     const card = s.ref ? cards.get(s.ref) : undefined;
     return { name: s.name, text: s.text, link: card && { href: href(locale, card), name: `${card.nameEn}: ${tr("termPage")}` }, kpis: measured.filter((m) => m.from.slug === s.ref).slice(0, 3).map((m) => ({ href: href(locale, m.to), name: m.to.nameEn })) };

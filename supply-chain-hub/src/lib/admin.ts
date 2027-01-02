@@ -2,11 +2,11 @@
 /** Everything the admin panel changes. Each action checks the session itself. */
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { deleteItem, ContentError, markRemoved, reindexCategory, same, saveItem, saveLinks } from "@/content/save";
+import { ContentError, deleteItem, markRemoved, reindexCategory, saveItem, saveLinks } from "@/content/save";
 import { category as categorySchema, type Item, item as itemSchema, source as sourceSchema } from "@/content/schema";
 import { isAdmin, signIn, signOut } from "./auth";
 import { db } from "./db";
-import type { Locale } from "./text";
+import { type Locale, same } from "./text";
 
 export type Outcome = { ok: true; version?: number; unchanged?: boolean } | { ok: false; message?: string; issues?: { path: string; message: string }[] };
 const LONG = { timeout: 60_000 };

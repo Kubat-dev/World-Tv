@@ -4,14 +4,14 @@ import { adminText } from "@/components/admin-text";
 import { PageHeader } from "@/components/ui";
 import { SOURCE_FIELDS } from "@/content/fields";
 import { deleteSourceAction, saveSourceAction } from "@/lib/admin";
+import { adminSource } from "@/lib/admin-data";
 import { requireAdmin } from "@/lib/auth";
-import { db } from "@/lib/db";
 import type { PageProps } from "@/lib/page";
 
 export default async function EditSource({ params }: PageProps<{ id: string }>) {
   const { locale, id } = await params;
   await requireAdmin(locale);
-  const a = adminText(locale), isNew = id === "new", s = isNew ? null : await db.source.findUnique({ where: { id }, include: { _count: { select: { citations: true } } } });
+  const a = adminText(locale), isNew = id === "new", s = isNew ? null : await adminSource(id);
   if (!isNew && !s) notFound();
   const initial = s ? { id: s.id, title: s.title, publisher: s.publisher, url: s.url, published: s.published ?? "", kind: s.kind, supports: { en: s.supportsEn, tr: s.supportsTr } } : {};
   const title = s?.title ?? a("addNew");

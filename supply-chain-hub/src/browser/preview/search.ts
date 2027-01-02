@@ -1,6 +1,6 @@
 /** Same ranking as src/lib/search.ts, with PostgreSQL's trigram and text search done in memory. */
-import type { Hit, SearchOptions } from "../lib/search";
-import { fold } from "../lib/text";
+import type { Hit, SearchOptions } from "../../lib/search";
+import { fold } from "../../lib/text";
 import { by, DATA, db } from "./db";
 
 const stem = (word: string) => (word.length > 5 ? word.slice(0, Math.max(4, Math.floor(word.length * 0.75))) : word);

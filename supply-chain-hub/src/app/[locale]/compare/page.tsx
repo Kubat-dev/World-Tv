@@ -2,18 +2,17 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { ComparePicker } from "@/components/pickers";
 import { Bullets, CardGrid, ItemCard, one, PageHeader, Pagination, withParams } from "@/components/ui";
-import { db } from "@/lib/db";
 import { href, INDUSTRY_NAMES, KIND_NAMES, translator } from "@/lib/i18n";
-import { listItems } from "@/lib/items";
+import { getComparisonOf, getSide, listItems } from "@/lib/items";
 import { type PageProps, titled } from "@/lib/page";
 import type { L } from "@/lib/text";
 
 export const generateMetadata = titled("compare");
 export default async function Compare({ params, searchParams }: PageProps) {
   const { locale } = await params, q = await searchParams, tr = translator(locale);
-  const find = (slug?: string) => slug ? db.knowledgeItem.findFirst({ where: { slug, publishState: "PUBLISHED" }, include: { category: true, term: true, kpi: true } }) : null;
+  const find = (slug?: string) => slug ? getSide(slug) : null;
   const [{ items, page, pages }, a, b] = await Promise.all([listItems({ kind: "COMPARISON", size: 60, page: Number(one(q.page)) || 1 }), find(one(q.a)), find(one(q.b))]);
-  const ready = a && b && (await db.comparisonDetail.findFirst({ where: { OR: [{ leftId: a.id, rightId: b.id }, { leftId: b.id, rightId: a.id }], item: { publishState: "PUBLISHED" } }, include: { item: { select: { slug: true, kind: true, nameEn: true } } } }));
+  const ready = a && b && (await getComparisonOf(a.id, b.id));
   const sides = a && b ? [a, b] : [];
   type Side = (typeof sides)[number];
   const text = (v: unknown) => (v as L | null)?.[locale];

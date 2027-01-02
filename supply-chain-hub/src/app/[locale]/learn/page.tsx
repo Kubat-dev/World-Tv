@@ -2,14 +2,14 @@ import Link from "next/link";
 import { CourseMeter, LearningSummary } from "@/components/course";
 import { PageHeader, Section } from "@/components/ui";
 import { LEVELS } from "@/content/schema";
-import { db } from "@/lib/db";
 import { LEVEL_NAMES, translator } from "@/lib/i18n";
+import { getCourses } from "@/lib/items";
 import { type PageProps, titled } from "@/lib/page";
 
 export const generateMetadata = titled("learn");
 export default async function Learn({ params }: PageProps) {
   const { locale } = await params, tr = translator(locale);
-  const courses = (await db.courseDetail.findMany({ where: { item: { publishState: "PUBLISHED" } }, include: { item: true }, orderBy: { item: { nameEn: "asc" } } }))
+  const courses = (await getCourses())
     .map((c) => ({ ...c, lessonCount: (c.lessons as unknown[]).length, cardCount: (c.cards as unknown[]).length, quizCount: (c.quiz as unknown[]).length }));
   return (
     <>

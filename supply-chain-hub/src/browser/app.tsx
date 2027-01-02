@@ -1,4 +1,4 @@
-/** Runs the site's own pages in the browser, from data inside the file. Built by scripts/preview.ts. */
+/** Runs the site's own pages in the browser. Used by the single-file preview and by the PHP edition. */
 import { type ReactElement, type ReactNode, cloneElement, Component, createElement, Fragment, isValidElement, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import Dashboard from "@/app/[locale]/page";
@@ -25,31 +25,28 @@ import { itemPage } from "@/components/item-page";
 import { Shell } from "@/components/shell";
 import type { ItemKind } from "@/generated/prisma/enums";
 import type { Locale } from "@/lib/text";
-import { NotFound, useUrl } from "./next";
+import { NotFound, Redirect, router, useUrl } from "./next";
 
-type Page = { Page: (props: any) => any; generateMetadata?: (props: any) => Promise<{ title?: unknown }> };
+export type Page = { Page: (props: any) => any; generateMetadata?: (props: any) => Promise<{ title?: unknown }> };
 const PAGES: Record<string, Page> = {
   "": { Page: Dashboard }, categories: { Page: Categories, ...categories }, "categories/*": { Page: CategoryPage, ...category }, terms: { Page: Terms, ...terms }, kpis: { Page: Kpis, ...kpis },
   processes: { Page: Processes, ...processes }, excellence: { Page: Excellence, ...excellence }, equipment: { Page: Equipment, ...equipment }, "equipment/compare": { Page: EquipmentCompare, ...equipmentCompare },
   compare: { Page: Compare, ...compare }, learn: { Page: Learn, ...learn }, daily: { Page: Daily, ...daily }, graph: { Page: Graph, ...graph }, standards: { Page: Standards, ...standards }, search: { Page: Search, ...search }, favorites: { Page: Favorites, ...favorites },
-  admin: { Page: NoAdmin },
 };
 for (const [path, kind] of Object.entries({ terms: "TERM", kpis: "KPI", processes: "PROCESS", excellence: "METHOD", compare: "COMPARISON", learn: "COURSE" })) PAGES[`${path}/*`] = itemPage(kind as ItemKind);
 
-async function NoAdmin({ params }: { params: Promise<{ locale: Locale }> }) {
-  return (await params).locale === "tr"
-    ? <div className="card p-6"><h1 className="text-xl font-semibold">Yönetim paneli ön izlemede yok</h1><p className="mt-2 max-w-2xl text-soft">Kayıt ekleme ve düzenleme için sunucu ve veritabanı gerekir. Panel, uygulamanın sunucuya kurulan sürümünde çalışır.</p></div>
-    : <div className="card p-6"><h1 className="text-xl font-semibold">The admin panel is not in the preview</h1><p className="mt-2 max-w-2xl text-soft">Adding and editing entries needs a server and a database. The panel works in the version installed on a server.</p></div>;
-}
-
 /* The browser answers the site's own API addresses. */
-const api: Record<string, (r: Request) => Promise<Response>> = { "/api/search": searchApi, "/api/items": itemsApi, "/api/graph": graphApi };
+type Handler = (r: Request) => Promise<Response>;
+const api: Record<string, Handler> = { "/api/search": searchApi, "/api/items": itemsApi, "/api/graph": graphApi };
 const realFetch = window.fetch.bind(window);
-window.fetch = (input, init) => {
+window.fetch = async (input, init) => {
   const u = new URL(String(input), "http://x"), handler = typeof input === "string" && input.startsWith("/api/") ? api[u.pathname] : undefined;
-  return handler ? handler(new Request(u)) : realFetch(input, init);
+  if (!handler) return realFetch(input, init);
+  const response = await handler(new Request(u));
+  // A question that was replaced by a newer one must not answer late.
+  if (init?.signal?.aborted) throw new DOMException("Aborted", "AbortError");
+  return response;
 };
-navigator.sendBeacon = () => true;
 
 /** Server components are async functions: run them first, leave interactive ones (marked by the build) to React. */
 async function resolve(node: ReactNode): Promise<ReactNode> {
@@ -65,10 +62,10 @@ async function resolve(node: ReactNode): Promise<ReactNode> {
 async function load(url: string) {
   const { pathname, searchParams } = new URL(url, "http://x");
   const [, locale = "tr", ...rest] = pathname.split("/").map(decodeURIComponent), path = rest.join("/");
-  const page = PAGES[path] ?? (rest.length === 2 ? PAGES[`${rest[0]}/*`] : undefined);
+  const page = PAGES[path] ?? (rest.length > 1 ? PAGES[[...rest.slice(0, -1), "*"].join("/")] : undefined), last = rest.at(-1);
   const query: Record<string, string | string[]> = {};
   for (const k of new Set(searchParams.keys())) { const all = searchParams.getAll(k); query[k] = all.length > 1 ? all : all[0]!; }
-  const props = { params: Promise.resolve({ locale, slug: rest[1], id: rest[1] }), searchParams: Promise.resolve(query) };
+  const props = { params: Promise.resolve({ locale, slug: last, id: last }), searchParams: Promise.resolve(query) };
   const name = "Supply Chain Knowledge Hub";
   try {
     if (!page) throw new NotFound();
@@ -86,22 +83,33 @@ class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   override render() { return this.state.failed ? <p role="alert">Bu sayfa açılamadı. / This page could not be opened.</p> : this.props.children; }
 }
 
-const NOTE = { tr: "Ön izleme: içerik ve hesaplayıcılar gerçek, yönetim paneli yok.", en: "Preview: content and calculators are real, without the admin panel." };
-function App() {
-  const url = useUrl();
+interface Options { pages: Record<string, Page>; api?: Record<string, Handler>; note?: Record<Locale, string> }
+function App({ note }: { note?: Options["note"] }) {
+  const { url, turn } = useUrl();
   const [view, setView] = useState<Awaited<ReturnType<typeof load>> | null>(null);
+  const [busy, setBusy] = useState(true);
   useEffect(() => {
     let current = true;
+    setBusy(true);
     load(url).then((v) => {
       if (!current) return;
       const path = (u?: string) => u?.split("?")[0];
-      document.title = v.title; document.documentElement.lang = v.locale;
+      document.title = v.title; document.documentElement.lang = v.locale; setBusy(false);
       setView((old) => { if (old && path(old.url) !== path(url)) requestAnimationFrame(() => window.scrollTo(0, 0)); return v; });
-    }).catch((e) => { console.error(e); if (current) setView({ url, locale: "tr", title: "", body: <p role="alert">Bu sayfa açılamadı. / This page could not be opened.</p> }); });
+    }).catch((e) => {
+      if (!current) return;
+      if (e instanceof Redirect) { router.replace(e.to); return; }
+      console.error(e); setBusy(false);
+      setView({ url, locale: url.startsWith("/en") ? "en" : "tr", title: "", body: <p role="alert">Bu sayfa açılamadı, yenileyip yeniden deneyin. / This page could not be opened, reload to try again.</p> });
+    });
     return () => { current = false; };
-  }, [url]);
+  }, [url, turn]);
   if (!view) return null;
   // The key matches Next.js: another path is another page, a changed filter is the same one.
-  return <Shell locale={view.locale}><p className="-mt-2 mb-5 text-sm text-soft">{NOTE[view.locale]}</p><Guard key={view.url.split("?")[0] + view.locale}>{view.body}</Guard></Shell>;
+  return <>{busy && <div role="progressbar" aria-label="…" className="fixed inset-x-0 top-0 z-[80] h-0.5 animate-pulse bg-accent" />}
+    <Shell locale={view.locale}>{note && <p className="-mt-2 mb-5 text-sm text-soft">{note[view.locale]}</p>}<Guard key={view.url.split("?")[0] + view.locale}>{view.body}</Guard></Shell></>;
 }
-createRoot(document.getElementById("app")!).render(<App />);
+export function start({ pages, api: more, note }: Options) {
+  Object.assign(PAGES, pages); Object.assign(api, more);
+  createRoot(document.getElementById("app")!).render(<App note={note} />);
+}

@@ -1,7 +1,6 @@
 import { PageHeader, Section } from "@/components/ui";
-import { db } from "@/lib/db";
 import { STATUS_NAMES, translator } from "@/lib/i18n";
-import { totals } from "@/lib/items";
+import { getOrganizations, getSources, totals } from "@/lib/items";
 import { type PageProps, titled } from "@/lib/page";
 import type { L } from "@/lib/text";
 
@@ -10,8 +9,7 @@ export const generateMetadata = titled("standards");
 export default async function Standards({ params }: PageProps) {
   const { locale } = await params, tr = translator(locale);
   const [organizations, sources, counts] = await Promise.all([
-    db.organization.findMany({ orderBy: { position: "asc" } }),
-    db.source.findMany({ orderBy: { publisher: "asc" }, include: { _count: { select: { citations: { where: { item: { publishState: "PUBLISHED" } } } } } } }), totals(),
+    getOrganizations(), getSources(), totals(),
   ]);
   return (
     <>

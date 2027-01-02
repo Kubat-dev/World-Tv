@@ -15,7 +15,8 @@
     "db:export": "tsx scripts/export.ts",
     "db:loadtest": "tsx scripts/loadtest.ts",
     "postinstall": "prisma generate",
-    "preview": "tsx scripts/preview.ts"
+    "preview": "tsx scripts/preview.ts",
+    "php": "tsx scripts/php.ts"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "^6.0.3",

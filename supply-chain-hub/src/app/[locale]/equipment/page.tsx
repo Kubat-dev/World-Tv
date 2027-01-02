@@ -2,15 +2,14 @@ import { ArrowLeftRight } from "lucide-react";
 import Link from "next/link";
 import { EquipmentDrawing } from "@/components/equipment-drawing";
 import { PageHeader, Section, StatusBadge } from "@/components/ui";
-import { db } from "@/lib/db";
 import { EQUIPMENT_GROUP_NAMES, translator } from "@/lib/i18n";
-import { CARD } from "@/lib/items";
+import { getEquipment } from "@/lib/items";
 import { type PageProps, titled } from "@/lib/page";
 
 export const generateMetadata = titled("equipment");
 export default async function Equipment({ params }: PageProps) {
   const { locale } = await params, tr = translator(locale);
-  const all = await db.equipmentDetail.findMany({ where: { item: { publishState: "PUBLISHED" } }, include: { item: { select: CARD } }, orderBy: { item: { nameEn: "asc" } } });
+  const all = await getEquipment();
   const groups = Object.entries(EQUIPMENT_GROUP_NAMES).map(([id, name]) => ({ id, name, items: all.filter((e) => e.group === id) })).filter((g) => g.items.length);
   return (
     <>

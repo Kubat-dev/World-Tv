@@ -1,9 +1,9 @@
 /** The two queries written in SQL, done over the rows in memory. Everything else is the site's own code. */
-import { type GraphData, getCards, getLinks, type Link } from "../lib/items";
-import type { RelationType } from "../generated/prisma/enums";
+import { type GraphData, getCards, getLinks, type Link } from "../../lib/items";
+import type { RelationType } from "../../generated/prisma/enums";
 import { by, DATA } from "./db";
 
-export * from "../lib/items";
+export * from "../../lib/items";
 
 const item = (id: string) => by("knowledgeItem", "id", id)[0]!;
 const around = (id: string): string[] => [...by("relation", "fromId", id).map((r) => r.toId), ...by("relation", "toId", id).map((r) => r.fromId)];

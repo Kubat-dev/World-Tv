@@ -1,6 +1,6 @@
 /** The only way content enters the database: used by both the seed and the admin panel. */
 import type { Tx } from "../lib/db";
-import { fold } from "../lib/text";
+import { fold, same } from "../lib/text";
 import { type Item, item as itemSchema, RELATIONS, type RelationKey, verificationOf } from "./schema";
 
 export class ContentError extends Error {}
@@ -19,13 +19,6 @@ function searchDoc(i: Item, category: string) {
     body: fold(flat([i.def, body, i.syn, category, i.name])),
   };
 }
-
-const sorted = (v: unknown): unknown =>
-  Array.isArray(v) ? v.map(sorted)
-  : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).filter(([, x]) => x !== undefined).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, x]) => [k, sorted(x)]))
-  : v;
-/** Key order differs between YAML and jsonb, so compare a canonical form. */
-export const same = (a: unknown, b: unknown) => JSON.stringify(sorted(a)) === JSON.stringify(sorted(b));
 
 /**
  * Creates or updates one item with its detail row, search row and a version

@@ -106,6 +106,28 @@ export async function getIndirect(id: string, what: "PROCESS" | "KPI" | "EQUIPME
   return rows.flatMap((r) => cards.filter((c) => c.slug === r.slug).map((c) => toLink(c, "RELATED_TO", "out")));
 }
 
+/* ---- Lists with more than a card per entry ---- */
+/** Neighbours of an entry known only by its address. */
+export async function getRelated(slug: string): Promise<Link[]> {
+  const row = await db.knowledgeItem.findUnique({ where: { slug }, select: { id: true } });
+  return row ? getLinks(row.id) : [];
+}
+/** KPIs that measure the given terms; used next to process steps. */
+export const getMeasures = (slugs: string[]) => db.relation.findMany({
+  where: { type: "MEASURED_BY", from: { slug: { in: slugs } }, to: { kind: "KPI", ...PUBLISHED } },
+  select: { from: { select: { slug: true } }, to: { select: { slug: true, kind: true, nameEn: true } } },
+});
+export const getEquipment = () => db.equipmentDetail.findMany({ where: { item: PUBLISHED }, include: { item: { select: { ...CARD, term: { select: { purpose: true, pros: true, cons: true } } } } }, orderBy: { item: { nameEn: "asc" } } });
+export const getCourses = () => db.courseDetail.findMany({ where: { item: PUBLISHED }, include: { item: { select: CARD } }, orderBy: { item: { nameEn: "asc" } } });
+export const getOrganizations = () => db.organization.findMany({ orderBy: { position: "asc" } });
+export const getSources = () => db.source.findMany({ orderBy: { publisher: "asc" }, include: { _count: { select: { citations: { where: { item: PUBLISHED } } } } } });
+/** One side of a free comparison. */
+export const getSide = (slug: string) => db.knowledgeItem.findFirst({ where: { slug, ...PUBLISHED }, include: { category: true, term: true, kpi: true } });
+/** The written comparison of two entries, in either order. */
+export const getComparisonOf = (a: string, b: string) => db.comparisonDetail.findFirst({
+  where: { OR: [{ leftId: a, rightId: b }, { leftId: b, rightId: a }], item: PUBLISHED }, include: { item: { select: { slug: true, kind: true, nameEn: true } } },
+});
+
 /* ---- Daily knowledge ---- */
 /** Calendar day in Istanbul as YYYY-MM-DD. */
 export const dayKey = (d = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(d);

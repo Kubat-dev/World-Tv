@@ -5,7 +5,19 @@ Türkçe ve İngilizce tedarik zinciri bilgi platformu. Next.js, TypeScript, Tai
 ## Ön izleme
 `preview/index.html` dosyasını çift tıklayıp açın. Sunucu ve kurulum istemez. Sitenin bütün sayfaları, arama ve hesaplayıcılar içindedir; yönetim paneli yoktur. İçerik değişince `npm run preview` ile yenilenir (dolu bir veritabanı ister).
 
-## Çalıştırma
+## PHP ve MariaDB sunucusunda çalıştırma
+
+`php/supply-chain-hub-php.zip` aynı siteyi Node.js olmadan, sıradan bir PHP hostingde çalıştırır; yönetim paneli dahildir.
+
+1. Hosting panelinden boş bir veritabanı ve ona tam yetkili bir kullanıcı oluşturun.
+2. Zip içeriğini site klasörüne ya da bir alt klasöre yükleyin (`.htaccess` dosyaları dahil).
+3. `siteadresiniz/install.php` sayfasını açıp bilgileri girin. Panel: `siteadresiniz/tr/admin`
+
+Gerekenler: PHP 8.0+ (`pdo_mysql`, `mbstring`), MariaDB 10.3+, adres yönlendirme (Apache `mod_rewrite` ya da zip içindeki `OKUBENI.txt` dosyasındaki Nginx ayarı). Güncelleme ve parola değiştirme de o dosyada.
+
+Paketi yeniden üretmek için `npm run php`. Sayfalar `src/` içindekilerin aynısıdır: `src/browser/` onları tarayıcıda çalıştırır, `php/` veriyi verir ve kaydeder. `src/content/save.ts` ya da `src/lib/search.ts` değişirse `php/inc/` içindeki karşılığı da değişmelidir.
+
+## Çalıştırma (Node.js ve PostgreSQL)
 
 Node 22 ve PostgreSQL 16 gerekir.
 

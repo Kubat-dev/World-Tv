@@ -2,9 +2,8 @@ import Link from "next/link";
 import { SearchBox } from "@/components/search-box";
 import { CardGrid, Empty, ItemCard, ItemRow, one, PageHeader, Pagination, Section, Select, withParams } from "@/components/ui";
 import { KINDS } from "@/content/schema";
-import { db } from "@/lib/db";
 import { href, KIND_NAMES, translator } from "@/lib/i18n";
-import { getCards, getCategories, getLinks, popularSearches } from "@/lib/items";
+import { getCards, getCategories, getRelated, popularSearches } from "@/lib/items";
 import { type PageProps, titled } from "@/lib/page";
 import { abbreviationSenses, countSearch, search } from "@/lib/search";
 
@@ -17,10 +16,10 @@ export default async function Search({ params, searchParams }: PageProps) {
   if (hits.length && page === 1 && !kind && !category) await countSearch(q);
   const [cards, top] = await Promise.all([
     getCards([...hits.map((h) => h.slug), ...senses.flatMap((x) => x.termSlug ?? [])]),
-    hits[0] && page === 1 ? db.knowledgeItem.findUnique({ where: { slug: hits[0].slug }, select: { id: true } }) : null,
+    hits[0] && page === 1 ? getRelated(hits[0].slug) : [],
   ]);
   const shown = new Set(hits.map((h) => h.slug));
-  const related = top ? (await getLinks(top.id)).filter((l) => !shown.has(l.slug)).slice(0, 6) : [];
+  const related = top.filter((l) => !shown.has(l.slug)).slice(0, 6);
   const words = (list: string[]) => <div className="flex flex-wrap gap-2">{list.map((w) => <Link key={w} className="btn" href={`?q=${encodeURIComponent(w)}`}>{w}</Link>)}</div>;
   return (
     <>

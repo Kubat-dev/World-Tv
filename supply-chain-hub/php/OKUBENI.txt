@@ -1,0 +1,27 @@
+SUPPLY CHAIN KNOWLEDGE HUB: PHP + MARIADB SÜRÜMÜ
+
+GEREKENLER
+- PHP 8.0 veya daha yenisi (pdo_mysql ve mbstring eklentileri açık)
+- MariaDB 10.3 veya daha yenisi
+- Apache ya da LiteSpeed (mod_rewrite açık) veya Nginx
+
+KURULUM
+1. Hosting panelinden boş bir veritabanı ve kullanıcı oluşturun. Kullanıcıya bu veritabanında tüm yetkileri verin.
+2. Zip içindeki her şeyi site klasörüne yükleyin (public_html ya da onun bir alt klasörü). Nokta ile başlayan .htaccess dosyaları da gitmeli.
+3. Tarayıcıda siteadresiniz/install.php sayfasını açıp bilgileri girin. Kurulumu yüklemeden hemen sonra yapın.
+4. Yönetim paneli: siteadresiniz/tr/admin
+
+NGINX AYARI (site kök dizindeyse)
+location / { try_files $uri $uri/ /index.php?$query_string; }
+location ~ ^/(inc|setup)/ { deny all; }
+
+YENİ SÜRÜM YÜKLEMEK
+1. Veritabanının yedeğini alın (phpMyAdmin > Dışa aktar).
+2. Yeni dosyaları eskilerin üzerine yükleyin. config.php dosyasını silmeyin.
+3. install.php sayfasını açıp yönetici parolanızla içeriği yükleyin. Panelden düzenlediğiniz kayıtlar değişmez.
+
+PAROLAYI DEĞİŞTİRMEK
+config.php dosyasını silip install.php sayfasını hemen yeniden açın ve aynı veritabanı bilgileriyle yeni parolayı girin. İçerik silinmez.
+
+YEDEK
+Bütün içerik veritabanındadır. Düzenli olarak phpMyAdmin'den dışa aktarın; config.php dosyasının da bir kopyasını saklayın.

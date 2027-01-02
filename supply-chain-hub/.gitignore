@@ -5,3 +5,5 @@ src/generated/
 next-env.d.ts
 *.tsbuildinfo
 content-export
+php/dist/
+php/config.php

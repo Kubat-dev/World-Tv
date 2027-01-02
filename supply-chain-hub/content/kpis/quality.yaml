@@ -258,3 +258,8 @@ items:
         - compliance
         - non-conformance
         - five-s
+    src:
+      - goaudits-score
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the audit scoring guide by GoAudits. The target and advice are our own. || Tanım ve formül, GoAudits'in denetim puanlama kılavuzuyla karşılaştırıldı. Hedef ve öneriler bize aittir."

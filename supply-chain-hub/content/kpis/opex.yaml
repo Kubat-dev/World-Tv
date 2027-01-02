@@ -204,6 +204,11 @@ items:
       related:
         - production-planning
         - service-level
+    src:
+      - machinemetrics-schedule
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with 'Schedule Attainment' by MachineMetrics. Completion in the planned time slot is our own, stricter condition. The target and advice are our own. || Tanım ve formül, MachineMetrics'in 'Schedule Attainment' açıklamasıyla karşılaştırıldı. Planlanan zaman diliminde tamamlama bizim daha sıkı şartımızdır. Hedef ve öneriler bize aittir."
   - slug: mtbf
     name: Mean Time Between Failures || Arızalar arası ortalama süre
     abbr: MTBF
@@ -299,6 +304,11 @@ items:
       related:
         - kaizen
         - continuous-improvement
+    src:
+      - kainexus-ideas
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with an article by KaiNexus. It advises stating whether repeated ideas are counted. The target and advice are our own. || Tanım ve formül, KaiNexus'un yazısıyla karşılaştırıldı. Yazı, tekrar eden önerilerin sayılıp sayılmadığını belirtmeyi önerir. Hedef ve öneriler bize aittir."
   - slug: sigma-dpmo
     name: Defects per Million Opportunities || Milyon fırsatta hata sayısı
     abbr: DPMO

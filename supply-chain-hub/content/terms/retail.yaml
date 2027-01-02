@@ -269,6 +269,11 @@ items:
         - planogram
       measuredBy:
         - on-shelf-availability
+    src:
+      - oracle-instore
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the store replenishment guide by Oracle. Date rotation and removing packaging were not. The other sections are our own. || Tanım, Oracle'ın mağaza ikmali kılavuzuyla karşılaştırıldı. Tarih rotasyonu ve ambalaj kaldırma karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: facing
     name: Facing || Önyüz (facing)
     sub: ret-shelf
@@ -325,6 +330,11 @@ items:
         - planogram
       measuredBy:
         - on-shelf-availability
+    src:
+      - oracle-instore
+    verified:
+      date: "2027-01-02"
+      note: "Shelf capacity as the quantity against which filling is calculated compared with the store replenishment guide by Oracle. In racking the word can also mean the load limit. The facings formula was not compared. The other sections are our own. || Dolum miktarının hesabında kullanılan raf kapasitesi, Oracle'ın mağaza ikmali kılavuzuyla karşılaştırıldı. Depo rafında bu sözcük yük sınırını da anlatabilir. Önyüz formülü karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: product-placement
     name: Product Placement || Ürün konumlandırma
     sub: ret-shelf

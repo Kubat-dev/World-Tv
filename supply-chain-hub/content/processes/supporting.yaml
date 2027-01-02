@@ -414,6 +414,11 @@ items:
       measuredBy:
         - supplier-on-time-delivery
         - supplier-defect-rate
+    src:
+      - sps-onboarding
+    verified:
+      date: "2027-01-02"
+      note: "All stages, from documents and item data to testing and the first live orders, were compared with the guide by SPS Commerce. It watches the first live orders rather than naming a pilot order. The controls, risks and advice are our own. || Belgeler ve ürün verisinden testlere ve ilk gerçek siparişlere kadar tüm aşamalar SPS Commerce rehberiyle karşılaştırıldı. Rehber, pilot sipariş yerine ilk gerçek siparişlerin izlenmesinden söz eder. Kontroller, riskler ve öneriler bize aittir."
   - slug: demand-planning-process
     name: Demand Planning Process || Talep Planlama Süreci
     category: ordering
@@ -968,6 +973,11 @@ items:
       measuredBy:
         - inventory-accuracy
         - picking-productivity
+    src:
+      - shipbob-wms
+    verified:
+      date: "2027-01-02"
+      note: "Planning, data, testing, training, go-live in a quiet period and review were compared with the guide by ShipBob. It places training before testing. The sponsor and business case were not compared. The controls, risks and advice are our own. || Planlama, veri, test, eğitim, sakin dönemde canlıya geçiş ve değerlendirme ShipBob rehberiyle karşılaştırıldı. Rehber eğitimi testten önceye koyar. Sponsor ve iş gerekçesi karşılaştırılmadı. Kontroller, riskler ve öneriler bize aittir."
   - slug: slotting-process
     name: Slotting Process || Yerleşim (Slotting) Süreci
     category: warehouse
@@ -1064,6 +1074,12 @@ items:
         - truck-turnaround-time
         - dock-door-utilization
         - detention-time
+    src:
+      - ms-dock
+      - oracle-dock
+    verified:
+      date: "2027-01-02"
+      note: "Appointment, check-in, door choice, handling and check-out were compared with guides by Microsoft and Oracle. Choosing the nearest door and securing the vehicle were not. The controls, risks and advice are our own. || Randevu, giriş, kapı seçimi, yükleme veya boşaltma ve çıkış, Microsoft ve Oracle kılavuzlarıyla karşılaştırıldı. En yakın kapının seçimi ve aracın sabitlenmesi karşılaştırılmadı. Kontroller, riskler ve öneriler bize aittir."
   - slug: import-process
     name: Import and Customs Process || İthalat ve Gümrük Süreci
     category: logistics

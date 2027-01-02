@@ -127,6 +127,11 @@ items:
         - labor-productivity
       measuredBy:
         - forecast-accuracy
+    src:
+      - ncsu-cpfr
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CPFR model on the NC State site, which separates the sales forecast from the order forecast. The other sections are our own. || Tanım, satış ve sipariş tahminini ayıran, NC State sitesindeki CPFR modeliyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: sales-forecast
     name: Sales Forecast || Satış tahmini
     sub: ord-forecast
@@ -413,6 +418,11 @@ items:
         - replenishment-parameters
       measuredBy:
         - vehicle-fill-rate
+    src:
+      - ms-replenishment
+    verified:
+      date: "2027-01-02"
+      note: "Minimum, multiple and maximum quantity compared with the planning guide by Microsoft. Days, space and budget were not. The other sections are our own. || Minimum, kat ve maksimum miktar, Microsoft'un planlama kılavuzuyla karşılaştırıldı. Gün, alan ve bütçe karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: replenishment-parameters
     name: Replenishment Parameters || İkmal parametreleri
     sub: ord-params
@@ -466,6 +476,11 @@ items:
         - algorithm-based-ordering
       measuredBy:
         - inventory-turnover
+    src:
+      - ms-ddmrp
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the DDMRP buffer guide by Microsoft, where levels can be recalculated every day. Other methods were not. The other sections are our own. || Tanım, seviyelerin her gün yeniden hesaplanabildiği, Microsoft'un DDMRP kılavuzuyla karşılaştırıldı. Diğer yöntemler karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: algorithm-based-ordering
     name: Algorithm-Based Ordering || Algoritma tabanlı sipariş
     sub: ord-replenish

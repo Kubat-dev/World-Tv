@@ -311,3 +311,8 @@ items:
         right: Increase to 12 is limited to 10.5 || 12'ye artış 10,5'te tutulur
     example: Maintenance that prevents a motor failure avoids a cost, but the budget stays the same. || Motor arızasını önleyen bakım maliyetten kaçınır ama bütçe aynı kalır.
     guidance: Report them in separate lines and never add them up. || Ayrı satırlarda raporlayın, asla toplamayın.
+    src:
+      - gep-avoidance
+    verified:
+      date: "2027-01-02"
+      note: "The difference, its visibility in the accounts and the needed proof were compared with an article by GEP. The table, example and advice are our own. || Aradaki fark, hesaplarda görünürlük ve gereken kanıt, GEP'in yazısıyla karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."

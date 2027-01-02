@@ -378,6 +378,11 @@ items:
       related:
         - backorder-rate
         - order-management
+    src:
+      - hopstack-cancel
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the glossary by Hopstack. It counts cancellations before shipping; here all before delivery are counted. The target and advice are our own. || Tanım, Hopstack sözlüğüyle karşılaştırıldı. Sözlük sevkten önceki iptalleri sayar; burada teslimattan önceki tüm iptaller sayılır. Hedef ve öneriler bize aittir."
   - slug: safety-stock-level
     name: Safety Stock Calculation || Emniyet stoğu hesaplaması
     category: ordering

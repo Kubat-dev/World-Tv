@@ -249,6 +249,11 @@ items:
         - go-live
       measuredBy:
         - schedule-adherence
+    src:
+      - ms-rollout
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the phased rollout in the implementation guide by Microsoft. It may also be done in one step. The other sections are our own. || Tanım, Microsoft'un uygulama kılavuzundaki aşamalı yaygınlaştırmayla karşılaştırıldı. Kılavuza göre tek seferde de yapılabilir. Diğer bölümler bize aittir."
   - slug: go-live
     name: Go-Live || Canlıya geçiş
     sub: prj-delivery

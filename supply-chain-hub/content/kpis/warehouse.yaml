@@ -426,6 +426,11 @@ items:
         - cost-per-order
       usedIn:
         - packing
+    src:
+      - racklify-pack
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with 'Pack Rate' by Racklify (orders per hour). The target and advice are our own. || Tanım ve formül, Racklify'ın 'Pack Rate' açıklamasıyla (saatte sipariş) karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: equipment-utilization
     name: Equipment Utilization || Ekipman kullanım oranı
     category: performance

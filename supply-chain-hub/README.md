@@ -43,7 +43,7 @@ Yönetim paneli `/tr/admin` adresindedir. `ADMIN_PASSWORD` (en az 8 karakter) ve
 
 Doğrulanmış bir metin değişirse panel, doğrulama yenilenmeden ya da kaldırılmadan kaydetmez.
 
-**Şu an 555 kaydın 517'si "Doğrulanmış", 38'i "Kaynak bekliyor" durumunda.** Doğrulananlar CIPS, FHWA, NIST, Lean Enterprise Institute, CSCMP, FAO, HSE, EPA ve IGD sayfaları, ABD federal kuralları (eCFR), LogisticsInnovation lojistik sözlüğü, IBM ve Shopify rehberleri ile açık üniversite ders kitaplarıyla (Georgia Tech depo bilimi, NC State taşıma ekipmanları, OpenStax, Lumen, eCampusOntario, LibreTexts) ve CSCMP'nin paylaştığı 2013 tarihli tedarik zinciri sözlüğüyle karşılaştırıldı. CSCMP bu sözlükteki tanımları resmî olarak onaylamadığını belirtir. GAO, EPA, NIST, MIT ve Victoria eyaletinin belgeleri de kullanıldı. 238 kaydın dayanağı yalnızca LogisticsInnovation sözlüğüdür; İsviçreli bir lojistik yayınının hazırladığı editoryal bir kaynaktır. IBM ve Shopify rehberlerini de yazılım üreticileri hazırlar. Bunlar standart değildir. Kayıtların çoğunda yalnızca tanım karşılaştırıldı, neyin karşılaştırıldığı kaydın sayfasında yazar. Diğer sayfalardaki kaynak listesi, metnin karşılaştırılacağı yerleri gösterir; karşılaştırıldığı anlamına gelmez.
+**Şu an 555 kaydın 533'ü "Doğrulanmış", 22'si "Kaynak bekliyor" durumunda.** Doğrulananlar CIPS, FHWA, NIST, Lean Enterprise Institute, CSCMP, FAO, HSE, EPA ve IGD sayfaları, ABD federal kuralları (eCFR), LogisticsInnovation lojistik sözlüğü, IBM ve Shopify rehberleri ile açık üniversite ders kitaplarıyla (Georgia Tech depo bilimi, NC State taşıma ekipmanları, OpenStax, Lumen, eCampusOntario, LibreTexts) ve CSCMP'nin paylaştığı 2013 tarihli tedarik zinciri sözlüğüyle karşılaştırıldı. CSCMP bu sözlükteki tanımları resmî olarak onaylamadığını belirtir. GAO, EPA, NIST, MIT ve Victoria eyaletinin belgeleri de kullanıldı. 238 kaydın dayanağı yalnızca LogisticsInnovation sözlüğüdür; İsviçreli bir lojistik yayınının hazırladığı editoryal bir kaynaktır. IBM, Shopify, Microsoft, Oracle, GEP, SPS Commerce, ShipBob ve benzeri rehberleri de satıcı firmalar hazırlar. Bunlar standart değildir. Kayıtların çoğunda yalnızca tanım karşılaştırıldı, neyin karşılaştırıldığı kaydın sayfasında yazar. Diğer sayfalardaki kaynak listesi, metnin karşılaştırılacağı yerleri gösterir; karşılaştırıldığı anlamına gelmez.
 
 ## Modüller
 
@@ -60,7 +60,7 @@ Doğrulanmış bir metin değişirse panel, doğrulama yenilenmeden ya da kaldı
 
 ### Kalan işler
 
-- Kalan 38 kaydı kaynaklarla karşılaştırmak. ISO, GS1, ASQ, OSHA, UNECE, EUR-Lex, BLS, NetSuite ile İngiltere ve Kanada'nın proje yönetimi sözlükleri otomatik erişimi reddediyor; MHI sözlüğüne bağlanılamadı; Lean Enterprise Institute sözlüğünün çoğu sayfası bakımda. Bu kaynakların bir kişi tarafından açılıp karşılaştırılması gerekir.
+- Kalan 22 kaydı kaynaklarla karşılaştırmak. ISO, GS1, ASQ, OSHA, UNECE, EUR-Lex, BLS, NetSuite ile İngiltere ve Kanada'nın proje yönetimi sözlükleri otomatik erişimi reddediyor; MHI sözlüğüne bağlanılamadı; Lean Enterprise Institute sözlüğünün çoğu sayfası bakımda. Bu kaynakların bir kişi tarafından açılıp karşılaştırılması gerekir.
 - Kullanıcı hesapları: favori ve eğitim ilerlemesini cihazlar arasında taşımak, yöneticilere ayrı yetki vermek
 - Kurumlar ve kısaltma anlamları için panel ekranı (şimdilik `content/organizations.yaml` ve `content/abbreviations.yaml`)
 - Terim sayısını 325'ten 10.000'e doğru artırmak

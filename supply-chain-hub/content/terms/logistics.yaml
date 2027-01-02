@@ -728,6 +728,11 @@ items:
       measuredBy:
         - on-time-delivery
         - damage-rate
+    src:
+      - trax-scorecard
+    verified:
+      date: "2027-01-02"
+      note: "Evaluating and comparing carriers by punctuality, damage and billing was compared with the carrier scorecard page by Trax. Contracting and insurance were not. The other sections are our own. || Taşıyıcıların dakiklik, hasar ve fatura doğruluğuna göre değerlendirilmesi, Trax'ın taşıyıcı karnesi sayfasıyla karşılaştırıldı. Sözleşme ve sigorta karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: third-party-logistics
     name: Third Party Logistics || Üçüncü parti lojistik
     abbr: 3PL

@@ -971,3 +971,313 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Cross-training (logistics staff)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Cross-training (logistics staff)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: plan-for-every-part
+    name: Plan for Every Part || Her parça için plan
+    abbr: PFEP
+    sub: opx-flow
+    def: A data sheet that states for each part how it is bought, packed, stored and brought to the point of use. || Her parçanın nasıl satın alınacağını, paketleneceğini, depolanacağını ve kullanım noktasına götürüleceğini yazan veri tablosu.
+    operation: One line per part holds supplier, pack size, use per hour, place, route and amounts. One person keeps it current. || Parça başına bir satırda tedarikçi, paket miktarı, saatlik kullanım, yer, güzergâh ve miktarlar durur. Tek kişi güncel tutar.
+    principle: You cannot supply well what you do not know well. || İyi tanımadığınızı iyi besleyemezsiniz.
+    purpose: Design material flow from facts. || Malzeme akışını gerçek veriyle tasarlamak.
+    example: The list shows 140 parts packed for three weeks of use. Smaller packs for 60 of them free 90 square metres at the line. || Liste 140 parçanın üç haftalık kullanıma göre paketlendiğini gösterir. 60'ında küçük paket, hat yanında 90 metrekare açar.
+    pros:
+      - One source for all part data || Tüm parça verisi için tek kaynak
+    cons:
+      - Much work to build and keep || Kurması ve sürdürmesi emek ister
+    sentence: Add the new part to the PFEP. || Yeni parçayı PFEP tablosuna ekleyin.
+    syn:
+      - Plan for each part
+    ind:
+      - automotive
+      - manufacturing
+    rel:
+      related:
+        - kanban
+        - supermarket
+        - milk-run
+        - master-data
+      usedIn:
+        - inbound-logistics-process
+      measuredBy:
+        - stock-availability
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Plan for Every Part (PFEP)' in the LogisticsInnovation glossary and 'Plan for Every Part (PEFP)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Plan for Every Part (PFEP)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Plan for Every Part (PEFP)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: constraint
+    name: Constraint || Kısıt
+    sub: opx-flow
+    def: Anything that limits how much a system can deliver. || Bir sistemin ne kadar çıktı verebileceğini sınırlayan her şey.
+    operation: It can be a machine, space, people, a rule or demand. It is found, used fully and then widened. || Makine, alan, insan, kural ya da talep olabilir. Bulunur, tam kullanılır, sonra genişletilir.
+    principle: There is always one that counts most. || Her zaman en belirleyici olan bir tanesi vardır.
+    purpose: Improve where it has an effect. || Etkisi olacak yeri iyileştirmek.
+    example: The warehouse wants faster scanners. The constraint is the rule that trucks may only leave after 16:00. || Depo daha hızlı el terminali ister. Oysa kısıt, kamyonların ancak 16.00'dan sonra çıkabilmesi kuralıdır.
+    pros:
+      - Focus on one point || Tek noktaya odak
+    cons:
+      - It moves once it is solved || Çözülünce yer değiştirir
+    sentence: The dock is our constraint. || Kısıtımız rampa.
+    ind:
+      - manufacturing
+      - 3pl
+    rel:
+      partOf:
+        - theory-of-constraints
+      related:
+        - bottleneck-analysis
+        - drum-buffer-rope
+        - capacity-planning
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - throughput
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Constraint' in the CIPS glossary and 'Constraint' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Constraint' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Constraint' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: organizational-silo
+    name: Organizational Silo || Bölümler arası kopukluk (silo)
+    sub: opx-process
+    def: A department that works for itself and hardly shares information with the others. || Kendi başına çalışan ve diğerleriyle neredeyse hiç bilgi paylaşmayan bölüm.
+    operation: Signs are own lists, own targets and surprises at handovers. Shared targets and meetings open it. || Belirtileri ayrı liste, ayrı hedef ve devirde sürprizdir. Ortak hedef ve toplantı onu açar.
+    principle: Each part can be perfect and the whole still poor. || Her parça kusursuz, bütün yine de kötü olabilir.
+    purpose: Name a common cause of poor service. || Kötü hizmetin yaygın bir nedenini adlandırmak.
+    example: Buying is praised for low prices, the warehouse is blamed for high stock. Both come from the same large order. || Satın alma düşük fiyat için övülür, depo yüksek stok için eleştirilir. İkisi de aynı büyük siparişten doğar.
+    pros:
+      - Seeing it is the first step || Görmek ilk adımdır
+    cons:
+      - Targets and habits keep it alive || Hedef ve alışkanlıklar onu yaşatır
+    sentence: We must break down the silos. || Bölümler arası kopukluğu gidermeliyiz.
+    syn:
+      - Functional silo
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - cross-functional-team
+      related:
+        - change-management
+        - sales-and-operations-planning
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - perfect-order-rate
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Silos' in the CIPS glossary and 'Silo', 'Functional Silo' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Silos' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Silo', 'Functional Silo' maddeleri ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: business-process-reengineering
+    name: Business Process Reengineering || Süreçlerin yeniden tasarımı
+    abbr: BPR
+    sub: opx-process
+    def: Thinking a process through again from zero and designing it anew to gain a large improvement. || Büyük iyileşme için süreci sıfırdan yeniden düşünüp tasarlama.
+    operation: The team asks what the customer needs, draws the process without old limits, tests it and changes over. || Ekip müşterinin neye ihtiyacı olduğunu sorar, süreci eski sınırlar olmadan çizer, dener ve geçiş yapar.
+    principle: First ask whether the step is needed at all. || Önce adımın gerekli olup olmadığını sorun.
+    purpose: Achieve what small steps cannot. || Küçük adımların sağlayamadığını başarmak.
+    example: A claim passed nine desks in 14 days. Now one person decides up to 100 on the phone, and seven of ten end the same day. || Bir talep dokuz masadan 14 günde geçerdi. Artık 100'e kadar tek kişi telefonda karar verir, onda yedisi aynı gün biter.
+    pros:
+      - Large gains || Büyük kazanç
+    cons:
+      - High risk and resistance || Yüksek risk ve direnç
+    sentence: The returns process needs reengineering. || İade süreci yeniden tasarlanmalı.
+    syn:
+      - Business process re-engineering
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - kaizen
+      related:
+        - business-process-management
+        - change-management
+        - process-mapping
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - process-cycle-efficiency
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Business process re-engineering (BPR)' in the CIPS glossary and 'Business Process Reengineering (BPR)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Business process re-engineering (BPR)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Business Process Reengineering (BPR)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: toyota-production-system
+    name: Toyota Production System || Toyota üretim sistemi
+    abbr: TPS
+    sub: opx-methods
+    def: Toyota's way of producing, from which many modern lean principles come. || Toyota'nın üretim biçimi; birçok modern yalın ilkenin kaynağı.
+    operation: "It rests on two pillars: just in time, and stopping at a fault. Level work and daily improvement carry them. || İki sütuna dayanır: tam zamanında üretim ve hatada durma. Bunları dengeli iş ve günlük iyileştirme taşır."
+    principle: A system of thinking, not a box of tools. || Araç kutusu değil düşünme sistemidir.
+    purpose: Understand where lean tools belong. || Yalın araçların yerini anlamak.
+    example: A firm copies the cards but not the right to stop the line. Faulty parts now arrive just in time. || Bir firma kartları kopyalar, hattı durdurma hakkını kopyalamaz. Artık hatalı parçalar tam zamanında gelir.
+    pros:
+      - Tested over decades || On yıllarca denenmiş
+    cons:
+      - Copying without the culture fails || Kültür olmadan kopyalamak işe yaramaz
+    sentence: Kanban comes from the Toyota Production System. || Kanban, Toyota üretim sisteminden gelir.
+    syn:
+      - Toyota system
+    ind:
+      - automotive
+      - manufacturing
+    rel:
+      related:
+        - lean-management
+        - just-in-time
+        - jidoka
+        - kanban
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - process-cycle-efficiency
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Toyota production system' in the CIPS glossary and 'Toyota Production System' in the LogisticsInnovation glossary. The two pillars were not compared. The other sections are our own. || Tanım, CIPS sözlüğünün 'Toyota production system' maddesi ve LogisticsInnovation sözlüğünün 'Toyota Production System' maddesi ile karşılaştırıldı. İki sütun karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: skills-matrix
+    name: Skills Matrix || Yetkinlik matrisi
+    sub: opx-process
+    def: A table that shows which team member has which skills and at what level. || Hangi ekip üyesinin hangi becerilere ne düzeyde sahip olduğunu gösteren tablo.
+    operation: Names stand in the rows, tasks in the columns. Marks show learning, able alone and able to teach. || Satırlarda adlar, sütunlarda görevler durur. İşaretler öğreniyor, tek başına yapar ve öğretebilir demektir.
+    principle: A column with one mark is a risk. || Tek işaretli sütun risktir.
+    purpose: Plan shifts and training. || Vardiya ve eğitimi planlamak.
+    example: The column for the stretch machine has one name, and that person retires in May. Two people start learning now. || Streç makinesi sütununda tek ad vardır ve o kişi mayısta emekli olur. İki kişi şimdiden öğrenmeye başlar.
+    pros:
+      - Gaps are seen at once || Eksikler hemen görülür
+    cons:
+      - Must be judged honestly || Dürüst değerlendirme ister
+    sentence: Check the skills matrix before the holidays. || Tatilden önce yetkinlik matrisine bakın.
+    syn:
+      - Competency matrix
+    ind:
+      - 3pl
+      - manufacturing
+      - retail
+    rel:
+      related:
+        - cross-training
+        - visual-management
+        - responsibility-matrix
+      usedIn:
+        - warehouse-operations-process
+      measuredBy:
+        - training-completion
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Skills Matrix' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Skills Matrix' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: just-in-time
+    name: Just-in-Time || Tam zamanında üretim
+    abbr: JIT
+    sub: opx-flow
+    def: Material arrives or is made in the quantity needed and only when it is needed, so that stock stays low. || Stokun düşük kalması için malzemenin ancak gerektiği zaman ve gerektiği kadar gelmesi ya da üretilmesi.
+    operation: Suppliers deliver small quantities often, and the line gives the signal for the next delivery. || Tedarikçi küçük miktarları sık getirir, sonraki teslimat için sinyali hat verir.
+    principle: Low stock uncovers problems that high stock hides. || Yüksek stokun gizlediği sorunları düşük stok ortaya çıkarır.
+    purpose: Save space and capital and see faults early. || Yerden ve sermayeden tasarruf etmek, hatayı erken görmek.
+    example: Seats reach the car plant 90 minutes before they are fitted. When a bridge is closed, the line stops after two hours. || Koltuklar takılmadan 90 dakika önce otomobil fabrikasına gelir. Köprü kapanınca hat iki saat sonra durur.
+    pros:
+      - Little stock and quick feedback || Az stok ve hızlı geri bildirim
+    cons:
+      - Hardly any protection against disruption || Aksamaya karşı neredeyse hiç koruma yok
+    sentence: The seats are delivered just in time. || Koltuklar tam zamanında teslim ediliyor.
+    syn:
+      - Just in time
+    ind:
+      - automotive
+      - manufacturing
+    rel:
+      related:
+        - pull-system
+        - kanban
+        - milk-run
+        - toyota-production-system
+      usedIn:
+        - inbound-logistics-process
+      measuredBy:
+        - inventory-turnover
+    src:
+      - cips-glossary
+      - ecampus-operations
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Just in time (JIT)' in the CIPS glossary, 'Just-in-time' in Fundamentals of Operations Management (eCampusOntario), 'Just-in-Time' in the LogisticsInnovation glossary and 'Just-in-Time (JIT)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Just in time (JIT)' maddesi, Fundamentals of Operations Management kitabının (eCampusOntario) 'Just-in-time' tanımı, LogisticsInnovation sözlüğünün 'Just-in-Time' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Just-in-Time (JIT)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: supermarket
+    name: Supermarket (Lean) || Süpermarket (yalın ara stok)
+    sub: opx-flow
+    def: A small stock with fixed places and fixed quantities from which the next process takes what it needs. || Sonraki sürecin ihtiyacını aldığı, yeri ve miktarı sabit küçük stok.
+    operation: What is taken is the signal to make or bring the same again. || Alınan miktar, aynısını üretme ya da getirme sinyalidir.
+    principle: The shelf tells you what to do next. || Sıradaki işi raf söyler.
+    purpose: Connect processes that cannot run at the same pace. || Aynı hızda çalışamayan süreçleri bağlamak.
+    example: The press makes eight kinds of cover. Each has room for 200 on the rack, and the press fills the emptiest place first. || Pres sekiz tür kapak yapar. Rafta her birinin 200'lük yeri vardır, pres önce en boş yeri doldurur.
+    pros:
+      - Visible and limited stock || Görünür ve sınırlı stok
+    cons:
+      - Unsuitable for many rare items || Çok sayıda nadir ürüne uygun değil
+    sentence: Take the parts from the supermarket. || Parçaları süpermarketten alın.
+    ind:
+      - manufacturing
+      - automotive
+    rel:
+      partOf:
+        - pull-system
+      related:
+        - kanban
+        - two-bin-system
+        - plan-for-every-part
+      usedIn:
+        - inbound-logistics-process
+      measuredBy:
+        - stockout-rate
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Supermarket (Lean material provision)' in the LogisticsInnovation glossary and 'Supermarket Approach' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Supermarket (Lean material provision)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Supermarket Approach' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: muda
+    name: Muda || Muda (israf)
+    sub: opx-flow
+    def: "The Japanese word for waste: anything that uses time, material or capacity without creating value for the customer. || İsrafı anlatan Japonca sözcük: zaman, malzeme ya da kapasite harcayıp müşteriye değer katmayan her şey."
+    operation: "Seven kinds are usually named: overproduction, waiting, transport, wrong processing, stock, motion and defects. || Genellikle yedi türü sayılır: fazla üretim, bekleme, taşıma, yanlış işleme, stok, hareket ve hata."
+    principle: Ask whether the customer would pay for this step. || Müşteri bu adım için para öder miydi diye sorun.
+    purpose: Learn to see waste in daily work. || Günlük işteki israfı görmeyi öğrenmek.
+    example: A picker walks 11 km a shift and holds goods for 50 minutes of it. Shorter ways bring more than faster hands. || Bir toplayıcı vardiyada 11 km yürür, ürünü yalnızca 50 dakika elinde tutar. Kısa yol, hızlı elden çok kazandırır.
+    pros:
+      - Simple question for everyone || Herkes için basit soru
+    cons:
+      - Some steps without value are still required by law || Değer katmayan bazı adımları yine de yasa ister
+    sentence: Waiting at the dock is muda. || Rampada beklemek mudadır.
+    syn:
+      - Seven wastes
+      - Yedi israf
+    ind:
+      - manufacturing
+      - 3pl
+    rel:
+      related:
+        - mura
+        - muri
+        - waste-elimination
+        - value-stream-mapping
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - process-cycle-efficiency
+    src:
+      - ecampus-operations
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Waste' in Fundamentals of Operations Management (eCampusOntario), 'Muda (types of waste)' in the LogisticsInnovation glossary and 'Muda', 'Seven Wastes' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, Fundamentals of Operations Management kitabının (eCampusOntario) 'Waste' tanımı, LogisticsInnovation sözlüğünün 'Muda (types of waste)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Muda', 'Seven Wastes' maddeleri ile karşılaştırıldı. Diğer bölümler bize aittir."

@@ -118,3 +118,39 @@
 - {"abbr": "FAS", "means": "Final Assembly Schedule || Son montaj programı", "sector": "Manufacturing || Üretim"}
 - {"abbr": "CIP", "means": "Continuous Improvement Process || Sürekli iyileştirme süreci", "sector": "Lean || Yalın", "term": "continuous-improvement"}
 - {"abbr": "MSDS", "means": "Material Safety Data Sheet || Malzeme güvenlik bilgi formu", "sector": "Quality || Kalite", "term": "safety-data-sheet"}
+- {"abbr": "SCI", "means": "Supply Chain Integration || Tedarik zinciri entegrasyonu", "sector": "Supply chain planning || Tedarik zinciri planlama", "term": "supply-chain-integration"}
+- {"abbr": "SCOR", "means": "SCOR Model || SCOR modeli", "sector": "Supply chain planning || Tedarik zinciri planlama", "term": "scor-model"}
+- {"abbr": "SCEM", "means": "Supply Chain Event Management || Tedarik zinciri olay yönetimi", "sector": "Information technology || Bilgi teknolojileri", "term": "supply-chain-event-management"}
+- {"abbr": "TTM", "means": "Time to Market || Pazara çıkış süresi", "sector": "Supply chain planning || Tedarik zinciri planlama", "term": "time-to-market"}
+- {"abbr": "LCA", "means": "Life Cycle Assessment || Yaşam döngüsü değerlendirmesi", "sector": "Supply chain planning || Tedarik zinciri planlama", "term": "life-cycle-assessment"}
+- {"abbr": "EPR", "means": "Extended Producer Responsibility || Genişletilmiş üretici sorumluluğu", "sector": "Supply chain planning || Tedarik zinciri planlama", "term": "extended-producer-responsibility"}
+- {"abbr": "FTZ", "means": "Free Trade Zone || Serbest bölge", "sector": "Logistics || Lojistik", "term": "free-trade-zone"}
+- {"abbr": "CMI", "means": "Co-Managed Inventory || Ortak yönetilen stok", "sector": "Inventory planning || Stok planlama", "term": "co-managed-inventory"}
+- {"abbr": "PFEP", "means": "Plan for Every Part || Her parça için plan", "sector": "Lean || Yalın", "term": "plan-for-every-part"}
+- {"abbr": "ESI", "means": "Early Supplier Involvement || Erken tedarikçi katılımı", "sector": "Procurement || Satın alma", "term": "early-supplier-involvement"}
+- {"abbr": "SLA", "means": "Service Level Agreement || Hizmet seviyesi anlaşması", "sector": "Procurement || Satın alma", "term": "service-level-agreement"}
+- {"abbr": "SOW", "means": "Statement of Work || İş tanımı belgesi", "sector": "Project management || Proje yönetimi", "term": "statement-of-work"}
+- {"abbr": "NDA", "means": "Confidentiality Agreement || Gizlilik sözleşmesi", "sector": "Procurement || Satın alma", "term": "confidentiality-agreement"}
+- {"abbr": "OEM", "means": "Original Equipment Manufacturer || Orijinal ekipman üreticisi", "sector": "Procurement || Satın alma", "term": "original-equipment-manufacturer"}
+- {"abbr": "ERS", "means": "Evaluated Receipt Settlement || Teslimata dayalı otomatik ödeme", "sector": "Procurement || Satın alma", "term": "evaluated-receipt-settlement"}
+- {"abbr": "GRN", "means": "Goods Received Note || Mal kabul belgesi", "sector": "Warehousing || Depoculuk", "term": "goods-received-note"}
+- {"abbr": "AP", "means": "Accounts Payable || Ticari borçlar", "sector": "Finance || Finans", "term": "accounts-payable"}
+- {"abbr": "AR", "means": "Accounts Receivable || Ticari alacaklar", "sector": "Finance || Finans", "term": "accounts-receivable"}
+- {"abbr": "ABM", "means": "Activity-Based Management || Faaliyet tabanlı yönetim", "sector": "Finance || Finans", "term": "activity-based-management"}
+- {"abbr": "LCC", "means": "Life Cycle Cost || Yaşam döngüsü maliyeti", "sector": "Finance || Finans", "term": "life-cycle-cost"}
+- {"abbr": "EVA", "means": "Economic Value Added || Ekonomik katma değer", "sector": "Finance || Finans", "term": "economic-value-added"}
+- {"abbr": "COQ", "means": "Cost of Quality || Kalite maliyeti", "sector": "Quality || Kalite", "term": "cost-of-quality"}
+- {"abbr": "Cpk", "means": "Process Capability Index || Süreç yeterlilik indeksi", "sector": "Quality || Kalite", "term": "process-capability-index"}
+- {"abbr": "QFD", "means": "Quality Function Deployment || Kalite fonksiyon göçerimi", "sector": "Quality || Kalite", "term": "quality-function-deployment"}
+- {"abbr": "BPR", "means": "Business Process Reengineering || Süreçlerin yeniden tasarımı", "sector": "Lean || Yalın", "term": "business-process-reengineering"}
+- {"abbr": "TPS", "means": "Toyota Production System || Toyota üretim sistemi", "sector": "Lean || Yalın", "term": "toyota-production-system"}
+- {"abbr": "BSC", "means": "Balanced Scorecard || Dengeli puan kartı", "sector": "Performance management || Performans yönetimi", "term": "balanced-scorecard"}
+- {"abbr": "CSF", "means": "Critical Success Factor || Kritik başarı etkeni", "sector": "Performance management || Performans yönetimi", "term": "critical-success-factor"}
+- {"abbr": "Auto-ID", "means": "Automatic Identification || Otomatik tanımlama", "sector": "Information technology || Bilgi teknolojileri", "term": "auto-id"}
+- {"abbr": "SaaS", "means": "Software as a Service || Hizmet olarak yazılım", "sector": "Information technology || Bilgi teknolojileri", "term": "software-as-a-service"}
+- {"abbr": "CRM", "means": "Customer Relationship Management || Müşteri ilişkileri yönetimi", "sector": "Information technology || Bilgi teknolojileri", "term": "crm"}
+- {"abbr": "UAT", "means": "Acceptance Testing || Kabul testi", "sector": "Project management || Proje yönetimi", "term": "acceptance-testing"}
+- {"abbr": "ECR", "means": "Efficient Consumer Response || Etkin tüketici yanıtı", "sector": "Retail || Perakende", "term": "efficient-consumer-response"}
+- {"abbr": "JIT", "means": "Just-in-Time || Tam zamanında üretim", "sector": "Lean || Yalın", "term": "just-in-time"}
+- {"abbr": "VOC", "means": "Voice of the Customer || Müşterinin sesi", "sector": "Quality || Kalite", "term": "voice-of-the-customer"}
+- {"abbr": "AIDC", "means": "Automatic Identification and Data Capture || Otomatik tanımlama ve veri toplama", "sector": "Information technology || Bilgi teknolojileri", "term": "auto-id"}

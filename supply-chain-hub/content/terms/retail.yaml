@@ -1079,3 +1079,37 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Scan-Based Trading (SBT)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Scan-Based Trading (SBT)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: efficient-consumer-response
+    name: Efficient Consumer Response || Etkin tüketici yanıtı
+    abbr: ECR
+    sub: ret-commercial
+    def: Makers and retailers of consumer goods shape their processes together, starting from what consumers really buy. || Tüketim malı üreticisi ve perakendecinin, tüketicinin gerçekten satın aldığından yola çıkarak süreçlerini birlikte düzenlemesi.
+    operation: Checkout data is shared. Range, promotions, product launches and replenishment are planned jointly. || Kasa verisi paylaşılır. Çeşit, promosyon, yeni ürün ve ikmal birlikte planlanır.
+    principle: The chain wins together or loses together. || Zincir birlikte kazanır ya da birlikte kaybeder.
+    purpose: Remove waste between maker and shelf. || Üretici ile raf arasındaki israfı gidermek.
+    example: Two weeks of detergent lay with the maker and three with the retailer. With shared sales data three in total are enough. || Deterjanın iki haftası üreticide, üç haftası perakendecide dururdu. Paylaşılan satış verisiyle toplam üç hafta yeter.
+    pros:
+      - Less stock, better shelves || Daha az stok, daha iyi raf
+    cons:
+      - Needs openness between rivals for margin || Kâr payı için rakip olanların açık olmasını gerektirir
+    sentence: ECR starts with checkout data. || ECR kasa verisiyle başlar.
+    ind:
+      - grocery
+      - fmcg
+      - retail
+    rel:
+      related:
+        - cpfr
+        - category-management
+        - vendor-managed-inventory
+        - point-of-sale
+      usedIn:
+        - retail-replenishment-process
+      measuredBy:
+        - on-shelf-availability
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Efficient Consumer Response (ECR)' in the LogisticsInnovation glossary and 'Efficient Consumer Response (ECR)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Efficient Consumer Response (ECR)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Efficient Consumer Response (ECR)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

@@ -2993,3 +2993,297 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Spare parts logistics' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Spare parts logistics' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: carrier
+    name: Carrier || Taşıyıcı
+    sub: log-freight
+    def: The company that physically moves goods by road, rail, sea or air. || Malı karayolu, demiryolu, deniz ya da havayoluyla fiilen taşıyan şirket.
+    operation: It receives an order, collects, transports and delivers, and is liable for the goods on the way. || Sipariş alır, yükler, taşır ve teslim eder; yolda maldan sorumludur.
+    principle: The forwarder organises, the carrier drives. || Taşıma organizatörü düzenler, taşıyıcı taşır.
+    purpose: Know who really holds the goods. || Malın gerçekte kimde olduğunu bilmek.
+    example: A claim is sent to the forwarder. The truck belonged to a third firm, and its name is on the consignment note. || Hasar talebi organizatöre gönderilir. Kamyon üçüncü bir firmanındır ve adı taşıma senedinde yazar.
+    pros:
+      - Direct contact for the trip || Yolculuk için doğrudan muhatap
+    cons:
+      - Quality differs between carriers || Kalite taşıyıcıya göre değişir
+    sentence: The carrier arrives at two. || Taşıyıcı ikide geliyor.
+    syn:
+      - Haulier
+      - Nakliyeci
+    ind:
+      - 3pl
+      - cross-industry
+    rel:
+      confused:
+        - freight-forwarder
+      related:
+        - carrier-management
+        - consignor
+        - bill-of-lading
+      usedIn:
+        - transportation-process
+      measuredBy:
+        - on-time-delivery
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'carrier' in the LogisticsInnovation glossary and 'Carrier' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'carrier' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Carrier' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: break-bulk
+    name: Break-Bulk || Yük ayrıştırma
+    sub: log-flows
+    def: Dividing one large combined load into the smaller shipments of the final receivers. || Birleştirilmiş büyük yükün son alıcıların küçük sevkiyatlarına bölünmesi.
+    operation: The load arrives at a point near the receivers, is unpacked, sorted by address and sent on in small vehicles. || Yük alıcılara yakın bir noktaya gelir, açılır, adrese göre ayrılır ve küçük araçlarla gönderilir.
+    principle: Long way together, short way apart. || Uzun yolu birlikte, kısa yolu ayrı.
+    purpose: Use cheap long transport for small orders too. || Ucuz uzun yol taşımasını küçük siparişte de kullanmak.
+    example: One container holds goods for 23 shops. It is divided in the port town, and each shop gets its two pallets the next day. || Tek konteynerde 23 mağazanın malı vardır. Liman şehrinde bölünür, her mağaza ertesi gün iki paletini alır.
+    pros:
+      - Low cost on the long leg || Uzun yolda düşük maliyet
+    cons:
+      - One more handling || Bir kez daha elleçleme
+    sentence: We break bulk in Mersin. || Yükü Mersin'de ayrıştırıyoruz.
+    syn:
+      - Bulk breaking
+    ind:
+      - 3pl
+      - maritime
+      - retail
+    rel:
+      opposite:
+        - consolidation
+      similar:
+        - deconsolidation
+      related:
+        - cross-docking
+        - container-freight-station
+      usedIn:
+        - cross-docking-process
+      measuredBy:
+        - throughput
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Break bulk' in the CIPS glossary and 'Break-Bulk' in the 2013 glossary shared by CSCMP. The term is also used for cargo that travels without containers; that meaning was not compared. The other sections are our own. || Tanım, CIPS sözlüğünün 'Break bulk' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Break-Bulk' maddesi ile karşılaştırıldı. Terim, konteynersiz taşınan parça yük için de kullanılır; bu anlam karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: containerization
+    name: Containerization || Konteynerleşme
+    sub: log-freight
+    def: Moving goods in standard containers that pass from ship to train to truck without being opened. || Malın gemiden trene, trenden kamyona açılmadan geçen standart konteynerlerle taşınması.
+    operation: Goods are packed and sealed once. Equal corners and sizes let every crane and chassis take the box. || Mal bir kez yüklenip mühürlenir. Eşit köşe ve ölçüler sayesinde her vinç ve şasi kutuyu alabilir.
+    principle: Handle the box, not the goods. || Malı değil kutuyu elleçleyin.
+    purpose: Make long transport cheap and safe. || Uzun yol taşımasını ucuz ve güvenli kılmak.
+    example: Loading 400 sacks by hand took a day. In a container they change from ship to truck in three minutes. || 400 çuvalı elle yüklemek bir gün sürerdi. Konteynerde gemiden kamyona üç dakikada geçer.
+    pros:
+      - Quick change of mode || Hızlı mod değişimi
+    cons:
+      - Empty containers must travel back || Boş konteyner geri dönmelidir
+    sentence: Containerization changed the ports. || Konteynerleşme limanları değiştirdi.
+    syn:
+      - Containerisation
+    ind:
+      - maritime
+    rel:
+      related:
+        - intermodal-transportation
+        - teu
+        - fcl
+      usedIn:
+        - import-process
+      measuredBy:
+        - cube-utilization
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Containerization' in the 2013 glossary shared by CSCMP. The IT meaning of the word is different. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Containerization' maddesi ile karşılaştırıldı. Sözcüğün bilişimdeki anlamı farklıdır. Diğer bölümler bize aittir."
+  - slug: free-trade-zone
+    name: Free Trade Zone || Serbest bölge
+    abbr: FTZ
+    sub: log-docs
+    def: A special area of a country in which some trade barriers, such as duties and quotas, do not apply. || Gümrük vergisi ve kota gibi bazı ticaret engellerinin uygulanmadığı özel bölge.
+    operation: Goods enter, are stored or worked on, and leave again. Duty is due only when they enter the normal market. || Mal girer, depolanır ya da işlenir ve çıkar. Vergi ancak iç pazara girince doğar.
+    principle: Inside the country, outside its customs area. || Ülkenin içinde, gümrük alanının dışında.
+    purpose: Attract trade and work. || Ticaret ve iş çekmek.
+    example: Parts come from four countries and are assembled in the zone. 70 percent of the machines are exported and never pay duty. || Parçalar dört ülkeden gelir ve bölgede birleştirilir. Makinelerin yüzde 70'i ihraç edilir, hiç vergi ödemez.
+    pros:
+      - Duty is paid later or not at all || Vergi geç ödenir ya da hiç ödenmez
+    cons:
+      - Exact records are required || Kesin kayıt gerekir
+    sentence: Our hub is in the free trade zone. || Dağıtım merkezimiz serbest bölgede.
+    syn:
+      - Foreign trade zone
+    ind:
+      - manufacturing
+      - maritime
+      - electronics
+    rel:
+      similar:
+        - bonded-warehouse
+      related:
+        - customs-duty
+        - customs-clearance
+      usedIn:
+        - import-process
+      measuredBy:
+        - supply-chain-cost-ratio
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Free Trade Zone (FTZ)' in the 2013 glossary shared by CSCMP. The LogisticsInnovation entry describes a free trade area between countries and was not used. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Free Trade Zone (FTZ)' maddesi ile karşılaştırıldı. LogisticsInnovation maddesi ülkeler arası serbest ticaret alanını anlattığı için kullanılmadı. Diğer bölümler bize aittir."
+  - slug: mixed-load
+    name: Mixed Load || Karışık yük
+    sub: log-freight
+    def: Different goods, shipments or load units travelling together in one vehicle, container or wagon. || Farklı mal, sevkiyat ya da yük birimlerinin tek araç, konteyner veya vagonda birlikte taşınması.
+    operation: The plan checks what may travel together, then the order of stops, weight and space. || Plan önce nelerin birlikte gidebileceğini, sonra durak sırasını, ağırlığı ve hacmi kontrol eder.
+    principle: Fill the truck, but keep apart what harms the other. || Kamyonu doldurun ama birbirine zarar vereni ayırın.
+    purpose: Use vehicles well with small quantities. || Küçük miktarlarla aracı iyi kullanmak.
+    example: Coffee and cleaning agents share a truck. The truck is full, and the coffee smells of lemon. || Kahve ile temizlik ürünü aynı kamyona konur. Kamyon doludur ama kahve limon kokar.
+    pros:
+      - Fuller vehicles || Daha dolu araç
+    cons:
+      - Harder to plan and load || Planlaması ve yüklemesi daha zor
+    sentence: It is a mixed load for five shops. || Beş mağaza için karışık yük.
+    ind:
+      - 3pl
+      - retail
+    rel:
+      related:
+        - loading
+        - consolidation
+        - cube-out
+        - load-securing
+      usedIn:
+        - outbound-logistics-process
+      measuredBy:
+        - vehicle-fill-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Mixed load' in the LogisticsInnovation glossary. The CSCMP entry covers only regulated and exempt goods and was not used. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Mixed load' maddesi ile karşılaştırıldı. CSCMP maddesi yalnızca düzenlemeye tabi ve muaf malları anlattığı için kullanılmadı. Diğer bölümler bize aittir."
+  - slug: distribution-channel
+    name: Distribution Channel || Dağıtım kanalı
+    sub: log-flows
+    def: The companies and ways through which a product goes from the maker to the final user. || Ürünün üreticiden son kullanıcıya ulaşırken geçtiği firmalar ve yollar.
+    operation: It can be direct or run through wholesalers, agents, shops or online platforms. || Doğrudan olabilir ya da toptancı, temsilci, mağaza veya çevrim içi platformdan geçebilir.
+    principle: Every step adds reach and takes margin. || Her adım erişim katar ve kârdan pay alır.
+    purpose: Be where the customer wants to buy. || Müşterinin almak istediği yerde olmak.
+    example: A soap maker sells by the pallet to shops and by the piece online. The second channel needs other packing and other costs. || Sabun üreticisi mağazaya palet, internette tek adet satar. İkinci kanal başka paketleme ve maliyet ister.
+    pros:
+      - More customers reached || Daha çok müşteriye erişim
+    cons:
+      - Channels can compete with each other || Kanallar birbiriyle rekabet edebilir
+    sentence: Online is our third channel. || İnternet üçüncü kanalımız.
+    ind:
+      - fmcg
+      - retail
+      - ecommerce
+    rel:
+      related:
+        - omnichannel-retail
+        - downstream
+        - distribution-center
+      usedIn:
+        - order-to-cash-process
+      measuredBy:
+        - supply-chain-cost-ratio
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Distribution channel' in the CIPS glossary and 'Distribution Channel' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Distribution channel' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Distribution Channel' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: force-majeure
+    name: Force Majeure || Mücbir sebep
+    sub: log-freight
+    def: An unforeseeable and unavoidable event that can free a party from liability when it cannot perform its contract. || Tarafı, sözleşmeyi yerine getiremediğinde sorumluluktan kurtarabilen öngörülemez ve kaçınılmaz olay.
+    operation: The contract lists such events. The party affected must report at once, prove the link and limit the damage. || Sözleşme bu olayları sayar. Etkilenen taraf hemen bildirmeli, bağlantıyı kanıtlamalı ve zararı azaltmalıdır.
+    principle: Difficult or expensive is not the same as impossible. || Zor ya da pahalı olmak, imkânsız olmak değildir.
+    purpose: Share extreme risk fairly. || Uç riski adil paylaşmak.
+    example: An earthquake closes the road for nine days. The carrier is excused, but not for the three days in which it did not inform anyone. || Deprem yolu dokuz gün kapatır. Taşıyıcı mazur görülür, ama kimseye haber vermediği üç gün için değil.
+    pros:
+      - Clear rule for rare events || Nadir olaylar için açık kural
+    cons:
+      - Often disputed || Çoğu zaman tartışmalıdır
+    sentence: The carrier claims force majeure. || Taşıyıcı mücbir sebep ileri sürüyor.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - contract-management
+        - contingency-plan
+        - supply-chain-risk-management
+      usedIn:
+        - incident-management-process
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Force majeure' in the CIPS glossary and 'Force majeure (cargo law)' in the LogisticsInnovation glossary. This is not legal advice. The other sections are our own. || Tanım, CIPS sözlüğünün 'Force majeure' maddesi ve LogisticsInnovation sözlüğünün 'Force majeure (cargo law)' maddesi ile karşılaştırıldı. Bu metin hukuki tavsiye değildir. Diğer bölümler bize aittir."
+  - slug: documentary-collection
+    name: Documentary Collection || Vesaik mukabili ödeme
+    sub: log-docs
+    def: A way of payment in foreign trade where banks hand over the shipping documents only when the buyer pays or accepts. || Dış ticarette bankaların sevk belgelerini ancak alıcı ödeyince ya da kabul edince verdiği ödeme yöntemi.
+    operation: The seller ships and gives the papers to its bank. The buyer's bank collects the money and releases them. || Satıcı malı gönderir, belgeleri bankasına verir. Alıcının bankası parayı alır ve belgeyi bırakır.
+    principle: The banks pass on papers and money. They do not promise payment. || Bankalar belge ve para aktarır. Ödeme sözü vermez.
+    purpose: Secure both sides at lower cost than a letter of credit. || Akreditiften düşük maliyetle iki tarafı da korumak.
+    example: The price falls while the ship is at sea, and the buyer refuses the papers. The seller still owns the goods, but in a foreign port. || Gemi denizdeyken fiyat düşer, alıcı belgeleri almaz. Mal hâlâ satıcınındır ama yabancı bir limandadır.
+    pros:
+      - Simple and cheap || Basit ve ucuz
+    cons:
+      - No guarantee that the buyer accepts || Alıcının kabul edeceği kesin değildir
+    sentence: We deliver against documentary collection. || Vesaik mukabili teslim ediyoruz.
+    syn:
+      - Cash against documents
+      - CAD
+    ind:
+      - cross-industry
+      - maritime
+    rel:
+      similar:
+        - letter-of-credit
+      related:
+        - bill-of-lading
+        - commercial-invoice
+        - working-capital
+      usedIn:
+        - order-to-cash-process
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Documentary collection' in the CIPS glossary and 'Documentary collection' in the LogisticsInnovation glossary. The bank's missing promise to pay was not compared. The other sections are our own. || Tanım, CIPS sözlüğünün 'Documentary collection' maddesi ve LogisticsInnovation sözlüğünün 'Documentary collection' maddesi ile karşılaştırıldı. Bankanın ödeme sözü vermediği karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: spot-market
+    name: Spot Market || Spot piyasa
+    sub: log-freight
+    def: The market in which transport is bought for single loads, at short notice and at today's price. || Taşımanın tek yük için, kısa sürede ve günün fiyatıyla satın alındığı piyasa.
+    operation: The shipper asks several carriers or an exchange, compares and books within hours. || Yük sahibi birkaç taşıyıcıya ya da borsaya sorar, karşılaştırır ve saatler içinde anlaşır.
+    principle: The price follows the balance of trucks and loads. || Fiyat, kamyon ile yük dengesini izler.
+    purpose: Cover peaks beyond the contract. || Sözleşmeyi aşan yoğunluğu karşılamak.
+    example: The contract price is 1,000. In summer the spot price is 850, in the week before the holidays 1,600. || Sözleşme fiyatı 1.000'dir. Yazın spot fiyat 850, bayramdan önceki hafta 1.600 olur.
+    pros:
+      - Flexible and quick || Esnek ve hızlı
+    cons:
+      - Expensive when everybody needs trucks || Herkes kamyon ararken pahalıdır
+    sentence: We bought two loads on the spot market. || İki yükü spot piyasadan aldık.
+    ind:
+      - 3pl
+      - maritime
+    rel:
+      related:
+        - freight-exchange
+        - carrier-management
+        - contract-management
+      usedIn:
+        - transportation-process
+      measuredBy:
+        - cost-per-km
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Spot market (freight)' in the LogisticsInnovation glossary. The CIPS entry describes the currency market and was not used. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Spot market (freight)' maddesi ile karşılaştırıldı. CIPS maddesi döviz piyasasını anlattığı için kullanılmadı. Diğer bölümler bize aittir."

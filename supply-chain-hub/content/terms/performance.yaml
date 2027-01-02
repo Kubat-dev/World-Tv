@@ -1,0 +1,130 @@
+category: performance
+items:
+  - slug: balanced-scorecard
+    name: Balanced Scorecard || Dengeli puan kartı
+    abbr: BSC
+    sub: kpi-service
+    def: A management tool that follows a strategy with financial and non-financial figures side by side. || Stratejiyi mali ve mali olmayan göstergelerle yan yana izleyen yönetim aracı.
+    operation: For a few views, usually finance, customers, processes and learning, goals and figures are set and linked. || Genellikle finans, müşteri, süreç ve öğrenme gibi birkaç bakış için hedef ve gösterge belirlenir ve bağlanır.
+    principle: Money shows yesterday, the other views show tomorrow. || Para dünü, diğer bakışlar yarını gösterir.
+    purpose: Connect daily figures with strategy. || Günlük rakamları stratejiyle bağlamak.
+    example: Cost per order falls for two quarters. The same card shows falling training and more errors, a warning in time. || Sipariş başı maliyet iki çeyrek düşer. Aynı kart azalan eğitimi ve artan hatayı gösterir; zamanında bir uyarıdır.
+    pros:
+      - Balanced view || Dengeli bakış
+    cons:
+      - Too many figures lose the focus || Fazla gösterge odağı dağıtır
+    sentence: The scorecard has twelve figures. || Puan kartında on iki gösterge var.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - kpi-management
+        - critical-success-factor
+        - dashboard
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - perfect-order-rate
+    src:
+      - cips-glossary
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Balanced scorecard' in the CIPS glossary, 'Balanced Scorecard (Logistics)' in the LogisticsInnovation glossary and 'Balanced Scorecard' in the 2013 glossary shared by CSCMP. The names of the four views were not compared. The other sections are our own. || Tanım, CIPS sözlüğünün 'Balanced scorecard' maddesi, LogisticsInnovation sözlüğünün 'Balanced Scorecard (Logistics)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Balanced Scorecard' maddesi ile karşılaştırıldı. Dört bakışın adları karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: dashboard
+    name: Dashboard || Gösterge paneli
+    sub: kpi-productivity
+    def: One screen or page that shows the most important figures at a glance. || En önemli göstergeleri bir bakışta gösteren tek ekran ya da sayfa.
+    operation: Each figure stands beside its target, often with red, yellow and green, and is updated automatically. || Her gösterge hedefinin yanında, çoğunlukla kırmızı, sarı, yeşil ile durur ve otomatik güncellenir.
+    principle: If nobody acts on a figure, remove it. || Bir göstergeye göre kimse hareket etmiyorsa kaldırın.
+    purpose: See trouble early. || Sorunu erken görmek.
+    example: A screen with 34 charts is ignored. Six figures over the packing tables are read every hour. || 34 grafikli ekrana kimse bakmaz. Paketleme masalarının üstündeki altı gösterge her saat okunur.
+    pros:
+      - Same facts for everyone || Herkes için aynı gerçek
+    cons:
+      - A green light can hide a bad average || Yeşil ışık kötü bir ortalamayı gizleyebilir
+    sentence: The dashboard shows red for picking. || Panel toplamada kırmızı gösteriyor.
+    syn:
+      - KPI dashboard
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - kpi-management
+        - business-intelligence
+        - visual-management
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - throughput
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Dashboard' in the CIPS glossary and 'Dashboard' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Dashboard' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Dashboard' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: critical-success-factor
+    name: Critical Success Factor || Kritik başarı etkeni
+    abbr: CSF
+    sub: kpi-service
+    def: One of the few conditions that must be right for a business, contract or project to succeed. || Bir işin, sözleşmenin ya da projenin başarısı için doğru olması gereken az sayıdaki koşuldan biri.
+    operation: Three to five are chosen first. Then a figure is set that shows whether each is met. || Önce üç ile beş arası etken seçilir. Sonra her birinin karşılanıp karşılanmadığını gösteren ölçü konur.
+    principle: The factor says what matters, the KPI says how it stands. || Etken neyin önemli olduğunu, KPI ne durumda olduğunu söyler.
+    purpose: Separate must from nice to have. || Şart olanı iyi olurdan ayırmak.
+    example: For fresh fish the factor is temperature. Price, range and design help only if the fish stays cold. || Taze balıkta etken sıcaklıktır. Fiyat, çeşit ve tasarım ancak balık soğuk kalırsa işe yarar.
+    pros:
+      - Sharp focus || Keskin odak
+    cons:
+      - Long wish lists kill the idea || Uzun istek listesi fikri öldürür
+    sentence: Clean data is a critical success factor. || Temiz veri kritik başarı etkenidir.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - kpi-management
+        - balanced-scorecard
+        - project-charter
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - otif
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Critical success factors (CSFs)' in the CIPS glossary and 'Critical Success Factors (CSF)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Critical success factors (CSFs)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Critical Success Factors (CSF)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: customer-service
+    name: Customer Service || Müşteri hizmeti
+    sub: kpi-service
+    def: All help a customer gets before, during and after buying. || Müşterinin satın alma öncesinde, sırasında ve sonrasında aldığı tüm yardım.
+    operation: Questions, changes, complaints and returns are answered by people who can see order and stock. || Soru, değişiklik, şikâyet ve iadeleri, siparişi ve stoku görebilen kişiler yanıtlar.
+    principle: Tell bad news before the customer finds out. || Kötü haberi müşteri öğrenmeden verin.
+    purpose: Keep customers. || Müşteriyi elde tutmak.
+    example: A delivery will be a day late. An e-mail at nine brings two calls, silence would have brought forty. || Teslimat bir gün gecikecektir. Saat dokuzda gönderilen e-posta iki telefon getirir, sessizlik kırk getirirdi.
+    pros:
+      - Loyalty || Sadakat
+    cons:
+      - Cannot repair a poor process forever || Kötü süreci sonsuza dek onaramaz
+    sentence: Customer service informed the shop. || Müşteri hizmetleri mağazaya haber verdi.
+    ind:
+      - cross-industry
+      - retail
+    rel:
+      confused:
+        - service-level
+      related:
+        - order-management
+        - crm
+        - reverse-logistics
+      usedIn:
+        - order-to-cash-process
+      measuredBy:
+        - complaint-rate
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Customer service' in the CIPS glossary and 'Customer Service' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Customer service' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Customer Service' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

@@ -931,3 +931,826 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Expediting' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Expediting' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: commodity
+    name: Commodity || Emtia
+    sub: prc-sourcing
+    def: A good traded in much the same quality by many sellers, so that price and availability decide. || Birçok satıcının hemen hemen aynı kalitede sattığı, fiyat ve bulunabilirliğin belirleyici olduğu mal.
+    operation: Buyers follow market prices and choose the time, quantity and contract form. || Satın almacı piyasa fiyatını izler; zamanı, miktarı ve sözleşme biçimini seçer.
+    principle: You buy the moment, not the brand. || Markayı değil anı satın alırsınız.
+    purpose: Know when comparing price is enough. || Ne zaman fiyat karşılaştırmanın yettiğini bilmek.
+    example: Sugar from two sellers is the same. A special icing is not, so only the sugar goes to auction. || İki satıcının şekeri aynıdır. Özel krema aynı değildir; açık artırmaya yalnızca şeker çıkar.
+    pros:
+      - Easy to change supplier || Tedarikçi değiştirmek kolay
+    cons:
+      - Price risk || Fiyat riski
+    sentence: Sugar is a commodity. || Şeker emtiadır.
+    ind:
+      - food
+      - chemicals
+      - manufacturing
+    rel:
+      confused:
+        - commodity-code
+      related:
+        - raw-material
+        - forward-buying
+        - currency-hedging
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - purchase-price-variance
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Commodity' in the CIPS glossary and 'Commodity' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Commodity' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Commodity' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: tender
+    name: Tender || İhale
+    sub: prc-sourcing
+    def: A formal process in which a buyer invites several suppliers to offer on a clearly described need. || Alıcının açıkça tanımlanmış bir ihtiyaç için birkaç tedarikçiyi teklif vermeye çağırdığı resmî süreç.
+    operation: The need and the rules are published, offers arrive by a deadline and are scored by criteria named in advance. || İhtiyaç ve kurallar duyurulur, teklifler son tarihe kadar gelir ve önceden açıklanan ölçütlerle puanlanır.
+    principle: Same information for everyone, same day for everyone. || Herkese aynı bilgi, herkese aynı tarih.
+    purpose: Buy large volumes fairly and openly. || Büyük hacmi adil ve açık biçimde satın almak.
+    example: One bidder asks by phone whether night delivery counts. The answer goes in writing to all seven. || Bir istekli telefonla gece teslimatının sayılıp sayılmadığını sorar. Yanıt yedi isteklinin hepsine yazılı gider.
+    pros:
+      - Comparable offers || Karşılaştırılabilir teklifler
+    cons:
+      - Slow, and too much for small needs || Yavaştır, küçük ihtiyaç için fazladır
+    sentence: The transport tender closes on Friday. || Taşıma ihalesi cuma kapanıyor.
+    syn:
+      - Invitation to tender
+    ind:
+      - construction
+      - cross-industry
+    rel:
+      similar:
+        - request-for-proposal
+      related:
+        - competitive-bid
+        - strategic-sourcing
+        - specification
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - procurement-savings-rate
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Tender' in the CIPS glossary and 'Tender' in the LogisticsInnovation glossary. In freight, CSCMP also uses the word for a load offered to a carrier. The other sections are our own. || Tanım, CIPS sözlüğünün 'Tender' maddesi ve LogisticsInnovation sözlüğünün 'Tender' maddesi ile karşılaştırıldı. CSCMP, taşımacılıkta sözcüğü taşıyıcıya sunulan yük için de kullanır. Diğer bölümler bize aittir."
+  - slug: competitive-bid
+    name: Competitive Bid || Rekabetçi teklif
+    sub: prc-sourcing
+    def: An offer on price and service that a supplier makes in competition with other suppliers. || Tedarikçinin diğer tedarikçilerle rekabet içinde verdiği fiyat ve hizmet teklifi.
+    operation: All bidders answer the same request. The buyer puts the answers side by side, including terms and extras. || Tüm istekliler aynı talebi yanıtlar. Alıcı yanıtları koşul ve ek ücretlerle yan yana koyar.
+    principle: The lowest price is not always the lowest cost. || En düşük fiyat her zaman en düşük maliyet değildir.
+    purpose: Find the market price. || Piyasa fiyatını bulmak.
+    example: The bids are 9.80, 10.10 and 11.00. The first has payment at once and freight extra, and ends up as the most expensive. || Teklifler 9,80, 10,10 ve 11,00'dir. İlkinde peşin ödeme ve ek navlun vardır, sonunda en pahalısı o çıkar.
+    pros:
+      - Shows the real market || Gerçek piyasayı gösterir
+    cons:
+      - Costs every bidder time || Her istekliye zaman kaybettirir
+    sentence: We need three competitive bids. || Üç rekabetçi teklif gerekiyor.
+    syn:
+      - Competitive bidding
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - tender
+      related:
+        - request-for-quotation
+        - supplier-evaluation
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - procurement-savings-rate
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Competitive bids' in the CIPS glossary and 'Competitive Bid' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Competitive bids' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Competitive Bid' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: multiple-sourcing
+    name: Multiple Sourcing || Çok kaynaktan tedarik
+    sub: prc-sourcing
+    def: Buying the same item from several suppliers at the same time, typically three or more. || Aynı ürünü aynı anda birkaç, tipik olarak üç ya da daha çok tedarikçiden satın alma.
+    operation: The volume is divided by price, capacity and performance, and the shares are reviewed regularly. || Hacim fiyat, kapasite ve performansa göre bölünür, paylar düzenli gözden geçirilir.
+    principle: Safety grows with each supplier, and so does the work. || Her tedarikçiyle güvenlik de iş yükü de artar.
+    purpose: Avoid depending on one source. || Tek kaynağa bağımlı kalmamak.
+    example: Four farms deliver potatoes. When frost hits one region, the other three cover 85 percent. || Patatesi dört çiftlik verir. Don bir bölgeyi vurunca diğer üçü yüzde 85'i karşılar.
+    pros:
+      - Security and competition || Güvence ve rekabet
+    cons:
+      - Smaller volume for each, higher price || Her birine küçük hacim, daha yüksek fiyat
+    sentence: Potatoes need multiple sourcing. || Patateste çok kaynak şart.
+    syn:
+      - Multi sourcing
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - single-sourcing
+      similar:
+        - dual-sourcing
+      related:
+        - supply-chain-risk-management
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - supplier-on-time-delivery
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Multiple sourcing' in the CIPS glossary and 'Multiple Sourcing' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Multiple sourcing' maddesi ve LogisticsInnovation sözlüğünün 'Multiple Sourcing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: early-supplier-involvement
+    name: Early Supplier Involvement || Erken tedarikçi katılımı
+    abbr: ESI
+    sub: prc-supplier
+    def: Suppliers take part from the start of product development, so that their experience flows into the design. || Tedarikçilerin ürün geliştirmeye baştan katılması, böylece deneyimlerinin tasarıma girmesi.
+    operation: The supplier is chosen early, joins the team and proposes materials, tolerances and processes. || Tedarikçi erken seçilir, ekibe katılır; malzeme, tolerans ve süreç önerir.
+    principle: Most of the cost is decided on the drawing. || Maliyetin çoğuna çizimde karar verilir.
+    purpose: Avoid late and expensive changes. || Geç ve pahalı değişiklikleri önlemek.
+    example: The moulder sees the draft and asks for a corner of 2 mm instead of 0.5. The tool costs 30 percent less. || Kalıpçı taslağı görür ve 0,5 yerine 2 mm köşe ister. Kalıp yüzde 30 ucuza gelir.
+    pros:
+      - Better and cheaper design || Daha iyi ve ucuz tasarım
+    cons:
+      - Less freedom to change the supplier later || Sonradan tedarikçi değiştirme serbestliği azalır
+    sentence: Early supplier involvement saved one tool. || Erken katılım bir kalıptan tasarruf sağladı.
+    ind:
+      - automotive
+      - electronics
+    rel:
+      related:
+        - value-analysis
+        - supplier-relationship-management
+        - time-to-market
+      usedIn:
+        - supplier-onboarding-process
+      measuredBy:
+        - supplier-defect-rate
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Early supplier involvement (ESI)' in the CIPS glossary and 'Early Supplier Involvement (ESI)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Early supplier involvement (ESI)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Early Supplier Involvement (ESI)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: service-level-agreement
+    name: Service Level Agreement || Hizmet seviyesi anlaşması
+    abbr: SLA
+    sub: prc-supplier
+    def: A document in which provider and client agree on the service, its minimum level and each side's duties. || Sağlayıcı ile müşterinin hizmet, en düşük seviye ve tarafların görevleri üzerinde anlaştığı belge.
+    operation: For each service it gives the measure, the target, how data is collected and what happens if the target is missed. || Her hizmet için ölçüyü, hedefi, verinin nasıl toplanacağını ve hedef tutmazsa ne olacağını yazar.
+    principle: If it cannot be measured, it cannot be agreed. || Ölçülemeyen şeyde anlaşılamaz.
+    purpose: Turn expectations into clear numbers. || Beklentiyi açık rakama çevirmek.
+    example: The agreement says 98 percent on time. It does not say whether the slot or the day counts, and both sides see a different number. || Anlaşma yüzde 98 zamanında der. Saatin mi günün mü sayıldığını yazmaz; iki taraf farklı rakam görür.
+    pros:
+      - Fair basis for talks || Görüşme için adil temel
+    cons:
+      - Can lead to working for the number only || Yalnızca rakam için çalışmaya yol açabilir
+    sentence: The SLA allows two hours. || Anlaşma iki saate izin veriyor.
+    ind:
+      - 3pl
+      - cross-industry
+    rel:
+      partOf:
+        - contract-management
+      confused:
+        - service-level
+      related:
+        - kpi-management
+        - contract-logistics
+      usedIn:
+        - supplier-onboarding-process
+      measuredBy:
+        - contract-compliance
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Service level agreement (SLA)' in the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Service level agreement (SLA)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: tier-one-supplier
+    name: Tier 1 Supplier || 1. kademe tedarikçi
+    sub: prc-supplier
+    def: A supplier that delivers directly to your company. || Doğrudan şirketinize teslimat yapan tedarikçi.
+    operation: You have a contract with it, measure it and talk to it. It manages its own suppliers. || Onunla sözleşmeniz vardır, onu ölçer ve onunla görüşürsünüz. Kendi tedarikçilerini o yönetir.
+    principle: The number counts the steps from you. || Sayı, size olan adımı gösterir.
+    purpose: Say clearly which level is meant. || Hangi düzeyin kastedildiğini açıkça söylemek.
+    example: The seat maker is tier 1 for the car plant. For the foam factory the seat maker is the customer. || Koltuk üreticisi otomobil fabrikası için 1. kademedir. Sünger fabrikası içinse koltuk üreticisi müşteridir.
+    pros:
+      - Direct influence by contract || Sözleşmeyle doğrudan etki
+    cons:
+      - You see only what it tells you about the levels behind || Arkasındaki kademeyi yalnızca anlattığı kadar görürsünüz
+    sentence: We have 60 tier 1 suppliers. || 60 tane 1. kademe tedarikçimiz var.
+    syn:
+      - First-tier supplier
+      - Direct supplier
+    ind:
+      - automotive
+      - electronics
+    rel:
+      opposite:
+        - tier-two-supplier
+      related:
+        - supplier-management
+        - upstream
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - supplier-on-time-delivery
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Tier 1 supplier' in the CIPS glossary and 'Tier 1 supplier' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Tier 1 supplier' maddesi ve LogisticsInnovation sözlüğünün 'Tier 1 supplier' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: tier-two-supplier
+    name: Tier 2 Supplier || 2. kademe tedarikçi
+    sub: prc-supplier
+    def: A supplier that delivers to your direct supplier. || Doğrudan tedarikçinize teslimat yapan tedarikçi.
+    operation: It is usually a specialist for one material or part. You reach it only through your tier 1 supplier. || Genellikle tek malzeme ya da parçada uzmandır. Ona yalnızca 1. kademe tedarikçiniz üzerinden ulaşırsınız.
+    principle: No contract with you, and still power over your line. || Sizinle sözleşmesi yoktur ama hattınızı durdurabilir.
+    purpose: Look one step further. || Bir adım öteye bakmak.
+    example: A spring for 0.20 is missing at the lock maker. The car plant stops for lack of locks. || Kilit üreticisinde 0,20'lik yay eksiktir. Otomobil fabrikası kilit olmadığı için durur.
+    pros:
+      - Knowing them gives early warning || Tanımak erken uyarı sağlar
+    cons:
+      - No direct right to information || Doğrudan bilgi alma hakkı yoktur
+    sentence: The fault came from a tier 2 supplier. || Hata 2. kademe tedarikçiden geldi.
+    syn:
+      - Second-tier supplier
+    ind:
+      - automotive
+      - electronics
+    rel:
+      opposite:
+        - tier-one-supplier
+      related:
+        - sub-tier-supplier
+        - supply-chain-mapping
+      usedIn:
+        - supplier-onboarding-process
+      measuredBy:
+        - supplier-defect-rate
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Tier 2 supplier' in the CIPS glossary and 'Tier 2 supplier' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Tier 2 supplier' maddesi ve LogisticsInnovation sözlüğünün 'Tier 2 supplier' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: sub-tier-supplier
+    name: Sub-Tier Supplier || Alt kademe tedarikçi
+    sub: prc-supplier
+    def: Any supplier behind your direct suppliers, at the second level or deeper. || Doğrudan tedarikçilerinizin arkasında, ikinci ya da daha derin düzeydeki her tedarikçi.
+    operation: Rules on quality, labour and safety are passed on by contract from level to level. || Kalite, çalışma ve güvenlik kuralları sözleşmeyle düzeyden düzeye aktarılır.
+    principle: Your name suffers from a factory you have never heard of. || Adınız, hiç duymadığınız bir fabrika yüzünden zarar görebilir.
+    purpose: Extend care to the whole chain. || Özeni tüm zincire yaymak.
+    example: A shirt is sewn in a checked factory. The buttons come from a workshop that nobody checked. || Gömlek denetlenmiş fabrikada dikilir. Düğmeler kimsenin denetlemediği bir atölyeden gelir.
+    pros:
+      - Fewer surprises || Daha az sürpriz
+    cons:
+      - Effort grows with each level || Her düzeyde emek artar
+    sentence: List all sub-tier suppliers of the battery. || Bataryanın tüm alt kademe tedarikçilerini listeleyin.
+    syn:
+      - Lower-tier supplier
+    ind:
+      - automotive
+      - aviation
+      - fashion
+    rel:
+      related:
+        - supply-chain-mapping
+        - tier-two-supplier
+        - compliance
+        - due-diligence
+      usedIn:
+        - supplier-onboarding-process
+      measuredBy:
+        - audit-score
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Sub-tier supplier' in the CIPS glossary and 'Sub-Tier Suppliers' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Sub-tier supplier' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Sub-Tier Suppliers' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: strategic-supplier
+    name: Strategic Supplier || Stratejik tedarikçi
+    sub: prc-supplier
+    def: A supplier that is especially important for a company's success, beyond the goods it delivers. || Teslim ettiği malın ötesinde, şirketin başarısı için özellikle önemli olan tedarikçi.
+    operation: It gets long contracts, shared plans, regular talks between managers and early information. || Uzun sözleşme, ortak plan, yöneticiler arası düzenli görüşme ve erken bilgi alır.
+    principle: Very few deserve the name. || Bu adı çok azı hak eder.
+    purpose: Put time where it changes the future. || Zamanı geleceği değiştiren yere koymak.
+    example: Of 800 suppliers nine are strategic. One of them costs little but owns the only approved recipe. || 800 tedarikçiden dokuzu stratejiktir. Biri ucuzdur ama onaylı tek reçete ondadır.
+    pros:
+      - Shared progress || Ortak ilerleme
+    cons:
+      - Dependence on both sides || İki taraflı bağımlılık
+    sentence: We meet strategic suppliers every quarter. || Stratejik tedarikçilerle her çeyrek görüşüyoruz.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - supplier-relationship-management
+        - kraljic-matrix
+        - strategic-alliance
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - supplier-on-time-delivery
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Strategic supplier' in the CIPS glossary and 'Strategic supplier' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Strategic supplier' maddesi ve LogisticsInnovation sözlüğünün 'Strategic supplier' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: supplier-scorecard
+    name: Supplier Scorecard || Tedarikçi karnesi
+    sub: prc-supplier
+    def: A regular rating of a supplier on set criteria such as delivery, quality and cost. || Tedarikçinin teslimat, kalite ve maliyet gibi belirli ölçütlerde düzenli puanlanması.
+    operation: Data comes from receiving and quality, is weighted into one score and discussed with the supplier. || Veri mal kabul ve kaliteden gelir, ağırlıklandırılıp tek puana çevrilir ve tedarikçiyle görüşülür.
+    principle: A score nobody talks about changes nothing. || Kimsenin konuşmadığı puan hiçbir şeyi değiştirmez.
+    purpose: Make performance visible to both sides. || Performansı iki tarafa da görünür kılmak.
+    example: A supplier falls from 91 to 74. The card shows that only Monday deliveries are late, and a new loading time solves it. || Tedarikçi 91'den 74'e düşer. Karne yalnızca pazartesi teslimatının geciktiğini gösterir; yeni yükleme saati çözer.
+    pros:
+      - Facts instead of feelings || Duygu yerine gerçek
+    cons:
+      - Poor data damages trust || Kötü veri güveni zedeler
+    sentence: Send the scorecard every month. || Karneyi her ay gönderin.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - supplier-evaluation
+      related:
+        - supplier-performance
+        - kpi-management
+      usedIn:
+        - supplier-onboarding-process
+      measuredBy:
+        - supplier-on-time-delivery
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Supplier scorecard' in the CIPS glossary and 'Supplier Scorecards' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Supplier scorecard' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Supplier Scorecards' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: supplier-certification
+    name: Supplier Certification || Tedarikçi onaylama
+    sub: prc-supplier
+    def: A process that confirms that a supplier meets set requirements, for example on quality, delivery, cost and environment. || Tedarikçinin kalite, teslimat, maliyet ve çevre gibi konularda belirli şartları karşıladığını doğrulayan süreç.
+    operation: Documents are checked, the site is visited and the first deliveries are tested. The status is limited in time. || Belgeler kontrol edilir, tesis ziyaret edilir, ilk teslimatlar test edilir. Onay süreyle sınırlıdır.
+    principle: Check the process once and the goods less often. || Süreci bir kez, malı daha seyrek kontrol edin.
+    purpose: Trust deliveries without testing each one. || Her birini test etmeden teslimata güvenmek.
+    example: After ten deliveries without a fault the bolts go straight to the shelf. One bad lot, and testing starts again. || Hatasız on teslimattan sonra cıvatalar doğrudan rafa gider. Tek kötü partide test yeniden başlar.
+    pros:
+      - Faster receiving || Daha hızlı mal kabul
+    cons:
+      - An old certificate gives false safety || Eski onay sahte güven verir
+    sentence: This supplier is certified until June. || Bu tedarikçi hazirana kadar onaylı.
+    ind:
+      - automotive
+      - pharma
+      - food
+    rel:
+      related:
+        - supplier-evaluation
+        - quality-assurance
+        - acceptance-sampling
+      usedIn:
+        - supplier-onboarding-process
+      measuredBy:
+        - supplier-defect-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Supplier Certification' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Supplier Certification' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: subcontracting
+    name: Subcontracting || Taşeronluk
+    sub: prc-sourcing
+    def: Giving part of your own work to another company or person. || Kendi işinin bir bölümünü başka bir şirkete ya da kişiye verme.
+    operation: The main contractor stays responsible to the customer and controls the work of the other. || Ana yüklenici müşteriye karşı sorumlu kalır ve diğerinin işini denetler.
+    principle: You can pass on the work, not the responsibility. || İş devredilir, sorumluluk devredilmez.
+    purpose: Use special skills or cover a peak. || Özel uzmanlıktan yararlanmak ya da yoğunluğu karşılamak.
+    example: A carrier gives ten routes to a small firm. The customer's contract demands insured drivers, and nobody had asked. || Nakliyeci on hattı küçük bir firmaya verir. Müşteri sözleşmesi sigortalı sürücü ister ve kimse bunu sormamıştır.
+    pros:
+      - Quick extra capacity || Hızlı ek kapasite
+    cons:
+      - Less control over quality || Kalite üzerinde daha az kontrol
+    sentence: Galvanising is subcontracted. || Galvaniz işi taşerona veriliyor.
+    syn:
+      - Alt yüklenicilik
+    ind:
+      - construction
+      - manufacturing
+      - 3pl
+    rel:
+      similar:
+        - outsourcing
+        - contract-manufacturing
+      related:
+        - third-party-logistics
+        - contract-management
+      usedIn:
+        - supplier-onboarding-process
+      measuredBy:
+        - contract-compliance
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Subcontracting' in the CIPS glossary and 'Subcontracting' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Subcontracting' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Subcontracting' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: volume-discount
+    name: Volume Discount || Miktar indirimi
+    sub: prc-cost
+    def: A lower price when a certain quantity is ordered or passed. || Belirli miktar sipariş edildiğinde ya da aşıldığında uygulanan düşük fiyat.
+    operation: The supplier sets steps. The buyer compares the saving with the cost of the extra stock. || Tedarikçi kademeler koyar. Alıcı kazancı ek stokun maliyetiyle karşılaştırır.
+    principle: A cheap pallet that stays for a year is not cheap. || Bir yıl bekleyen ucuz palet ucuz değildir.
+    purpose: Reward large orders. || Büyük siparişi ödüllendirmek.
+    example: 1,000 pieces cost 5.00, 2,000 cost 4.80 each. The 2,000 save 400, but the second half waits six months and costs 450. || 1.000 adet 5,00'dan, 2.000 adet 4,80'dendir. 2.000 almak 400 kazandırır ama ikinci yarı altı ay bekler ve 450'ye mal olur.
+    pros:
+      - Lower unit price || Daha düşük birim fiyat
+    cons:
+      - Tempts into overstock || Fazla stoka özendirir
+    sentence: The volume discount starts at 2,000. || Miktar indirimi 2.000'de başlıyor.
+    syn:
+      - Quantity discount
+      - Bulk discount
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - economic-order-quantity
+        - holding-cost
+        - lot-size
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - procurement-savings-rate
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Volume discount' in the CIPS glossary and 'Volume discount (logistics contract)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Volume discount' maddesi ve LogisticsInnovation sözlüğünün 'Volume discount (logistics contract)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: specification
+    name: Specification || Teknik şartname
+    sub: prc-sourcing
+    def: A detailed description of the product or service that is required. || İstenen ürün ya da hizmetin ayrıntılı tanımı.
+    operation: It names sizes, materials, function, tests and limits. Changes get a new version number. || Ölçü, malzeme, işlev, test ve sınırları yazar. Değişiklik yeni sürüm numarası alır.
+    principle: Describe what it must do before how it must look. || Nasıl görüneceğinden önce ne yapacağını yazın.
+    purpose: Get offers and goods that fit. || Uygun teklif ve ürün almak.
+    example: The order says strong box. The supplier sends 4 mm board, the customer meant 7. With a load of 300 kg written down it would not have happened. || Siparişte sağlam koli yazar. Tedarikçi 4 mm karton gönderir, müşteri 7 mm istemiştir. 300 kg yük yazılsaydı bu olmazdı.
+    pros:
+      - Fewer disputes || Daha az anlaşmazlık
+    cons:
+      - Too narrow a text keeps out good ideas || Fazla dar metin iyi fikri dışlar
+    sentence: The specification allows 2 mm. || Şartname 2 mm'ye izin veriyor.
+    syn:
+      - Spec
+      - Şartname
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - tender
+        - quality-control
+        - statement-of-work
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - supplier-defect-rate
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Specification' in the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Specification' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: framework-agreement
+    name: Framework Agreement || Çerçeve anlaşma
+    sub: prc-sourcing
+    def: An agreement with one or more suppliers that fixes prices and terms for a period, without ordering a quantity yet. || Bir ya da birkaç tedarikçiyle, henüz miktar sipariş etmeden fiyat ve koşulları bir dönem için belirleyen anlaşma.
+    operation: When something is needed, a short order refers to the agreement. || İhtiyaç doğunca anlaşmaya atıf yapan kısa bir sipariş verilir.
+    principle: Agree on the rules once, order many times. || Kuralda bir kez anlaşın, çok kez sipariş verin.
+    purpose: Order quickly at agreed terms. || Kararlaştırılmış koşulla hızlı sipariş vermek.
+    example: 30 branches rent forklifts under one agreement. Each orders in two minutes and pays the same rate. || 30 şube tek anlaşmayla forklift kiralar. Her biri iki dakikada sipariş verir ve aynı ücreti öder.
+    pros:
+      - Good terms also for small orders || Küçük siparişte de iyi koşul
+    cons:
+      - Without volume the supplier loses interest || Hacim gelmezse tedarikçinin ilgisi azalır
+    sentence: The framework agreement runs for three years. || Çerçeve anlaşma üç yıllık.
+    syn:
+      - Framework contract
+    ind:
+      - cross-industry
+    rel:
+      similar:
+        - blanket-order
+      related:
+        - call-off-order
+        - contract-management
+        - strategic-sourcing
+      usedIn:
+        - procure-to-pay-process
+      measuredBy:
+        - contract-compliance
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Framework agreement' in the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Framework agreement' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: confidentiality-agreement
+    name: Confidentiality Agreement || Gizlilik sözleşmesi
+    abbr: NDA
+    sub: prc-sourcing
+    def: A contract that obliges the partners to keep certain information secret. || Tarafları belirli bilgileri gizli tutmakla yükümlü kılan sözleşme.
+    operation: It says what is secret, who may see it, for how long, and what happens to the data at the end. || Neyin gizli olduğunu, kimin göreceğini, süreyi ve sonunda verinin ne olacağını yazar.
+    principle: Sign first, send the data second. || Önce imza, sonra veri.
+    purpose: Talk openly during sourcing. || Tedarik görüşmesinde açık konuşabilmek.
+    example: Sales per shop go to five bidders in a tender. Four do not win, and the agreement obliges them to delete the file. || Mağaza satışları ihalede beş istekliye gider. Kazanamayan dördü, sözleşme gereği dosyayı silmek zorundadır.
+    pros:
+      - Protects shared data || Paylaşılan veriyi korur
+    cons:
+      - A breach is hard to prove || İhlali kanıtlamak zordur
+    sentence: Please sign the confidentiality agreement. || Lütfen gizlilik sözleşmesini imzalayın.
+    syn:
+      - Non-disclosure agreement
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - contract-management
+        - early-supplier-involvement
+        - data-integrity
+      usedIn:
+        - supplier-onboarding-process
+      measuredBy:
+        - contract-compliance
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Confidentiality agreements' in the CIPS glossary and 'Confidentiality agreement (logistics contract)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Confidentiality agreements' maddesi ve LogisticsInnovation sözlüğünün 'Confidentiality agreement (logistics contract)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: fixed-price-contract
+    name: Fixed-Price Contract || Sabit fiyatlı sözleşme
+    sub: prc-cost
+    def: A contract that sets one price for a defined product, service or period. || Belirli bir ürün, hizmet ya da dönem için tek fiyat belirleyen sözleşme.
+    operation: The supplier calculates its risk into the price. Changes in scope are priced separately. || Tedarikçi riskini fiyata katar. Kapsam değişikliği ayrıca fiyatlanır.
+    principle: The risk of rising cost lies with the supplier, as long as the scope stays. || Kapsam değişmedikçe artan maliyetin riski tedarikçidedir.
+    purpose: Plan the budget with certainty. || Bütçeyi kesin planlamak.
+    example: Steel rises by 25 percent during the building of a rack. The price stays, but one extra gate costs 1,900. || Raf kurulurken çelik yüzde 25 artar. Fiyat değişmez, ama ek bir kapı 1.900'e mal olur.
+    pros:
+      - Known cost || Bilinen maliyet
+    cons:
+      - The price includes a cushion for risk || Fiyatta risk payı vardır
+    sentence: The racks are on a fixed-price contract. || Raflar sabit fiyatlı sözleşmede.
+    syn:
+      - Lump-sum contract
+    ind:
+      - construction
+      - cross-industry
+    rel:
+      related:
+        - contract-management
+        - specification
+        - statement-of-work
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - purchase-price-variance
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Fixed price' in the CIPS glossary and 'Fixed Price (FP)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Fixed price' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Fixed Price (FP)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: original-equipment-manufacturer
+    name: Original Equipment Manufacturer || Orijinal ekipman üreticisi
+    abbr: OEM
+    sub: prc-supplier
+    def: The company that originally makes a part or device, often to be sold in or as another company's product. || Bir parça ya da cihazı asıl üreten, çoğu zaman başka firmanın ürününde veya adıyla satılan şirket.
+    operation: Buyers ask for original parts when safety or warranty depends on them, and compare with copies for the rest. || Alıcı, güvenlik ya da garanti söz konusuysa orijinal parça ister, diğerlerinde muadille karşılaştırır.
+    principle: The name on the box is not always the maker. || Kutudaki ad her zaman üretici değildir.
+    purpose: Know the real source. || Gerçek kaynağı bilmek.
+    example: A forklift brand sells a battery for 4,000. The same battery from its maker costs 3,100. || Forklift markası aküyü 4.000'e satar. Aynı akü üreticisinden 3.100'dür.
+    pros:
+      - Known quality || Bilinen kalite
+    cons:
+      - The meaning differs by industry || Anlamı sektöre göre değişir
+    sentence: We buy brake parts only from the OEM. || Fren parçasını yalnızca orijinal üreticiden alıyoruz.
+    ind:
+      - automotive
+      - electronics
+    rel:
+      related:
+        - contract-manufacturing
+        - spare-parts-logistics
+        - private-label
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - supplier-defect-rate
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Original equipment manufacturer (OEM)' in the CIPS glossary and 'Original Equipment Manufacturer (OEM)' in the 2013 glossary shared by CSCMP. In the car industry OEM often means the car maker itself; that use was not compared. The other sections are our own. || Tanım, CIPS sözlüğünün 'Original equipment manufacturer (OEM)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Original Equipment Manufacturer (OEM)' maddesi ile karşılaştırıldı. Otomotivde OEM çoğu zaman araç üreticisinin kendisidir; bu kullanım karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: maverick-buying
+    name: Maverick Buying || Kural dışı satın alma
+    sub: prc-cost
+    def: Buying outside the agreed process, often from suppliers that are not approved. || Belirlenen sürecin dışında, çoğu zaman onaysız tedarikçiden yapılan satın alma.
+    operation: Invoices without an order are listed by department, and the reason is asked before rules are tightened. || Siparişsiz faturalar bölüm bazında listelenir, kural sıkılaştırılmadan önce nedeni sorulur.
+    principle: People leave the process when it is too slow. || Süreç çok yavaşsa insanlar dışına çıkar.
+    purpose: Find lost savings and risk. || Kaçan tasarrufu ve riski bulmak.
+    example: A branch buys tape in a shop for 3.20 instead of 1.90, because the normal order takes nine days. || Bir şube bandı 1,90 yerine mağazadan 3,20'ye alır, çünkü normal sipariş dokuz gün sürer.
+    pros:
+      - Finding it shows weak processes || Bulunması zayıf süreci gösterir
+    cons:
+      - Discounts and checks are lost || İndirim ve kontrol kaybolur
+    sentence: Maverick buying fell to 6 percent. || Kural dışı satın alma yüzde 6'ya indi.
+    syn:
+      - Maverick spend
+      - Off-contract buying
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - framework-agreement
+      related:
+        - spend-analysis
+        - compliance
+        - e-procurement
+      usedIn:
+        - procure-to-pay-process
+      measuredBy:
+        - spend-under-management
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Maverick spend' in the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Maverick spend' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: due-diligence
+    name: Due Diligence || Durum tespiti (ön inceleme)
+    sub: prc-supplier
+    def: Checking before the contract that a supplier is who it says it is and can do what it promises. || Sözleşmeden önce tedarikçinin söylediği kişi olduğunu ve vaadini yerine getirebileceğini kontrol etme.
+    operation: Finances, references, insurance, licences and working conditions are checked. The depth depends on the risk. || Mali durum, referans, sigorta, izin ve çalışma koşulları incelenir. Derinlik riske bağlıdır.
+    principle: Trust, but with documents. || Güvenin, ama belgeyle.
+    purpose: Avoid partners that fail or harm. || Batacak ya da zarar verecek ortaktan kaçınmak.
+    example: The offer is excellent. The register shows that the firm is four weeks old and has the address of a flat. || Teklif mükemmeldir. Sicil, firmanın dört haftalık olduğunu ve adresinin bir daire olduğunu gösterir.
+    pros:
+      - Cheap compared with a failed supplier || Batan tedarikçiye göre ucuzdur
+    cons:
+      - A snapshot that must be repeated || Anlık görüntüdür, yinelenmelidir
+    sentence: Due diligence takes two weeks. || Ön inceleme iki hafta sürer.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - supplier-evaluation
+        - supply-chain-risk-management
+        - compliance
+      usedIn:
+        - supplier-onboarding-process
+      measuredBy:
+        - audit-score
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Due diligence' in the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Due diligence' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: forward-buying
+    name: Forward Buying || İleriye dönük alım
+    sub: prc-cost
+    def: Buying more than is needed now to avoid a price increase later. || Sonraki fiyat artışından kaçınmak için şimdi gerekenden fazla satın alma.
+    operation: The expected increase is compared with the cost of storage, capital and spoilage for the extra time. || Beklenen artış, ek sürenin depolama, sermaye ve bozulma maliyetiyle karşılaştırılır.
+    principle: It pays only if the increase beats the cost of waiting. || Ancak artış bekleme maliyetini geçerse kazandırır.
+    purpose: Protect the margin. || Kârı korumak.
+    example: Oil rises by 8 percent next month. Three months of stock cost 4.5 percent to hold, so buying early saves 3.5. || Yağ gelecek ay yüzde 8 artar. Üç aylık stoku tutmak yüzde 4,5'e mal olur; erken almak yüzde 3,5 kazandırır.
+    pros:
+      - Savings when prices rise || Fiyat artışında kazanç
+    cons:
+      - Sends suppliers a false demand signal || Tedarikçiye yanlış talep sinyali verir
+    sentence: We did some forward buying in March. || Martta ileriye dönük alım yaptık.
+    ind:
+      - retail
+      - food
+      - manufacturing
+    rel:
+      similar:
+        - hedge-inventory
+      related:
+        - commodity
+        - holding-cost
+        - anticipation-stock
+      usedIn:
+        - procure-to-pay-process
+      measuredBy:
+        - days-of-inventory
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Forward buying' in the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Forward buying' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: e-procurement
+    name: E-Procurement || Elektronik satın alma
+    sub: prc-sourcing
+    def: Using electronic systems for the steps of buying, such as ordering, receipt and payment. || Sipariş, teslim alma ve ödeme gibi satın alma adımlarını elektronik sistemlerle yürütme.
+    operation: Users choose from approved catalogues, approval runs by rules, and order, receipt and invoice are matched. || Kullanıcı onaylı katalogdan seçer, onay kurala göre ilerler; sipariş, teslimat ve fatura eşleştirilir.
+    principle: The right way must be the easiest way. || Doğru yol en kolay yol olmalıdır.
+    purpose: Save time and make spending visible. || Zaman kazanmak ve harcamayı görünür kılmak.
+    example: An order for gloves took six signatures. Under 200 it now needs none, and it is sent in a minute. || Eldiven siparişi altı imza isterdi. 200'ün altında artık imza gerekmez ve bir dakikada gönderilir.
+    pros:
+      - Quick and traceable || Hızlı ve izlenebilir
+    cons:
+      - Poor catalogues drive users away || Kötü katalog kullanıcıyı kaçırır
+    sentence: Order it through e-procurement. || Elektronik satın alma sisteminden sipariş verin.
+    syn:
+      - Electronic procurement
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - procurement
+        - purchase-order
+        - edi
+        - maverick-buying
+      usedIn:
+        - procure-to-pay-process
+      measuredBy:
+        - purchase-order-cycle-time
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'E-procurement' in the CIPS glossary. The CIPS entry names the phases from contract award to asset management. The other sections are our own. || Tanım, CIPS sözlüğünün 'E-procurement' maddesi ile karşılaştırıldı. CIPS maddesi sözleşmeden varlık yönetimine kadar olan aşamaları sayar. Diğer bölümler bize aittir."
+  - slug: open-book-costing
+    name: Open-Book Costing || Açık defter maliyetlendirme
+    sub: prc-cost
+    def: One party lets the other see its costs, so that price and savings can be discussed openly. || Bir tarafın maliyetlerini diğerine göstermesi, böylece fiyat ve tasarrufun açıkça konuşulması.
+    operation: Cost items, margin and the way savings are shared are agreed. The books are checked at set times. || Maliyet kalemleri, kâr payı ve tasarrufun paylaşımı kararlaştırılır. Defter belirli zamanlarda incelenir.
+    principle: Attack the cost, not the margin. || Kâra değil maliyete saldırın.
+    purpose: Lower cost together. || Maliyeti birlikte düşürmek.
+    example: The books show that night work makes up 18 percent. The customer moves its cut-off time by two hours, and both gain. || Defter gece çalışmasının yüzde 18 tuttuğunu gösterir. Müşteri son sipariş saatini iki saat kaydırır, ikisi de kazanır.
+    pros:
+      - Builds trust || Güven oluşturur
+    cons:
+      - Needs care with sensitive data || Hassas veride dikkat ister
+    sentence: The contract is on an open-book basis. || Sözleşme açık defter esaslı.
+    ind:
+      - automotive
+      - 3pl
+    rel:
+      related:
+        - contract-logistics
+        - cost-to-serve
+        - strategic-supplier
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - purchase-price-variance
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Open-book costing' in the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Open-book costing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: evaluated-receipt-settlement
+    name: Evaluated Receipt Settlement || Teslimata dayalı otomatik ödeme
+    abbr: ERS
+    sub: prc-sourcing
+    def: The buyer pays from the order price and the quantity received, without waiting for an invoice. || Alıcının fatura beklemeden, sipariş fiyatı ve teslim alınan miktara göre ödeme yapması.
+    operation: The receipt is booked, the system multiplies it by the agreed price and releases the payment. || Teslimat kaydedilir, sistem anlaşılan fiyatla çarpar ve ödemeyi başlatır.
+    principle: The buyer already knows everything that the invoice would say. || Faturanın söyleyeceği her şeyi alıcı zaten bilir.
+    purpose: Remove invoice checking. || Fatura kontrolünü ortadan kaldırmak.
+    example: 9,000 invoices a year are no longer typed. But a pallet booked as 40 instead of 48 is now paid as 40 as well. || Yılda 9.000 fatura artık girilmez. Ancak 48 yerine 40 kaydedilen palet de 40 olarak ödenir.
+    pros:
+      - Less work on both sides || İki tarafta da az iş
+    cons:
+      - Needs exact receiving and prices || Kusursuz mal kabul ve fiyat verisi ister
+    sentence: This supplier is paid by ERS. || Bu tedarikçiye teslimata göre ödeme yapılıyor.
+    syn:
+      - Self-billing
+    ind:
+      - automotive
+      - manufacturing
+    rel:
+      opposite:
+        - three-way-match
+      related:
+        - goods-received-note
+        - accounts-payable
+        - advance-shipping-notice
+      usedIn:
+        - procure-to-pay-process
+      measuredBy:
+        - purchase-order-cycle-time
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Evaluated Receipts Settlement (ERS)' in the 2013 glossary shared by CSCMP. Tax law may still require an invoice. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Evaluated Receipts Settlement (ERS)' maddesi ile karşılaştırıldı. Vergi mevzuatı yine de fatura isteyebilir. Diğer bölümler bize aittir."

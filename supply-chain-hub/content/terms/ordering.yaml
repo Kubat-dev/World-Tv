@@ -1193,3 +1193,265 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Outlier' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Outlier' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: order-processing
+    name: Order Processing || Sipariş işleme
+    sub: ord-params
+    def: All steps from accepting a customer order to delivering it and sending the invoice. || Müşteri siparişinin kabulünden teslimata ve faturaya kadar tüm adımlar.
+    operation: The order is checked, confirmed, reserved, picked, shipped and invoiced. || Sipariş kontrol edilir, onaylanır, rezerve edilir, toplanır, sevk edilir ve faturalanır.
+    principle: A clean order runs through by itself. || Temiz sipariş kendi kendine ilerler.
+    purpose: Turn an order quickly into a delivery and money. || Siparişi hızla teslimata ve paraya çevirmek.
+    example: 92 of 100 orders go through untouched. The other eight have a missing house number and take half of the team's day. || 100 siparişin 92'si hiç dokunulmadan geçer. Kalan sekizinde kapı numarası eksiktir ve ekibin yarım gününü alır.
+    pros:
+      - Much of it can be automated || Büyük kısmı otomatikleşebilir
+    cons:
+      - Errors at the start repeat in every step || Baştaki hata her adımda tekrarlanır
+    sentence: Order processing ends at four. || Sipariş işleme dörtte biter.
+    ind:
+      - ecommerce
+      - 3pl
+    rel:
+      partOf:
+        - order-management
+      related:
+        - picking
+        - order-lead-time
+        - available-to-promise
+      usedIn:
+        - order-to-cash-process
+      measuredBy:
+        - order-cycle-time
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Order processing' in the LogisticsInnovation glossary and 'Order Processing' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Order processing' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Order Processing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: lot-size
+    name: Lot Size || Parti büyüklüğü
+    sub: ord-params
+    def: The quantity that is ordered or produced in one go. || Tek seferde sipariş edilen ya da üretilen miktar.
+    operation: The cost of a set-up or order is weighed against the cost of keeping stock. || Hazırlık ya da sipariş maliyeti, stok tutma maliyetiyle dengelenir.
+    principle: Shorten the set-up, and small lots become cheap. || Hazırlığı kısaltın, küçük parti ucuzlar.
+    purpose: Balance output and stock. || Üretim ile stoku dengelemek.
+    example: A change of tool takes two hours, so 2,000 pieces are made at once. When it takes ten minutes, 200 make sense. || Kalıp değişimi iki saat sürdüğünden 2.000 adet üretilir. On dakikaya inince 200 adet mantıklı olur.
+    pros:
+      - Large lots lower the cost per piece || Büyük parti adet maliyetini düşürür
+    cons:
+      - Large lots raise stock and waiting || Büyük parti stoku ve beklemeyi artırır
+    sentence: The lot size is 200. || Parti büyüklüğü 200.
+    syn:
+      - Batch size
+    ind:
+      - manufacturing
+    rel:
+      related:
+        - economic-order-quantity
+        - cycle-stock
+        - smed
+        - lot-for-lot
+      usedIn:
+        - procure-to-pay-process
+      measuredBy:
+        - inventory-turnover
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Lot size' in the LogisticsInnovation glossary and 'Lot Size' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Lot size' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Lot Size' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: two-bin-system
+    name: Two-Bin System || Çift kutu sistemi
+    sub: ord-replenish
+    def: "A simple way of reordering with two containers: when the first is empty, it is refilled while the second is used. || İki kutuyla basit sipariş yöntemi: ilk kutu boşalınca ikinci kullanılır, bu sırada ilki doldurulur."
+    operation: The empty bin itself is the order. The second one holds enough for the time until the refill. || Boş kutunun kendisi sipariştir. İkinci kutu dolum gelene kadar yeter.
+    principle: No counting, no forms. || Sayım yok, form yok.
+    purpose: Keep small cheap parts available with almost no work. || Küçük ve ucuz parçaları neredeyse işsiz hazır tutmak.
+    example: Screws stand in two boxes. The supplier scans the empty ones on Tuesday and brings them back full on Thursday. || Vidalar iki kutuda durur. Tedarikçi salı günü boşları okutur, perşembe dolu getirir.
+    pros:
+      - Everyone understands it || Herkes anlar
+    cons:
+      - One lost bin breaks the loop || Kaybolan tek kutu döngüyü bozar
+    sentence: Washers run on a two-bin system. || Pullar çift kutu sistemiyle yürüyor.
+    syn:
+      - 2-bin system
+      - Two-bin kanban
+    ind:
+      - manufacturing
+    rel:
+      similar:
+        - kanban
+      related:
+        - reorder-point
+        - pull-system
+        - min-max-system
+      usedIn:
+        - retail-replenishment-process
+      measuredBy:
+        - stockout-rate
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Two-bin Kanban system' in the LogisticsInnovation glossary and 'Two-Bin system' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Two-bin Kanban system' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Two-Bin system' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: co-managed-inventory
+    name: Co-Managed Inventory || Ortak yönetilen stok
+    abbr: CMI
+    sub: ord-replenish
+    def: Supplier and customer plan the customer's stock together and share the decision. || Tedarikçi ile müşterinin, müşterinin stokunu birlikte planlayıp kararı paylaşması.
+    operation: The supplier often proposes the order from shared data, and the customer approves or changes it. || Tedarikçi çoğunlukla paylaşılan veriden sipariş önerir, müşteri onaylar ya da değiştirir.
+    principle: In VMI the supplier decides. Here both do. || VMI'da tedarikçi karar verir. Burada ikisi birlikte verir.
+    purpose: Use the supplier's knowledge and keep the last word. || Tedarikçinin bilgisinden yararlanmak, son sözü elde tutmak.
+    example: The supplier plans normal coffee, the shop plans the week of the offer. Each does what it knows best. || Tedarikçi normal kahveyi, mağaza kampanya haftasını planlar. Herkes en iyi bildiğini yapar.
+    pros:
+      - Less planning for the customer || Müşteride daha az planlama
+    cons:
+      - Unclear roles lead to double orders || Belirsiz rol çift siparişe yol açar
+    sentence: We run coffee with co-managed inventory. || Kahvede stoku ortak yönetiyoruz.
+    ind:
+      - retail
+      - fmcg
+    rel:
+      similar:
+        - vendor-managed-inventory
+      related:
+        - cpfr
+        - consignment-stock
+        - continuous-replenishment
+      usedIn:
+        - retail-replenishment-process
+      measuredBy:
+        - stock-availability
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Co-Managed Inventory (CMI)' in the LogisticsInnovation glossary and 'Co-Managed Inventory (CMI)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Co-Managed Inventory (CMI)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Co-Managed Inventory (CMI)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: dependent-demand
+    name: Dependent Demand || Bağımlı talep
+    sub: ord-forecast
+    def: Demand for parts and materials that follows from the plan for the finished product and can be calculated. || Mamul planından doğan ve hesaplanabilen parça ve malzeme talebi.
+    operation: The planned quantity is multiplied through the bill of materials, and stock is subtracted. || Planlanan miktar ürün ağacıyla çarpılır ve stok düşülür.
+    principle: Never forecast what you can calculate. || Hesaplayabildiğinizi tahmin etmeyin.
+    purpose: Order parts exactly for the plan. || Parçayı tam plana göre sipariş etmek.
+    example: 300 chairs need 1,200 legs. 200 are in stock, so 1,000 are ordered, without any forecast. || 300 sandalye 1.200 ayak ister. Stokta 200 vardır; hiç tahmin yapmadan 1.000 sipariş edilir.
+    pros:
+      - Exact quantities || Kesin miktar
+    cons:
+      - An error in the plan goes through to every part || Plandaki hata her parçaya yansır
+    sentence: Chair legs have dependent demand. || Sandalye ayağının talebi bağımlıdır.
+    syn:
+      - Secondary demand
+    ind:
+      - manufacturing
+    rel:
+      opposite:
+        - independent-demand
+      related:
+        - mrp
+        - bill-of-materials
+      usedIn:
+        - demand-planning-process
+      measuredBy:
+        - schedule-adherence
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Dependent demand' in the CIPS glossary and 'Secondary demand (dependent demand)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Dependent demand' maddesi ve LogisticsInnovation sözlüğünün 'Secondary demand (dependent demand)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: demand-variability
+    name: Demand Variability || Talep değişkenliği
+    sub: ord-forecast
+    def: How much demand changes from one period to the next or differs from the forecast. || Talebin dönemden döneme ne kadar değiştiği ya da tahminden ne kadar saptığı.
+    operation: The spread of past demand is measured and compared with its average. || Geçmiş talebin yayılımı ölçülür ve ortalamasıyla karşılaştırılır.
+    principle: Safety stock is paid for variability, not for volume. || Emniyet stoğu hacim için değil değişkenlik için ödenir.
+    purpose: Set stock and choose the planning method. || Stoku belirlemek ve planlama yöntemini seçmek.
+    example: Two items sell 100 a week. One moves between 95 and 105, the other between 0 and 400. Only the second needs much safety stock. || İki ürün haftada 100 satar. Biri 95 ile 105, diğeri 0 ile 400 arasında oynar. Yüksek emniyet stoğu yalnızca ikinciye gerekir.
+    pros:
+      - Shows where stock is needed || Stokun nerede gerektiğini gösterir
+    cons:
+      - Part of it is self-made by offers and lots || Bir kısmını kampanya ve parti sizin yaratırsınız
+    sentence: This item has high demand variability. || Bu ürünün talep değişkenliği yüksek.
+    syn:
+      - Demand volatility
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - safety-stock
+        - xyz-analysis
+        - bullwhip-effect
+        - standard-deviation
+      usedIn:
+        - demand-planning-process
+      measuredBy:
+        - forecast-accuracy
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Demand variability' in the CIPS glossary and 'Demand variability' in the LogisticsInnovation glossary. CIPS measures the change between periods, LogisticsInnovation the difference from the forecast. The other sections are our own. || Tanım, CIPS sözlüğünün 'Demand variability' maddesi ve LogisticsInnovation sözlüğünün 'Demand variability' maddesi ile karşılaştırıldı. CIPS dönemler arası değişimi, LogisticsInnovation tahminden sapmayı esas alır. Diğer bölümler bize aittir."
+  - slug: naive-forecast
+    name: Naive Forecast || Basit (naif) tahmin
+    sub: ord-forecast
+    def: The last actual value is used as the forecast for the next period. || Son gerçekleşen değerin sonraki dönemin tahmini olarak kullanılması.
+    operation: No calculation is needed. For season goods the same week of last year can be taken instead. || Hesap gerekmez. Sezon ürününde bunun yerine geçen yılın aynı haftası alınabilir.
+    principle: Any other method must beat this one to be worth its cost. || Başka her yöntem, maliyetine değmesi için bunu geçmelidir.
+    purpose: Serve as a yardstick. || Ölçüt olmak.
+    example: The expensive system is wrong by 22 percent on average, the naive forecast by 20. The system needs a new setting. || Pahalı sistem ortalama yüzde 22, basit tahmin yüzde 20 yanılır. Sistemin yeniden ayarlanması gerekir.
+    pros:
+      - Free and instantly ready || Ücretsiz ve hemen hazır
+    cons:
+      - Follows every chance jump || Her rastlantısal sıçramayı izler
+    sentence: Compare it with the naive forecast. || Basit tahminle karşılaştırın.
+    syn:
+      - Naive approach
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - statistical-forecast
+      related:
+        - moving-average
+        - exponential-smoothing
+      usedIn:
+        - demand-planning-process
+      measuredBy:
+        - forecast-accuracy
+    src:
+      - ecampus-operations
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Naive Approach' in Fundamentals of Operations Management (eCampusOntario). The seasonal variant was not compared. The other sections are our own. || Tanım, Fundamentals of Operations Management kitabının (eCampusOntario) 'Naive Approach' tanımı ile karşılaştırıldı. Sezonluk biçimi karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: regression-analysis
+    name: Regression Analysis || Regresyon analizi
+    sub: ord-forecast
+    def: Finding an equation that describes how one value depends on one or more others. || Bir değerin bir ya da birkaç başka değere nasıl bağlı olduğunu anlatan denklemi bulma.
+    operation: Past pairs of data are collected, the line that fits best is calculated and then used for new values. || Geçmiş veri çiftleri toplanır, en uygun doğru hesaplanır ve yeni değerlerde kullanılır.
+    principle: Two things that move together need not cause each other. || Birlikte hareket eden iki şey birbirinin nedeni olmayabilir.
+    purpose: Forecast from causes such as weather or price. || Hava ya da fiyat gibi nedenlerden tahmin yapmak.
+    example: Each degree above 20 adds 35 ice creams. At 28 degrees the kiosk plans 400 + 8 × 35 = 680. || 20'nin üzerindeki her derece 35 dondurma ekler. 28 derecede büfe 400 + 8 × 35 = 680 planlar.
+    pros:
+      - Explains as well as forecasts || Tahmin ederken açıklar
+    cons:
+      - Fails outside the range it was built on || Kurulduğu aralığın dışında yanılır
+    sentence: The regression uses temperature. || Regresyon sıcaklığı kullanıyor.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - statistical-forecast
+        - predictive-analytics
+        - demand-forecasting
+      usedIn:
+        - demand-planning-process
+      measuredBy:
+        - forecast-accuracy
+    src:
+      - ecampus-operations
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Regression analysis' in Fundamentals of Operations Management (eCampusOntario). The other sections are our own. || Tanım, Fundamentals of Operations Management kitabının (eCampusOntario) 'Regression analysis' tanımı ile karşılaştırıldı. Diğer bölümler bize aittir."

@@ -981,3 +981,384 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'ergonomics' in the LogisticsInnovation glossary and 'Ergonomic' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'ergonomics' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Ergonomic' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: cost-of-quality
+    name: Cost of Quality || Kalite maliyeti
+    abbr: COQ
+    sub: qua-quality
+    def: All costs of preventing, finding and correcting faults, including what faults cost after delivery. || Hatayı önleme, bulma ve düzeltme maliyetlerinin, teslimat sonrası hata maliyeti dâhil toplamı.
+    operation: "Costs are collected in four groups: prevention, inspection, internal failure and external failure. || Maliyet dört grupta toplanır: önleme, kontrol, iç hata ve dış hata."
+    principle: A little spent on prevention saves much on failure. || Önlemeye harcanan az, hataya harcanacak çoğu kurtarır.
+    purpose: Show in money why quality pays. || Kalitenin neden kazandırdığını parayla göstermek.
+    example: Training costs 10,000, returns 160,000 a year. After more training returns fall to 90,000. || Eğitim yılda 10.000, iadeler 160.000'dir. Eğitim artınca iade 90.000'e iner.
+    pros:
+      - Speaks the language of managers || Yöneticinin dilini konuşur
+    cons:
+      - Lost customers are hard to count || Kaybedilen müşteri zor hesaplanır
+    sentence: The cost of quality is 4 percent of sales. || Kalite maliyeti satışın yüzde 4'ü.
+    syn:
+      - Total cost of quality
+    ind:
+      - manufacturing
+    rel:
+      related:
+        - total-quality-management
+        - non-conformance
+        - quality-control
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - first-pass-yield
+    src:
+      - ecampus-operations
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Cost of Quality' in Fundamentals of Operations Management (eCampusOntario) and 'Total Cost of Quality' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, Fundamentals of Operations Management kitabının (eCampusOntario) 'Cost of Quality' tanımı ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Total Cost of Quality' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: control-chart
+    name: Control Chart || Kontrol grafiği
+    sub: qua-quality
+    def: A chart of measured values over time with limits that show whether a process is stable. || Sürecin kararlı olup olmadığını gösteren sınırlarla, ölçümlerin zaman içindeki grafiği.
+    operation: The middle line is the average. The limits come from the process itself and not from the customer. || Orta çizgi ortalamadır. Sınırlar müşteriden değil sürecin kendisinden gelir.
+    principle: Inside the limits leave it alone, outside look for the cause. || Sınır içinde dokunmayın, dışında neden arayın.
+    purpose: Tell chance from change. || Rastlantıyı değişimden ayırmak.
+    example: Picking errors swing between 3 and 9 a day. On Tuesday there are 17, and a new label turns out to be unreadable. || Toplama hatası günde 3 ile 9 arasında oynar. Salı 17 olur; yeni etiketin okunmadığı anlaşılır.
+    pros:
+      - Visible to everyone || Herkes görür
+    cons:
+      - Wrong limits give false alarms || Yanlış sınır boş alarm verir
+    sentence: The point lies outside the control chart limits. || Nokta grafiğin sınırlarının dışında.
+    syn:
+      - Shewhart chart
+    ind:
+      - manufacturing
+      - food
+    rel:
+      partOf:
+        - statistical-process-control
+      related:
+        - common-cause-variation
+        - special-cause-variation
+        - standard-deviation
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - sigma-dpmo
+    src:
+      - cips-glossary
+      - ecampus-operations
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Control charts' in the CIPS glossary and 'Control Chart' in Fundamentals of Operations Management (eCampusOntario). The other sections are our own. || Tanım, CIPS sözlüğünün 'Control charts' maddesi ve Fundamentals of Operations Management kitabının (eCampusOntario) 'Control Chart' tanımı ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: common-cause-variation
+    name: Common Cause Variation || Olağan değişkenlik
+    sub: qua-quality
+    def: The normal, natural ups and downs of a stable process. || Kararlı bir sürecin normal ve doğal iniş çıkışları.
+    operation: It is always there. It shrinks only if the process itself is changed. || Her zaman vardır. Ancak sürecin kendisi değişirse küçülür.
+    principle: Do not ask who, ask how the work is set up. || Kim diye değil, iş nasıl kurulmuş diye sorun.
+    purpose: Avoid reacting to chance. || Rastlantıya tepki vermemek.
+    example: Loading takes 38 to 46 minutes. Asking each morning why it was 45 wastes time. A second door would change the range. || Yükleme 38 ile 46 dakika sürer. Her sabah neden 45 sürdüğünü sormak zaman kaybıdır. Aralığı ikinci kapı değiştirir.
+    pros:
+      - Predictable range || Öngörülebilir aralık
+    cons:
+      - Can only be lowered by management || Yalnızca yönetim düşürebilir
+    sentence: That is common cause variation. || Bu olağan değişkenlik.
+    syn:
+      - Chance cause
+      - Noise
+    ind:
+      - manufacturing
+    rel:
+      opposite:
+        - special-cause-variation
+      related:
+        - control-chart
+        - six-sigma
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - sigma-dpmo
+    src:
+      - cips-glossary
+      - ecampus-operations
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Common causes' in the CIPS glossary and 'Common causes' in Fundamentals of Operations Management (eCampusOntario). The other sections are our own. || Tanım, CIPS sözlüğünün 'Common causes' maddesi ve Fundamentals of Operations Management kitabının (eCampusOntario) 'Common causes' tanımı ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: special-cause-variation
+    name: Special Cause Variation || Özel nedenli değişkenlik
+    sub: qua-quality
+    def: An unusual change in a process that comes from a particular cause that can be found. || Süreçte, bulunabilecek belirli bir nedenden doğan alışılmadık değişim.
+    operation: It is noticed on the chart, searched at once while traces are fresh, and removed. || Grafikte fark edilir, izler tazeyken hemen aranır ve giderilir.
+    principle: Something was different. Find out what. || Bir şey farklıydı. Ne olduğunu bulun.
+    purpose: Act where action helps. || Eylemin işe yaradığı yerde harekete geçmek.
+    example: Damage doubles on two nights. On both nights the same truck with a broken clamp was used. || Hasar iki gece ikiye katlanır. İki gecede de kıskacı bozuk aynı araç kullanılmıştır.
+    pros:
+      - Usually solved quickly || Genellikle hızlı çözülür
+    cons:
+      - Traces disappear soon || İzler çabuk kaybolur
+    sentence: The peak has a special cause. || Bu sıçramanın özel bir nedeni var.
+    syn:
+      - Assignable cause
+    ind:
+      - manufacturing
+    rel:
+      opposite:
+        - common-cause-variation
+      related:
+        - control-chart
+        - root-cause-analysis
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - sigma-dpmo
+    src:
+      - cips-glossary
+      - ecampus-operations
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Special causes' in the CIPS glossary and 'Special causes' in Fundamentals of Operations Management (eCampusOntario). The other sections are our own. || Tanım, CIPS sözlüğünün 'Special causes' maddesi ve Fundamentals of Operations Management kitabının (eCampusOntario) 'Special causes' tanımı ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: process-capability-index
+    name: Process Capability Index || Süreç yeterlilik indeksi
+    abbr: Cpk
+    sub: qua-quality
+    def: A figure that shows how well a process stays within the allowed limits. || Sürecin izin verilen sınırlar içinde ne kadar iyi kaldığını gösteren sayı.
+    operation: The distance from the average to the nearer limit is divided by three standard deviations. || Ortalamanın yakın sınıra uzaklığı üç standart sapmaya bölünür.
+    principle: It looks at both spread and position. || Hem yayılıma hem konuma bakar.
+    purpose: Decide whether a process can deliver what the customer needs. || Sürecin müşterinin istediğini verip veremeyeceğine karar vermek.
+    example: The limit is 510 g, the average 501, the deviation 2. (510 − 501) ÷ 6 = 1.5, which is good. || Sınır 510 g, ortalama 501, sapma 2'dir. (510 − 501) ÷ 6 = 1,5 eder; bu iyidir.
+    pros:
+      - One number for comparison || Karşılaştırma için tek sayı
+    cons:
+      - Means nothing if the process is not stable || Süreç kararlı değilse anlamsızdır
+    sentence: The customer asks for a Cpk of 1.33. || Müşteri 1,33 Cpk istiyor.
+    ind:
+      - automotive
+      - manufacturing
+    rel:
+      related:
+        - statistical-process-control
+        - six-sigma
+        - standard-deviation
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - sigma-dpmo
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Process capability index' in the CIPS glossary and 'Process capability index' in the LogisticsInnovation glossary. The formula was not compared. The other sections are our own. || Tanım, CIPS sözlüğünün 'Process capability index' maddesi ve LogisticsInnovation sözlüğünün 'Process capability index' maddesi ile karşılaştırıldı. Formül karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: standard-deviation
+    name: Standard Deviation || Standart sapma
+    sub: qua-quality
+    def: A statistical figure for how far values typically lie from their average. || Değerlerin ortalamadan tipik olarak ne kadar uzakta olduğunu gösteren istatistik ölçüsü.
+    operation: The differences from the average are squared and averaged, and the root is taken. || Ortalamadan farkların karesi alınır, ortalaması bulunur ve karekökü alınır.
+    principle: Two equal averages can hide two different worlds. || Eşit iki ortalama iki farklı dünyayı gizleyebilir.
+    purpose: Measure uncertainty for stock and quality. || Stok ve kalite için belirsizliği ölçmek.
+    example: Two carriers need five days on average. One has a deviation of 0.5 days, the other of 2, and it needs more safety stock. || İki taşıyıcı da ortalama beş günde gelir. Birinin sapması 0,5, diğerinin 2 gündür; ikincisi daha çok emniyet stoğu ister.
+    pros:
+      - Known and comparable || Bilinen ve karşılaştırılabilir
+    cons:
+      - Strongly moved by outliers || Aykırı değerden çok etkilenir
+    sentence: The standard deviation is 12 pieces. || Standart sapma 12 adet.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - demand-variability
+        - safety-stock
+        - six-sigma
+      usedIn:
+        - demand-planning-process
+      measuredBy:
+        - sigma-dpmo
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Standard deviation' in the CIPS glossary. The calculation was not compared. The other sections are our own. || Tanım, CIPS sözlüğünün 'Standard deviation' maddesi ile karşılaştırıldı. Hesap karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: quality-circle
+    name: Quality Circle || Kalite çemberi
+    sub: qua-quality
+    def: A small group of employees who meet regularly to find and solve problems in their own work. || Kendi işindeki sorunları bulup çözmek için düzenli toplanan küçük çalışan grubu.
+    operation: The group picks a problem, looks for causes, tests an idea and presents it to management. || Grup bir sorun seçer, nedenini arar, fikri dener ve yönetime sunar.
+    principle: Those who do the work know it best. || İşi en iyi yapan bilir.
+    purpose: Use everyday knowledge. || Günlük bilgiden yararlanmak.
+    example: Six packers notice that tape tears in the cold. They move the store by four metres, and the problem is gone. || Altı paketleyici bandın soğukta yırtıldığını fark eder. Bant deposunu dört metre taşırlar, sorun biter.
+    pros:
+      - Cheap ideas that last || Kalıcı ve ucuz fikirler
+    cons:
+      - Dies if ideas get no answer || Fikir yanıtsız kalırsa söner
+    sentence: The quality circle meets on Thursdays. || Kalite çemberi perşembe toplanıyor.
+    ind:
+      - manufacturing
+    rel:
+      related:
+        - kaizen
+        - continuous-improvement
+        - total-quality-management
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - first-pass-yield
+    src:
+      - cips-glossary
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Quality circles (QCs)' in the CIPS glossary, 'Quality circles' in the LogisticsInnovation glossary and 'Quality Circle' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Quality circles (QCs)' maddesi, LogisticsInnovation sözlüğünün 'Quality circles' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Quality Circle' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: quality-function-deployment
+    name: Quality Function Deployment || Kalite fonksiyon göçerimi
+    abbr: QFD
+    sub: qua-quality
+    def: A structured method that turns what customers want into technical specifications. || Müşterinin isteğini teknik şartnameye dönüştüren yapılandırılmış yöntem.
+    operation: A matrix puts customer wishes in the rows and technical features in the columns, and rates each link. || Matriste satırlara müşteri istekleri, sütunlara teknik özellikler yazılır, her bağ puanlanır.
+    principle: From what to how, one step at a time. || Neyden nasıla, adım adım.
+    purpose: Design what is wanted and not what is possible. || Mümkün olanı değil isteneni tasarlamak.
+    example: Customers want a box that opens easily. The matrix leads to a tear strip and a limit for its force. || Müşteri kolay açılan koli ister. Matris yırtma şeridine ve kuvvet sınırına götürür.
+    pros:
+      - Connects sales and engineering || Satış ile mühendisliği bağlar
+    cons:
+      - Large matrices become heavy || Büyük matris ağırlaşır
+    sentence: QFD gave us five key features. || QFD bize beş ana özellik verdi.
+    ind:
+      - automotive
+      - electronics
+      - manufacturing
+    rel:
+      related:
+        - voice-of-the-customer
+        - specification
+        - total-quality-management
+      usedIn:
+        - product-listing-process
+      measuredBy:
+        - complaint-rate
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Quality function deployment (QFD)' in the CIPS glossary and 'Quality Function Deployment (QFD)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Quality function deployment (QFD)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Quality Function Deployment (QFD)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: pareto-chart
+    name: Pareto Chart || Pareto diyagramı
+    sub: qua-quality
+    def: A bar chart with the causes or categories sorted from the most frequent to the least. || Neden ya da kategorilerin en sıktan en seyreğe sıralandığı sütun grafik.
+    operation: Cases are counted by cause and sorted. A line often adds up the share in percent. || Vakalar nedene göre sayılır ve sıralanır. Çoğu zaman bir çizgi yüzde payını toplar.
+    principle: Start with the tallest bar. || En uzun sütundan başlayın.
+    purpose: Find the few causes that matter. || Önemli birkaç nedeni bulmak.
+    example: Of 200 complaints 110 are late parcels, 50 damage, and six other causes share 40. The team begins with lateness. || 200 şikâyetin 110'u gecikme, 50'si hasardır, kalan 40'ı altı neden paylaşır. Ekip gecikmeden başlar.
+    pros:
+      - Clear priority at a glance || Bir bakışta öncelik
+    cons:
+      - Frequent is not always serious || Sık olan her zaman ciddi değildir
+    sentence: Show the errors as a Pareto chart. || Hataları Pareto diyagramıyla gösterin.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - pareto-principle
+        - abc-analysis
+        - root-cause-analysis
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - complaint-rate
+    src:
+      - ecampus-operations
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Pareto Chart' in Fundamentals of Operations Management (eCampusOntario). The other sections are our own. || Tanım, Fundamentals of Operations Management kitabının (eCampusOntario) 'Pareto Chart' tanımı ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: pareto-principle
+    name: Pareto Principle || Pareto ilkesi (80/20)
+    sub: qua-quality
+    def: The observation that a small part of the causes, about 20 percent, often leads to most of the results, about 80 percent. || Nedenlerin küçük bir bölümünün, yaklaşık yüzde 20'sinin, çoğu zaman sonucun yaklaşık yüzde 80'ine yol açtığı gözlemi.
+    operation: Sort by value, find the small group at the top and treat it with more care. || Değere göre sıralayın, üstteki küçük grubu bulun ve ona daha çok özen gösterin.
+    principle: It is a rule of thumb and not a law. || Yasa değil, pratik bir kuraldır.
+    purpose: Spend effort where it counts. || Emeği işe yaradığı yere harcamak.
+    example: Of 5,000 items 900 bring 81 percent of sales. They are counted monthly, the rest twice a year. || 5.000 üründen 900'ü satışın yüzde 81'ini getirir. Onlar her ay, kalanı yılda iki kez sayılır.
+    pros:
+      - Quick focus || Hızlı odaklanma
+    cons:
+      - The small items together can matter too || Küçükler bir arada önemli olabilir
+    sentence: The 80/20 rule holds here. || 80/20 kuralı burada geçerli.
+    syn:
+      - 80/20 rule
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - pareto-chart
+        - abc-analysis
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - complaint-rate
+    src:
+      - ecampus-operations
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Pareto Principle' in Fundamentals of Operations Management (eCampusOntario). The other sections are our own. || Tanım, Fundamentals of Operations Management kitabının (eCampusOntario) 'Pareto Principle' tanımı ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: warranty
+    name: Warranty || Garanti
+    sub: qua-quality
+    def: A seller's promise that a product is as stated, often with repair or replacement if it is not. || Satıcının ürünün belirtildiği gibi olduğuna dair sözü; değilse çoğu zaman onarım ya da değişim sunar.
+    operation: The customer reports the fault, date and serial number are checked, and the product is repaired, replaced or refunded. || Müşteri arızayı bildirir, tarih ve seri numarası kontrol edilir; ürün onarılır, değişir ya da parası iade edilir.
+    principle: Each claim is free information about the product. || Her talep ürün hakkında ücretsiz bilgidir.
+    purpose: Give buyers security. || Alıcıya güven vermek.
+    example: 60 of 75 claims come from one week of production. The next lot is stopped before it is shipped. || 75 talebin 60'ı tek üretim haftasından gelir. Sonraki parti sevk edilmeden durdurulur.
+    pros:
+      - Trust and feedback || Güven ve geri bildirim
+    cons:
+      - Cost appears long after the sale || Maliyet satıştan çok sonra çıkar
+    sentence: The drill is still under warranty. || Matkap hâlâ garantide.
+    ind:
+      - electronics
+      - automotive
+      - retail
+    rel:
+      related:
+        - reverse-logistics
+        - serial-number
+      usedIn:
+        - returns-process
+      measuredBy:
+        - return-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Warranty' in the 2013 glossary shared by CSCMP. CIPS uses the word for a contract term; legal rules differ by country. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Warranty' maddesi ile karşılaştırıldı. CIPS sözcüğü bir sözleşme hükmü için kullanır; hukuki kurallar ülkeye göre değişir. Diğer bölümler bize aittir."
+  - slug: voice-of-the-customer
+    name: Voice of the Customer || Müşterinin sesi
+    abbr: VOC
+    sub: qua-quality
+    def: Collecting what customers need and want, and ordering it by importance. || Müşterinin ihtiyaç ve isteklerini toplama ve önem sırasına koyma.
+    operation: Interviews, surveys, complaints and returns are gathered, sorted into topics and weighted. || Görüşme, anket, şikâyet ve iadeler toplanır, konulara ayrılır ve ağırlıklandırılır.
+    principle: Listen to what they do as well as to what they say. || Söyledikleri kadar yaptıklarını da dinleyin.
+    purpose: Improve what matters to customers. || Müşteri için önemli olanı iyileştirmek.
+    example: The company wanted to deliver faster. Customers asked for a fixed hour, even if it is one day later. || Şirket daha hızlı teslim etmek istiyordu. Müşteri bir gün geç olsa bile belirli bir saat istedi.
+    pros:
+      - Avoids improving the wrong thing || Yanlış şeyi iyileştirmeyi önler
+    cons:
+      - The loudest are not the majority || En çok ses çıkaran çoğunluk değildir
+    sentence: The voice of the customer asks for a fixed hour. || Müşterinin sesi belirli bir saat istiyor.
+    syn:
+      - Customer voice
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - quality-function-deployment
+        - customer-service
+        - six-sigma
+      usedIn:
+        - product-listing-process
+      measuredBy:
+        - complaint-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Voice of the Customer' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Voice of the Customer' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

@@ -1197,3 +1197,433 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Simulation' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Simulation' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: supply-chain-event-management
+    name: Supply Chain Event Management || Tedarik zinciri olay yönetimi
+    abbr: SCEM
+    sub: dig-systems
+    def: Watching planned events in the chain and reacting automatically or early when something differs from the plan. || Zincirde planlanan olayları izleme ve plandan sapma olduğunda otomatik ya da erken tepki verme.
+    operation: Each shipment has expected events and times. If one is missing, the system sends a message to the right person. || Her sevkiyatın beklenen olay ve zamanları vardır. Biri gelmezse sistem doğru kişiye bildirim gönderir.
+    principle: Silence can also be a message. || Sessizlik de bir mesajdır.
+    purpose: Solve a delay before the customer feels it. || Gecikmeyi müşteri hissetmeden çözmek.
+    example: A container should have been loaded by noon. At one o'clock the planner is told and books the next ship the same day. || Konteyner öğlene kadar yüklenmeliydi. Saat birde planlamacıya haber gider, aynı gün sonraki gemiye yer ayrılır.
+    pros:
+      - Attention only where needed || Yalnızca gereken yere dikkat
+    cons:
+      - Too many alerts are ignored || Fazla uyarı görmezden gelinir
+    sentence: SCEM reported the missing scan. || SCEM eksik okutmayı bildirdi.
+    syn:
+      - Event management
+    ind:
+      - 3pl
+      - automotive
+    rel:
+      related:
+        - exception-management
+        - control-tower
+        - eta
+      usedIn:
+        - transportation-process
+      measuredBy:
+        - on-time-delivery
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Supply chain event management' in the CIPS glossary and 'Supply Chain Event Management (SCEM)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Supply chain event management' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Supply Chain Event Management (SCEM)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: auto-id
+    name: Automatic Identification || Otomatik tanımlama
+    abbr: Auto-ID
+    sub: dig-id
+    def: Technologies that recognise objects and record the data without typing, such as barcodes and RFID. || Barkod ve RFID gibi, nesneyi tanıyıp veriyi elle yazmadan kaydeden teknolojiler.
+    operation: The object carries a code or tag, a reader takes it, and the system adds place and time. || Nesne kod ya da etiket taşır, okuyucu alır, sistem yer ve zamanı ekler.
+    principle: Typing is the most common source of errors. || Elle yazmak en yaygın hata kaynağıdır.
+    purpose: Get fast and correct data. || Hızlı ve doğru veri almak.
+    example: Typing 300 numbers a day gives one or two errors. With scanning none is found in a month. || Günde 300 numara yazmak bir iki hata verir. Okutmayla bir ayda hiç hata bulunmaz.
+    pros:
+      - Quick and precise || Hızlı ve kesin
+    cons:
+      - Worthless if the label is wrong || Etiket yanlışsa değersiz
+    sentence: Auto-ID starts at receiving. || Otomatik tanımlama mal kabulde başlar.
+    syn:
+      - Automatic identification and data capture
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - barcode
+        - rfid
+        - license-plate-number
+        - serial-number
+      usedIn:
+        - warehouse-operations-process
+      measuredBy:
+        - inventory-accuracy
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Auto-ID' in the LogisticsInnovation glossary and 'AutoID' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Auto-ID' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'AutoID' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: audit-trail
+    name: Audit Trail || İşlem izi (denetim izi)
+    sub: dig-data
+    def: A record that shows who did or changed what, and when. || Kimin, neyi, ne zaman yaptığını ya da değiştirdiğini gösteren kayıt.
+    operation: The system stores each change with user, time, old and new value. Nobody can delete it. || Sistem her değişikliği kullanıcı, zaman, eski ve yeni değerle saklar. Kimse silemez.
+    principle: Shared passwords make it worthless. || Ortak parola onu değersizleştirir.
+    purpose: Explain and prove what happened. || Ne olduğunu açıklamak ve kanıtlamak.
+    example: "200 pieces are missing. The trail shows a correction at 22:14 with a typing error: 20 instead of 220. || 200 adet eksiktir. Kayıt saat 22.14'te yazım hatalı düzeltmeyi gösterir: 220 yerine 20."
+    pros:
+      - Quick clarification || Hızlı açıklığa kavuşma
+    cons:
+      - Large amounts of data || Büyük veri miktarı
+    sentence: Look in the audit trail. || İşlem izine bakın.
+    syn:
+      - Log trail
+    ind:
+      - pharma
+      - food
+      - cross-industry
+    rel:
+      related:
+        - traceability
+        - audit
+        - data-integrity
+        - compliance
+      usedIn:
+        - cycle-counting-process
+      measuredBy:
+        - audit-score
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Audit trail' in the LogisticsInnovation glossary and 'Audit Trail' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Audit trail' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Audit Trail' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: data-integrity
+    name: Data Integrity || Veri bütünlüğü
+    sub: dig-data
+    def: Data stays complete, correct and consistent while it is stored, moved and used. || Verinin saklanırken, taşınırken ve kullanılırken eksiksiz, doğru ve tutarlı kalması.
+    operation: Required fields, checks, access rights, backups and comparisons between systems protect it. || Zorunlu alan, kontrol, erişim yetkisi, yedek ve sistemler arası karşılaştırma onu korur.
+    principle: A system is only as good as its data. || Sistem ancak verisi kadar iyidir.
+    purpose: Be able to rely on figures. || Rakamlara güvenebilmek.
+    example: The ERP says 12 per box, the WMS 10. Each transfer creates a gap until one of the two is made the master. || ERP kolide 12, WMS 10 der. Biri ana kaynak yapılana kadar her aktarım fark doğurur.
+    pros:
+      - Decisions on firm ground || Sağlam zeminde karar
+    cons:
+      - Needs discipline every day || Her gün disiplin ister
+    sentence: The interface broke data integrity. || Arayüz veri bütünlüğünü bozdu.
+    ind:
+      - pharma
+      - cross-industry
+    rel:
+      related:
+        - master-data
+        - data-cleansing
+        - audit-trail
+      usedIn:
+        - wms-implementation-process
+      measuredBy:
+        - inventory-accuracy
+    src:
+      - cips-glossary
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Data integrity' in the CIPS glossary, 'Data integrity (logistics IT)' in the LogisticsInnovation glossary and 'Data Integrity' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Data integrity' maddesi, LogisticsInnovation sözlüğünün 'Data integrity (logistics IT)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Data Integrity' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: cloud-computing
+    name: Cloud Computing || Bulut bilişim
+    sub: dig-systems
+    def: Using storage, computing power and programs that run at a provider and are reached over the internet. || Sağlayıcıda çalışan ve internetten erişilen depolama, işlem gücü ve programları kullanma.
+    operation: The company pays for use and can add or reduce capacity in a short time. || Şirket kullandığı kadar öder, kapasiteyi kısa sürede artırıp azaltabilir.
+    principle: Rent the power, keep the responsibility for your data. || Gücü kiralayın, verinizin sorumluluğu sizde kalır.
+    purpose: Avoid own servers. || Kendi sunucusundan kurtulmak.
+    example: A shop needs ten times its normal power for three days in November. It pays for three days, not for a year. || Mağaza kasımda üç gün normalin on katı güç ister. Bir yıl değil üç gün öder.
+    pros:
+      - Flexible capacity || Esnek kapasite
+    cons:
+      - No internet, no system || İnternet yoksa sistem yok
+    sentence: Our WMS runs in the cloud. || WMS'imiz bulutta çalışıyor.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - software-as-a-service
+        - wms
+        - cyber-risk
+      usedIn:
+        - wms-implementation-process
+      measuredBy:
+        - payback-period
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Cloud computing' in the CIPS glossary and 'Cloud Computing' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Cloud computing' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Cloud Computing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: software-as-a-service
+    name: Software as a Service || Hizmet olarak yazılım
+    abbr: SaaS
+    sub: dig-systems
+    def: Software that the provider runs and that customers use over the internet for a regular fee. || Sağlayıcının çalıştırdığı, müşterinin düzenli ücretle internet üzerinden kullandığı yazılım.
+    operation: Nothing is installed. Updates come to all customers, and settings replace own programming. || Kurulum yoktur. Güncelleme tüm müşterilere gelir, özel programlama yerine ayar yapılır.
+    principle: You rent the use, not the program. || Programı değil kullanımı kiralarsınız.
+    purpose: Start fast with little investment. || Az yatırımla hızlı başlamak.
+    example: A small carrier uses a route planner for 40 a month per vehicle. Before leaving it must ask how to get its data out. || Küçük nakliyeci araç başına ayda 40'a rota planlayıcı kullanır. Ayrılmadan önce verisini nasıl alacağını sormalıdır.
+    pros:
+      - Quick start, always current || Hızlı başlangıç, hep güncel
+    cons:
+      - Less room for special wishes || Özel isteğe daha az yer
+    sentence: The TMS is software as a service. || TMS hizmet olarak yazılım.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - cloud-computing
+      related:
+        - wms
+        - tms
+        - service-level-agreement
+      usedIn:
+        - wms-implementation-process
+      measuredBy:
+        - payback-period
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Software as a Service' in the LogisticsInnovation glossary and 'Software as a Service (SaaS)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Software as a Service' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Software as a Service (SaaS)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: crm
+    name: Customer Relationship Management || Müşteri ilişkileri yönetimi
+    abbr: CRM
+    sub: dig-systems
+    def: Managing the relations with customers, usually with software that keeps all contacts and orders together. || Müşteri ilişkilerini, genellikle tüm görüşme ve siparişleri bir arada tutan yazılımla yönetme.
+    operation: Sales, service and logistics enter talks, offers, orders and complaints in one place. || Satış, servis ve lojistik; görüşme, teklif, sipariş ve şikâyeti tek yere girer.
+    principle: The customer should have to explain only once. || Müşteri derdini bir kez anlatmalıdır.
+    purpose: Know customers and keep them. || Müşteriyi tanımak ve elde tutmak.
+    example: The CRM shows a large offer with 60 percent chance for March. Planning reserves capacity before the order comes. || CRM martta yüzde 60 olasılıklı büyük bir teklif gösterir. Planlama sipariş gelmeden kapasite ayırır.
+    pros:
+      - One view of the customer || Müşteriye tek bakış
+    cons:
+      - Useless without discipline in entries || Kayıt disiplini yoksa işe yaramaz
+    sentence: Enter the call in the CRM. || Görüşmeyi CRM'e girin.
+    syn:
+      - CRM software
+    ind:
+      - retail
+      - cross-industry
+    rel:
+      related:
+        - erp
+        - order-management
+        - customer-service
+      usedIn:
+        - order-to-cash-process
+      measuredBy:
+        - complaint-rate
+    src:
+      - cips-glossary
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Customer relationship management (CRM)' in the CIPS glossary, 'Customer Relationship Management (CRM)' in the LogisticsInnovation glossary and 'Customer Relationship Management (CRM)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Customer relationship management (CRM)' maddesi, LogisticsInnovation sözlüğünün 'Customer Relationship Management (CRM)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Customer Relationship Management (CRM)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: industry-4-0
+    name: Industry 4.0 || Endüstri 4.0
+    sub: dig-systems
+    def: The linking of machines, goods and systems in production and logistics by digital technology. || Üretim ve lojistikte makine, mal ve sistemlerin dijital teknolojiyle birbirine bağlanması.
+    operation: Sensors send data, systems compare it, and machines or people react in short time. || Algılayıcılar veri gönderir, sistemler karşılaştırır, makine ya da insan kısa sürede tepki verir.
+    principle: Connect first, then automate decisions. || Önce bağlayın, sonra kararı otomatikleştirin.
+    purpose: Make production flexible and transparent. || Üretimi esnek ve şeffaf yapmak.
+    example: A press reports rising temperature. The order moves to another machine, and the spare part is on its way before the stop. || Pres sıcaklığının arttığını bildirir. Sipariş başka makineye geçer, yedek parça duruştan önce yola çıkar.
+    pros:
+      - Problems are seen early || Sorun erken görülür
+    cons:
+      - A technology without a goal costs only money || Hedefsiz teknoloji yalnızca para harcatır
+    sentence: Industry 4.0 began with sensors here. || Endüstri 4.0 burada algılayıcılarla başladı.
+    ind:
+      - manufacturing
+      - automotive
+      - 3pl
+    rel:
+      related:
+        - internet-of-things
+        - digital-twin
+        - manufacturing-execution-system
+        - robotics
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - oee
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Industry 4.0' in the CIPS glossary and 'Industry 4.0 (Logistics reference)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Industry 4.0' maddesi ve LogisticsInnovation sözlüğünün 'Industry 4.0 (Logistics reference)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: additive-manufacturing
+    name: 3D Printing || 3B baskı (eklemeli imalat)
+    sub: dig-systems
+    def: Making a solid object from a digital model by adding material layer by layer. || Dijital modelden, malzemeyi kat kat ekleyerek katı nesne üretme.
+    operation: The file is sent to the printer, the part is built, cleaned and checked. || Dosya yazıcıya gönderilir, parça oluşturulur, temizlenir ve kontrol edilir.
+    principle: Send the file, not the part. || Parçayı değil dosyayı gönderin.
+    purpose: Make single parts without a tool. || Kalıpsız tek parça üretmek.
+    example: A handle for an old machine has a lead time of nine weeks. Printed on site it is there the next morning. || Eski makinenin kolunun tedariki dokuz hafta sürer. Yerinde basılınca ertesi sabah hazırdır.
+    pros:
+      - Less stock of rare parts || Nadir parçada daha az stok
+    cons:
+      - Slow and expensive for large numbers || Yüksek adette yavaş ve pahalı
+    sentence: We print the handle ourselves. || Kolu kendimiz basıyoruz.
+    syn:
+      - Additive manufacturing
+      - 3B yazıcı
+    ind:
+      - aviation
+      - automotive
+      - manufacturing
+    rel:
+      related:
+        - spare-parts-logistics
+        - postponement
+        - make-to-order
+      usedIn:
+        - equipment-maintenance-process
+      measuredBy:
+        - mttr
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with '3D printing' in the CIPS glossary and '3D Printing' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün '3D printing' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün '3D Printing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: blockchain
+    name: Blockchain || Blokzincir
+    sub: dig-data
+    def: A digital list of records in linked blocks, protected so that earlier entries cannot be changed unnoticed. || Önceki kayıtların fark edilmeden değiştirilemeyeceği biçimde korunan, bağlı bloklardan oluşan dijital kayıt listesi.
+    operation: Each block carries a code of the one before. Several partners hold the same copy. || Her blok bir öncekinin kodunu taşır. Birkaç ortak aynı kopyayı tutar.
+    principle: It protects what was entered. It does not check whether that was true. || Girilen bilgiyi korur. Doğru olup olmadığını denetlemez.
+    purpose: Share records among partners who do not fully trust each other. || Birbirine tam güvenmeyen ortaklar arasında kayıt paylaşmak.
+    example: Each step of a fish from boat to shop is recorded. If the first entry is false, it stays false for ever. || Balığın tekneden mağazaya her adımı kaydedilir. İlk kayıt yanlışsa sonsuza dek yanlış kalır.
+    pros:
+      - Changes are noticed || Değişiklik fark edilir
+    cons:
+      - Often a shared database is enough || Çoğu zaman ortak veri tabanı yeter
+    sentence: The origin is stored in a blockchain. || Menşe blokzincirde saklanıyor.
+    ind:
+      - food
+      - pharma
+      - cross-industry
+    rel:
+      related:
+        - traceability
+        - audit-trail
+        - supply-chain-visibility
+      usedIn:
+        - recall-process
+      measuredBy:
+        - audit-score
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Blockchain' in the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Blockchain' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: sensitivity-analysis
+    name: Sensitivity Analysis || Duyarlılık analizi
+    sub: dig-data
+    def: Testing how much a result changes when single assumptions change. || Tek tek varsayımlar değiştiğinde sonucun ne kadar değiştiğini inceleme.
+    operation: One input at a time is raised and lowered, and the change in the result is written down. || Her seferinde tek girdi artırılıp azaltılır, sonuçtaki değişim yazılır.
+    principle: Spend your checking time on the input that moves the result most. || Kontrol zamanınızı sonucu en çok oynatan girdiye harcayın.
+    purpose: Know how safe a decision is. || Kararın ne kadar güvenli olduğunu bilmek.
+    example: A sorter pays back in 3.1 years. With 10 percent less volume it is 4.4, with 10 percent dearer power 3.2. Volume must be checked. || Ayrıştırıcı 3,1 yılda geri döner. Hacim yüzde 10 azalırsa 4,4, elektrik yüzde 10 pahalanırsa 3,2 yıl olur. Kontrol edilecek olan hacimdir.
+    pros:
+      - Shows the weak point || Zayıf noktayı gösterir
+    cons:
+      - Single changes miss combined effects || Tek tek değişim birleşik etkiyi kaçırır
+    sentence: The sensitivity analysis shows volume as the key. || Duyarlılık analizi hacmi öne çıkarıyor.
+    ind:
+      - cross-industry
+    rel:
+      similar:
+        - what-if-analysis
+      related:
+        - simulation
+        - net-present-value
+        - scenario-planning
+      usedIn:
+        - sales-operations-planning-process
+      measuredBy:
+        - payback-period
+    src:
+      - cips-glossary
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Sensitivity analysis' in the CIPS glossary, 'Sensitivity analysis (logistics planning)' in the LogisticsInnovation glossary and 'Sensitivity Analysis (SA)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Sensitivity analysis' maddesi, LogisticsInnovation sözlüğünün 'Sensitivity analysis (logistics planning)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Sensitivity Analysis (SA)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: what-if-analysis
+    name: What-If Analysis || Ya olursa analizi
+    sub: dig-data
+    def: Playing through different decisions in a model to see their effects. || Farklı kararların etkisini görmek için bunları modelde deneme.
+    operation: A copy of the plan is changed, recalculated and compared with the original. || Planın kopyası değiştirilir, yeniden hesaplanır ve aslıyla karşılaştırılır.
+    principle: Ask the model before you ask the customer to wait. || Müşteriyi bekletmeden önce modele sorun.
+    purpose: Compare options before choosing. || Seçmeden önce seçenekleri karşılaştırmak.
+    example: What if the southern depot closes? Cost falls by 9 percent, but 14 percent of customers no longer get next-day delivery. || Güney deposu kapanırsa ne olur? Maliyet yüzde 9 düşer ama müşterilerin yüzde 14'ü ertesi gün teslimat alamaz.
+    pros:
+      - Quick answers || Hızlı yanıt
+    cons:
+      - The model leaves much out || Model çok şeyi dışarıda bırakır
+    sentence: Run a what-if for a second shift. || İkinci vardiya için ya olursa analizi yapın.
+    syn:
+      - What-if scenario
+    ind:
+      - cross-industry
+    rel:
+      similar:
+        - sensitivity-analysis
+      related:
+        - simulation
+        - scenario-planning
+        - aps
+      usedIn:
+        - sales-operations-planning-process
+      measuredBy:
+        - supply-chain-cost-ratio
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'What if analysis' in the CIPS glossary and 'What-if analysis (logistics)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'What if analysis' maddesi ve LogisticsInnovation sözlüğünün 'What-if analysis (logistics)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: cyber-risk
+    name: Cyber Risk || Siber risk
+    sub: dig-data
+    def: The danger that attacks on or failures of IT systems stop operations or destroy data. || Bilişim sistemlerine saldırının ya da sistem arızasının işi durdurma veya veriyi yok etme tehlikesi.
+    operation: Companies limit access, update, train staff, keep separate backups and practise working without systems. || Şirket erişimi sınırlar, günceller, çalışanı eğitir, ayrı yedek tutar ve sistemsiz çalışmayı dener.
+    principle: A backup counts only if the restore was tested. || Yedek ancak geri yükleme denendiyse sayılır.
+    purpose: Protect the flow of goods against IT failure. || Mal akışını bilişim arızasına karşı korumak.
+    example: A carrier's system is locked for four days. The trucks are fine, but nobody knows what is in them. || Nakliyecinin sistemi dört gün kilitlenir. Kamyonlar sağlamdır ama içlerinde ne olduğunu kimse bilmez.
+    pros:
+      - Much can be prevented with simple rules || Çoğu basit kurallarla önlenir
+    cons:
+      - Partners can bring the risk in || Risk ortaklardan da gelebilir
+    sentence: Cyber risk is on our risk register. || Siber risk, risk kaydımızda.
+    ind:
+      - 3pl
+      - cross-industry
+    rel:
+      related:
+        - supply-chain-risk-management
+        - contingency-plan
+        - cloud-computing
+      usedIn:
+        - incident-management-process
+      measuredBy:
+        - incident-rate
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Cyber risks' in the CIPS glossary and 'Cyber ​​risk (logistics company)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Cyber risks' maddesi ve LogisticsInnovation sözlüğünün 'Cyber ​​risk (logistics company)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

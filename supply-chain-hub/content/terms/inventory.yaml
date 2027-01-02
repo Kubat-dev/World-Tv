@@ -1350,3 +1350,135 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Perpetual Inventory' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Perpetual Inventory' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: raw-material
+    name: Raw Material || Ham madde
+    sub: inv-control
+    def: The basic or little processed material from which a product is made. || Ürünün yapıldığı temel ya da az işlenmiş malzeme.
+    operation: It is received, tested, stored by lot and issued to production. || Kabul edilir, test edilir, parti bazında depolanır ve üretime verilir.
+    principle: What is raw for one company is the finished product of another. || Bir şirket için ham olan, diğerinin mamulüdür.
+    purpose: Start production with known quality. || Üretime bilinen kaliteyle başlamak.
+    example: Flour is the baker's raw material and the miller's product. If its moisture changes, the dough sticks. || Un fırıncının ham maddesi, değirmencinin ürünüdür. Nemi değişirse hamur yapışır.
+    pros:
+      - Flexible, usable for many products || Esnektir, birçok üründe kullanılır
+    cons:
+      - Prices can swing strongly || Fiyatı sert dalgalanabilir
+    sentence: Raw material covers 12 days. || Ham madde 12 gün yeter.
+    syn:
+      - RM
+      - Hammadde
+    ind:
+      - manufacturing
+      - food
+      - chemicals
+    rel:
+      related:
+        - work-in-process
+        - commodity
+        - bill-of-materials
+      usedIn:
+        - inbound-logistics-process
+      measuredBy:
+        - days-of-inventory
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Raw materials' in the CIPS glossary and 'Raw Materials (RM)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Raw materials' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Raw Materials (RM)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: obsolescence
+    name: Obsolescence || Demode olma (kullanım dışı kalma)
+    sub: inv-analysis
+    def: The loss of use or value of goods because they are outdated or no longer wanted, not because they are broken. || Malın bozulduğu için değil, eskidiği ya da artık istenmediği için yararını veya değerini yitirmesi.
+    operation: Items without movement and items with a successor are listed monthly, and a way out is decided for each. || Hareketsiz ve yerine yenisi gelen ürünler her ay listelenir, her biri için çıkış yolu belirlenir.
+    principle: The first discount is the cheapest one. || En ucuz indirim ilk indirimdir.
+    purpose: Sell while there is still a buyer. || Alıcı varken satmak.
+    example: 3,000 chargers with the old plug are worth 9 each in May and 1 in December. || Eski uçlu 3.000 şarj aletinin tanesi mayısta 9, aralıkta 1 eder.
+    pros:
+      - Watching it frees space and cash || İzlenmesi yer ve nakit açar
+    cons:
+      - The loss must be shown in the books || Zarar kayıtlara yansır
+    sentence: Obsolescence cost us 80,000. || Demode stok bize 80.000'e mal oldu.
+    syn:
+      - Obsolete stock
+    ind:
+      - electronics
+      - fashion
+      - automotive
+    rel:
+      related:
+        - dead-stock
+        - product-life-cycle
+        - non-moving-stock
+      usedIn:
+        - demand-planning-process
+      measuredBy:
+        - obsolete-stock-ratio
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Obsolescence' in the CIPS glossary and 'Obsolescence' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Obsolescence' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Obsolescence' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: inventory-velocity
+    name: Inventory Velocity || Stok akış hızı
+    sub: inv-analysis
+    def: How fast inventory passes through a defined stretch, for example from receiving to shipping. || Stokun belirli bir bölümden, örneğin mal kabulden sevkiyata kadar, ne hızla geçtiği.
+    operation: The start and end are defined, and the time between them is measured per item or lot. || Başlangıç ve bitiş tanımlanır, aradaki süre ürün ya da parti bazında ölçülür.
+    principle: Goods earn money only when they move on. || Mal ancak ilerlediğinde para kazandırır.
+    purpose: Find where goods stand still. || Malın nerede durduğunu bulmak.
+    example: Goods spend 21 days in the building and only four hours in someone's hands. The rest is waiting. || Mal binada 21 gün, birinin elinde ise yalnızca dört saat geçirir. Gerisi beklemedir.
+    pros:
+      - Shows waiting || Beklemeyi gösterir
+    cons:
+      - Needs clear start and end || Açık başlangıç ve bitiş ister
+    sentence: Velocity doubled after the new layout. || Yeni yerleşimle hız iki katına çıktı.
+    ind:
+      - retail
+      - manufacturing
+    rel:
+      similar:
+        - inventory-turnover
+      related:
+        - lead-time
+      usedIn:
+        - warehouse-operations-process
+      measuredBy:
+        - days-of-inventory
+        - cash-conversion-cycle
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Inventory velocity' in the CIPS glossary and 'Inventory Velocity' in the 2013 glossary shared by CSCMP. CIPS describes it as a length of time, CSCMP as a speed. The other sections are our own. || Tanım, CIPS sözlüğünün 'Inventory velocity' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Inventory Velocity' maddesi ile karşılaştırıldı. CIPS bunu süre, CSCMP hız olarak anlatır. Diğer bölümler bize aittir."
+  - slug: hedge-inventory
+    name: Hedge Inventory || Riskten korunma stoku
+    sub: inv-levels
+    def: Extra stock held against a particular possible event, such as a price rise, a strike or a plant closure. || Fiyat artışı, grev ya da tesis kapanması gibi belirli bir olası olaya karşı tutulan ek stok.
+    operation: The event, its chance and its length are estimated. Stock is built up before and reduced again when the danger has passed. || Olayın olasılığı ve süresi tahmin edilir. Stok önceden artırılır, tehlike geçince yeniden azaltılır.
+    principle: Set an end date, or it becomes dead stock. || Bitiş tarihi koyun, yoksa ölü stok olur.
+    purpose: Bridge a known danger. || Bilinen bir tehlikeyi atlatmak.
+    example: Wage talks at the glass plant end in June. Four extra weeks of bottles are bought in May and used up by August. || Cam fabrikasındaki ücret görüşmesi haziranda biter. Mayısta dört haftalık ek şişe alınır, ağustosa kadar tüketilir.
+    pros:
+      - Time to react || Tepki için zaman
+    cons:
+      - Wasted if the event does not come || Olay gerçekleşmezse boşa gider
+    sentence: The bottles are hedge inventory. || Şişeler riskten korunma stoku.
+    ind:
+      - cross-industry
+    rel:
+      similar:
+        - safety-stock
+        - anticipation-stock
+      related:
+        - forward-buying
+        - supply-chain-disruption
+      usedIn:
+        - demand-planning-process
+      measuredBy:
+        - days-of-inventory
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Hedge Inventory' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Hedge Inventory' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

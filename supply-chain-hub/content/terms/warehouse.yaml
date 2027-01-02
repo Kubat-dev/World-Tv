@@ -1679,3 +1679,37 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Public Warehouse' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Public Warehouse' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: goods-received-note
+    name: Goods Received Note || Mal kabul belgesi
+    abbr: GRN
+    sub: wh-inbound
+    def: A record made by the receiver that states which goods were really received. || Gerçekte hangi malın teslim alındığını gösteren, alıcının düzenlediği kayıt.
+    operation: After counting, the system creates it with quantity, date, condition and order number. || Sayımdan sonra sistem miktar, tarih, durum ve sipariş numarasıyla oluşturur.
+    principle: The delivery note is the sender's word, this one is yours. || İrsaliye göndericinin, bu belge sizin sözünüzdür.
+    purpose: Give accounts and stock a correct base. || Muhasebe ve stoka doğru temel vermek.
+    example: The invoice asks for 200, the note says 188 good and 12 damaged. Only 188 are paid. || Fatura 200 ister, belgede 188 sağlam, 12 hasarlı yazar. Yalnızca 188'i ödenir.
+    pros:
+      - Protects against wrong invoices || Yanlış faturaya karşı korur
+    cons:
+      - A late entry delays payment and stock || Geç kayıt ödemeyi ve stoku geciktirir
+    sentence: The goods received note is missing. || Mal kabul belgesi eksik.
+    syn:
+      - Goods receipt
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - delivery-note
+      related:
+        - receiving
+        - three-way-match
+        - purchase-order
+      usedIn:
+        - inbound-logistics-process
+      measuredBy:
+        - receiving-productivity
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Goods Received Note (GRN)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Goods Received Note (GRN)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

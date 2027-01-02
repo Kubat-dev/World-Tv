@@ -1507,3 +1507,984 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Center-of-Gravity Approach' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Center-of-Gravity Approach' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: upstream
+    name: Upstream || Yukarı akış
+    sub: scm-foundations
+    def: "The supply side of the chain: everyone and everything that comes before your own company. || Zincirin tedarik tarafı: şirketinizden önce gelen herkes ve her şey."
+    operation: Raw materials, parts and services move from here towards the company. Orders and forecasts move the other way. || Ham madde, parça ve hizmet buradan şirkete doğru ilerler. Sipariş ve tahmin ters yönde gider.
+    principle: The word depends on where you stand. Your upstream is your supplier's downstream. || Sözcük durduğunuz yere bağlıdır. Sizin yukarı akışınız, tedarikçinizin aşağı akışıdır.
+    purpose: Say quickly on which side a problem lies. || Sorunun hangi tarafta olduğunu kısaca söylemek.
+    example: "A juice maker is short of bottles. The cause is upstream: the glass plant lost a furnace. || Meyve suyu üreticisinde şişe biter. Neden yukarı akıştadır: cam fabrikasının fırını durmuştur."
+    pros:
+      - Clear shared word || Açık ortak sözcük
+    cons:
+      - Says nothing about how far up || Ne kadar yukarıda olduğunu söylemez
+    sentence: The delay comes from upstream. || Gecikme yukarı akıştan geliyor.
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - downstream
+      related:
+        - inbound-logistics
+        - procurement
+        - tier-one-supplier
+      usedIn:
+        - procure-to-pay-process
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Upstream' in the CIPS glossary and 'Upstream' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Upstream' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Upstream' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: downstream
+    name: Downstream || Aşağı akış
+    sub: scm-foundations
+    def: "The demand side of the chain: everyone who takes the goods on from your company to the final user. || Zincirin talep tarafı: malı şirketinizden son kullanıcıya kadar taşıyan herkes."
+    operation: Distributors, shops and customers stand here. Their sales are the signal for everything before them. || Distribütör, mağaza ve müşteri buradadır. Satışları, önlerindeki her şey için sinyaldir.
+    principle: Decisions upstream should follow what really sells downstream. || Yukarıdaki kararlar aşağıda gerçekten satılanı izlemelidir.
+    purpose: Look past your first customer to the real user. || İlk müşterinin ötesine, gerçek kullanıcıya bakmak.
+    example: A wholesaler orders twice as much. Shop sales are flat, so the maker does not raise production. || Toptancı iki kat sipariş verir. Mağaza satışı aynıdır; üretici üretimi artırmaz.
+    pros:
+      - Turns attention to the user || Dikkati kullanıcıya çevirir
+    cons:
+      - Downstream data is hard to get || Aşağı akış verisini almak zordur
+    sentence: We need sales data from downstream. || Aşağı akıştan satış verisi gerekiyor.
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - upstream
+      related:
+        - outbound-logistics
+        - distribution-channel
+        - end-to-end-supply-chain
+      usedIn:
+        - outbound-logistics-process
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Downstream' in the CIPS glossary and 'Downstream' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Downstream' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Downstream' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: supply-chain-agility
+    name: Supply Chain Agility || Tedarik zinciri çevikliği
+    sub: scm-foundations
+    def: The ability to adapt quickly to changes in demand, supply or the market. || Talepteki, tedarikteki ya da pazardaki değişikliğe hızla uyum sağlama yeteneği.
+    operation: It rests on early information, spare capacity, flexible contracts and staff who may decide. || Erken bilgiye, yedek kapasiteye, esnek sözleşmeye ve karar verebilen çalışana dayanır.
+    principle: Speed counts only if quality and cost stay under control. || Hız, kalite ve maliyet kontrol altında kaldığı sürece değerlidir.
+    purpose: Use chances and survive surprises. || Fırsatları kullanmak ve sürprizlere dayanmak.
+    example: A heat wave doubles demand for fans. The firm with a second assembly line delivers in six days, the other in six weeks. || Sıcak dalgası vantilatör talebini ikiye katlar. İkinci montaj hattı olan firma altı günde, diğeri altı haftada teslim eder.
+    pros:
+      - Catches unexpected demand || Beklenmedik talebi yakalar
+    cons:
+      - Spare capacity costs money || Yedek kapasite para ister
+    sentence: Agility beat price this season. || Bu sezon çeviklik fiyatı geçti.
+    syn:
+      - Agility
+    ind:
+      - fashion
+      - electronics
+      - cross-industry
+    rel:
+      related:
+        - supply-chain-resilience
+        - postponement
+        - nearshoring
+      usedIn:
+        - sales-operations-planning-process
+      measuredBy:
+        - order-cycle-time
+    src:
+      - cips-glossary
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Agility' in the CIPS glossary, 'Supply chain agility' in the LogisticsInnovation glossary and 'Agility' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Agility' maddesi, LogisticsInnovation sözlüğünün 'Supply chain agility' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Agility' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: supply-chain-integration
+    name: Supply Chain Integration || Tedarik zinciri entegrasyonu
+    abbr: SCI
+    sub: scm-foundations
+    def: Partners in a chain align their work by sharing information and connecting their systems. || Zincirdeki ortakların bilgi paylaşıp sistemlerini bağlayarak işlerini uyumlu hâle getirmesi.
+    operation: It starts with common data and terms, then shared plans, then shared processes. || Ortak veri ve terimlerle başlar, ortak planla, ardından ortak süreçlerle sürer.
+    principle: Connect the people before you connect the systems. || Sistemleri bağlamadan önce insanları bağlayın.
+    purpose: Act as one chain instead of many firms. || Birçok firma yerine tek zincir gibi davranmak.
+    example: A retailer and a dairy used two product codes for one milk. After agreeing on one, 40 order errors a month were gone. || Perakendeci ile süt firması aynı süte iki kod veriyordu. Tek kodda anlaşınca ayda 40 sipariş hatası bitti.
+    pros:
+      - Less stock and fewer errors || Daha az stok ve hata
+    cons:
+      - Depends on trust || Güvene bağlıdır
+    sentence: Integration begins with master data. || Entegrasyon ana veriyle başlar.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - edi
+        - supply-chain-visibility
+        - cpfr
+      usedIn:
+        - sales-operations-planning-process
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Supply chain integration' in the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Supply chain integration' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: supply-chain-mapping
+    name: Supply Chain Mapping || Tedarik zinciri haritalama
+    sub: scm-risk
+    def: Recording where all materials come from and through which sites and steps they reach the market. || Tüm malzemelerin nereden geldiğini, pazara hangi tesis ve adımlardan geçerek ulaştığını kayda geçirme.
+    operation: The company asks its suppliers for their sources, adds sites and transport, and shows the result on a map. || Şirket tedarikçilerine kaynaklarını sorar, tesisleri ve taşımayı ekler, sonucu haritada gösterir.
+    principle: Most risk sits beyond the suppliers you know. || Riskin çoğu tanıdığınız tedarikçilerin ötesindedir.
+    purpose: See weak points before they break. || Zayıf noktaları kırılmadan görmek.
+    example: Three suppliers of screens look independent. The map shows that all buy glass from one plant on a river that floods. || Üç ekran tedarikçisi bağımsız görünür. Harita, hepsinin camı taşan bir nehrin kıyısındaki tek fabrikadan aldığını gösterir.
+    pros:
+      - Finds hidden dependence || Gizli bağımlılığı bulur
+    cons:
+      - Suppliers do not like to answer || Tedarikçiler yanıtlamak istemez
+    sentence: We mapped the chain down to the third tier. || Zinciri üçüncü kademeye kadar haritaladık.
+    ind:
+      - electronics
+      - automotive
+      - food
+    rel:
+      related:
+        - supply-chain-risk-management
+        - sub-tier-supplier
+        - traceability
+      usedIn:
+        - supplier-onboarding-process
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Supply chain mapping' in the CIPS glossary and 'Supply chain mapping (mapping tool)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Supply chain mapping' maddesi ve LogisticsInnovation sözlüğünün 'Supply chain mapping (mapping tool)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: scor-model
+    name: SCOR Model || SCOR modeli
+    abbr: SCOR
+    sub: scm-foundations
+    def: A reference model that describes supply chain processes in a common form, so that companies can manage and improve them. || Tedarik zinciri süreçlerini ortak biçimde tanımlayan, böylece şirketlerin onları yönetip iyileştirmesini sağlayan referans model.
+    operation: The company matches its own processes with the model, measures them with standard figures and looks for gaps. || Şirket süreçlerini modelle eşleştirir, standart göstergelerle ölçer ve farkları arar.
+    principle: A common language must come before a comparison. || Karşılaştırmadan önce ortak dil gerekir.
+    purpose: Compare sites and companies fairly. || Tesisleri ve şirketleri adil karşılaştırmak.
+    example: Two plants report 95 and 88 percent on time. With one definition from the model both are at 90. || İki fabrika yüzde 95 ve 88 zamanında teslimat bildirir. Modeldeki tek tanımla ikisi de yüzde 90 çıkar.
+    pros:
+      - Ready process names and figures || Hazır süreç adları ve göstergeler
+    cons:
+      - Needs adapting and training || Uyarlama ve eğitim ister
+    sentence: We describe our processes with SCOR. || Süreçlerimizi SCOR ile tanımlıyoruz.
+    syn:
+      - Supply Chain Operations Reference model
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - benchmarking
+        - kpi-management
+        - process-mapping
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - perfect-order-rate
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Supply Chain Operations Reference model (SCOR)' in the CIPS glossary and 'Supply Chain Operations Reference Model (SCOR)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Supply Chain Operations Reference model (SCOR)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Supply Chain Operations Reference Model (SCOR)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: value-chain
+    name: Value Chain || Değer zinciri
+    sub: scm-foundations
+    def: The linked activities inside and around a company that together create what the customer pays for. || Şirketin içinde ve çevresinde, müşterinin para ödediği şeyi birlikte oluşturan bağlantılı faaliyetler.
+    operation: Each activity is listed with its cost and with the value it adds. || Her faaliyet, maliyeti ve kattığı değerle birlikte listelenir.
+    principle: Margin is what is left when value is higher than the cost of creating it. || Kâr, değer onu oluşturma maliyetini aştığında kalandır.
+    purpose: See where a company wins and where it only spends. || Şirketin nerede kazandığını, nerede yalnızca harcadığını görmek.
+    example: A coffee firm finds that customers pay for roasting and advice, not for its own trucks. It sells the trucks. || Kahve firması müşterinin kendi kamyonlarına değil kavurmaya ve danışmanlığa para verdiğini görür. Kamyonları satar.
+    pros:
+      - Connects cost with value || Maliyeti değerle bağlar
+    cons:
+      - Value is hard to measure || Değeri ölçmek zordur
+    sentence: Logistics is part of the value chain. || Lojistik değer zincirinin parçasıdır.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - value-stream-mapping
+      related:
+        - competitive-advantage
+        - end-to-end-supply-chain
+      usedIn:
+        - operational-excellence-process
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Value Chain' in the CIPS glossary and 'Value Chain' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Value Chain' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Value Chain' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: pull-system
+    name: Pull System || Çekme sistemi
+    sub: scm-planning
+    def: Goods are made or moved only when real demand or the next step asks for them. || Ürünün ancak gerçek talep ya da sonraki adım istediğinde üretilmesi veya taşınması.
+    operation: Use creates a signal, such as a card, an empty bin or a sale. The step before refills just that amount. || Tüketim; kart, boş kutu ya da satış gibi bir sinyal doğurur. Önceki adım yalnızca o kadarını tamamlar.
+    principle: No signal, no work. || Sinyal yoksa iş yoktur.
+    purpose: Avoid stock that nobody asked for. || Kimsenin istemediği stoku önlemek.
+    example: A bakery bakes the next tray when two are left. At closing time it throws away six rolls instead of sixty. || Fırın iki tepsi kalınca yenisini pişirir. Kapanışta altmış yerine altı ekmek atar.
+    pros:
+      - Low stock and fast flow || Düşük stok ve hızlı akış
+    cons:
+      - Sensitive to sudden jumps and long lead times || Ani artışa ve uzun tedarik süresine duyarlı
+    sentence: The line works on a pull system. || Hat çekme sistemiyle çalışıyor.
+    syn:
+      - Pull principle
+    ind:
+      - manufacturing
+      - retail
+    rel:
+      opposite:
+        - push-system
+      related:
+        - kanban
+        - just-in-time
+        - one-piece-flow
+      usedIn:
+        - retail-replenishment-process
+      measuredBy:
+        - inventory-turnover
+    src:
+      - cips-glossary
+      - ecampus-operations
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Pull systems' in the CIPS glossary, 'Pull System' in Fundamentals of Operations Management (eCampusOntario) and 'Pull principle (supply chain)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Pull systems' maddesi, Fundamentals of Operations Management kitabının (eCampusOntario) 'Pull System' tanımı ve LogisticsInnovation sözlüğünün 'Pull principle (supply chain)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: push-system
+    name: Push System || İtme sistemi
+    sub: scm-planning
+    def: Goods are made and moved forward by a plan or forecast, before real demand is known. || Ürünün gerçek talep bilinmeden, plana ya da tahmine göre üretilip ileri gönderilmesi.
+    operation: The plan releases orders, and each step passes its output on, whether the next one needs it yet or not. || Plan işi başlatır; her adım, sonraki henüz ihtiyaç duymasa da çıktısını ileri verir.
+    principle: The better the forecast, the better the push. || Tahmin ne kadar iyiyse itme o kadar iyi çalışır.
+    purpose: Use machines evenly and prepare for a season. || Makineleri dengeli kullanmak ve sezona hazırlanmak.
+    example: Christmas chocolate is made from August. Waiting for real orders would be far too late. || Yılbaşı çikolatası ağustosta üretilmeye başlar. Gerçek siparişi beklemek için çok geç olurdu.
+    pros:
+      - Goods are ready in time || Ürün zamanında hazırdır
+    cons:
+      - Stock grows when the forecast is wrong || Tahmin yanlışsa stok büyür
+    sentence: Season goods follow a push system. || Sezon ürünleri itme sistemiyle yürür.
+    syn:
+      - Push principle
+    ind:
+      - manufacturing
+      - fmcg
+    rel:
+      opposite:
+        - pull-system
+      related:
+        - make-to-stock
+        - mrp
+        - demand-forecasting
+      usedIn:
+        - demand-planning-process
+      measuredBy:
+        - forecast-accuracy
+    src:
+      - cips-glossary
+      - ecampus-operations
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Push systems' in the CIPS glossary, 'Push System' in Fundamentals of Operations Management (eCampusOntario) and 'Push principle (supply chain)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Push systems' maddesi, Fundamentals of Operations Management kitabının (eCampusOntario) 'Push System' tanımı ve LogisticsInnovation sözlüğünün 'Push principle (supply chain)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: demand-management
+    name: Demand Management || Talep yönetimi
+    sub: scm-planning
+    def: Collecting all sources of demand and balancing them with what the company can supply. || Tüm talep kaynaklarını toplayıp şirketin karşılayabileceğiyle dengeleme.
+    operation: Forecasts, orders, promotions and internal needs come into one picture. Priorities and offers are set from it. || Tahmin, sipariş, promosyon ve iç ihtiyaç tek tabloda birleşir. Öncelik ve teklifler buradan belirlenir.
+    principle: Demand can be influenced, not only predicted. || Talep yalnızca tahmin edilmez, etkilenebilir de.
+    purpose: Promise only what can be delivered. || Yalnızca teslim edilebilecek olanı vaat etmek.
+    example: Sales plans an offer for the week in which the filling line is serviced. Demand management moves the offer by seven days. || Satış, dolum hattının bakım haftasına kampanya koyar. Talep yönetimi kampanyayı yedi gün kaydırır.
+    pros:
+      - One view of demand || Talebe tek bakış
+    cons:
+      - Needs sales and supply at one table || Satış ile tedarikin aynı masada olmasını gerektirir
+    sentence: Demand management approved the offer. || Talep yönetimi kampanyayı onayladı.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - demand-planning
+        - sales-and-operations-planning
+        - demand-smoothing
+      usedIn:
+        - demand-planning-process
+      measuredBy:
+        - forecast-accuracy
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Demand management' in the CIPS glossary and 'Demand Management' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Demand management' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Demand Management' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: demand-smoothing
+    name: Demand Smoothing || Talep dengeleme
+    sub: scm-planning
+    def: Measures that reduce strong swings in customer demand, above all when capacity is short. || Özellikle kapasite yetersizken müşteri talebindeki sert dalgalanmayı azaltan önlemler.
+    operation: Prices, delivery dates, offers and minimum quantities are used to move orders to quieter times. || Fiyat, teslim tarihi, kampanya ve asgari miktarla siparişler sakin zamana kaydırılır.
+    principle: It is often cheaper to move an order than to build capacity. || Siparişi kaydırmak çoğu zaman kapasite kurmaktan ucuzdur.
+    purpose: Flatten peaks without losing customers. || Müşteri kaybetmeden yoğunluğu yumuşatmak.
+    example: A shop offers free delivery on Wednesday and paid delivery on Friday. One fifth of Friday's orders move. || Mağaza çarşamba teslimatını ücretsiz, cumayı ücretli yapar. Cuma siparişlerinin beşte biri kayar.
+    pros:
+      - Better use of staff and vehicles || Çalışan ve aracın daha iyi kullanımı
+    cons:
+      - Some customers feel pushed || Bazı müşteriler zorlandığını hisseder
+    sentence: Free Wednesday delivery smooths demand. || Ücretsiz çarşamba teslimatı talebi dengeliyor.
+    ind:
+      - retail
+      - 3pl
+      - ecommerce
+    rel:
+      related:
+        - heijunka
+        - bullwhip-effect
+        - promotion-management
+      usedIn:
+        - promotion-process
+      measuredBy:
+        - capacity-utilization
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Demand smoothing' in the CIPS glossary and 'Demand smoothing' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Demand smoothing' maddesi ve LogisticsInnovation sözlüğünün 'Demand smoothing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: time-bucket
+    name: Time Bucket || Zaman dilimi (planlama)
+    sub: scm-planning
+    def: A set period, such as a day or a week, into which planning data is grouped. || Planlama verisinin toplandığı, gün ya da hafta gibi belirli dönem.
+    operation: All needs, receipts and stock of the period are added and shown in one column. || Dönemin tüm ihtiyaç, giriş ve stoku toplanır, tek sütunda gösterilir.
+    principle: Inside a bucket the order of events cannot be seen. || Dilimin içinde olayların sırası görünmez.
+    purpose: Keep plans readable. || Planı okunur tutmak.
+    example: The week shows 100 in and 100 out. The goods arrive on Friday, the customer wants them on Tuesday, and only daily buckets show it. || Hafta 100 giriş, 100 çıkış gösterir. Mal cuma gelir, müşteri salı ister; bunu ancak günlük dilim gösterir.
+    pros:
+      - Less detail to handle || Daha az ayrıntı
+    cons:
+      - Hides problems within the period || Dönem içindeki sorunu gizler
+    sentence: Near weeks use daily time buckets. || Yakın haftalarda günlük dilim kullanılıyor.
+    ind:
+      - manufacturing
+    rel:
+      partOf:
+        - mrp
+      related:
+        - planning-horizon
+        - master-production-schedule
+      usedIn:
+        - sales-operations-planning-process
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Time bucket' in the CIPS glossary and 'Time Bucket' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Time bucket' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Time Bucket' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: pegging
+    name: Pegging || Talep-tedarik eşleme
+    sub: scm-planning
+    def: Linking each supply in the plan with the demand it is meant for. || Plandaki her tedariki, karşılayacağı taleple eşleştirme.
+    operation: The system follows a part upwards through the product structure to the customer order, with date and quantity. || Sistem parçayı ürün ağacında yukarı doğru, tarih ve miktarla müşteri siparişine kadar izler.
+    principle: "Ask of each part: for whom? || Her parça için sorun: kimin için?"
+    purpose: Know at once who is hit by a delay. || Gecikmeden kimin etkilendiğini hemen bilmek.
+    example: 500 valves are late. Pegging shows that 420 are for stock and 80 for an order due on Monday, so only 80 are rushed. || 500 vana gecikir. Eşleme 420'sinin stok, 80'inin pazartesi siparişi için olduğunu gösterir; yalnızca 80'i hızlandırılır.
+    pros:
+      - Clear priorities || Açık öncelik
+    cons:
+      - Changes with every planning run || Her planlamada değişir
+    sentence: The pegging leads to order 4711. || Eşleme 4711 numaralı siparişi gösteriyor.
+    ind:
+      - manufacturing
+    rel:
+      partOf:
+        - mrp
+      related:
+        - bill-of-materials
+        - stock-reservation
+        - purchase-order
+      usedIn:
+        - sales-operations-planning-process
+      measuredBy:
+        - schedule-adherence
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Pegging' in the CIPS glossary and 'Pegging' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Pegging' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Pegging' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: finite-loading
+    name: Finite Loading || Sınırlı kapasiteli yükleme
+    sub: scm-planning
+    def: Giving a work centre only as much work as its capacity allows. || İş merkezine yalnızca kapasitesinin izin verdiği kadar iş verme.
+    operation: Orders are placed one after another. When a day is full, the next order moves to the next free time. || Siparişler sırayla yerleştirilir. Gün dolunca sonraki sipariş ilk boş zamana geçer.
+    principle: The plan is real, and the date moves. || Plan gerçektir, kayan tarihtir.
+    purpose: Give dates that can be kept. || Tutulabilecek tarih vermek.
+    example: The oven has 16 hours a day and orders for 20. Four hours move to Tuesday, and two customers are told today. || Fırının günde 16 saati, 20 saatlik siparişi vardır. Dört saat salıya kayar, iki müşteriye bugün haber verilir.
+    pros:
+      - Dates you can trust || Güvenilir tarih
+    cons:
+      - Needs exact times and rules || Kesin süre ve kural ister
+    sentence: The oven is planned with finite loading. || Fırın sınırlı kapasiteyle planlanıyor.
+    ind:
+      - manufacturing
+    rel:
+      opposite:
+        - infinite-loading
+      related:
+        - capacity-planning
+        - aps
+        - bottleneck-analysis
+      usedIn:
+        - sales-operations-planning-process
+      measuredBy:
+        - schedule-adherence
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Finite loading' in the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Finite loading' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: infinite-loading
+    name: Infinite Loading || Sınırsız kapasiteli yükleme
+    sub: scm-planning
+    def: Giving work to a work centre by due date without looking at its capacity. || Kapasitesine bakmadan, termine göre iş merkezine iş verme.
+    operation: All orders are placed where they are needed. The load is then compared with capacity, and people solve the overload. || Tüm siparişler gereken güne konur. Sonra yük kapasiteyle karşılaştırılır, aşımı insan çözer.
+    principle: The date is fixed, and the overload becomes visible. || Tarih sabittir, aşırı yük görünür olur.
+    purpose: See how much capacity would really be needed. || Gerçekte ne kadar kapasite gerektiğini görmek.
+    example: Week 14 shows 130 percent. That is not a plan to follow but a reason to ask for a Saturday shift now. || 14. hafta yüzde 130 gösterir. Bu uyulacak plan değil, şimdiden cumartesi vardiyası istemenin nedenidir.
+    pros:
+      - Simple, and shows peaks early || Basittir, yoğunluğu erken gösterir
+    cons:
+      - The result cannot be carried out as it stands || Sonuç olduğu gibi uygulanamaz
+    sentence: Infinite loading shows a peak in week 14. || Sınırsız yükleme 14. haftada yoğunluk gösteriyor.
+    ind:
+      - manufacturing
+    rel:
+      opposite:
+        - finite-loading
+      related:
+        - mrp
+        - capacity-planning
+      usedIn:
+        - sales-operations-planning-process
+      measuredBy:
+        - capacity-utilization
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Infinite loading' in the CIPS glossary and 'Infinite Loading' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Infinite loading' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Infinite Loading' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: product-life-cycle
+    name: Product Life Cycle || Ürün yaşam döngüsü
+    sub: scm-planning
+    def: The stages of a product from development and launch through growth and maturity to decline. || Ürünün geliştirme ve lansmandan büyüme ve olgunluğa, oradan gerilemeye kadar geçtiği aşamalar.
+    operation: "Each stage gets its own stock rule: careful at launch, safe in growth, low in decline. || Her aşamanın stok kuralı farklıdır: lansmanda temkinli, büyümede güvenli, gerilemede düşük."
+    principle: Yesterday's sales mislead when the product is changing its stage. || Ürün aşama değiştirirken dünkü satış yanıltır.
+    purpose: Match stock and supply to the age of the product. || Stok ve tedariki ürünün yaşına uydurmak.
+    example: A phone sells 1,000 a week until its successor is announced. Two weeks later it is 250, and ten weeks of stock lie in the warehouse. || Telefon, yenisi duyurulana kadar haftada 1.000 satar. İki hafta sonra 250'dir ve depoda on haftalık stok vardır.
+    pros:
+      - Fewer leftovers at the end || Sonda daha az kalan mal
+    cons:
+      - The turning point is seen late || Dönüm noktası geç görülür
+    sentence: This model is at the end of its life cycle. || Bu model yaşam döngüsünün sonunda.
+    ind:
+      - electronics
+      - fashion
+      - retail
+    rel:
+      related:
+        - obsolescence
+        - assortment-planning
+        - demand-forecasting
+      usedIn:
+        - product-listing-process
+      measuredBy:
+        - obsolete-stock-ratio
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Product life cycle' in the CIPS glossary and 'Product Life Cycle' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Product life cycle' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Product Life Cycle' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: time-to-market
+    name: Time to Market || Pazara çıkış süresi
+    abbr: TTM
+    sub: scm-foundations
+    def: The time from the idea for a product to its first appearance on the market. || Ürün fikrinden ürünün pazara ilk çıkışına kadar geçen süre.
+    operation: Design, samples, approval, tools, first production and listing are planned in parallel where possible. || Tasarım, numune, onay, kalıp, ilk üretim ve listeleme mümkün olduğunca eş zamanlı planlanır.
+    principle: Waiting between steps takes longer than the steps. || Adımlar arasındaki bekleme, adımların kendisinden uzundur.
+    purpose: Sell before the trend or the competitor has passed. || Moda ya da rakip geçmeden satmak.
+    example: A jacket needs 30 weeks, nine of them for three rounds of samples by post. Digital samples cut seven weeks. || Bir ceket 30 hafta sürer, dokuzu postayla üç tur numunedir. Dijital numune yedi hafta kazandırır.
+    pros:
+      - Longer selling time at full price || Tam fiyatla daha uzun satış
+    cons:
+      - Haste can cost quality || Acele kaliteden götürebilir
+    sentence: Our time to market is 23 weeks. || Pazara çıkış süremiz 23 hafta.
+    ind:
+      - fashion
+      - electronics
+      - pharma
+    rel:
+      related:
+        - lead-time
+        - early-supplier-involvement
+        - product-life-cycle
+      usedIn:
+        - product-listing-process
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Time to market (TTM)' in the CIPS glossary and 'Time-To-Market' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Time to market (TTM)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Time-To-Market' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: materials-management
+    name: Materials Management || Malzeme yönetimi
+    sub: scm-foundations
+    def: Planning and moving materials from buying through storage to production, at the right time, place and cost. || Malzemenin satın almadan depolamaya ve üretime kadar doğru zaman, yer ve maliyetle planlanması ve taşınması.
+    operation: One team is responsible for needs, orders, receiving, stock and supply to the line. || İhtiyaç, sipariş, kabul, stok ve hattın beslenmesinden tek ekip sorumludur.
+    principle: One owner for the whole way of the material. || Malzemenin bütün yolu için tek sorumlu.
+    purpose: Keep production running with little stock. || Az stokla üretimi sürdürmek.
+    example: Buying saved 4 percent with larger lots, the warehouse rented space for 6 percent. One materials manager now sees both. || Satın alma büyük partiyle yüzde 4 kazandı, depo yüzde 6'ya ek alan kiraladı. Artık tek malzeme yöneticisi ikisini de görüyor.
+    pros:
+      - Decisions for the whole flow || Tüm akış için karar
+    cons:
+      - Wide task that needs wide knowledge || Geniş bilgi isteyen geniş görev
+    sentence: Materials management reports to the plant. || Malzeme yönetimi fabrikaya bağlı.
+    ind:
+      - manufacturing
+    rel:
+      related:
+        - procurement
+        - inventory-management
+        - inbound-logistics
+      usedIn:
+        - procure-to-pay-process
+      measuredBy:
+        - stock-availability
+    src:
+      - cips-glossary
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Materials management' in the CIPS glossary, 'Materials management' in the LogisticsInnovation glossary and 'Materials Management' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Materials management' maddesi, LogisticsInnovation sözlüğünün 'Materials management' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Materials Management' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: reshoring
+    name: Reshoring || Üretimi ülkeye geri getirme
+    sub: scm-foundations
+    def: Bringing production or procurement back from abroad to the home country. || Üretimi ya da tedariki yurt dışından kendi ülkesine geri getirme.
+    operation: Total cost, risk and skills are compared again. Products with high transport cost or fast change come first. || Toplam maliyet, risk ve uzmanlık yeniden karşılaştırılır. Taşıması pahalı ya da hızlı değişen ürünler önce gelir.
+    principle: The reasons for leaving may no longer be true. || Gidiş nedenleri artık geçerli olmayabilir.
+    purpose: Shorten the chain and win back control. || Zinciri kısaltmak ve kontrolü geri kazanmak.
+    example: Wages abroad tripled in ten years. With robots at home the plastic box is 2 percent cheaper and arrives in two days. || Yurt dışında ücretler on yılda üçe katlandı. Ülkede robotla üretilen plastik kutu yüzde 2 ucuz ve iki günde gelir.
+    pros:
+      - Short lead time || Kısa tedarik süresi
+    cons:
+      - Skills and suppliers may be gone || Uzmanlık ve tedarikçi kalmamış olabilir
+    sentence: Reshoring took us 18 months. || Geri getirme 18 ay sürdü.
+    ind:
+      - manufacturing
+      - electronics
+    rel:
+      opposite:
+        - offshoring
+      similar:
+        - nearshoring
+      related:
+        - landed-cost
+      usedIn:
+        - supplier-selection-process
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Reshoring' in the CIPS glossary and 'Reshoring (relocation back to the home)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Reshoring' maddesi ve LogisticsInnovation sözlüğünün 'Reshoring (relocation back to the home)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: insourcing
+    name: Insourcing || İçeri alma (kendi bünyesine)
+    sub: scm-foundations
+    def: Doing a service inside the company that was, or could be, done by an outside provider. || Dış sağlayıcının yaptığı ya da yapabileceği hizmeti şirketin kendi içinde yapması.
+    operation: Staff, systems and contracts are prepared, work runs in parallel for a time, then the provider leaves. || Çalışan, sistem ve sözleşme hazırlanır, iş bir süre paralel yürür, sonra sağlayıcı ayrılır.
+    principle: Bring back what has become important. || Önemli hâle geleni geri alın.
+    purpose: Win back knowledge, quality or margin. || Bilgiyi, kaliteyi ya da kârı geri kazanmak.
+    example: Returns were handled by a partner. Since they show why customers are unhappy, the company now opens the boxes itself. || İadeleri bir ortak yapıyordu. İadeler müşterinin neden memnun olmadığını gösterdiğinden şirket artık kolileri kendisi açıyor.
+    pros:
+      - Direct control || Doğrudan kontrol
+    cons:
+      - Fixed cost returns too || Sabit maliyet de geri gelir
+    sentence: Insourcing starts in April. || İçeri alma nisanda başlıyor.
+    syn:
+      - Backsourcing
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - outsourcing
+      related:
+        - make-or-buy
+        - core-competency
+      usedIn:
+        - operational-excellence-process
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Insourcing' in the LogisticsInnovation glossary and 'Insourcing' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Insourcing' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Insourcing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: strategic-alliance
+    name: Strategic Alliance || Stratejik ittifak
+    sub: scm-foundations
+    def: Two or more independent companies work together for a long-term shared goal and stay independent. || İki ya da daha çok bağımsız şirketin bağımsız kalarak uzun vadeli ortak bir hedef için birlikte çalışması.
+    operation: They agree on goal, contributions, information and a way out. || Hedef, katkı, bilgi paylaşımı ve ayrılma yolu üzerinde anlaşırlar.
+    principle: More than a contract, less than a merger. || Sözleşmeden fazla, birleşmeden az.
+    purpose: Reach together what nobody reaches alone. || Kimsenin tek başına ulaşamayacağına birlikte ulaşmak.
+    example: A battery maker and a truck maker develop a charging station. Each keeps its customers, both share the patent. || Batarya ile kamyon üreticisi şarj istasyonu geliştirir. Her biri kendi müşterisini korur, patenti paylaşır.
+    pros:
+      - Shared risk and knowledge || Paylaşılan risk ve bilgi
+    cons:
+      - Goals can drift apart || Hedefler zamanla ayrışabilir
+    sentence: The alliance runs for ten years. || İttifak on yıl sürüyor.
+    ind:
+      - cross-industry
+      - aviation
+    rel:
+      related:
+        - supplier-relationship-management
+        - horizontal-collaboration
+        - contract-management
+      usedIn:
+        - supplier-onboarding-process
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Strategic alliance' in the CIPS glossary and 'Strategic Alliance' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Strategic alliance' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Strategic Alliance' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: competitive-advantage
+    name: Competitive Advantage || Rekabet avantajı
+    sub: scm-foundations
+    def: What sets a company apart from its competitors and gives customers a reason to choose it. || Şirketi rakiplerinden ayıran ve müşteriye onu seçmesi için neden veren şey.
+    operation: It can come from cost, speed, quality, range or service. The supply chain must be built for the chosen one. || Maliyet, hız, kalite, çeşit ya da hizmetten gelebilir. Tedarik zinciri seçilene göre kurulmalıdır.
+    principle: Nobody is best at everything. || Kimse her şeyde en iyi değildir.
+    purpose: Decide where to be clearly better. || Nerede açıkça daha iyi olunacağına karar vermek.
+    example: Two tool shops sell the same drill. One delivers to building sites by seven in the morning and wins the craftsmen. || İki alet mağazası aynı matkabı satar. Biri sabah yediye kadar şantiyeye teslim eder ve ustaları kazanır.
+    pros:
+      - A reason to buy besides price || Fiyat dışında satın alma nedeni
+    cons:
+      - Competitors learn || Rakipler öğrenir
+    sentence: Speed is our competitive advantage. || Rekabet avantajımız hız.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - core-competency
+        - supply-chain-strategy
+        - value-chain
+      usedIn:
+        - sales-operations-planning-process
+    src:
+      - cips-glossary
+      - ecampus-operations
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Competitive advantage' in the CIPS glossary, 'Competitive Advantage' in Fundamentals of Operations Management (eCampusOntario) and 'Competitive Advantage' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Competitive advantage' maddesi, Fundamentals of Operations Management kitabının (eCampusOntario) 'Competitive Advantage' tanımı ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Competitive Advantage' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: horizontal-integration
+    name: Horizontal Integration || Yatay bütünleşme
+    sub: scm-foundations
+    def: A company buys or merges with another firm at the same level of the same market. || Şirketin aynı pazarda aynı düzeydeki bir firmayı satın alması ya da onunla birleşmesi.
+    operation: Afterwards products, warehouses, suppliers and systems are brought together. || Ardından ürün, depo, tedarikçi ve sistemler birleştirilir.
+    principle: The saving appears only when the double structures are gone. || Tasarruf ancak çift yapılar ortadan kalkınca görünür.
+    purpose: Gain volume, range or regions. || Hacim, çeşit ya da bölge kazanmak.
+    example: Two parcel firms merge. In the first year cost rises, because both networks still run side by side. || İki kargo firması birleşir. İlk yıl maliyet artar, çünkü iki ağ hâlâ yan yana çalışır.
+    pros:
+      - More buying power || Daha fazla satın alma gücü
+    cons:
+      - Authorities may object || Yetkili kurumlar itiraz edebilir
+    sentence: The purchase is horizontal integration. || Bu satın alma yatay bütünleşmedir.
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - vertical-integration
+      confused:
+        - horizontal-collaboration
+      related:
+        - economies-of-scale
+      usedIn:
+        - sales-operations-planning-process
+    src:
+      - cips-glossary
+      - ecampus-operations
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Horizontal integration' in the CIPS glossary and 'Horizontal Integration' in Fundamentals of Operations Management (eCampusOntario). The other sections are our own. || Tanım, CIPS sözlüğünün 'Horizontal integration' maddesi ve Fundamentals of Operations Management kitabının (eCampusOntario) 'Horizontal Integration' tanımı ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: scenario-planning
+    name: Scenario Planning || Senaryo planlama
+    sub: scm-risk
+    def: Describing several possible futures in advance and preparing decisions for each. || Olası birkaç geleceği önceden tanımlayıp her biri için karar hazırlama.
+    operation: The team picks the two or three most uncertain factors, writes short stories from them and tests its plan in each. || Ekip en belirsiz iki üç etkeni seçer, bunlardan kısa senaryolar yazar ve planını her birinde sınar.
+    principle: Not to guess right, but to be ready. || Amaç doğru tahmin değil, hazır olmaktır.
+    purpose: Decide faster when things change. || Koşul değişince daha hızlı karar vermek.
+    example: A firm prepared for a closed sea route. When it happened, it booked rail the same morning while others were still meeting. || Bir firma deniz yolunun kapanmasına hazırlanmıştı. Gerçekleşince aynı sabah demiryolu ayırdı; diğerleri hâlâ toplantıdaydı.
+    pros:
+      - Calm in a crisis || Krizde sakinlik
+    cons:
+      - Too many scenarios confuse || Fazla senaryo kafa karıştırır
+    sentence: We have three scenarios for next year. || Gelecek yıl için üç senaryomuz var.
+    syn:
+      - Scenario analysis
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - contingency-plan
+        - supply-chain-risk-management
+        - sales-and-operations-planning
+        - what-if-analysis
+      usedIn:
+        - sales-operations-planning-process
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Scenario planning (supply chain)' in the LogisticsInnovation glossary and 'Scenario Planning' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Scenario planning (supply chain)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Scenario Planning' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: contingency-plan
+    name: Contingency Plan || Acil durum planı
+    sub: scm-risk
+    def: A set of actions prepared for the case that something goes wrong and the normal way is closed. || Bir şey ters gittiğinde ve normal yol kapandığında uygulanmak üzere hazırlanan eylemler.
+    operation: It names the trigger, the first steps, who decides, contacts and a return to normal. It is tested. || Başlatma koşulunu, ilk adımları, karar vereni, iletişim bilgilerini ve normale dönüşü yazar. Denenir.
+    principle: A plan that was never tried is only paper. || Hiç denenmemiş plan yalnızca kâğıttır.
+    purpose: Win the first hours. || İlk saatleri kazanmak.
+    example: The WMS fails at six. The team prints the lists saved at five and ships by hand until eleven. || WMS saat altıda çöker. Ekip beşte kaydedilen listeleri basar ve on bire kadar elle sevk eder.
+    pros:
+      - Less time lost || Daha az zaman kaybı
+    cons:
+      - Ages quickly without care || Bakılmazsa hızla eskir
+    sentence: Start the contingency plan now. || Acil durum planını şimdi başlatın.
+    syn:
+      - Backup plan
+      - B planı
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - scenario-planning
+        - supply-chain-resilience
+        - safety-stock
+        - force-majeure
+      usedIn:
+        - incident-management-process
+      measuredBy:
+        - incident-rate
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Contingency plan' in the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Contingency plan' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: life-cycle-assessment
+    name: Life Cycle Assessment || Yaşam döngüsü değerlendirmesi
+    abbr: LCA
+    sub: scm-foundations
+    def: Measuring the environmental effects of a product over its whole life, from raw material to disposal. || Ürünün ham maddeden bertarafa kadar tüm yaşamı boyunca çevresel etkilerini ölçme.
+    operation: Goal and limits are set, material and energy are recorded for each stage and turned into effects. || Amaç ve sınırlar belirlenir, her aşamanın malzeme ve enerjisi kaydedilip etkiye çevrilir.
+    principle: An improvement in one stage must not become a burden in the next. || Bir aşamadaki iyileşme sonrakinde yük olmamalıdır.
+    purpose: Compare alternatives fairly. || Seçenekleri adil karşılaştırmak.
+    example: A light plastic box looks worse than paper. Over 50 trips against one the picture turns around. || Hafif plastik kutu kâğıttan kötü görünür. Tek kullanıma karşı 50 sefer hesaplanınca tablo tersine döner.
+    pros:
+      - Shows the whole picture || Bütün tabloyu gösterir
+    cons:
+      - Results depend on assumptions || Sonuç varsayımlara bağlıdır
+    sentence: The LCA includes transport. || Değerlendirme taşımayı içeriyor.
+    syn:
+      - Life cycle analysis
+    ind:
+      - manufacturing
+      - fmcg
+      - food
+    rel:
+      confused:
+        - life-cycle-cost
+      related:
+        - sustainable-supply-chain
+        - circular-supply-chain
+        - greenwashing
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - co2-per-tonne-km
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Life cycle assessment (LCA)' in the CIPS glossary and 'Life cycle assessment (material flow)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Life cycle assessment (LCA)' maddesi ve LogisticsInnovation sözlüğünün 'Life cycle assessment (material flow)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: greenwashing
+    name: Greenwashing || Yeşil aklama
+    sub: scm-risk
+    def: Presenting a company or product as more environmentally friendly than it is or can be proven to be. || Bir şirketi ya da ürünü olduğundan veya kanıtlanabildiğinden daha çevre dostu gösterme.
+    operation: "To avoid it, each claim is checked before use: what exactly, compared with what, and where is the proof? || Kaçınmak için her iddia kullanılmadan kontrol edilir: tam olarak ne, neye göre ve kanıtı nerede?"
+    principle: No claim without a number, no number without a source. || Rakamsız iddia, kaynaksız rakam olmaz.
+    purpose: Recognise and avoid false claims. || Yanlış iddiaları tanımak ve önlemek.
+    example: A parcel firm advertises green delivery. Two of its 900 vans are electric. || Kargo firması yeşil teslimat reklamı yapar. 900 aracının ikisi elektriklidir.
+    pros:
+      - Knowing the term protects trust || Terimi bilmek güveni korur
+    cons:
+      - The line to honest advertising is not always sharp || Dürüst reklamla sınırı her zaman net değildir
+    sentence: Without proof this is greenwashing. || Kanıt yoksa bu yeşil aklamadır.
+    ind:
+      - retail
+      - fashion
+      - fmcg
+    rel:
+      related:
+        - life-cycle-assessment
+        - sustainable-supply-chain
+        - compliance
+      usedIn:
+        - promotion-process
+      measuredBy:
+        - co2-per-tonne-km
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Greenwashing' in the CIPS glossary and 'Greenwashing' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Greenwashing' maddesi ve LogisticsInnovation sözlüğünün 'Greenwashing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: remanufacturing
+    name: Remanufacturing || Yeniden imalat
+    sub: scm-foundations
+    def: Rebuilding used products in a factory until they work like new ones, with reused, repaired and new parts. || Kullanılmış ürünlerin yeniden kullanılan, onarılan ve yeni parçalarla fabrikada yeni gibi çalışır hâle getirilmesi.
+    operation: Old units are collected, taken apart, cleaned, checked, completed with new parts and tested. || Eski ürünler toplanır, sökülür, temizlenir, kontrol edilir, yeni parçayla tamamlanır ve test edilir.
+    principle: A repair fixes one fault. Remanufacturing renews the whole product. || Onarım tek hatayı giderir. Yeniden imalat ürünün tamamını yeniler.
+    purpose: Save material and offer a cheaper product. || Malzemeden tasarruf etmek ve daha ucuz ürün sunmak.
+    example: A workshop returns an old starter motor and gets a deposit back. Seven of ten old motors can be used again. || Servis eski marş motorunu iade eder ve depozitosunu alır. On motordan yedisi yeniden kullanılabilir.
+    pros:
+      - Less material and waste || Daha az malzeme ve atık
+    cons:
+      - Number and state of returns are uncertain || İadelerin sayısı ve durumu belirsizdir
+    sentence: We sell remanufactured motors. || Yeniden imal edilmiş motor satıyoruz.
+    syn:
+      - Reman
+    ind:
+      - automotive
+      - electronics
+      - manufacturing
+    rel:
+      partOf:
+        - circular-supply-chain
+      related:
+        - reverse-logistics
+        - spare-parts-logistics
+        - warranty
+      usedIn:
+        - returns-process
+      measuredBy:
+        - first-pass-yield
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Remanufacturing' in the CIPS glossary and 'Remanufacturing' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Remanufacturing' maddesi ve LogisticsInnovation sözlüğünün 'Remanufacturing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: extended-producer-responsibility
+    name: Extended Producer Responsibility || Genişletilmiş üretici sorumluluğu
+    abbr: EPR
+    sub: scm-risk
+    def: A policy that makes producers pay for, or carry out, the disposal or treatment of their products after use. || Üreticiyi, ürünlerinin kullanım sonrası bertarafını ya da işlenmesini ödemekle veya yapmakla yükümlü kılan politika.
+    operation: The company registers, reports the quantities it sells and pays a fee or takes goods back. || Şirket kaydolur, sattığı miktarı bildirir, ücret öder ya da ürünü geri alır.
+    principle: Who puts it on the market answers for its end. || Pazara süren, sonundan da sorumludur.
+    purpose: Give producers a reason to design for recycling. || Üreticiye geri dönüşüme uygun tasarım için neden vermek.
+    example: A web shop sells to a second country and forgets to register its packaging there. Its offers are blocked. || Web mağazası ikinci bir ülkeye satış yapar ve ambalajını orada kaydettirmeyi unutur. İlanları engellenir.
+    pros:
+      - Less waste for the public to pay || Kamunun ödediği atık azalır
+    cons:
+      - Different rules in each country || Her ülkede farklı kural
+    sentence: Packaging falls under EPR. || Ambalaj genişletilmiş üretici sorumluluğuna girer.
+    ind:
+      - electronics
+      - fmcg
+      - ecommerce
+    rel:
+      related:
+        - reverse-logistics
+        - circular-supply-chain
+        - compliance
+      usedIn:
+        - returns-process
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Extended Producer Responsibility (EPR)' in the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Extended Producer Responsibility (EPR)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: supply-chain-resilience
+    name: Supply Chain Resilience || Tedarik zinciri dayanıklılığı
+    sub: scm-risk
+    def: How well a supply chain can take an unexpected event and keep working without serious harm. || Tedarik zincirinin beklenmedik bir olayı ciddi zarar görmeden karşılayıp çalışmayı ne ölçüde sürdürebildiği.
+    operation: Weak points are found, then stock, second sources, other routes and trained teams are prepared. || Zayıf noktalar bulunur; stok, ikinci kaynak, başka güzergâh ve eğitimli ekip hazırlanır.
+    principle: Ask how long you can survive, and how long recovery takes. || Ne kadar dayanabileceğinizi ve toparlanmanın ne kadar süreceğini sorun.
+    purpose: Keep delivering when something breaks. || Bir şey bozulduğunda teslimatı sürdürmek.
+    example: A resin plant needs eight weeks to recover, and stock lasts five. The gap of three weeks is the real risk. || Reçine fabrikasının toparlanması sekiz hafta sürer, stok beş hafta yeter. Gerçek risk üç haftalık açıktır.
+    pros:
+      - Less harm in a crisis || Krizde daha az zarar
+    cons:
+      - Costs money in quiet years || Sakin yıllarda para harcatır
+    sentence: A second supplier raises resilience. || İkinci tedarikçi dayanıklılığı artırır.
+    syn:
+      - Resilience
+      - Supply chain resiliency
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - supply-chain-risk-management
+        - dual-sourcing
+        - contingency-plan
+        - safety-stock
+      usedIn:
+        - incident-management-process
+      measuredBy:
+        - otif
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Supply chain resilience' in the CIPS glossary and 'Supply Chain Resiliency' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Supply chain resilience' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Supply Chain Resiliency' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: supply-chain-disruption
+    name: Supply Chain Disruption || Tedarik zinciri aksaması
+    sub: scm-risk
+    def: An event that interrupts the normal flow of goods in a supply chain. || Tedarik zincirinde malın normal akışını kesintiye uğratan olay.
+    operation: First find out which orders are hit, then divide the stock that is left, look for other ways and inform customers. || Önce etkilenen siparişler bulunur, sonra kalan stok paylaştırılır, başka yol aranır ve müşteriye haber verilir.
+    principle: The first numbers are always wrong, so act on a range. || İlk rakamlar hep yanlıştır; aralığa göre hareket edin.
+    purpose: Name the situation and start the right plan. || Durumu adlandırmak ve doğru planı başlatmak.
+    example: A port strike holds 14 containers. Three of them hold goods for an offer next week, and only these three are replaced by air. || Liman grevi 14 konteyneri bekletir. Üçünde gelecek haftanın kampanya malı vardır; yalnızca bunlar havayoluyla karşılanır.
+    pros:
+      - Each one teaches something || Her biri bir şey öğretir
+    cons:
+      - Effects spread to later weeks || Etkisi sonraki haftalara yayılır
+    sentence: The strike caused a disruption of ten days. || Grev on günlük aksamaya yol açtı.
+    syn:
+      - Disruption
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - supply-chain-resilience
+        - force-majeure
+        - supply-chain-risk-management
+      usedIn:
+        - incident-management-process
+      measuredBy:
+        - on-time-delivery
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Supply Chain Disrupters' in the CIPS glossary and 'Supply chain disruption' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Supply Chain Disrupters' maddesi ve LogisticsInnovation sözlüğünün 'Supply chain disruption' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

@@ -1644,3 +1644,34 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Overhead conveyor system' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Overhead conveyor system' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: unit-load
+    name: Unit Load || Birim yük
+    sub: mhe-pallet
+    def: Several items arranged and held together so that they can be stored and moved as one piece. || Tek parça olarak depolanıp taşınabilmesi için bir araya getirilip sabitlenen birkaç ürün.
+    operation: Goods are stacked on a pallet, in a crate or on a sheet and secured with film or straps. || Mal palete, kasaya ya da ara levhaya dizilir, film ya da kayışla sabitlenir.
+    principle: One move instead of fifty. || Elli hareket yerine bir hareket.
+    purpose: Save handling at every step. || Her adımda elleçlemeden tasarruf etmek.
+    example: 48 boxes are wrapped at the factory and opened at the shop. In between six transfers need six moves, not 288. || 48 koli fabrikada sarılır, mağazada açılır. Arada altı aktarma 288 değil altı hareket ister.
+    pros:
+      - Fast and with little damage || Hızlı ve az hasarlı
+    cons:
+      - Small orders must break it || Küçük sipariş onu bozdurur
+    sentence: Keep the unit load closed. || Birim yükü bozmayın.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - pallet
+        - stretch-wrap
+        - slip-sheet
+        - load-securing
+      usedIn:
+        - warehouse-operations-process
+      measuredBy:
+        - pallet-utilization
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Unit load' in the CIPS glossary and 'Unit Load' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Unit load' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Unit Load' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

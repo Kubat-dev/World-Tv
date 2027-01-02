@@ -814,3 +814,551 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Factoring (trade receivables)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Factoring (trade receivables)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: accounts-payable
+    name: Accounts Payable || Ticari borçlar
+    abbr: AP
+    sub: fin-capital
+    def: The money a company owes its suppliers, and also the team that handles it. || Şirketin tedarikçilerine borcu; bununla ilgilenen bölüme de denir.
+    operation: Invoices are matched with order and receipt, approved and paid at the agreed date. || Faturalar sipariş ve teslimatla eşleştirilir, onaylanır ve kararlaştırılan tarihte ödenir.
+    principle: Pay on time, not early and not late. || Zamanında ödeyin; ne erken ne geç.
+    purpose: Keep cash and good suppliers. || Nakdi ve iyi tedarikçiyi korumak.
+    example: 300 invoices wait because receipts were not booked. The supplier stops deliveries, although the money is there. || Teslimat kaydedilmediği için 300 fatura bekler. Para olduğu hâlde tedarikçi sevkiyatı durdurur.
+    pros:
+      - Gives the company time || Şirkete zaman kazandırır
+    cons:
+      - Overdue items hurt trust || Geciken ödeme güveni zedeler
+    sentence: Accounts payable will pay on Monday. || Ticari borçlar bölümü pazartesi ödeyecek.
+    syn:
+      - Payables
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - accounts-receivable
+      partOf:
+        - working-capital
+      related:
+        - three-way-match
+        - days-payable-outstanding
+      usedIn:
+        - procure-to-pay-process
+      measuredBy:
+        - cash-conversion-cycle
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Accounts payable' in the CIPS glossary and 'Accounts Payable (A/P)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Accounts payable' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Accounts Payable (A/P)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: accounts-receivable
+    name: Accounts Receivable || Ticari alacaklar
+    abbr: AR
+    sub: fin-capital
+    def: The money customers still owe for goods and services already delivered. || Müşterilerin teslim edilmiş mal ve hizmet için henüz ödemediği para.
+    operation: Open invoices are listed by age, reminders are sent and new orders may be stopped. || Açık faturalar yaşına göre listelenir, hatırlatma gönderilir, yeni sipariş durdurulabilir.
+    principle: The older the debt, the smaller the chance. || Alacak eskidikçe tahsil ihtimali azalır.
+    purpose: Turn sales into cash. || Satışı nakde çevirmek.
+    example: A customer does not pay because the proof of delivery is missing. Scanned on the same day, it saves 20 days. || Müşteri teslimat kanıtı eksik diye ödemez. Aynı gün taranan belge 20 gün kazandırır.
+    pros:
+      - Shows future cash || Gelecek nakdi gösterir
+    cons:
+      - Part of it may never come || Bir kısmı hiç gelmeyebilir
+    sentence: Receivables rose by 12 percent. || Alacaklar yüzde 12 arttı.
+    syn:
+      - Receivables
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - accounts-payable
+      partOf:
+        - working-capital
+      related:
+        - days-sales-outstanding
+        - factoring
+      usedIn:
+        - order-to-cash-process
+      measuredBy:
+        - cash-conversion-cycle
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Accounts receivable' in the CIPS glossary and 'Accounts Receivable (A/R)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Accounts receivable' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Accounts Receivable (A/R)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: cash-flow
+    name: Cash Flow || Nakit akışı
+    sub: fin-capital
+    def: The money that comes into and goes out of a business in a period. || Bir dönemde işletmeye giren ve çıkan para.
+    operation: Receipts and payments are planned by week, and the lowest point is covered in advance. || Giriş ve ödemeler hafta hafta planlanır, en düşük nokta önceden karşılanır.
+    principle: Goods flow to the customer, money flows back. || Mal müşteriye, para geriye akar.
+    purpose: Be able to pay at any time. || Her an ödeyebilmek.
+    example: A toy firm earns well in December but pays for goods in August. In September it is profitable and has no cash. || Oyuncak firması aralıkta iyi kazanır ama malı ağustosta öder. Eylülde kârlıdır ve parası yoktur.
+    pros:
+      - Hard to embellish || Süslenmesi zordur
+    cons:
+      - One period alone misleads || Tek dönem yanıltır
+    sentence: Lower stock improves cash flow. || Düşük stok nakit akışını iyileştirir.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - working-capital
+        - profitability
+        - net-present-value
+      usedIn:
+        - sales-operations-planning-process
+      measuredBy:
+        - cash-conversion-cycle
+    src:
+      - cips-glossary
+      - ecampus-operations
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Cash flow' in the CIPS glossary and 'Cash flow' in Fundamentals of Operations Management (eCampusOntario). The other sections are our own. || Tanım, CIPS sözlüğünün 'Cash flow' maddesi ve Fundamentals of Operations Management kitabının (eCampusOntario) 'Cash flow' tanımı ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: depreciation
+    name: Depreciation || Amortisman
+    sub: fin-cost
+    def: The loss in value of a fixed asset over time, spread over its years of use. || Duran varlığın zaman içindeki değer kaybının kullanım yıllarına yayılması.
+    operation: In the simplest way, purchase price minus remaining value is divided by the years of use. || En basit yolda alış fiyatı eksi kalan değer, kullanım yılına bölünür.
+    principle: The money left once, the cost appears every year. || Para bir kez çıkar, maliyet her yıl görünür.
+    purpose: Give each year its fair share of an investment. || Her yıla yatırımdan adil pay vermek.
+    example: A forklift costs 32,000 and is worth 2,000 after six years. Each year carries 5,000. || Forklift 32.000'e alınır, altı yıl sonra 2.000 eder. Her yıla 5.000 düşer.
+    pros:
+      - Steady cost picture || Dengeli maliyet görünümü
+    cons:
+      - Book value is not market value || Defter değeri piyasa değeri değildir
+    sentence: Depreciation is part of the pallet price. || Amortisman palet fiyatının parçasıdır.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - fixed-asset
+        - capital-expenditure
+        - fixed-cost
+      usedIn:
+        - wms-implementation-process
+      measuredBy:
+        - payback-period
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Depreciation' in the CIPS glossary. The calculation was not compared. The other sections are our own. || Tanım, CIPS sözlüğünün 'Depreciation' maddesi ile karşılaştırıldı. Hesap karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: fixed-asset
+    name: Fixed Asset || Duran varlık
+    sub: fin-capital
+    def: Something a company owns for long-term use and not for sale, such as buildings, racks or vehicles. || Şirketin satmak için değil uzun süre kullanmak için sahip olduğu bina, raf ya da araç gibi varlık.
+    operation: Each asset has a number, a place and a value, and is checked from time to time. || Her varlığın numarası, yeri ve değeri vardır, zaman zaman kontrol edilir.
+    principle: The pallet of goods is for sale, the forklift under it is not. || Paletteki mal satılıktır, altındaki forklift değildir.
+    purpose: Know what the company owns and uses. || Şirketin neye sahip olduğunu ve neyi kullandığını bilmek.
+    example: The list shows 48 pallet trucks. 41 are found, three are in another site and four were scrapped years ago. || Liste 48 transpalet gösterir. 41'i bulunur, üçü başka tesistedir, dördü yıllar önce hurdaya gitmiştir.
+    pros:
+      - Long service || Uzun süre hizmet
+    cons:
+      - Money is tied up || Para bağlanır
+    sentence: The sorter is a fixed asset. || Ayrıştırma sistemi duran varlıktır.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - capital-expenditure
+        - depreciation
+      usedIn:
+        - equipment-maintenance-process
+      measuredBy:
+        - equipment-utilization
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Fixed assets' in the CIPS glossary and 'Fixed assets (logistics properties)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Fixed assets' maddesi ve LogisticsInnovation sözlüğünün 'Fixed assets (logistics properties)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: direct-cost
+    name: Direct Cost || Doğrudan maliyet
+    sub: fin-cost
+    def: A cost that can be traced clearly to one product, service or order. || Tek bir ürün, hizmet ya da siparişe açıkça bağlanabilen maliyet.
+    operation: Material, box and freight are booked straight to the order that caused them. || Malzeme, koli ve navlun doğrudan buna yol açan siparişe yazılır.
+    principle: No key is needed, only a record. || Dağıtım anahtarı değil yalnızca kayıt gerekir.
+    purpose: See what an order really costs. || Siparişin gerçek maliyetini görmek.
+    example: A parcel has 0.60 for the box and 4.10 for freight. Both belong to this parcel alone. || Pakette koli 0,60, navlun 4,10'dur. İkisi de yalnızca bu pakete aittir.
+    pros:
+      - Exact || Kesindir
+    cons:
+      - Shows only part of the cost || Maliyetin yalnızca bir kısmını gösterir
+    sentence: Freight is a direct cost. || Navlun doğrudan maliyettir.
+    syn:
+      - Direct costs
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - indirect-cost
+      related:
+        - variable-cost
+        - cost-to-serve
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - cost-per-order
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Direct costs' in the CIPS glossary and 'Direct Cost' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Direct costs' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Direct Cost' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: indirect-cost
+    name: Indirect Cost || Dolaylı maliyet
+    sub: fin-cost
+    def: A cost of running the business that cannot be traced to a single product or order. || İşletmeyi yürütmenin, tek bir ürüne ya da siparişe bağlanamayan maliyeti.
+    operation: Rent, heating and management are collected and divided by a key such as space or hours. || Kira, ısıtma ve yönetim toplanır; alan ya da saat gibi bir anahtarla dağıtılır.
+    principle: Each key tells a slightly different story. || Her anahtar biraz farklı bir hikâye anlatır.
+    purpose: Include the whole cost in the price. || Fiyata maliyetin tamamını katmak.
+    example: Rent of 20,000 is divided by orders, and small parcels look expensive. Divided by space, furniture does. || 20.000 kira siparişe bölününce küçük paket pahalı görünür. Alana bölününce mobilya pahalı görünür.
+    pros:
+      - Completes the picture || Tabloyu tamamlar
+    cons:
+      - Depends on the chosen key || Seçilen anahtara bağlıdır
+    sentence: Heating is an indirect cost. || Isıtma dolaylı maliyettir.
+    syn:
+      - Overhead
+      - Genel gider
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - direct-cost
+      related:
+        - fixed-cost
+        - activity-based-costing
+        - cost-allocation
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - cost-per-order
+    src:
+      - cips-glossary
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Indirect costs' in the CIPS glossary, 'Overhead costs' in the LogisticsInnovation glossary and 'Indirect Cost' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Indirect costs' maddesi, LogisticsInnovation sözlüğünün 'Overhead costs' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Indirect Cost' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: cost-allocation
+    name: Cost Allocation || Maliyet dağıtımı
+    sub: fin-cost
+    def: Assigning shared costs to products, services or customers by a known factor. || Ortak maliyetleri bilinen bir etkene göre ürün, hizmet ya da müşteriye paylaştırma.
+    operation: Choose the factor that causes the cost, measure it per product and divide the cost in this proportion. || Maliyete yol açan etken seçilir, ürün bazında ölçülür, maliyet bu oranda bölünür.
+    principle: Who causes the cost should carry it. || Maliyete yol açan onu taşımalıdır.
+    purpose: Show fairly who uses what. || Kimin neyi kullandığını adilce göstermek.
+    example: Two customers share a hall for 30,000. One uses 2,000 places, the other 1,000, so they carry 20,000 and 10,000. || İki müşteri 30.000'lik salonu paylaşır. Biri 2.000, diğeri 1.000 göz kullanır; 20.000 ve 10.000 öderler.
+    pros:
+      - Basis for fair prices || Adil fiyatın temeli
+    cons:
+      - A poor factor misleads decisions || Kötü etken kararı yanıltır
+    sentence: We allocate rent by space. || Kirayı alana göre dağıtıyoruz.
+    ind:
+      - cross-industry
+      - 3pl
+    rel:
+      related:
+        - indirect-cost
+        - activity-based-costing
+        - cost-driver
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - cost-per-pallet
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Cost allocation (logistics)' in the LogisticsInnovation glossary and 'Cost Allocation' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Cost allocation (logistics)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Cost Allocation' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: absorption-costing
+    name: Absorption Costing || Tam maliyetleme
+    sub: fin-cost
+    def: A method that adds a share of overhead to the cost of each product. || Her ürünün maliyetine genel giderden bir pay ekleyen yöntem.
+    operation: Overhead is divided by planned units or hours and added to material and labour. || Genel gider planlanan adede ya da saate bölünür, malzeme ve işçiliğe eklenir.
+    principle: More units carry less overhead each, even if nobody buys them. || Adet artınca birim gider düşer; kimse satın almasa bile.
+    purpose: Price so that all costs are covered. || Tüm maliyeti karşılayacak fiyat vermek.
+    example: Overhead is 100,000. With 10,000 pieces each carries 10, with 20,000 only 5. The profit looks better and the warehouse is full. || Genel gider 100.000'dir. 10.000 adette birime 10, 20.000'de 5 düşer. Kâr iyi görünür, depo doludur.
+    pros:
+      - Complete unit cost || Eksiksiz birim maliyet
+    cons:
+      - Can reward overproduction || Fazla üretimi ödüllendirebilir
+    sentence: The price is based on absorption costing. || Fiyat tam maliyetlemeye dayanıyor.
+    ind:
+      - manufacturing
+    rel:
+      similar:
+        - activity-based-costing
+      related:
+        - indirect-cost
+        - cost-allocation
+        - fixed-cost
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - gross-margin
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Absorption costing' in the CIPS glossary and 'Absorption Costing' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Absorption costing' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Absorption Costing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: activity-based-management
+    name: Activity-Based Management || Faaliyet tabanlı yönetim
+    abbr: ABM
+    sub: fin-cost
+    def: Managing a business with the help of activity costs, to raise value for customers and profit. || Müşteri değerini ve kârı artırmak için işletmeyi faaliyet maliyetleri yardımıyla yönetme.
+    operation: Costs per activity are calculated, then activities with little value are reduced, changed or priced. || Faaliyet maliyetleri hesaplanır; az değer katanlar azaltılır, değiştirilir ya da fiyatlanır.
+    principle: Costing shows it, management changes it. || Maliyetleme gösterir, yönetim değiştirir.
+    purpose: Turn cost knowledge into action. || Maliyet bilgisini eyleme çevirmek.
+    example: Changing an order after release costs 14. The company charges 5 for it, and changes fall by half. || Onaydan sonra sipariş değiştirmek 14'e mal olur. Şirket 5 ücret koyar, değişiklik yarıya iner.
+    pros:
+      - Saves at the source || Kaynağında tasarruf
+    cons:
+      - Needs good activity data || İyi faaliyet verisi ister
+    sentence: ABM showed the cost of changes. || ABM değişikliklerin maliyetini gösterdi.
+    ind:
+      - cross-industry
+    rel:
+      dependsOn:
+        - activity-based-costing
+      related:
+        - cost-driver
+        - cost-to-serve
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - cost-per-order
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Activity-based management' in the CIPS glossary and 'Activity-Based Management (ABM)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Activity-based management' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Activity-Based Management (ABM)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: sunk-cost
+    name: Sunk Cost || Batık maliyet
+    sub: fin-cost
+    def: Money already spent that cannot be recovered, whatever is decided next. || Bundan sonra ne karar verilirse verilsin geri alınamayacak, harcanmış para.
+    operation: For a decision only future costs and gains are compared. The past sum is left out. || Karar için yalnızca gelecekteki maliyet ve kazanç karşılaştırılır. Geçmiş tutar dışarıda bırakılır.
+    principle: Do not throw good money after bad. || Kötü paranın ardından iyi para atmayın.
+    purpose: Decide freely. || Özgürce karar vermek.
+    example: 400,000 went into software that needs 200,000 more. A ready product costs 120,000. The 400,000 says nothing about which is better. || 400.000 harcanan yazılım 200.000 daha ister. Hazır ürün 120.000'dir. 400.000 hangisinin iyi olduğunu söylemez.
+    pros:
+      - Frees decisions from the past || Kararı geçmişten kurtarır
+    cons:
+      - Hard to accept || Kabullenmesi zordur
+    sentence: That money is a sunk cost. || O para batık maliyet.
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - opportunity-cost
+      related:
+        - make-or-buy
+        - return-on-investment
+      usedIn:
+        - wms-implementation-process
+      measuredBy:
+        - payback-period
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Sunk costs' in the CIPS glossary and 'Sunk Cost' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Sunk costs' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Sunk Cost' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: life-cycle-cost
+    name: Life Cycle Cost || Yaşam döngüsü maliyeti
+    abbr: LCC
+    sub: fin-cost
+    def: All costs that arise during the whole life of a product or item, from start to disposal. || Bir ürünün ya da malzemenin başından bertarafına kadar tüm yaşamında oluşan maliyetlerin toplamı.
+    operation: Purchase, transport, storage, use, repair and disposal are added for the same period. || Alım, taşıma, depolama, kullanım, onarım ve bertaraf aynı dönem için toplanır.
+    principle: The price is only the tip. || Fiyat yalnızca görünen uçtur.
+    purpose: Compare alternatives of different price and life. || Fiyatı ve ömrü farklı seçenekleri karşılaştırmak.
+    example: Lamp A costs 30 and 25 a year in power, lamp B 90 and 8. After four years B is cheaper. || A lambası 30'a alınır, yılda 25 elektrik harcar; B 90'a alınır, 8 harcar. Dört yıl sonra B ucuzdur.
+    pros:
+      - Prevents buying cheap and paying twice || Ucuz alıp iki kez ödemeyi önler
+    cons:
+      - Future costs are estimates || Gelecekteki maliyet tahmindir
+    sentence: Compare life cycle cost, not price. || Fiyatı değil yaşam döngüsü maliyetini karşılaştırın.
+    ind:
+      - manufacturing
+      - cross-industry
+    rel:
+      similar:
+        - total-cost-of-ownership
+      confused:
+        - life-cycle-assessment
+      related:
+        - capital-expenditure
+        - product-life-cycle
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - supply-chain-cost-ratio
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Life-cycle costs' in the CIPS glossary and 'Life Cycle Cost (LCC)' in the 2013 glossary shared by CSCMP. The two glossaries set different limits: one an inventory item, the other a product on the market. The other sections are our own. || Tanım, CIPS sözlüğünün 'Life-cycle costs' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Life Cycle Cost (LCC)' maddesi ile karşılaştırıldı. İki sözlüğün sınırı farklıdır: biri stok kalemini, diğeri pazardaki ürünü esas alır. Diğer bölümler bize aittir."
+  - slug: target-costing
+    name: Target Costing || Hedef maliyetleme
+    sub: fin-cost
+    def: Starting from the price the market will pay, subtracting the desired profit and working to reach the cost that is left. || Pazarın ödeyeceği fiyattan istenen kârı çıkarıp kalan maliyete ulaşmak için çalışma.
+    operation: The target is divided among parts and steps, and the team looks for ideas until each share is met. || Hedef parça ve adımlara bölünür, ekip her pay tutana kadar fikir arar.
+    principle: The market sets the price, not your cost. || Fiyatı maliyetiniz değil pazar belirler.
+    purpose: Design cost in from the beginning. || Maliyeti baştan tasarlamak.
+    example: A lamp can sell for 40, and 10 profit is wanted. It may cost 30 but would cost 34. A simpler box and one screw less save the 4. || Lamba 40'a satılabilir, 10 kâr istenir. Maliyeti 30 olmalı, 34 çıkar. Sade kutu ve bir vida eksiği bu 4'ü kazandırır.
+    pros:
+      - Goal before the start || Başlamadan önce hedef
+    cons:
+      - Pressure can hurt quality || Baskı kaliteye zarar verebilir
+    sentence: The target cost is 30. || Hedef maliyet 30.
+    ind:
+      - automotive
+      - electronics
+      - 3pl
+    rel:
+      related:
+        - value-analysis
+        - cost-reduction
+        - early-supplier-involvement
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - gross-margin
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Target costing (logistics)' in the LogisticsInnovation glossary and 'Target Costing' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Target costing (logistics)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Target Costing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: economic-value-added
+    name: Economic Value Added || Ekonomik katma değer
+    abbr: EVA
+    sub: fin-capital
+    def: Operating profit after tax minus a charge for the capital used to earn it. || Vergi sonrası faaliyet kârından, onu kazanmak için kullanılan sermayenin bedelinin düşülmesiyle kalan değer.
+    operation: Capital employed is multiplied by its cost and subtracted from profit. || Kullanılan sermaye maliyetiyle çarpılır ve kârdan düşülür.
+    principle: Profit that does not pay for its capital destroys value. || Sermayesinin bedelini ödemeyen kâr değer yok eder.
+    purpose: See whether growth is really worth it. || Büyümenin gerçekten değip değmediğini görmek.
+    example: Profit is 500,000, capital 4 million at 10 percent. EVA is 100,000. With 1 million less stock it would be 200,000. || Kâr 500.000, sermaye yüzde 10 maliyetle 4 milyondur. EVA 100.000'dir. 1 milyon az stokla 200.000 olurdu.
+    pros:
+      - Makes stock and buildings count || Stoku ve binayı hesaba katar
+    cons:
+      - The cost of capital is an assumption || Sermaye maliyeti varsayımdır
+    sentence: Less stock raises EVA. || Az stok EVA'yı artırır.
+    syn:
+      - Economic profit
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - working-capital
+        - return-on-investment
+        - opportunity-cost
+      usedIn:
+        - sales-operations-planning-process
+      measuredBy:
+        - inventory-carrying-cost-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Economic Value Added (EVA)' in the 2013 glossary shared by CSCMP. The short CIPS entry describes only profit and was not used. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Economic Value Added (EVA)' maddesi ile karşılaştırıldı. Kısa CIPS maddesi yalnızca kârı anlattığı için kullanılmadı. Diğer bölümler bize aittir."
+  - slug: hurdle-rate
+    name: Hurdle Rate || Asgari getiri oranı
+    sub: fin-capital
+    def: The lowest return a project must promise before the company will invest in it. || Şirketin yatırım yapması için projenin vaat etmesi gereken en düşük getiri.
+    operation: The company sets it from its cost of capital plus a margin for risk. Projects below it are refused or changed. || Şirket bunu sermaye maliyetine risk payı ekleyerek belirler. Altındaki proje reddedilir ya da değiştirilir.
+    principle: One bar for all, higher for risky ideas. || Herkese aynı çıta, riskli fikre daha yüksek.
+    purpose: Put limited money into the best projects. || Kısıtlı parayı en iyi projelere koymak.
+    example: The rate is 12 percent. LED lights bring 30, a new sorter 9. The lights are bought, and the sorter plan is made smaller. || Oran yüzde 12'dir. LED aydınlatma 30, yeni ayrıştırıcı 9 getirir. Lambalar alınır, ayrıştırıcı planı küçültülür.
+    pros:
+      - Quick and equal filter || Hızlı ve eşit eleme
+    cons:
+      - Too high a rate blocks good long-term ideas || Fazla yüksek oran iyi uzun vadeli fikri engeller
+    sentence: The project misses the hurdle rate. || Proje asgari getiriyi tutturamıyor.
+    syn:
+      - Required rate of return
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - net-present-value
+        - return-on-investment
+        - capital-expenditure
+      usedIn:
+        - wms-implementation-process
+      measuredBy:
+        - payback-period
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Hurdle rate' in the CIPS glossary and 'Hurdle Rate' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Hurdle rate' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Hurdle Rate' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: currency-hedging
+    name: Currency Hedging || Kur riskinden korunma
+    sub: fin-capital
+    def: Protecting a future payment in foreign money against changes in the exchange rate. || Yabancı para cinsinden gelecekteki ödemeyi kur değişimine karşı koruma.
+    operation: The company fixes today's rate for a later date, for example with a forward contract at its bank. || Şirket, örneğin bankasıyla vadeli sözleşme yaparak ileri tarih için bugünden kur belirler.
+    principle: The aim is certainty, not profit. || Amaç kâr değil kesinliktir.
+    purpose: Keep the calculated margin. || Hesaplanan kârı korumak.
+    example: Goods for 100,000 dollars are paid in 90 days. The rate rises by 7 percent, and the fixed rate saves the whole margin. || 100.000 dolarlık mal 90 gün sonra ödenecektir. Kur yüzde 7 artar, sabitlenen kur kârın tamamını kurtarır.
+    pros:
+      - Firm cost || Kesin maliyet
+    cons:
+      - No gain if the rate falls, and a fee || Kur düşerse kazanç yok, ücreti var
+    sentence: We hedged the dollar until June. || Doları hazirana kadar sabitledik.
+    syn:
+      - FX hedging
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - global-sourcing
+        - supply-chain-risk-management
+        - landed-cost
+      usedIn:
+        - import-process
+      measuredBy:
+        - purchase-price-variance
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Currency hedging' in the CIPS glossary and 'Currency hedging' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Currency hedging' maddesi ve LogisticsInnovation sözlüğünün 'Currency hedging' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: variance-analysis
+    name: Variance Analysis || Sapma analizi
+    sub: fin-cost
+    def: Comparing plan and actual figures and looking for the causes of the difference. || Plan ile gerçekleşeni karşılaştırıp farkın nedenlerini arama.
+    operation: The difference is split, for example into price and quantity, and each part is explained. || Fark, örneğin fiyat ve miktar diye bölünür ve her parça açıklanır.
+    principle: A plus and a minus can hide each other. || Bir artı ile bir eksi birbirini gizleyebilir.
+    purpose: Learn from the difference. || Farktan öğrenmek.
+    example: Freight is 20,000 over plan. 15,000 comes from more orders, 5,000 from a higher rate. Only the second is a problem. || Navlun planı 20.000 aşar. 15.000'i artan siparişten, 5.000'i yüksek ücretten gelir. Sorun yalnızca ikincisidir.
+    pros:
+      - Leads to the cause || Nedene götürür
+    cons:
+      - Only as good as the plan || Ancak plan kadar iyidir
+    sentence: The variance analysis is due on the fifth. || Sapma analizi ayın beşinde hazır olmalı.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - kpi-management
+        - root-cause-analysis
+        - cost-driver
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - purchase-price-variance
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Variance analysis' in the CIPS glossary and 'Variance analysis (logistics controlling)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Variance analysis' maddesi ve LogisticsInnovation sözlüğünün 'Variance analysis (logistics controlling)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

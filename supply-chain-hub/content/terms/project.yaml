@@ -485,3 +485,191 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Gap analysis' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Gap analysis' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: statement-of-work
+    name: Statement of Work || İş tanımı belgesi
+    abbr: SOW
+    sub: prj-planning
+    def: A document in which both sides agree on activities, results and dates of a piece of work. || İki tarafın bir işin faaliyet, çıktı ve tarihleri üzerinde anlaştığı belge.
+    operation: It lists tasks, deliverables, dates, acceptance and what is not included. || Görevleri, çıktıları, tarihleri, kabul koşulunu ve kapsam dışını yazar.
+    principle: What is left out causes more trouble than what is written. || Yazılmayan, yazılandan daha çok sorun çıkarır.
+    purpose: Avoid later arguments about scope. || Sonradan kapsam tartışmasını önlemek.
+    example: The document covers installing 40 scanners. Training is not mentioned, and it costs 6,000 extra. || Belge 40 el terminalinin kurulumunu kapsar. Eğitim yazılmamıştır ve 6.000 ek maliyet çıkar.
+    pros:
+      - Same picture for both sides || İki tarafta aynı beklenti
+    cons:
+      - Needs time before work starts || İş başlamadan zaman ister
+    sentence: Training is not in the statement of work. || Eğitim iş tanımında yok.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - specification
+        - milestone
+        - contract-management
+        - project-charter
+      usedIn:
+        - wms-implementation-process
+      measuredBy:
+        - contract-compliance
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Statement of work' in the CIPS glossary and 'Statement of Work (SOW)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Statement of work' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Statement of Work (SOW)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: gantt-chart
+    name: Gantt Chart || Gantt şeması
+    sub: prj-planning
+    def: A chart that shows tasks as bars along a time line. || Görevleri zaman çizgisi üzerinde çubuklarla gösteren şema.
+    operation: Each row is a task. The bar shows start and length, and a line shows today. || Her satır bir görevdir. Çubuk başlangıcı ve süreyi, çizgi bugünü gösterir.
+    principle: What overlaps on paper must also fit with people. || Kâğıtta çakışan, insan gücüne de sığmalıdır.
+    purpose: Plan and follow work in time. || İşi zamanında planlamak ve izlemek.
+    example: The chart puts the floor repair and the rack delivery in the same week. It is seen four months early. || Şema zemin onarımıyla raf teslimatını aynı haftada gösterir. Bu dört ay önceden fark edilir.
+    pros:
+      - Everyone understands it || Herkes anlar
+    cons:
+      - Hard to read with hundreds of tasks || Yüzlerce görevde okunması zor
+    sentence: Update the Gantt chart every Friday. || Gantt şemasını her cuma güncelleyin.
+    ind:
+      - construction
+      - cross-industry
+    rel:
+      related:
+        - critical-path
+        - milestone
+        - work-breakdown-structure
+      usedIn:
+        - wms-implementation-process
+      measuredBy:
+        - schedule-adherence
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Gantt chart' in the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Gantt chart' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: critical-path
+    name: Critical Path || Kritik yol
+    sub: prj-planning
+    def: The chain of tasks that decides the shortest time in which a project can be finished. || Projenin bitebileceği en kısa süreyi belirleyen görev zinciri.
+    operation: Tasks, lengths and dependencies are listed, and the longest chain is calculated. || Görev, süre ve bağımlılıklar yazılır, en uzun zincir hesaplanır.
+    principle: A day lost here is a day lost for all. || Burada kaybedilen gün herkesin kaybıdır.
+    purpose: Know where delay really hurts. || Gecikmenin nerede gerçekten zarar verdiğini bilmek.
+    example: Painting is three days late and nothing happens. The network cable is one day late, and the go-live moves. || Boya üç gün gecikir, bir şey olmaz. Ağ kablosu bir gün gecikir, canlı geçiş kayar.
+    pros:
+      - Clear priorities || Açık öncelik
+    cons:
+      - The path can change during the project || Yol proje sırasında değişebilir
+    sentence: The racks are on the critical path. || Raflar kritik yolda.
+    ind:
+      - construction
+      - cross-industry
+    rel:
+      related:
+        - gantt-chart
+        - milestone
+        - project-management
+      usedIn:
+        - wms-implementation-process
+      measuredBy:
+        - schedule-adherence
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Critical path' in the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Critical path' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: acceptance-testing
+    name: Acceptance Testing || Kabul testi
+    abbr: UAT
+    sub: prj-delivery
+    def: A formal test before handover that checks whether a system or plant meets the agreed requirements. || Devirden önce sistemin ya da tesisin kararlaştırılan şartları karşılayıp karşılamadığını inceleyen resmî test.
+    operation: Cases from daily work are run with real data. Faults are listed, rated, corrected and tested again. || Günlük işten örnekler gerçek veriyle denenir. Hatalar listelenir, derecelendirilir, düzeltilir ve yeniden denenir.
+    principle: Test the bad days too. || Kötü günleri de test edin.
+    purpose: Accept only what works. || Yalnızca çalışanı kabul etmek.
+    example: The sorter reaches 6,000 parcels an hour with equal boxes. With real mixed parcels it reaches 4,100, and the last payment waits. || Ayrıştırıcı eşit kolilerle saatte 6.000'e ulaşır. Gerçek karışık paketlerle 4.100'e ulaşır, son ödeme bekletilir.
+    pros:
+      - Faults are found before they cost || Hata pahalıya mal olmadan bulunur
+    cons:
+      - Needs the time of good users || İyi kullanıcıların zamanını ister
+    sentence: Acceptance testing takes three weeks. || Kabul testi üç hafta sürer.
+    syn:
+      - User acceptance testing
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - go-live
+        - specification
+        - rollout
+        - hypercare
+      usedIn:
+        - wms-implementation-process
+      measuredBy:
+        - first-pass-yield
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Acceptance testing' in the CIPS glossary and 'Acceptance testing (plant construction)' in the LogisticsInnovation glossary. The abbreviation stands for user acceptance testing. The other sections are our own. || Tanım, CIPS sözlüğünün 'Acceptance testing' maddesi ve LogisticsInnovation sözlüğünün 'Acceptance testing (plant construction)' maddesi ile karşılaştırıldı. Kısaltma kullanıcı kabul testi anlamına gelir. Diğer bölümler bize aittir."
+  - slug: cross-functional-team
+    name: Cross-Functional Team || Çapraz fonksiyonlu ekip
+    sub: prj-planning
+    def: A team of people from different departments who work on one common goal. || Farklı bölümlerden gelen ve ortak bir hedef için çalışan kişilerden oluşan ekip.
+    operation: Each member brings the knowledge and the right to decide for the department. Time is agreed with the managers. || Her üye bölümünün bilgisini ve karar yetkisini getirir. Zaman yöneticilerle kararlaştırılır.
+    principle: Problems between departments need people from all of them. || Bölümler arası sorun, hepsinden insan ister.
+    purpose: Find solutions that work for all. || Herkes için işleyen çözüm bulmak.
+    example: IT, warehouse and sales design the new label together. The driver in the team asks for larger house numbers. || Bilişim, depo ve satış yeni etiketi birlikte tasarlar. Ekipteki sürücü kapı numarasının büyük yazılmasını ister.
+    pros:
+      - Better solutions and fewer surprises || Daha iyi çözüm ve daha az sürpriz
+    cons:
+      - Members serve two managers || Üyeler iki yöneticiye bağlıdır
+    sentence: A cross-functional team leads the launch. || Lansmanı çapraz fonksiyonlu ekip yürütüyor.
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - organizational-silo
+      related:
+        - project-management
+        - sales-and-operations-planning
+        - responsibility-matrix
+      usedIn:
+        - wms-implementation-process
+      measuredBy:
+        - schedule-adherence
+    src:
+      - cips-glossary
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Cross-functional team' in the CIPS glossary and 'Cross-functional team (logistics project)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, CIPS sözlüğünün 'Cross-functional team' maddesi ve LogisticsInnovation sözlüğünün 'Cross-functional team (logistics project)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: stakeholder
+    name: Stakeholder || Paydaş
+    sub: prj-planning
+    def: A person or group that is affected by a project or decision or has an interest in it. || Bir projeden ya da karardan etkilenen veya onunla ilgisi olan kişi ya da grup.
+    operation: They are listed early, rated by influence and concern, and informed or involved accordingly. || Erken listelenir, etki ve ilgiye göre değerlendirilir, buna göre bilgilendirilir ya da sürece katılır.
+    principle: Who is forgotten at the start appears at the end. || Başta unutulan, sonda ortaya çıkar.
+    purpose: Win support and learn about objections in time. || Destek kazanmak ve itirazları zamanında öğrenmek.
+    example: The night warehouse is planned perfectly. Nobody asked the neighbours, and their complaint stops it for five months. || Gece deposu kusursuz planlanır. Komşulara kimse sormamıştır, şikâyetleri projeyi beş ay durdurur.
+    pros:
+      - Fewer late conflicts || Daha az geç çatışma
+    cons:
+      - Not every wish can be met || Her istek karşılanamaz
+    sentence: List all stakeholders first. || Önce tüm paydaşları listeleyin.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - change-management
+        - project-charter
+        - responsibility-matrix
+      usedIn:
+        - wms-implementation-process
+      measuredBy:
+        - schedule-adherence
+    src:
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Stakeholder' in the CIPS glossary and 'Stakeholders' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CIPS sözlüğünün 'Stakeholder' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Stakeholders' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

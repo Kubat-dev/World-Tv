@@ -2,6 +2,9 @@
 
 Türkçe ve İngilizce tedarik zinciri bilgi platformu. Next.js, TypeScript, Tailwind, PostgreSQL ve Prisma ile yazıldı.
 
+## Ön izleme
+`preview/index.html` dosyasını çift tıklayıp açın. Sunucu ve kurulum istemez. Sitenin bütün sayfaları, arama ve hesaplayıcılar içindedir; yönetim paneli yoktur. İçerik değişince `npm run preview` ile yenilenir (dolu bir veritabanı ister).
+
 ## Çalıştırma
 
 Node 22 ve PostgreSQL 16 gerekir.

@@ -83,7 +83,7 @@ const toLink = ({ equipment, kpi, ...c }: Prisma.KnowledgeItemGetPayload<{ selec
 export async function getLinks(id: string): Promise<Link[]> {
   const [out, incoming] = await Promise.all([
     db.relation.findMany({ where: { fromId: id, to: PUBLISHED }, select: { type: true, to: { select: LINK } } }),
-    db.relation.findMany({ where: { toId: id, from: PUBLISHED }, select: { type: true, from: { select: LINK } }, take: 60 }),
+    db.relation.findMany({ where: { toId: id, from: PUBLISHED }, select: { type: true, from: { select: LINK } }, orderBy: [{ from: { nameEn: "asc" } }, { type: "desc" }], take: 60 }),
   ]);
   const all = [...out.map((r) => toLink(r.to, r.type, "out")), ...incoming.map((r) => toLink(r.from, r.type, "in"))];
   const seen = new Set<string>();

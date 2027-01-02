@@ -14,7 +14,8 @@
     "db:seed": "tsx scripts/seed.ts",
     "db:export": "tsx scripts/export.ts",
     "db:loadtest": "tsx scripts/loadtest.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "preview": "tsx scripts/preview.ts"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "^6.0.3",
@@ -42,6 +43,8 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.18",
     "typescript": "^5.9.3",

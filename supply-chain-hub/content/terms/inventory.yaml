@@ -124,6 +124,8 @@ items:
     sentence: Raise the safety stock before the holiday. || Bayram öncesi emniyet stoğunu artırın.
     ind:
       - cross-industry
+    syn:
+      - Güvenlik stoğu
     rel:
       confused:
         - buffer-stock

@@ -17,7 +17,7 @@ export default async function Learn({ params }: PageProps) {
       <div className="space-y-8">{LEVELS.map((level) => ({ level, list: courses.filter((c) => c.level === level) })).filter((g) => g.list.length).map(({ level, list }) => (
         <Section key={level} title={LEVEL_NAMES[level]![locale]}><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{list.map((c) => (
           <Link key={c.itemId} href={`/${locale}/learn/${c.item.slug}`} className="card card-link flex flex-col p-5"><span className="font-semibold">{c.item.nameEn}</span><span className="text-sm text-accent">{c.item.nameTr}</span><span className="mt-2 text-sm text-soft">{locale === "tr" ? c.item.definitionTr : c.item.definitionEn}</span>
-            <span className="mt-3 text-sm">{c.lessonCount} {tr("lessons").toLowerCase()}, {c.cardCount} {tr("flashcards").toLowerCase()}, {c.quizCount} {tr("question").toLowerCase()}{locale === "en" && "s"}, {c.minutes} {tr("minutes")}</span><span className="mt-auto"><CourseMeter slug={c.item.slug} lessons={c.lessonCount} locale={locale} /></span></Link>))}</div></Section>))}</div>
+            <span className="mt-3 text-sm">{locale === "tr" ? `${c.lessonCount} ders, ${c.cardCount} hafıza kartı, ${c.quizCount} soru` : `${c.lessonCount} lessons, ${c.cardCount} flashcards, ${c.quizCount} questions`}, {c.minutes} {tr("minutes")}</span><span className="mt-auto"><CourseMeter slug={c.item.slug} lessons={c.lessonCount} locale={locale} /></span></Link>))}</div></Section>))}</div>
     </>
   );
 }

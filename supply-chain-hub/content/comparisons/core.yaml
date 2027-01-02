@@ -276,19 +276,25 @@ items:
     sub: inv-control
     left: stock-accuracy
     right: inventory-accuracy
-    def: No standard separates them strictly. In many retailers stock accuracy is checked per item and store, while inventory accuracy is the measured KPI of the whole site. || İkisini kesin ayıran bir standart yoktur. Birçok perakendecide stock accuracy ürün ve mağaza bazında kontrol, inventory accuracy tüm tesisin ölçülen KPI'ıdır.
+    def: The two are often used for the same thing. Where a source separates them, inventory accuracy is the general match between records and physical stock, and stock accuracy looks at quantities, locations and item records inside a warehouse. || İkisi çoğunlukla aynı anlamda kullanılır. Ayıran kaynaklarda inventory accuracy kayıt ile fiziksel stoğun genel uyumudur; stock accuracy ise depo içindeki miktar, lokasyon ve ürün kayıtlarına bakar.
     rows:
-      - aspect: Typical use || Tipik kullanım
-        left: Daily talk in stores || Mağazada günlük dil
-        right: Reports and audits || Rapor ve denetim
-      - aspect: Level || Düzey
-        left: Single item and place || Tek ürün ve yer
-        right: Warehouse or company || Depo ya da şirket
-      - aspect: Includes || İçeriği
-        left: Mostly quantity || Çoğunlukla miktar
-        right: Quantity and often location and batch || Miktar, çoğu zaman lokasyon ve parti
-    example: "The shampoo record is wrong: low stock accuracy for that item. 970 of 1,000 checked locations are right: inventory accuracy of 97 percent. || Şampuan kaydı yanlıştır: o üründe düşük stock accuracy. Kontrol edilen 1.000 gözün 970'i doğrudur: yüzde 97 inventory accuracy."
+      - aspect: Focus || Odak
+        left: Quantities, locations and item records in a warehouse || Depodaki miktar, lokasyon ve ürün kayıtları
+        right: General match between records and physical stock || Kayıt ile fiziksel stoğun genel uyumu
+      - aspect: Common formula || Yaygın formül
+        left: Correct count lines ÷ lines counted || Doğru sayım satırı ÷ sayılan satır
+        right: Positions that match within tolerance ÷ positions counted || Tolerans içinde eşleşen kalem ÷ sayılan kalem
+      - aspect: Use as one term || Eş anlamlı kullanım
+        left: Common || Yaygın
+        right: Common || Yaygın
+    example: "In one count, 970 of 1,000 checked lines are right. The result is 97 percent, and a report may call it stock accuracy or inventory accuracy. || Bir sayımda kontrol edilen 1.000 satırın 970'i doğrudur. Sonuç yüzde 97'dir; rapor buna stock accuracy de inventory accuracy de diyebilir."
     guidance: Write the definition and tolerance next to the figure, whichever word you use. || Hangi kelimeyi kullanırsanız kullanın, rakamın yanına tanımı ve toleransı yazın.
+    src:
+      - timly-accuracy
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The use as one term, the difference and the line formula were compared with the guide by Timly, and the formula with tolerance with 'Inventory accuracy' in the LogisticsInnovation glossary. The earlier text drew a sharper line and was corrected. The example and advice are our own. || Eş anlamlı kullanım, aradaki fark ve satır formülü Timly rehberiyle, toleranslı formül LogisticsInnovation sözlüğünün 'Inventory accuracy' maddesiyle karşılaştırıldı. Önceki metin daha kesin bir ayrım yapıyordu, düzeltildi. Örnek ve öneriler bize aittir."
   - slug: cross-docking-vs-direct-shipping
     name: Cross Docking vs Direct Shipping || Cross Docking ve Direct Shipping farkı
     category: logistics

@@ -351,6 +351,11 @@ items:
         - shrinkage-rate
       usedIn:
         - expiry-date-management
+    src:
+      - retailbi-expiry
+    verified:
+      date: "2027-01-02"
+      note: "Write-offs as a percentage of sales were compared with the guide on expiration dates by RetailBI. Other sources divide by stock value or by units sold, so state the base when you compare. The target and advice are our own. || Silinen ürünün satışa oranı, RetailBI'ın son kullanma tarihi rehberiyle karşılaştırıldı. Başka kaynaklar stok değerine ya da satılan adede böler; kıyaslarken tabanı belirtin. Hedef ve öneriler bize aittir."
   - slug: backorder-rate
     name: Backorder Rate || Bekleyen sipariş oranı
     category: ordering

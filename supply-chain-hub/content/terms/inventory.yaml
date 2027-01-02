@@ -37,7 +37,7 @@ items:
     name: Stock Accuracy || Stok kayıt tutarlılığı
     sub: inv-control
     def: In daily use, whether the quantity of an item in the system equals the quantity physically present. || Günlük kullanımda, bir ürünün sistemdeki miktarının fiziksel miktara eşit olup olmaması.
-    operation: Retail staff often say stock accuracy for one item or store, while inventory accuracy names the measured KPI for the whole site. || Perakendede bu ifade çoğunlukla tek ürün ya da mağaza için, inventory accuracy ise tüm tesisin ölçülen KPI'ı için kullanılır. Birçok şirket ikisini eş anlamlı kullanır.
+    operation: Many companies use the word for the same thing as inventory accuracy. Where they separate the two, this one looks at the records inside one warehouse or store. || Birçok şirket bu ifadeyi inventory accuracy ile eş anlamlı kullanır. İkisini ayıranlarda bu ifade tek bir depo ya da mağazadaki kayıtlara bakar.
     principle: Unscanned moves, wrong units and theft pull the record away from reality. || Okutulmayan hareketler, hatalı birim ve hırsızlık kaydı gerçekten uzaklaştırır.
     purpose: Let people and systems trust the number. || İnsanların ve sistemin rakama güvenmesini sağlamak.
     example: The system shows 12 shampoos and the shelf holds 5. Automatic ordering waits although the shelf will be empty tomorrow. || Sistem 12 şampuan gösterir, rafta 5 vardır. Raf yarın boşalacağı hâlde otomatik sipariş bekler.
@@ -67,7 +67,7 @@ items:
   - slug: stock-integrity
     name: Stock Integrity || Stok bütünlüğü
     sub: inv-control
-    def: "Stock that is correct in every respect: quantity, location, status, batch and condition. || Miktar, lokasyon, durum, parti ve fiziksel durum açısından her yönüyle doğru stok."
+    def: "Stock whose records are correct in every respect: quantity, location, status, batch and condition. Many sources treat this as part of inventory accuracy. || Miktar, lokasyon, durum, parti ve fiziksel durum kayıtları her yönüyle doğru olan stok. Birçok kaynak bunu stok doğruluğunun parçası sayar."
     operation: A pallet can have the right quantity but fail on integrity if its batch or expiry date is wrong. || Miktarı doğru bir palet, parti ya da tarihi yanlışsa bütünlük açısından hatalıdır.
     principle: Controls at each status change, such as quarantine or release, protect all attributes together. || Karantina ya da serbest bırakma gibi her durum değişimindeki kontroller tüm nitelikleri birlikte korur.
     purpose: Make stock safe to promise and to sell. || Stoğu söz verilebilir ve satılabilir kılmak.
@@ -89,6 +89,12 @@ items:
         - traceability
       measuredBy:
         - inventory-accuracy
+    src:
+      - sg-accuracy
+      - timly-accuracy
+    verified:
+      date: "2027-01-02"
+      note: "The parts of a correct record were compared with glossary pages by SG Systems Global (quantity, location, status, lot) and Timly (condition). Both call the idea inventory accuracy; no source was found that defines the name stock integrity itself. The other sections are our own. || Doğru kaydın parçaları SG Systems Global (miktar, lokasyon, durum, parti) ve Timly (fiziksel durum) sayfalarıyla karşılaştırıldı. İkisi de kavrama inventory accuracy der; stock integrity adını ayrıca tanımlayan bir kaynak bulunamadı. Diğer bölümler bize aittir."
   - slug: stock-visibility
     name: Stock Visibility || Stok görünürlüğü
     sub: inv-control

@@ -529,3 +529,9 @@ items:
       usedIn:
         - staging
         - loading
+    src:
+      - li-glossary
+      - sps-packaging
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with 'Error rate palletizing' in the LogisticsInnovation glossary, which counts the faulty pallets; this KPI is the remaining share. Wrapping and labels were compared with the packaging guide by SPS Commerce. Documents were not compared, and the name is our own. The target and advice are our own. || Tanım ve formül, hatalı paletleri sayan LogisticsInnovation sözlüğünün 'Error rate palletizing' maddesiyle karşılaştırıldı; bu gösterge geri kalan paydır. Streç ve etiket, SPS Commerce ambalaj rehberiyle karşılaştırıldı. Belgeler karşılaştırılmadı; göstergenin adı bize aittir. Hedef ve öneriler bize aittir."

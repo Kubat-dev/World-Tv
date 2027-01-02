@@ -34,6 +34,11 @@ items:
         - cost-per-case
         - orders-per-labor-hour
         - warehousing-cost
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Fulfillment costs per order' entry in the LogisticsInnovation glossary. The glossary also includes returns. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Fulfillment costs per order' maddesiyle karşılaştırıldı. Sözlük iadeleri de kapsar. Hedef ve öneriler bize aittir."
   - slug: cost-per-case
     name: Cost per Case || Koli başına maliyet
     abbr: CPC
@@ -120,6 +125,11 @@ items:
         - inventory-carrying-cost
         - holding-cost
         - eoq-level
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Inventory holding cost rate' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Inventory holding cost rate' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: return-on-investment-kpi
     name: Return on Investment || Yatırım getirisi
     abbr: ROI

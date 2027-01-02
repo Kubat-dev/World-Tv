@@ -28,6 +28,11 @@ items:
         - perfect-order-rate
         - return-rate
         - shrinkage-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Damage rate (internal transport)' entry in the LogisticsInnovation glossary. The glossary covers handling inside the warehouse only; damage in transport was not compared. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Damage rate (internal transport)' maddesiyle karşılaştırıldı. Sözlük yalnızca depo içini kapsar; taşımadaki hasar karşılaştırılmadı. Hedef ve öneriler bize aittir."
   - slug: return-rate
     name: Return Rate || İade oranı
     category: performance
@@ -56,6 +61,11 @@ items:
       related:
         - reverse-logistics
         - order-accuracy
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Return rate' entry in the LogisticsInnovation glossary. The glossary divides by delivered units, this page by sold units. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Return rate' maddesiyle karşılaştırıldı. Sözlük teslim edilen, bu sayfa satılan adede böler. Hedef ve öneriler bize aittir."
   - slug: first-pass-yield
     name: First Pass Yield || İlk seferde doğru oranı
     abbr: FPY
@@ -89,7 +99,11 @@ items:
         - poka-yoke
         - quality-control
     src:
+      - li-glossary
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'First Pass Yield' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'First Pass Yield' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: complaint-rate
     name: Customer Complaint Rate || Müşteri şikâyet oranı
     category: quality
@@ -115,6 +129,11 @@ items:
         - return-rate
         - corrective-action
         - root-cause-analysis
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Complaint rate (customer service)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Complaint rate (customer service)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: temperature-compliance
     name: Temperature Compliance || Sıcaklık uyum oranı
     category: quality

@@ -24,6 +24,11 @@ items:
         - inventory-carrying-cost
       measuredBy:
         - supply-chain-cost-ratio
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Logistics cost ratio' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Logistics cost ratio' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: transportation-cost
     name: Transportation Cost || Taşıma maliyeti
     sub: fin-cost
@@ -48,6 +53,11 @@ items:
       measuredBy:
         - cost-per-km
         - cost-per-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Freight costs' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Freight costs' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: warehousing-cost
     name: Warehousing Cost || Depolama maliyeti
     sub: fin-cost
@@ -104,7 +114,11 @@ items:
       measuredBy:
         - inventory-carrying-cost-rate
     src:
+      - li-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Inventory holding cost rate' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Inventory holding cost rate' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: holding-cost
     name: Holding Cost || Elde tutma maliyeti
     sub: fin-cost

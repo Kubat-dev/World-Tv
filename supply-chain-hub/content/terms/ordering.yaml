@@ -87,7 +87,11 @@ items:
         - forecast-accuracy
         - forecast-bias
     src:
+      - li-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Forecasting model (Statistical)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Forecasting model (Statistical)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: order-forecasting
     name: Order Forecasting || Sipariş tahmini
     sub: ord-forecast
@@ -162,6 +166,11 @@ items:
         - predictive-analytics
       measuredBy:
         - forecast-accuracy
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Forecasting model (Statistical)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Forecasting model (Statistical)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: order-proposal
     name: Order Proposal || Sipariş önerisi
     sub: ord-replenish
@@ -188,6 +197,11 @@ items:
         - order-optimization
       measuredBy:
         - stockout-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The order suggestion calculated by a system compared with the 'Percentage of automatically suggested order quantities' entry in the LogisticsInnovation glossary. A person's approval was not. The other sections are our own. || Sistemin hesapladığı sipariş önerisi, LogisticsInnovation sözlüğünün 'Percentage of automatically suggested order quantities' maddesiyle karşılaştırıldı. Kişinin onayı karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: order-optimization
     name: Order Optimization || Sipariş optimizasyonu
     sub: ord-replenish
@@ -234,6 +248,11 @@ items:
         - order-cycle
       measuredBy:
         - cost-per-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "How often orders are placed compared with the 'Order frequency per item' entry in the LogisticsInnovation glossary. The frequency of deliveries was not. The other sections are our own. || Siparişin ne sıklıkta verildiği, LogisticsInnovation sözlüğünün 'Order frequency per item' maddesiyle karşılaştırıldı. Teslimat sıklığı karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: order-cycle
     name: Order Cycle || Sipariş çevrimi
     sub: ord-params
@@ -281,6 +300,11 @@ items:
         - reorder-point
       measuredBy:
         - supplier-lead-time-variability
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Lead Time' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Lead Time' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: minimum-order-quantity
     name: Minimum Order Quantity || Minimum sipariş miktarı
     abbr: MOQ
@@ -459,3 +483,8 @@ items:
         - control-tower
       measuredBy:
         - stockout-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Management by exception for shipments compared with the 'Exception Alert' entry in the LogisticsInnovation glossary. Its use in other areas was not. The other sections are our own. || Sevkiyatlarda istisnaya göre yönetim, LogisticsInnovation sözlüğünün 'Exception Alert' maddesiyle karşılaştırıldı. Diğer alanlardaki kullanımı karşılaştırılmadı. Diğer bölümler bize aittir."

@@ -19,7 +19,11 @@ items:
     example: Reading 200 shirts takes minutes by barcode and seconds by RFID. || 200 gömleği okumak barkodla dakikalar, RFID ile saniyeler sürer.
     guidance: Choose RFID where frequent bulk counts bring value. Otherwise barcodes are enough. || Sık ve toplu sayım değer katıyorsa RFID seçin. Aksi hâlde barkod yeterlidir.
     src:
+      - li-glossary
       - gs1-standards
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'RFID' entry in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'RFID' maddesiyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: edi-vs-api
     name: EDI vs API || EDI ve API farkı
     category: digital
@@ -58,6 +62,11 @@ items:
         right: Yes, by tasks on a terminal || Evet, terminaldeki görevlerle
     example: The ERP shows 1,000 units. The WMS shows 14 locations, three batches and 40 blocked units. || ERP 1.000 adet gösterir. WMS 14 göz, üç parti ve 40 bloke adet gösterir.
     guidance: A small store room can work with ERP functions. Many orders, locations or batches need a WMS. || Küçük depo ERP işlevleriyle yürür. Çok sipariş, göz ya da parti varsa WMS gerekir.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'ERP system' entry in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'ERP system' maddesiyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: wes-vs-wcs
     name: WES vs WCS || WES ve WCS farkı
     category: digital
@@ -77,6 +86,11 @@ items:
         right: Machine controllers || Makine kontrolcüleri
     example: The WES releases 50 orders to packing line two. The WCS opens the gate for each carton. || WES ikinci paketleme hattına 50 sipariş açar. WCS her koli için kapağı açar.
     guidance: Simple conveyors need only a WCS. Several automated areas that share work benefit from a WES. || Basit konveyörde WCS yeter. İş paylaşan birden çok otomatik alanda WES fayda sağlar.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'Warehouse Execution Platform' and 'Warehouse Control System (WCS)' entries in the LogisticsInnovation glossary. The glossary adds that many products blur the line. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'Warehouse Execution Platform' ve 'Warehouse Control System (WCS)' maddeleriyle karşılaştırıldı. Sözlük, birçok üründe sınırın belirsizleştiğini ekler. Tablo, örnek ve öneriler bize aittir."
   - slug: gtin-vs-sku
     name: GTIN vs SKU || GTIN ve SKU farkı
     category: digital
@@ -97,7 +111,11 @@ items:
     example: Three shops sell the same cola. The GTIN is equal, and each shop has a different SKU. || Üç mağaza aynı kolayı satar. GTIN aynıdır, her mağazanın SKU'su farklıdır.
     guidance: Use GTIN with partners and SKU for internal stock. Link both in master data. || Ortaklarla GTIN, iç stokta SKU kullanın. İkisini ana veride eşleştirin.
     src:
+      - li-glossary
       - gs1-standards
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'Stock Keeping Unit (SKU)' entry in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'Stock Keeping Unit (SKU)' maddesiyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: gtin-vs-sscc
     name: GTIN vs SSCC || GTIN ve SSCC farkı
     category: digital
@@ -118,7 +136,11 @@ items:
     example: Two pallets of the same juice share one GTIN but carry two SSCCs. || Aynı meyve suyunun iki paleti tek GTIN ama iki SSCC taşır.
     guidance: Order by GTIN, receive and trace by SSCC. || GTIN ile sipariş verin, SSCC ile kabul edin ve izleyin.
     src:
+      - li-glossary
       - gs1-standards
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'Global article identification number (GTIN)' and 'SSCC' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'Global article identification number (GTIN)' ve 'SSCC' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: batch-picking-vs-wave-picking
     name: Batch Picking vs Wave Picking || Batch Picking ve Wave Picking farkı
     category: warehouse
@@ -138,6 +160,11 @@ items:
         right: Planning of waves || Dalga planlama
     example: Orders for the 15:00 truck form a wave. Inside it pickers take ten small orders at once. || 15:00 aracının siparişleri bir dalgadır. Dalga içinde çalışan on küçük siparişi birlikte toplar.
     guidance: Batch for many small orders with the same items. Waves when departures fix the day. || Aynı ürünlü çok küçük siparişte batch, günü araç kalkışları belirliyorsa wave seçin.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'Batch picking' and 'Wave picking' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'Batch picking' ve 'Wave picking' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: zone-picking-vs-cluster-picking
     name: Zone Picking vs Cluster Picking || Zone Picking ve Cluster Picking farkı
     category: warehouse
@@ -157,6 +184,11 @@ items:
         right: Small goods, small orders || Küçük ürün, küçük sipariş
     example: A pharmacy supplier uses carts with 12 boxes. A large retailer divides its hall into six zones. || Bir ecza deposu 12 kutulu araba kullanır. Büyük bir perakendeci salonu altı bölgeye ayırır.
     guidance: Choose by building size and order size, and test with one day of real orders. || Depo ve sipariş büyüklüğüne göre seçin, bir günlük gerçek siparişle deneyin.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'Zone commissioning' and 'Batch picking' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'Zone commissioning' ve 'Batch picking' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: piece-picking-vs-case-picking
     name: Piece Picking vs Case Picking || Piece Picking ve Case Picking farkı
     category: warehouse
@@ -176,6 +208,11 @@ items:
         right: Store supply || Mağaza sevkiyatı
     example: "A customer buys two lipsticks: piece picking. A store orders ten cases of water: case picking. || Müşteri iki ruj alır: piece picking. Mağaza on koli su ister: case picking."
     guidance: Keep separate areas if you serve both. Offer full cases to stores where possible. || İkisine de hizmet veriyorsanız alanları ayırın. Mümkünse mağazaya tam koli sunun.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'Case picking' and 'Piece-picking' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'Case picking' ve 'Piece-picking' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: cycle-counting-vs-physical-inventory
     name: Cycle Counting vs Physical Inventory || Cycle Counting ve Physical Inventory farkı
     category: inventory
@@ -219,6 +256,11 @@ items:
         right: Can be recovered || Geri kazanılabilir
     example: Last year's calendar is dead stock. A large size that sells twice a month is slow moving. || Geçen yılın takvimi dead stock'tur. Ayda iki kez satılan büyük beden slow moving'dir.
     guidance: Act at the slow stage, while goods still have a price. || Ürünün hâlâ fiyatı varken, yavaşlama aşamasında harekete geçin.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'Slow-moving stock (shelf warmers)' entry in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'Slow-moving stock (shelf warmers)' maddesiyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: abc-vs-xyz
     name: ABC vs XYZ Analysis || ABC ve XYZ analizi farkı
     category: inventory
@@ -238,6 +280,11 @@ items:
         right: Value || Değer
     example: "Bread is AX: important and steady. A costly spare part is AZ: important and irregular. || Ekmek AX'tir: önemli ve düzenli. Pahalı yedek parça AZ'dir: önemli ve düzensiz."
     guidance: Use them together as nine groups. || Dokuz grup hâlinde birlikte kullanın.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'ABC analysis' and 'XYZ analysis' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'ABC analysis' ve 'XYZ analysis' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: fifo-vs-lifo
     name: FIFO vs LIFO || FIFO ve LIFO farkı
     category: inventory
@@ -257,6 +304,11 @@ items:
         right: Not allowed || Kabul edilmez
     example: In a block stack only the last pallet placed can be reached. That is LIFO by design. || Blok istifte yalnızca son konan palete ulaşılır. Bu, doğal olarak LIFO'dur.
     guidance: FIFO is the safe default. Accept LIFO only for goods that do not age. || Güvenli varsayılan FIFO'dur. LIFO'yu yalnızca eskimeyen üründe kabul edin.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'FIFO' and 'LIFO' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'FIFO' ve 'LIFO' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: lean-vs-six-sigma
     name: Lean vs Six Sigma || Lean ve Six Sigma farkı
     category: opex
@@ -277,7 +329,11 @@ items:
     example: "Orders wait two days: lean. Five percent of parcels have wrong weight and nobody knows why: Six Sigma. || Siparişler iki gün bekler: lean. Paketlerin yüzde beşinin ağırlığı yanlıştır ve nedeni bilinmez: Six Sigma."
     guidance: Start with lean to clear the process, then use Six Sigma for what remains. Lean Six Sigma joins both. || Süreci lean ile sadeleştirin, kalan soruna Six Sigma uygulayın. Lean Six Sigma ikisini birleştirir.
     src:
+      - li-glossary
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'Six Sigma (Logistics Application)' and 'Lean Six Sigma certification' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'Six Sigma (Logistics Application)' ve 'Lean Six Sigma certification' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: pdca-vs-dmaic
     name: PDCA vs DMAIC || PDCA ve DMAIC farkı
     category: opex
@@ -298,7 +354,11 @@ items:
     example: A new bin label is tested with PDCA in a week. Random picking errors across three sites need DMAIC. || Yeni göz etiketi PDCA ile bir haftada denenir. Üç tesisteki rastgele toplama hatası DMAIC ister.
     guidance: Use PDCA by default. Choose DMAIC when the cause is unknown and the cost is high. || Varsayılan PDCA olsun. Neden bilinmiyor ve maliyet yüksekse DMAIC seçin.
     src:
+      - li-glossary
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'DMAIC cycle' entry in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'DMAIC cycle' maddesiyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: five-why-vs-fishbone
     name: 5 Why vs Fishbone Diagram || 5 Why ve Balık Kılçığı farkı
     category: opex
@@ -319,7 +379,11 @@ items:
     example: The fishbone shows eight ideas for late trucks. Data points to documents, and 5 Why explains why they are late. || Balık kılçığı geciken araç için sekiz fikir verir. Veri belgeyi gösterir, 5 Why belgenin neden geciktiğini açıklar.
     guidance: Fishbone first when the cause is open, then 5 Why on the likely branch. || Neden belirsizse önce balık kılçığı, sonra olası dalda 5 Why uygulayın.
     src:
+      - li-glossary
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the '5-Why Method' and 'Ishikawa diagram' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün '5-Why Method' ve 'Ishikawa diagram' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: kaizen-vs-six-sigma
     name: Kaizen vs Six Sigma || Kaizen ve Six Sigma farkı
     category: opex
@@ -339,6 +403,11 @@ items:
         right: Statistical test || İstatistiksel sınama
     example: Moving the tape closer is kaizen. Cutting label errors from 4 to 0.2 percent by analysis is Six Sigma. || Bandı yaklaştırmak kaizendir. Etiket hatasını analizle yüzde 4'ten 0,2'ye indirmek Six Sigma'dır.
     guidance: Build a kaizen culture first. It makes Six Sigma projects easier. || Önce kaizen kültürü kurun. Six Sigma projelerini kolaylaştırır.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'Kaizen' and 'Six Sigma (Logistics Application)' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'Kaizen' ve 'Six Sigma (Logistics Application)' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: process-mapping-vs-value-stream-mapping
     name: Process Mapping vs Value Stream Mapping || Process Mapping ve Value Stream Mapping farkı
     category: opex

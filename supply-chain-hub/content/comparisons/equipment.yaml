@@ -18,6 +18,11 @@ items:
         right: Very flat floor and guide rail or wire || Çok düz zemin, ray ya da tel kılavuz
     example: Changing to VNA can add rows of racking in the same hall, but the floor must be levelled first. || VNA'ya geçiş aynı salona ek raf sırası getirebilir ama önce zemin düzeltilmelidir.
     guidance: VNA pays when space is expensive and volume steady. Values depend on maker and model. || Alan pahalı ve hacim düzenliyse VNA kendini öder. Değerler üretici ve modele göre değişir.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'reach truck' and 'narrow aisle bearing' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'reach truck' ve 'narrow aisle bearing' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: forklift-vs-vna
     name: Counterbalance Forklift vs VNA Truck || Counterbalance Forklift ve VNA farkı
     category: mhe
@@ -75,6 +80,11 @@ items:
         right: Longer trips, ramps || Uzun yol, rampa
     example: A driver uses a hand truck inside the lorry. The depot uses electric ones for 80 metres to the dock. || Sürücü araç içinde manuel kullanır. Depo, rampaya 80 metre için akülü kullanır.
     guidance: Go electric when people move many pallets a day or work on slopes. || Günde çok palet taşınıyor ya da eğimde çalışılıyorsa akülüyü seçin.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'low-lift pallet truck' entry in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'low-lift pallet truck' maddesiyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: vlm-vs-asrs
     name: VLM vs AS/RS || VLM ve AS/RS farkı
     category: mhe
@@ -115,6 +125,11 @@ items:
         right: Aisle stops || Koridor durur
     example: An online shop with 2,000 totes an hour needs shuttles. A spare parts store with 120 uses a mini load. || Saatte 2.000 kasalı online mağaza mekik ister. 120 kasalı yedek parça deposu mini load kullanır.
     guidance: Compare the needed totes per hour, not storage places only. || Yalnızca depolama gözünü değil, saatlik kasa ihtiyacını karşılaştırın.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'Shuttle storage' entry in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'Shuttle storage' maddesiyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: conveyor-vs-amr
     name: Conveyor vs AMR || Conveyor ve AMR farkı
     category: mhe

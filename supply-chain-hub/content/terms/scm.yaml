@@ -248,7 +248,11 @@ items:
         - schedule-adherence
         - capacity-utilization
     src:
+      - li-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Production planning and control (PPS)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Production planning and control (PPS)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: distribution-planning
     name: Distribution Planning || Dağıtım planlama
     sub: scm-planning
@@ -300,6 +304,11 @@ items:
         - route-optimization
       measuredBy:
         - supply-chain-cost-ratio
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Network Design Software' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Network Design Software' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: supply-chain-visibility
     name: Supply Chain Visibility || Tedarik zinciri görünürlüğü
     sub: scm-foundations
@@ -426,7 +435,11 @@ items:
       measuredBy:
         - schedule-adherence
     src:
+      - li-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Material Requirements Planning (MRP)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Material Requirements Planning (MRP)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: drp
     name: Distribution Requirements Planning || Dağıtım ihtiyaç planlaması
     abbr: DRP
@@ -457,7 +470,11 @@ items:
       measuredBy:
         - stock-availability
     src:
+      - li-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Distribution Requirements Planning (DRP)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Distribution Requirements Planning (DRP)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: supply-chain-risk-management
     name: Supply Chain Risk Management || Tedarik zinciri risk yönetimi
     abbr: SCRM
@@ -542,6 +559,11 @@ items:
       measuredBy:
         - order-cycle-time
         - cancellation-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Order processing' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Order processing' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: sustainable-supply-chain
     name: Sustainable Supply Chain || Sürdürülebilir tedarik zinciri
     sub: scm-risk
@@ -591,6 +613,11 @@ items:
         - sustainable-supply-chain
       measuredBy:
         - return-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Circular economy returns processing' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Circular economy returns processing' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: cold-chain-management
     name: Cold Chain Management || Soğuk zincir yönetimi
     sub: scm-foundations
@@ -619,4 +646,8 @@ items:
       measuredBy:
         - temperature-compliance
     src:
+      - li-glossary
       - ec-gdp
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Cold chain' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Cold chain' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."

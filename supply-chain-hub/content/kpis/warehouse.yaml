@@ -33,7 +33,11 @@ items:
         - picking
         - packing
     src:
+      - li-glossary
       - ascm-scor
+    verified:
+      date: "2027-01-02"
+      note: "The opposite rate, for orders with errors, compared with the 'Order error rate' entry in the LogisticsInnovation glossary. The target and advice are our own. || Hatalı siparişler için verilen ters oran, LogisticsInnovation sözlüğünün 'Order error rate' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: picking-accuracy
     name: Picking Accuracy || Toplama doğruluğu
     category: performance
@@ -67,6 +71,11 @@ items:
         - picking
       dependsOn:
         - slotting
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Picking error rate' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Picking error rate' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: picking-productivity
     name: Picking Productivity || Toplama verimliliği
     category: performance
@@ -98,6 +107,11 @@ items:
       dependsOn:
         - slotting
         - replenishment
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Order picking performance (picks per hour)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Order picking performance (picks per hour)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: putaway-productivity
     name: Putaway Productivity || Yerleştirme verimliliği
     category: performance
@@ -155,6 +169,11 @@ items:
         - putaway-productivity
       usedIn:
         - putaway
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The opposite rate, for wrong putaways, compared with the 'Incorrect storage rate' entry in the LogisticsInnovation glossary. The target and advice are our own. || Hatalı yerleştirmeler için verilen ters oran, LogisticsInnovation sözlüğünün 'Incorrect storage rate' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: dock-to-stock-time
     name: Dock-to-Stock Time || Rampadan stoğa alma süresi
     abbr: DTS
@@ -188,6 +207,11 @@ items:
       dependsOn:
         - advance-shipping-notice
         - dock-scheduling
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Goods receipt throughput time' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Goods receipt throughput time' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: receiving-productivity
     name: Receiving Productivity || Mal kabul verimliliği
     category: performance
@@ -216,6 +240,11 @@ items:
       usedIn:
         - receiving
         - unloading
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Goods receipt performance (units/hour)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Goods receipt performance (units/hour)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: space-utilization
     name: Space Utilization || Alan kullanım oranı
     category: performance
@@ -250,6 +279,11 @@ items:
         - warehouse-layout
       usedIn:
         - storage
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Warehouse utilization rate' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Warehouse utilization rate' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: dock-door-utilization
     name: Dock Door Utilization || Rampa kullanım oranı
     category: performance
@@ -285,6 +319,11 @@ items:
       usedIn:
         - loading
         - unloading
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Loading ramp capacity utilization rate' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Loading ramp capacity utilization rate' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: truck-turnaround-time
     name: Truck Turnaround Time || Araç dönüş süresi
     abbr: TTT
@@ -314,6 +353,11 @@ items:
       usedIn:
         - yard-management
         - loading
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Truck turnaround time at the site' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Truck turnaround time at the site' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: on-time-shipping
     name: On-Time Shipping || Zamanında sevk oranı
     category: performance
@@ -403,6 +447,11 @@ items:
         - mtbf
       measuredBy:
         - telematics
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Vehicle utilization (time)' entry in the LogisticsInnovation glossary. The glossary gives it for vehicles; other machines were not compared. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Vehicle utilization (time)' maddesiyle karşılaştırıldı. Sözlük bunu araçlar için verir; diğer makineler karşılaştırılmadı. Hedef ve öneriler bize aittir."
   - slug: orders-per-labor-hour
     name: Orders per Labor Hour || Adam-saat başına sipariş
     abbr: OPLH

@@ -188,8 +188,12 @@ items:
         - incident-rate
         - near-miss-reporting-rate
     src:
+      - li-glossary
       - iso-45001
       - osha-pit
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Occupational safety' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Occupational safety' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: risk-assessment
     name: Risk Assessment || Risk değerlendirmesi
     sub: qua-safety
@@ -242,6 +246,11 @@ items:
         - risk-assessment
       measuredBy:
         - near-miss-reporting-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Near miss rate' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Near miss rate' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: incident
     name: Incident || Olay
     sub: qua-safety
@@ -550,6 +559,11 @@ items:
         - cold-chain-compliance
       measuredBy:
         - audit-score
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The definition for medicines compared with the 'Good Manufacturing Practice' entry in the LogisticsInnovation glossary. Food and cosmetics were not. The other sections are our own. || İlaçlara ilişkin tanım, LogisticsInnovation sözlüğünün 'Good Manufacturing Practice' maddesiyle karşılaştırıldı. Gıda ve kozmetik karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: traceability
     name: Traceability || İzlenebilirlik
     sub: qua-standards
@@ -578,4 +592,8 @@ items:
       measuredBy:
         - inventory-accuracy
     src:
+      - li-glossary
       - gs1-standards
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Traceability' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Traceability' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."

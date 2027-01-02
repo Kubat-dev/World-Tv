@@ -130,7 +130,11 @@ items:
         - sigma-dpmo
         - process-cycle-efficiency
     src:
+      - li-glossary
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Six Sigma (Logistics Application)' and 'Lean Six Sigma certification' entries in the LogisticsInnovation glossary. The history, steps and advice were not compared. || Tanım, LogisticsInnovation sözlüğünün 'Six Sigma (Logistics Application)' ve 'Lean Six Sigma certification' maddeleriyle karşılaştırıldı. Tarihçe, adımlar ve öneriler karşılaştırılmadı."
   - slug: kaizen
     name: Kaizen || Kaizen (sürekli küçük iyileştirme)
     def: The habit of making many small improvements, led by the people who do the work. || İşi yapanların öncülüğünde, sürekli olarak çok sayıda küçük iyileştirme yapma alışkanlığı.
@@ -211,7 +215,11 @@ items:
       measuredBy:
         - audit-score
     src:
+      - li-glossary
       - lean-lexicon
+    verified:
+      date: "2027-01-02"
+      note: "Definition, the five Japanese words and the meaning of each step compared with the '5S method' entry in the LogisticsInnovation glossary. The advice was not compared. || Tanım, beş Japonca sözcük ve her adımın anlamı, LogisticsInnovation sözlüğünün '5S method' maddesiyle karşılaştırıldı. Öneriler karşılaştırılmadı."
   - slug: pdca
     name: PDCA Cycle || PUKÖ Döngüsü
     abbr: PDCA
@@ -293,7 +301,11 @@ items:
       measuredBy:
         - sigma-dpmo
     src:
+      - li-glossary
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "Definition and the content of the five phases compared with the 'DMAIC cycle' entry in the LogisticsInnovation glossary. The history and advice were not compared. || Tanım ve beş aşamanın içeriği, LogisticsInnovation sözlüğünün 'DMAIC cycle' maddesiyle karşılaştırıldı. Tarihçe ve öneriler karşılaştırılmadı."
   - slug: five-why
     name: 5 Why Analysis || 5 Neden Analizi
     def: A way to reach the root cause of a problem by asking why repeatedly, about five times. || Yaklaşık beş kez art arda neden diye sorarak sorunun kök nedenine inme yöntemi.
@@ -684,7 +696,11 @@ items:
       measuredBy:
         - oee
     src:
+      - li-glossary
       - lean-lexicon
+    verified:
+      date: "2027-01-02"
+      note: "Definition, Shigeo Shingo as its author and the under-ten-minutes goal compared with the 'SMED (Single Minute Exchange of Die)' entry in the LogisticsInnovation glossary. The steps and advice were not compared. || Tanım, yöntemi Shigeo Shingo'nun geliştirdiği ve on dakikanın altı hedefi, LogisticsInnovation sözlüğünün 'SMED (Single Minute Exchange of Die)' maddesiyle karşılaştırıldı. Adımlar ve öneriler karşılaştırılmadı."
   - slug: tpm
     name: Total Productive Maintenance || Toplam Üretken Bakım
     abbr: TPM
@@ -723,7 +739,11 @@ items:
         - mtbf
         - mttr
     src:
+      - li-glossary
       - lean-lexicon
+    verified:
+      date: "2027-01-02"
+      note: "Definition, Japanese origin and goal compared with the 'Total Productive Maintenance (TPM)' entry in the LogisticsInnovation glossary. The early company example, steps and advice were not compared. || Tanım, Japon kökeni ve amacı, LogisticsInnovation sözlüğünün 'Total Productive Maintenance (TPM)' maddesiyle karşılaştırıldı. İlk şirket örneği, adımlar ve öneriler karşılaştırılmadı."
   - slug: waste-elimination
     name: Waste Elimination || İsraf Giderme
     def: Finding and removing activity that uses resources without adding value for the customer. || Müşteriye değer katmadan kaynak tüketen faaliyetleri bulup kaldırma.

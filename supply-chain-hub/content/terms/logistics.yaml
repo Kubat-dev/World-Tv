@@ -121,6 +121,11 @@ items:
       measuredBy:
         - cost-per-km
         - on-time-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Transport logistics' and 'Transportation Management System (TMS)' entries in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Transport logistics' ve 'Transportation Management System (TMS)' maddeleriyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: distribution-management
     name: Distribution Management || Dağıtım yönetimi
     sub: log-flows
@@ -147,6 +152,11 @@ items:
       measuredBy:
         - otif
         - cost-per-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'distribution' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'distribution' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: distribution-center
     name: Distribution Center || Dağıtım merkezi
     abbr: DC
@@ -201,6 +211,11 @@ items:
         - carrier-management
       measuredBy:
         - cost-per-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Buying transport from external carriers by contract and on the spot market compared with the 'Freight procurement' entry in the LogisticsInnovation glossary. The daily running of transport was not. The other sections are our own. || Dış taşıyıcılardan sözleşmeyle ve spot piyasadan taşıma satın alma, LogisticsInnovation sözlüğünün 'Freight procurement' maddesiyle karşılaştırıldı. Taşımanın günlük yürütülmesi karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: last-mile-delivery
     name: Last Mile Delivery || Son kilometre teslimatı
     sub: log-flows
@@ -229,6 +244,11 @@ items:
       measuredBy:
         - first-attempt-delivery
         - cost-per-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Last mile distribution' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Last mile distribution' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: first-mile-logistics
     name: First Mile Logistics || İlk kilometre lojistiği
     sub: log-flows
@@ -351,6 +371,11 @@ items:
         - ftl
       measuredBy:
         - cost-per-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Direct Store Delivery (DSD)' and 'Dropshipping (direct shipping in online retail)' entries in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Direct Store Delivery (DSD)' ve 'Dropshipping (direct shipping in online retail)' maddeleriyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: milk-run
     name: Milk Run || Döngüsel toplama turu (milk run)
     sub: log-flows
@@ -379,7 +404,11 @@ items:
       measuredBy:
         - vehicle-fill-rate
     src:
+      - li-glossary
       - lean-lexicon
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Milkrun' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Milkrun' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: consolidation
     name: Consolidation || Konsolidasyon (yük birleştirme)
     sub: log-freight
@@ -410,6 +439,11 @@ items:
         - ltl
       measuredBy:
         - vehicle-fill-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Shipment consolidation' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Shipment consolidation' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: deconsolidation
     name: Deconsolidation || Yük ayrıştırma
     sub: log-freight
@@ -517,6 +551,11 @@ items:
         - outbound-logistics
       measuredBy:
         - on-time-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Delivery' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Delivery' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: loading
     name: Loading || Yükleme
     sub: log-yard
@@ -568,6 +607,11 @@ items:
         - telescopic-conveyor
       measuredBy:
         - receiving-productivity
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Unloading' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Unloading' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: yard-management
     name: Yard Management || Saha yönetimi
     sub: log-yard
@@ -592,6 +636,11 @@ items:
         - yms
       measuredBy:
         - truck-turnaround-time
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Yard Management System (YMS)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Yard Management System (YMS)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: dock-scheduling
     name: Dock Scheduling || Rampa planlama
     sub: log-yard
@@ -617,6 +666,11 @@ items:
       measuredBy:
         - dock-door-utilization
         - detention-time
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Delivery time window' and 'Ramp management software' entries in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Delivery time window' ve 'Ramp management software' maddeleriyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: carrier-management
     name: Carrier Management || Taşıyıcı yönetimi
     sub: log-freight
@@ -716,7 +770,11 @@ items:
       measuredBy:
         - supply-chain-cost-ratio
     src:
+      - li-glossary
       - cscmp-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the '4PL' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün '4PL' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: multimodal-transportation
     name: Multimodal Transportation || Çok modlu (multimodal) taşımacılık
     sub: log-freight
@@ -744,7 +802,11 @@ items:
       measuredBy:
         - transit-time
     src:
+      - li-glossary
       - cscmp-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The use of two or more modes compared with the 'Multimodal transport' entry in the LogisticsInnovation glossary. The single contract and the single responsible operator were not. The other sections are our own. || İki ya da daha çok taşıma türünün kullanılması, LogisticsInnovation sözlüğünün 'Multimodal transport' maddesiyle karşılaştırıldı. Tek sözleşme ve tek sorumlu işletmeci karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: intermodal-transportation
     name: Intermodal Transportation || İntermodal taşımacılık
     sub: log-freight
@@ -777,7 +839,11 @@ items:
       measuredBy:
         - co2-per-tonne-km
     src:
+      - li-glossary
       - cscmp-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Multimodal transport' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Multimodal transport' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: ftl
     name: Full Truckload || Komple araç yükü
     abbr: FTL
@@ -879,6 +945,11 @@ items:
         - demurrage
       measuredBy:
         - cube-utilization
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Full container load (FCL)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Full container load (FCL)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: lcl
     name: Less Than Container Load || Parsiyel konteyner yükü
     abbr: LCL
@@ -1025,7 +1096,11 @@ items:
       measuredBy:
         - dock-to-stock-time
     src:
+      - li-glossary
       - gs1-standards
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Advanced Shipping Notice (ASN)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Advanced Shipping Notice (ASN)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: bill-of-lading
     name: Bill of Lading || Konşimento
     abbr: BOL
@@ -1089,7 +1164,11 @@ items:
       related:
         - proof-of-delivery
     src:
+      - li-glossary
       - unece-cmr
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'CMR consignment note' entry in the LogisticsInnovation glossary. The note's role regarding ownership was not. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'CMR consignment note' maddesiyle karşılaştırıldı. Belgenin mülkiyetle ilişkisi karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: incoterms
     name: Incoterms || Incoterms (teslim şekilleri)
     sub: log-docs
@@ -1171,6 +1250,11 @@ items:
         - customs-clearance
       measuredBy:
         - detention-time
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The charge for a container kept in the port too long compared with the 'Demurrage' entry in the LogisticsInnovation glossary. The charge for a vessel in berth was not. The other sections are our own. || Limanda fazla kalan konteyner için alınan ücret, LogisticsInnovation sözlüğünün 'Demurrage' maddesiyle karşılaştırıldı. Rıhtımda kalan gemi için alınan ücret karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: reverse-logistics
     name: Reverse Logistics || Tersine lojistik
     sub: log-flows

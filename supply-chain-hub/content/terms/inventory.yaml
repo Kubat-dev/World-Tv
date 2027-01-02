@@ -59,6 +59,11 @@ items:
         - phantom-inventory
       measuredBy:
         - inventory-accuracy
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Inventory accuracy' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Inventory accuracy' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: stock-integrity
     name: Stock Integrity || Stok bütünlüğü
     sub: inv-control
@@ -111,6 +116,11 @@ items:
         - stock-accuracy
       measuredBy:
         - stock-availability
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Inventory transparency (omnichannel)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Inventory transparency (omnichannel)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: safety-stock
     name: Safety Stock || Emniyet stoğu
     abbr: SS
@@ -225,6 +235,11 @@ items:
         - order-constraints
       measuredBy:
         - days-of-inventory
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Maximum stock' and 'Min-Max system' entries in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Maximum stock' ve 'Min-Max system' maddeleriyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: reorder-point
     name: Reorder Point || Yeniden sipariş noktası
     abbr: ROP
@@ -252,7 +267,11 @@ items:
       measuredBy:
         - reorder-point-level
     src:
+      - li-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Reorder Point' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Reorder Point' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: reorder-quantity
     name: Reorder Quantity || Yeniden sipariş miktarı
     abbr: ROQ
@@ -374,6 +393,11 @@ items:
         - fsn-analysis
       measuredBy:
         - slow-moving-ratio
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Slow-moving stock (shelf warmers)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Slow-moving stock (shelf warmers)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: fast-moving-stock
     name: Fast Moving Stock || Hızlı hareket eden stok
     sub: inv-analysis
@@ -429,6 +453,11 @@ items:
         - slow-moving-stock
       measuredBy:
         - slow-moving-ratio
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Slow-moving stock (shelf warmers)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Slow-moving stock (shelf warmers)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: overstock
     name: Overstock || Fazla stok
     sub: inv-levels
@@ -458,6 +487,11 @@ items:
         - markdown
       measuredBy:
         - days-of-inventory
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Excess inventory costs' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Excess inventory costs' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: understock
     name: Understock || Yetersiz stok
     sub: inv-levels
@@ -602,6 +636,11 @@ items:
         - phantom-inventory
       measuredBy:
         - shrinkage-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Shrinkage rate' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Shrinkage rate' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: abc-analysis
     name: ABC Analysis || ABC analizi
     sub: inv-analysis
@@ -630,7 +669,11 @@ items:
       measuredBy:
         - inventory-turnover
     src:
+      - li-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'ABC analysis' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'ABC analysis' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: xyz-analysis
     name: XYZ Analysis || XYZ analizi
     sub: inv-analysis
@@ -656,6 +699,11 @@ items:
         - abc-analysis
       measuredBy:
         - forecast-accuracy
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'XYZ analysis' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'XYZ analysis' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: fsn-analysis
     name: FSN Analysis || FSN analizi
     sub: inv-analysis
@@ -709,7 +757,11 @@ items:
       measuredBy:
         - expiry-loss-rate
     src:
+      - li-glossary
       - ec-gdp
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'FEFO' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'FEFO' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: fifo
     name: First In, First Out || İlk giren ilk çıkar
     abbr: FIFO
@@ -739,7 +791,11 @@ items:
       measuredBy:
         - inventory-turnover
     src:
+      - li-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'FIFO' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'FIFO' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: lifo
     name: Last In, First Out || Son giren ilk çıkar
     abbr: LIFO
@@ -766,6 +822,11 @@ items:
         - racking-system
       measuredBy:
         - obsolete-stock-ratio
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'LIFO' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'LIFO' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: batch-management
     name: Batch Management || Parti yönetimi
     sub: inv-rotation
@@ -821,7 +882,11 @@ items:
       usedIn:
         - recall-process
     src:
+      - li-glossary
       - gs1-standards
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Batch tracking system' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Batch tracking system' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: expiry-date-management
     name: Expiry Date Management || Son kullanma tarihi yönetimi
     sub: inv-rotation
@@ -894,6 +959,11 @@ items:
         - cycle-counting
       measuredBy:
         - inventory-accuracy
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Inventory reconciliation' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Inventory reconciliation' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: stock-adjustment
     name: Stock Adjustment || Stok düzeltme
     sub: inv-control
@@ -915,6 +985,11 @@ items:
         - physical-inventory
       measuredBy:
         - shrinkage-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Inventory correction' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Inventory correction' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: stock-reservation
     name: Stock Reservation || Stok rezervasyonu
     sub: inv-control

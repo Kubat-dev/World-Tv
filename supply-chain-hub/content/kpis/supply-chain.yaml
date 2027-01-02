@@ -82,7 +82,11 @@ items:
       dependsOn:
         - safety-stock
     src:
+      - li-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "The definition, which the glossary calls beta service level, compared with the 'Service level (delivery readiness level)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Sözlüğün beta hizmet düzeyi dediği tanım, LogisticsInnovation sözlüğünün 'Service level (delivery readiness level)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: perfect-order-rate
     name: Perfect Order Rate || Kusursuz sipariş oranı
     abbr: POR
@@ -153,6 +157,11 @@ items:
         - order-management
       confused:
         - order-cycle
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Order-to-ship lead time' entry in the LogisticsInnovation glossary. The glossary's formula runs to handover to the carrier; its total cycle time adds transport, as here. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Order-to-ship lead time' maddesiyle karşılaştırıldı. Sözlüğün formülü taşıyıcıya teslimde biter; toplam çevrim süresi, buradaki gibi taşımayı da ekler. Hedef ve öneriler bize aittir."
   - slug: forecast-accuracy
     name: Forecast Accuracy || Tahmin doğruluğu
     category: performance
@@ -281,7 +290,11 @@ items:
       related:
         - working-capital
     src:
+      - li-glossary
       - ascm-scor
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Cash-to-Cash Cycle Time' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Cash-to-Cash Cycle Time' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: supply-chain-cost-ratio
     name: Supply Chain Cost to Sales || Tedarik zinciri maliyetinin satışa oranı
     category: finance
@@ -316,6 +329,11 @@ items:
         - logistics-cost
         - cost-to-serve
         - warehousing-cost
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Supply chain management costs' entry in the LogisticsInnovation glossary. The glossary also includes the cost of returns. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Supply chain management costs' maddesiyle karşılaştırıldı. Sözlük iade maliyetini de kapsar. Hedef ve öneriler bize aittir."
   - slug: cancellation-rate
     name: Order Cancellation Rate || Sipariş iptal oranı
     category: ordering
@@ -411,7 +429,11 @@ items:
         - reorder-point
         - order-lead-time
     src:
+      - li-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Reorder Point' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Reorder Point' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: eoq-level
     name: Economic Order Quantity Calculation || Ekonomik sipariş miktarı hesaplaması
     abbr: EOQ
@@ -441,4 +463,8 @@ items:
         - ordering-cost
         - inventory-carrying-cost
     src:
+      - li-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Optimal order quantity (Andler formula)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Optimal order quantity (Andler formula)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."

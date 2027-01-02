@@ -65,6 +65,11 @@ items:
         - inbound-logistics
       measuredBy:
         - dock-to-stock-time
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Goods received' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Goods received' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: putaway
     name: Putaway || Yerleştirme
     sub: wh-inbound
@@ -100,7 +105,11 @@ items:
       opposite:
         - picking
     src:
+      - li-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Storage' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Storage' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: storage
     name: Storage || Depolama
     sub: wh-storage
@@ -127,6 +136,11 @@ items:
         - putaway
       measuredBy:
         - space-utilization
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'warehousing' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'warehousing' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: replenishment
     name: Warehouse Replenishment || Depo içi ikmal
     sub: wh-storage
@@ -159,6 +173,11 @@ items:
         - shelf-replenishment
       measuredBy:
         - picking-productivity
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Replenishment frequency (picking stations)' and 'Replenishment trigger rate' entries in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Replenishment frequency (picking stations)' ve 'Replenishment trigger rate' maddeleriyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: picking
     name: Picking || Sipariş toplama
     sub: wh-picking
@@ -232,6 +251,11 @@ items:
         - picking-productivity
       confused:
         - cluster-picking
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Batch picking' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Batch picking' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: wave-picking
     name: Wave Picking || Dalga toplama
     sub: wh-picking
@@ -259,6 +283,11 @@ items:
         - batch-picking
       measuredBy:
         - on-time-shipping
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Wave picking' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Wave picking' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: zone-picking
     name: Zone Picking || Bölgesel toplama
     sub: wh-picking
@@ -288,6 +317,11 @@ items:
         - wave-picking
       measuredBy:
         - picking-productivity
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Zone commissioning' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Zone commissioning' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: cluster-picking
     name: Cluster Picking || Küme toplama
     sub: wh-picking
@@ -315,6 +349,11 @@ items:
         - batch-picking
       measuredBy:
         - picking-accuracy
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The method, which the glossary describes as one-stage batch picking, compared with the 'Batch picking' entry in the LogisticsInnovation glossary. The other sections are our own. || Sözlüğün tek aşamalı toplu toplama olarak anlattığı yöntem, LogisticsInnovation sözlüğünün 'Batch picking' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: piece-picking
     name: Piece Picking || Adet toplama
     sub: wh-picking
@@ -346,6 +385,11 @@ items:
       measuredBy:
         - picking-productivity
         - picking-accuracy
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Piece-picking' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Piece-picking' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: case-picking
     name: Case Picking || Koli toplama
     sub: wh-picking
@@ -373,6 +417,11 @@ items:
         - order-picker-truck
       measuredBy:
         - cost-per-case
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Case picking' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Case picking' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: pallet-picking
     name: Pallet Picking || Palet toplama
     sub: wh-picking
@@ -399,6 +448,11 @@ items:
         - fefo
       measuredBy:
         - cost-per-pallet
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Case picking' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Case picking' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: packing
     name: Packing || Paketleme
     sub: wh-outbound
@@ -479,6 +533,11 @@ items:
         - wave-picking
       measuredBy:
         - truck-turnaround-time
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Deployment area' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Deployment area' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: shipping
     name: Shipping || Sevkiyat
     sub: wh-outbound
@@ -505,6 +564,11 @@ items:
         - on-time-shipping
       confused:
         - dispatch
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Shipment' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Shipment' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: slotting
     name: Slotting || Yerleşim optimizasyonu (slotting)
     sub: wh-storage
@@ -533,6 +597,11 @@ items:
         - picking
       measuredBy:
         - picking-productivity
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Storage space management (slotting)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Storage space management (slotting)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: re-slotting
     name: Re-Slotting || Yeniden yerleşim
     sub: wh-storage
@@ -702,6 +771,11 @@ items:
         - warehouse-capacity
       measuredBy:
         - space-utilization
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Keeping racks safe by inspection compared with the 'Shelf inspection' entry in the LogisticsInnovation glossary. Configuration and use of space were not. The other sections are our own. || Rafların denetimle güvende tutulması, LogisticsInnovation sözlüğünün 'Shelf inspection' maddesiyle karşılaştırıldı. Raf düzeni ve alan kullanımı karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: pallet-management
     name: Pallet Management || Palet yönetimi
     sub: wh-storage
@@ -725,6 +799,11 @@ items:
         - reverse-logistics
       measuredBy:
         - pallet-utilization
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Load carrier management' and 'Pallet exchange' entries in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Load carrier management' ve 'Pallet exchange' maddeleriyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: dock-management
     name: Dock Management || Rampa yönetimi
     sub: wh-design
@@ -749,6 +828,11 @@ items:
       measuredBy:
         - dock-door-utilization
         - truck-turnaround-time
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Ramp management software' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Ramp management software' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: warehouse-design
     name: Warehouse Design || Depo tasarımı
     sub: wh-design
@@ -820,6 +904,11 @@ items:
       measuredBy:
         - space-utilization
         - capacity-utilization
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Storage capacity' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Storage capacity' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: wms
     name: Warehouse Management System || Depo yönetim sistemi
     abbr: WMS

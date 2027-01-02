@@ -57,7 +57,11 @@ items:
     example: DRP tells the plant that depots need 5,000 chairs. MRP then orders 20,000 legs. || DRP fabrikaya depoların 5.000 sandalye istediğini bildirir. MRP 20.000 ayak sipariş eder.
     guidance: Producers with regional depots need both, linked in this order. || Bölge deposu olan üreticiler ikisine de, bu sırayla bağlı olarak ihtiyaç duyar.
     src:
+      - li-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'Distribution Requirements Planning (DRP)' entry in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'Distribution Requirements Planning (DRP)' maddesiyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: stockout-vs-out-of-stock
     name: Stockout vs Out of Stock || Stockout ve Out of Stock farkı
     category: inventory
@@ -96,6 +100,11 @@ items:
         right: Check for delay || Gecikmeyi kontrol et
     example: "Demand 10 a day, lead time 5 days, safety stock 15: reorder at 65, not at 15. || Günlük talep 10, süre 5 gün, emniyet stoğu 15: sipariş 15'te değil 65'te verilir."
     guidance: Ordering only at the safety stock level means ordering too late. || Yalnızca emniyet stoğu seviyesinde sipariş vermek geç kalmaktır.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'Reorder Point' and 'Safety stock' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'Reorder Point' ve 'Safety stock' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: min-vs-max-stock
     name: Minimum vs Maximum Stock || Minimum ve Maximum Stock farkı
     category: inventory
@@ -153,6 +162,11 @@ items:
         right: Matching load, time and vehicle || Uygun yük, zaman ve araç
     example: 300 km back from Izmir are empty. A pickup in Manisa fills 260 of them. || İzmir'den 300 km dönüş boştur. Manisa'daki alım bunun 260 km'sini doldurur.
     guidance: Look for backhauls only if they do not endanger the next delivery. || Backhaul'u yalnızca sonraki teslimatı riske atmıyorsa arayın.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'Empty run' entry in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'Empty run' maddesiyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: ftl-vs-ltl
     name: FTL vs LTL || FTL ve LTL farkı
     category: logistics
@@ -196,6 +210,11 @@ items:
         right: Higher, more handling || Yüksek, çok elleçleme
     example: Six cubic metres go LCL. At 18 cubic metres a full 20-foot container can already be cheaper. || Altı metreküp LCL gider. 18 metreküpte 20'lik tam konteyner daha ucuz olabilir.
     guidance: Compare total cost including port and handling fees. || Liman ve elleçleme ücreti dahil toplam maliyeti karşılaştırın.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'Full container load (FCL)' and 'Less than a container load (LCL)' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'Full container load (FCL)' ve 'Less than a container load (LCL)' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: third-vs-fourth-party-logistics
     name: 3PL vs 4PL || 3PL ve 4PL farkı
     category: logistics
@@ -216,7 +235,11 @@ items:
     example: A 3PL runs the warehouse in Gebze. A 4PL steers five 3PLs in three countries. || 3PL Gebze'deki depoyu işletir. 4PL üç ülkede beş 3PL'i yönlendirir.
     guidance: A 4PL helps when many providers need steering. For one site a 3PL is enough. || Birçok sağlayıcı yönetilecekse 4PL yarar sağlar. Tek tesis için 3PL yeterlidir.
     src:
+      - li-glossary
       - cscmp-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the '3PL' and '4PL' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün '3PL' ve '4PL' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: rfq-vs-rfp
     name: RFQ vs RFP || RFQ ve RFP farkı
     category: procurement

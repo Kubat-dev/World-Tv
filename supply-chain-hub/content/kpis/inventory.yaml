@@ -36,7 +36,11 @@ items:
       dependsOn:
         - cycle-counting
     src:
+      - li-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Inventory accuracy' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Inventory accuracy' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: inventory-turnover
     name: Inventory Turnover || Stok devir hızı
     category: inventory
@@ -68,7 +72,11 @@ items:
         - slow-moving-stock
         - working-capital
     src:
+      - li-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Inventory turnover rate' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Inventory turnover rate' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: days-of-inventory
     name: Days of Inventory || Stok gün sayısı
     abbr: DOI
@@ -103,6 +111,11 @@ items:
       related:
         - inventory-turnover
         - cash-conversion-cycle
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Days Inventory Outstanding (DIO)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Days Inventory Outstanding (DIO)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: stock-availability
     name: Stock Availability || Stok bulunurluğu
     category: inventory
@@ -165,6 +178,11 @@ items:
         - out-of-stock
       opposite:
         - stock-availability
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Zero stock ratio' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Zero stock ratio' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: shrinkage-rate
     name: Shrinkage Rate || Fire ve kayıp oranı
     category: performance
@@ -194,6 +212,11 @@ items:
         - shrinkage
         - loss-prevention
         - inventory-accuracy
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Shrinkage rate' entry in the LogisticsInnovation glossary. The glossary divides by inventory value and names sales as the other common base, which is used here. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Shrinkage rate' maddesiyle karşılaştırıldı. Sözlük stok değerine böler; satışları da kullanılabilecek diğer temel olarak anar. Burada satışlar kullanılır. Hedef ve öneriler bize aittir."
   - slug: slow-moving-ratio
     name: Slow-Moving Stock Ratio || Yavaş dönen stok oranı
     category: inventory
@@ -279,6 +302,11 @@ items:
         - inventory-turnover
       usedIn:
         - category-management
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'GMROI (Gross Margin Return on Inventory Investment)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'GMROI (Gross Margin Return on Inventory Investment)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: expiry-loss-rate
     name: Expiry Loss Rate || Tarihi geçen ürün kaybı oranı
     category: inventory
@@ -336,3 +364,8 @@ items:
         - fill-rate
         - stockout-rate
         - cancellation-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Backorder rate' entry in the LogisticsInnovation glossary. The glossary counts order lines, this page counts orders. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Backorder rate' maddesiyle karşılaştırıldı. Sözlük sipariş satırlarını, bu sayfa siparişleri sayar. Hedef ve öneriler bize aittir."

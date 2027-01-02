@@ -76,6 +76,11 @@ items:
       related:
         - absenteeism-rate
         - training-completion
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Employee turnover rate (logistics staff)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Employee turnover rate (logistics staff)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: overtime-rate
     name: Overtime Rate || Fazla mesai oranı
     category: performance
@@ -100,6 +105,11 @@ items:
       related:
         - labor-productivity
         - labor-cost-ratio
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Overtime rate' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Overtime rate' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: labor-cost-ratio
     name: Labor Cost Ratio || İşçilik maliyeti oranı
     category: performance
@@ -127,6 +137,11 @@ items:
       related:
         - warehousing-cost
         - warehouse-automation
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Personnel cost ratio (logistics)' entry in the LogisticsInnovation glossary. The glossary divides by all logistics cost, this page by warehouse cost. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Personnel cost ratio (logistics)' maddesiyle karşılaştırıldı. Sözlük toplam lojistik maliyetine, bu sayfa depo maliyetine böler. Hedef ve öneriler bize aittir."
   - slug: training-completion
     name: Training Completion Rate || Eğitim tamamlama oranı
     category: quality

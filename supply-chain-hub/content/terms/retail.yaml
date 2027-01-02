@@ -101,6 +101,11 @@ items:
         - space-management
       measuredBy:
         - planogram-compliance
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Planogram' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Planogram' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: space-management
     name: Space Management || Alan yönetimi
     sub: ret-shelf
@@ -151,6 +156,11 @@ items:
       measuredBy:
         - gmroi
         - gross-margin
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Category Management' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Category Management' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: merchandising
     name: Merchandising || Ürün sunumu ve satış planlama (merchandising)
     sub: ret-commercial
@@ -619,6 +629,11 @@ items:
         - ship-from-store
       measuredBy:
         - click-and-collect-ready-time
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Click-and-Collect share' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Click-and-Collect share' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: ship-from-store
     name: Ship from Store || Mağazadan gönderim
     abbr: SFS
@@ -646,6 +661,11 @@ items:
         - oms
       measuredBy:
         - cost-per-order
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Ship-from-Store' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Ship-from-Store' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: ecommerce-fulfillment
     name: E-Commerce Fulfillment || E-ticaret sipariş karşılama
     sub: ret-omni
@@ -671,6 +691,11 @@ items:
       measuredBy:
         - cost-per-order
         - order-cycle-time
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'E-Fulfillment' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'E-Fulfillment' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: dark-store
     name: Dark Store || Karanlık mağaza (dark store)
     sub: ret-omni
@@ -697,6 +722,11 @@ items:
         - ecommerce-fulfillment
       measuredBy:
         - order-cycle-time
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Dark Store' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Dark Store' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: micro-fulfillment-center
     name: Micro Fulfillment Center || Mikro sipariş karşılama merkezi
     abbr: MFC

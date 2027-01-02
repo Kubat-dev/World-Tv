@@ -85,6 +85,11 @@ items:
         right: Food, medicine, cosmetics || Gıda, ilaç, kozmetik
     example: Batch A arrived on Monday and expires in June. Batch B arrived on Friday and expires in April. FIFO ships A, FEFO ships B. || A partisi pazartesi geldi, haziranda bitiyor. B partisi cuma geldi, nisanda bitiyor. FIFO A'yı, FEFO B'yi sevk eder.
     guidance: If goods have an expiry date, use FEFO. || Üründe son kullanma tarihi varsa FEFO kullanın.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'FEFO' entry in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'FEFO' maddesiyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: wms-vs-tms
     name: WMS vs TMS || WMS ve TMS farkı
     category: digital
@@ -129,7 +134,11 @@ items:
     example: A pallet left in the aisle stops the AGV until someone moves it. The AMR takes the next aisle. || Koridorda kalan palet, biri çekene kadar AGV'yi durdurur. AMR yan koridoru kullanır.
     guidance: AGV for constant heavy flows on one path. AMR for changing layouts and mixed traffic. Some products mix both ideas. || Tek hatta sürekli ağır akış için AGV, değişen yerleşim ve karışık trafik için AMR. Bazı ürünler iki yaklaşımı birleştirir.
     src:
+      - li-glossary
       - mhi-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'AGV (Automated Guided Vehicle)' and 'Autonomous mobile robot' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'AGV (Automated Guided Vehicle)' ve 'Autonomous mobile robot' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: reach-truck-vs-forklift
     name: Reach Truck vs Forklift || Reach Truck ve Forklift farkı
     category: mhe
@@ -149,6 +158,11 @@ items:
         right: Needs a wide aisle || Geniş koridor ister
     example: A forklift unloads the truck and sets pallets down. A reach truck stores them at nine metres. || Forklift aracı boşaltıp paletleri bırakır. Reach truck bunları dokuz metreye yerleştirir.
     guidance: Many warehouses use both. Check aisle width, lift height and floor in the maker's data sheet. || Birçok depo ikisini de kullanır. Koridor genişliği, kaldırma yüksekliği ve zemini üretici belgesinden kontrol edin.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'reach truck' and 'forklift' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'reach truck' ve 'forklift' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: otif-vs-fill-rate
     name: OTIF vs Fill Rate || OTIF ve Fill Rate farkı
     category: performance
@@ -168,6 +182,11 @@ items:
         right: One missing unit lowers the rate slightly || Tek eksik adet oranı az düşürür
     example: 10 orders of 100 units each miss one unit. Fill rate is 99 percent and OTIF is 0. || Her biri 100 adetlik 10 siparişte birer adet eksiktir. Fill rate yüzde 99, OTIF 0'dır.
     guidance: Use fill rate to steer stock, OTIF to see what the customer experiences. || Stoğu yönetmek için fill rate, müşterinin yaşadığını görmek için OTIF kullanın.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'On-Time-in-Full (OTIF)' and 'Service level (delivery readiness level)' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'On-Time-in-Full (OTIF)' ve 'Service level (delivery readiness level)' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: lead-time-vs-cycle-time
     name: Lead Time vs Cycle Time || Lead Time ve Cycle Time farkı
     category: opex
@@ -269,6 +288,11 @@ items:
         right: Least handling and shortest path || En az elleçleme, en kısa yol
     example: Water in full trucks goes directly to large stores. Fresh food from 20 farms is joined at a cross dock. || Tam araç su doğrudan büyük mağazaya gider. 20 çiftliğin taze ürünü cross dock'ta birleşir.
     guidance: Ship directly when one receiver fills a vehicle. Cross dock when many small flows go to the same places. || Alıcı tek başına aracı dolduruyorsa direct shipping, çok sayıda küçük akış aynı yerlere gidiyorsa cross docking seçin.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'Cross-docking' and 'Direct Store Delivery (DSD)' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'Cross-docking' ve 'Direct Store Delivery (DSD)' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: picking-vs-putaway
     name: Picking vs Putaway || Picking ve Putaway farkı
     category: warehouse
@@ -288,6 +312,11 @@ items:
         right: Mostly pallets || Çoğunlukla palet
     example: A pallet is put away in ten minutes in the morning and then picked in 48 small parts over three days. || Palet sabah on dakikada yerleştirilir, sonra üç günde 48 küçük parça hâlinde toplanır.
     guidance: Good putaway makes picking short. Plan locations with picking in mind. || İyi putaway toplamayı kısaltır. Lokasyonu toplamayı düşünerek planlayın.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'order picking' and 'Storage' entries in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'order picking' ve 'Storage' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: forecast-accuracy-vs-forecast-bias
     name: Forecast Accuracy vs Forecast Bias || Forecast Accuracy ve Forecast Bias farkı
     category: ordering
@@ -308,4 +337,8 @@ items:
     example: Forecast 100 each week, sales 50 and 150. Bias is zero, but accuracy is poor. || Her hafta 100 tahmin edilir, satış 50 ve 150 olur. Bias sıfırdır ama accuracy kötüdür.
     guidance: Remove bias first, because it has a cause you can find. Then work on accuracy. || Önce bias'ı giderin; bulunabilir bir nedeni vardır. Sonra accuracy üzerinde çalışın.
     src:
+      - li-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the 'Bias (forecast error direction)' entry in the LogisticsInnovation glossary. The table, example and advice are our own. || Aradaki fark, LogisticsInnovation sözlüğünün 'Bias (forecast error direction)' maddesiyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."

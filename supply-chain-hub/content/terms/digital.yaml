@@ -95,6 +95,11 @@ items:
       measuredBy:
         - cancellation-rate
         - order-cycle-time
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Choosing the place that fulfils an order compared with the 'Ship-from-Store' entry in the LogisticsInnovation glossary. Collecting orders from all channels was not. The other sections are our own. || Siparişi karşılayacak yerin seçilmesi, LogisticsInnovation sözlüğünün 'Ship-from-Store' maddesiyle karşılaştırıldı. Siparişlerin tüm kanallardan toplanması karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: yms
     name: Yard Management System || Saha yönetim sistemi
     abbr: YMS
@@ -120,6 +125,11 @@ items:
       measuredBy:
         - truck-turnaround-time
         - detention-time
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Yard Management System (YMS)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Yard Management System (YMS)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: wes
     name: Warehouse Execution System || Depo yürütme sistemi
     abbr: WES
@@ -146,6 +156,11 @@ items:
         - warehouse-automation
       measuredBy:
         - throughput
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Warehouse Execution Platform' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Warehouse Execution Platform' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: wcs
     name: Warehouse Control System || Depo kontrol sistemi
     abbr: WCS
@@ -174,6 +189,11 @@ items:
         - as-rs
       measuredBy:
         - throughput
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Warehouse Control System (WCS)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Warehouse Control System (WCS)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: edi
     name: Electronic Data Interchange || Elektronik veri değişimi
     abbr: EDI
@@ -235,6 +255,11 @@ items:
         - real-time-tracking
       measuredBy:
         - order-cycle-time
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'API access (customer integration)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'API access (customer integration)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: barcode
     name: Barcode || Barkod
     sub: dig-id
@@ -334,7 +359,11 @@ items:
       measuredBy:
         - price-accuracy
     src:
+      - li-glossary
       - gs1-standards
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Global article identification number (GTIN)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Global article identification number (GTIN)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: sku
     name: Stock Keeping Unit || Stok tutma birimi
     abbr: SKU
@@ -393,7 +422,11 @@ items:
       measuredBy:
         - dock-to-stock-time
     src:
+      - li-glossary
       - gs1-standards
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'SSCC' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'SSCC' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: master-data
     name: Master Data || Ana veri
     sub: dig-data
@@ -418,6 +451,11 @@ items:
         - product-listing-process
       measuredBy:
         - first-pass-yield
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Master data' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Master data' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: real-time-tracking
     name: Real-Time Tracking || Gerçek zamanlı takip
     sub: dig-data
@@ -443,6 +481,11 @@ items:
         - internet-of-things
       measuredBy:
         - on-time-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Real-Time Locating System' and 'Track & Trace' entries in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Real-Time Locating System' ve 'Track & Trace' maddeleriyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: internet-of-things
     name: Internet of Things || Nesnelerin interneti
     abbr: IoT
@@ -496,6 +539,11 @@ items:
         - exception-management
       measuredBy:
         - otif
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Supply Chain Control Tower' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Supply Chain Control Tower' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: business-intelligence
     name: Business Intelligence || İş zekâsı
     abbr: BI
@@ -659,6 +707,11 @@ items:
         - warehouse-design
       measuredBy:
         - throughput
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Digital Twin' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Digital Twin' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: rpa
     name: Robotic Process Automation || Robotik süreç otomasyonu
     abbr: RPA
@@ -684,6 +737,11 @@ items:
         - process-automation
       measuredBy:
         - first-pass-yield
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Robotic Process Automation (RPA)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Robotic Process Automation (RPA)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: robotics
     name: Warehouse Robotics || Depo robotları
     category: mhe
@@ -741,6 +799,11 @@ items:
       measuredBy:
         - throughput
         - return-on-investment-kpi
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Automation' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Automation' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: material-handling
     name: Material Handling || Malzeme elleçleme
     category: mhe

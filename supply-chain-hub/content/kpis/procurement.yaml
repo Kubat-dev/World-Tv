@@ -28,6 +28,11 @@ items:
         - supplier-performance
         - supplier-lead-time
         - otif
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Supplier adherence to delivery dates' entry in the LogisticsInnovation glossary. The glossary counts deliveries, this page counts order lines. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Supplier adherence to delivery dates' maddesiyle karşılaştırıldı. Sözlük teslimatları, bu sayfa sipariş satırlarını sayar. Hedef ve öneriler bize aittir."
   - slug: supplier-defect-rate
     name: Supplier Defect Rate || Tedarikçi hata oranı
     category: procurement
@@ -57,6 +62,11 @@ items:
         - supplier-evaluation
         - quality-control
         - corrective-action
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Error ppm (parts per million)' entry in the LogisticsInnovation glossary. The glossary states it per million, this page as a percentage. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Error ppm (parts per million)' maddesiyle karşılaştırıldı. Sözlük milyonda, bu sayfa yüzde olarak verir. Hedef ve öneriler bize aittir."
   - slug: purchase-price-variance
     name: Purchase Price Variance || Satın alma fiyat farkı
     abbr: PPV
@@ -86,6 +96,11 @@ items:
       related:
         - cost-reduction
         - spend-analysis
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Purchase price variance (price variance)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Purchase price variance (price variance)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: procurement-savings-rate
     name: Procurement Savings Rate || Satın alma tasarruf oranı
     category: procurement
@@ -112,6 +127,11 @@ items:
         - cost-reduction
         - cost-avoidance
         - strategic-sourcing
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Savings rate (purchasing negotiation)' entry in the LogisticsInnovation glossary. The glossary takes the first offer as the baseline. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Savings rate (purchasing negotiation)' maddesiyle karşılaştırıldı. Sözlük başlangıç değeri olarak ilk teklifi alır. Hedef ve öneriler bize aittir."
   - slug: purchase-order-cycle-time
     name: Purchase Order Cycle Time || Satın alma siparişi çevrim süresi
     category: procurement
@@ -138,6 +158,11 @@ items:
         - purchase-order
         - purchasing
         - lead-time
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Order cycle time' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Order cycle time' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: contract-compliance
     name: Contract Compliance Rate || Sözleşmeli alım oranı
     category: procurement
@@ -220,6 +245,11 @@ items:
         - spend-analysis
         - procurement
         - contract-compliance
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Spend under Management' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Spend under Management' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: supplier-fill-rate
     name: Supplier Fill Rate || Tedarikçi karşılama oranı
     category: procurement

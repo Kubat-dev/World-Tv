@@ -32,6 +32,11 @@ items:
       dependsOn:
         - delivery-window
         - route-planning
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'On-time delivery' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'On-time delivery' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: vehicle-fill-rate
     name: Vehicle Utilization || Araç doluluk oranı
     category: transport
@@ -77,6 +82,11 @@ items:
       usedIn:
         - loading
         - route-planning
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Cargo capacity utilization rate (truck)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Cargo capacity utilization rate (truck)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: cube-utilization
     name: Cube Utilization || Hacim kullanım oranı
     category: transport
@@ -107,6 +117,11 @@ items:
         - pallet-utilization
       usedIn:
         - loading
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Vehicle utilization rate (volume)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Vehicle utilization rate (volume)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: weight-utilization
     name: Weight Utilization || Ağırlık kullanım oranı
     category: transport
@@ -136,6 +151,11 @@ items:
         - vehicle-fill-rate
       usedIn:
         - loading
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Vehicle occupancy rate (weight)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Vehicle occupancy rate (weight)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: pallet-utilization
     name: Pallet Utilization || Palet doluluk oranı
     category: transport
@@ -193,6 +213,11 @@ items:
         - empty-miles
         - backhaul
         - fuel-efficiency
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Empty mileage percentage' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Empty mileage percentage' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: cost-per-delivery
     name: Cost per Delivery || Teslimat başına maliyet
     category: performance
@@ -218,6 +243,11 @@ items:
         - cost-per-km
         - first-attempt-delivery
         - last-mile-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Cost per delivery stop' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Cost per delivery stop' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: cost-per-km
     name: Cost per Kilometre || Kilometre başına maliyet
     category: performance
@@ -243,6 +273,11 @@ items:
         - fuel-efficiency
         - cost-per-delivery
         - transportation-cost
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Freight costs per kilometer' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Freight costs per kilometer' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: fuel-consumption
     name: Fuel Consumption per 100 km || 100 km'de yakıt tüketimi
     category: transport
@@ -270,6 +305,11 @@ items:
         - cost-per-km
       measuredBy:
         - telematics
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Fuel consumption per 100 km' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Fuel consumption per 100 km' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: fleet-availability
     name: Fleet Availability || Filo hazır bulunma oranı
     category: transport
@@ -302,6 +342,11 @@ items:
         - mtbf
         - mttr
         - preventive-maintenance
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Vehicle availability (fleet)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Vehicle availability (fleet)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: detention-time
     name: Detention Time || Bekletme süresi
     category: transport
@@ -358,6 +403,11 @@ items:
         - on-time-delivery
       usedIn:
         - last-mile-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'First-delivery rate' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'First-delivery rate' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: stops-per-route
     name: Stops per Route || Rota başına durak
     category: transport
@@ -409,3 +459,8 @@ items:
       related:
         - sustainable-supply-chain
         - vehicle-fill-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'CO2 emissions per tonne kilometer' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'CO2 emissions per tonne kilometer' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."

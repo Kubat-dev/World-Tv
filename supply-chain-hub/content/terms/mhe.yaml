@@ -47,6 +47,7 @@ items:
       confused:
         - counterbalance-forklift
     src:
+      - li-glossary
       - osha-pit
       - mhi-glossary
     equipment:
@@ -66,6 +67,9 @@ items:
         efficiency: High for putaway and retrieval || Yerleştirme ve almada yüksek
         cost: Medium to high || Orta-yüksek
         suits: Indoor pallet warehouse with selective racks || Sırt sırta raflı kapalı palet deposu
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'reach truck' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'reach truck' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: forklift-truck
     name: Forklift Truck || Forklift (çatallı istif aracı)
     abbr: FLT
@@ -102,6 +106,7 @@ items:
         - occupational-health-safety
         - material-handling
     src:
+      - li-glossary
       - osha-pit
       - mhi-glossary
     equipment:
@@ -117,6 +122,9 @@ items:
         capacity: About 1 t to more than 10 t || Yaklaşık 1 t ile 10 t üzeri
         height: Depends on mast || Direğe göre değişir
         suits: All palletised operations || Tüm paletli operasyonlar
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Forklift' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Forklift' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: counterbalance-forklift
     name: Counterbalance Forklift || Denge ağırlıklı forklift
     sub: mhe-trucks
@@ -206,6 +214,7 @@ items:
       measuredBy:
         - space-utilization
     src:
+      - li-glossary
       - osha-pit
       - mhi-glossary
     equipment:
@@ -224,6 +233,9 @@ items:
         efficiency: High for full pallets in high racks || Yüksek raflarda tam palette yüksek
         cost: High, plus floor and guidance || Yüksek; zemin ve kılavuz ek maliyet
         suits: High-bay warehouse with costly land || Arsası pahalı yüksek depo
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'narrow aisle bearing' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'narrow aisle bearing' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: order-picker-truck
     name: Order Picker Truck || Sipariş toplama aracı
     sub: mhe-trucks
@@ -254,6 +266,7 @@ items:
       confused:
         - picking
     src:
+      - li-glossary
       - osha-pit
       - mhi-glossary
     equipment:
@@ -271,6 +284,9 @@ items:
         efficiency: High for case picking || Koli toplamada yüksek
         cost: Medium || Orta
         suits: Case and piece picking from racks || Raftan koli ve adet toplama
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Low-lift order picker' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Low-lift order picker' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: pallet-truck
     name: Pallet Truck || Transpalet
     abbr: PT
@@ -304,6 +320,7 @@ items:
       measuredBy:
         - equipment-utilization
     src:
+      - li-glossary
       - mhi-glossary
     equipment:
       group: pallet
@@ -318,6 +335,9 @@ items:
         maneuver: Very high || Çok yüksek
         cost: Very low to low || Çok düşük-düşük
         suits: Short floor moves || Kısa zemin taşımaları
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'low-lift pallet truck' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'low-lift pallet truck' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: hand-pallet-truck
     name: Hand Pallet Truck || Manuel transpalet
     abbr: HPT
@@ -348,6 +368,7 @@ items:
       measuredBy:
         - damage-rate
     src:
+      - li-glossary
       - mhi-glossary
     equipment:
       group: pallet
@@ -363,6 +384,9 @@ items:
         efficiency: Low over distance || Uzun mesafede düşük
         cost: Very low || Çok düşük
         suits: Small stores, delivery vehicles || Küçük mağaza, dağıtım aracı
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'low-lift pallet truck' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'low-lift pallet truck' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: electric-pallet-truck
     name: Electric Pallet Truck || Akülü transpalet
     abbr: EPT
@@ -397,6 +421,7 @@ items:
       measuredBy:
         - equipment-utilization
     src:
+      - li-glossary
       - osha-pit
       - mhi-glossary
     equipment:
@@ -414,6 +439,9 @@ items:
         efficiency: High for horizontal moves || Yatay taşımada yüksek
         cost: Low to medium || Düşük-orta
         suits: Docks, cross-docks, large stores || Rampa, çapraz sevkiyat, büyük mağaza
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'low-lift pallet truck' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'low-lift pallet truck' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: stacker
     name: Stacker || İstif makinesi
     sub: mhe-pallet
@@ -445,6 +473,7 @@ items:
       dependsOn:
         - racking-system
     src:
+      - li-glossary
       - mhi-glossary
     equipment:
       group: pallet
@@ -461,6 +490,9 @@ items:
         efficiency: Low to medium || Düşük-orta
         cost: Low || Düşük
         suits: Small warehouse, store back room || Küçük depo, mağaza arka alanı
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Pallet truck' entry (German: Hochhubwagen, a truck with a mast) in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Pallet truck' (Almancası Hochhubwagen, direkli araç) maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: electric-stacker
     name: Electric Stacker || Akülü istif makinesi
     sub: mhe-pallet
@@ -489,6 +521,7 @@ items:
         - putaway
         - replenishment
     src:
+      - li-glossary
       - mhi-glossary
     equipment:
       group: pallet
@@ -505,6 +538,9 @@ items:
         efficiency: Medium || Orta
         cost: Low to medium || Düşük-orta
         suits: Medium-volume warehouse || Orta hacimli depo
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Pallet truck' entry (German: Hochhubwagen, a truck with a mast) in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Pallet truck' (Almancası Hochhubwagen, direkli araç) maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: side-loader
     name: Side Loader || Yandan yüklemeli forklift
     sub: mhe-trucks
@@ -584,6 +620,7 @@ items:
       measuredBy:
         - equipment-utilization
     src:
+      - li-glossary
       - osha-pit
       - mhi-glossary
     equipment:
@@ -600,6 +637,9 @@ items:
         efficiency: High on fixed routes || Sabit rotada yüksek
         cost: Low to medium || Düşük-orta
         suits: Line supply, long distances || Hat besleme, uzun mesafe
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Electric tug' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Electric tug' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: agv
     name: Automated Guided Vehicle || Otomatik yönlendirmeli araç
     abbr: AGV
@@ -633,6 +673,7 @@ items:
       measuredBy:
         - equipment-utilization
     src:
+      - li-glossary
       - mhi-glossary
     equipment:
       group: robotic
@@ -648,6 +689,9 @@ items:
         efficiency: High for repeated routes || Tekrarlı rotada yüksek
         cost: High || Yüksek
         suits: Stable high-volume flows || İstikrarlı yüksek hacimli akışlar
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'AGV (Automated Guided Vehicle)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'AGV (Automated Guided Vehicle)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: amr
     name: Autonomous Mobile Robot || Otonom mobil robot
     abbr: AMR
@@ -681,6 +725,7 @@ items:
       measuredBy:
         - picking-productivity
     src:
+      - li-glossary
       - mhi-glossary
     equipment:
       group: robotic
@@ -696,6 +741,9 @@ items:
         efficiency: High where walking dominates || Yürümenin ağır bastığı yerde yüksek
         cost: Medium to high, rental exists || Orta-yüksek, kiralama mümkün
         suits: Changing piece-picking operations || Değişken adet toplama operasyonları
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Autonomous mobile robot' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Autonomous mobile robot' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: conveyor-system
     name: Conveyor System || Konveyör sistemi
     sub: mhe-conveyor
@@ -725,6 +773,7 @@ items:
         - throughput
         - mtbf
     src:
+      - li-glossary
       - mhi-glossary
     equipment:
       group: conveyor
@@ -739,6 +788,9 @@ items:
         efficiency: Very high on steady flow || Sabit akışta çok yüksek
         cost: High || Yüksek
         suits: High volume with stable routes || Rotası istikrarlı yüksek hacim
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Continuous conveyor' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Continuous conveyor' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: sortation-system
     name: Sortation System || Otomatik ayrıştırma sistemi
     sub: mhe-conveyor
@@ -772,6 +824,7 @@ items:
       measuredBy:
         - throughput
     src:
+      - li-glossary
       - mhi-glossary
     equipment:
       group: conveyor
@@ -785,6 +838,9 @@ items:
         efficiency: Very high || Çok yüksek
         cost: Very high || Çok yüksek
         suits: Parcel hubs, large fulfilment centres || Kargo merkezleri, büyük sipariş merkezleri
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'sorter' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'sorter' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: vertical-lift-module
     name: Vertical Lift Module || Dikey depolama asansörü
     abbr: VLM
@@ -815,6 +871,7 @@ items:
       measuredBy:
         - space-utilization
     src:
+      - li-glossary
       - mhi-glossary
     equipment:
       group: automated
@@ -830,6 +887,9 @@ items:
         efficiency: Medium to high || Orta-yüksek
         cost: Medium to high || Orta-yüksek
         suits: Small parts and tools || Küçük parça ve takım
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Vertical lift system (storage lift)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Vertical lift system (storage lift)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: as-rs
     name: Automated Storage and Retrieval System || Otomatik depolama ve geri alma sistemi
     abbr: AS/RS
@@ -868,6 +928,7 @@ items:
         - space-utilization
         - mtbf
     src:
+      - li-glossary
       - mhi-glossary
     equipment:
       group: automated
@@ -884,6 +945,9 @@ items:
         efficiency: High and constant || Yüksek ve sabit
         cost: Very high || Çok yüksek
         suits: High volume with costly land or cold storage || Arsası pahalı ya da soğuk, yüksek hacimli depo
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Storage and retrieval machine' and 'High-bay warehouse' entries in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Storage and retrieval machine' ve 'High-bay warehouse' maddeleriyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: shuttle-system
     name: Shuttle System || Mekik sistemi
     sub: mhe-automation
@@ -915,6 +979,7 @@ items:
       measuredBy:
         - throughput
     src:
+      - li-glossary
       - mhi-glossary
     equipment:
       group: automated
@@ -929,6 +994,9 @@ items:
         efficiency: Very high || Çok yüksek
         cost: Very high || Çok yüksek
         suits: High-volume piece picking || Yüksek hacimli adet toplama
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Shuttle storage' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Shuttle storage' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: pallet-shuttle
     name: Pallet Shuttle || Palet mekiği
     sub: mhe-automation
@@ -964,6 +1032,7 @@ items:
       related:
         - reach-truck
     src:
+      - li-glossary
       - mhi-glossary
     equipment:
       group: storage
@@ -977,6 +1046,9 @@ items:
         efficiency: High for many equal pallets || Aynı üründen çok palette yüksek
         cost: Medium to high || Orta-yüksek
         suits: Few items, many pallets each || Az çeşit, çeşit başına çok palet
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Pallet shuttle' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Pallet shuttle' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: mini-load-system
     name: Mini Load System || Mini yük depolama sistemi
     sub: mhe-automation
@@ -1006,6 +1078,7 @@ items:
       measuredBy:
         - throughput
     src:
+      - li-glossary
       - mhi-glossary
     equipment:
       group: automated
@@ -1020,6 +1093,9 @@ items:
         efficiency: High || Yüksek
         cost: High || Yüksek
         suits: Small goods, kitting || Küçük ürün, kitleme
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'AKL (Automated Small Parts Warehouse)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'AKL (Automated Small Parts Warehouse)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: telescopic-conveyor
     name: Telescopic Conveyor || Teleskopik konveyör
     sub: mhe-dock
@@ -1092,6 +1168,7 @@ items:
       measuredBy:
         - truck-turnaround-time
     src:
+      - li-glossary
       - mhi-glossary
     equipment:
       group: dock
@@ -1105,6 +1182,9 @@ items:
         height: Covers about ±0.3 m || Yaklaşık ±0,3 m farkı karşılar
         cost: Medium || Orta
         suits: Every busy loading door || Her yoğun yükleme kapısı
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Loading bridge' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Loading bridge' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: dock-shelter
     name: Dock Shelter || Rampa körüğü
     sub: mhe-dock
@@ -1272,6 +1352,7 @@ items:
       measuredBy:
         - picking-accuracy
     src:
+      - li-glossary
       - gs1-standards
     equipment:
       group: technology
@@ -1284,3 +1365,6 @@ items:
         efficiency: High || Yüksek
         cost: Low || Düşük
         suits: Every stock movement || Her stok hareketi
+    verified:
+      date: "2027-01-02"
+      note: "Reading barcodes and passing the data to a system compared with the 'Mobile Data Collection (MDE)' entry in the LogisticsInnovation glossary. The other sections are our own. || Barkod okuma ve veriyi sisteme aktarma, LogisticsInnovation sözlüğünün 'Mobile Data Collection (MDE)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."

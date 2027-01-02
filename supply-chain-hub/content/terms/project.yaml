@@ -255,6 +255,11 @@ items:
         - post-implementation-review
       measuredBy:
         - schedule-adherence
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Go-live (logistics system)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Go-live (logistics system)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: post-implementation-review
     name: Post-Implementation Review || Uygulama sonrası değerlendirme
     abbr: PIR

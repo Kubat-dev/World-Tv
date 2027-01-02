@@ -118,6 +118,11 @@ items:
         - markdown
         - assortment-planning
         - inventory-turnover
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Sell-through rate' entry in the LogisticsInnovation glossary. The glossary adds opening stock to the received quantity; the two agree when opening stock is zero. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Sell-through rate' maddesiyle karşılaştırıldı. Sözlük, gelen miktara dönem başı stokunu da ekler; dönem başı stoku sıfırsa ikisi aynıdır. Hedef ve öneriler bize aittir."
   - slug: markdown-rate
     name: Markdown Rate || İndirim oranı
     category: retail
@@ -198,6 +203,11 @@ items:
       related:
         - average-basket-value
         - store-productivity
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Conversion rate (checkout)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Conversion rate (checkout)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: price-accuracy
     name: Price Accuracy || Fiyat doğruluğu
     category: retail

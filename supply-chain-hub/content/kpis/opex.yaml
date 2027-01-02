@@ -45,7 +45,11 @@ items:
       partOf:
         - tpm
     src:
+      - li-glossary
       - iso-22400
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Overall Equipment Effectiveness (OEE)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Overall Equipment Effectiveness (OEE)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: takt-time-kpi
     name: Takt Time Calculation || Takt süresi hesaplaması
     category: opex
@@ -130,6 +134,11 @@ items:
         - bottleneck-analysis
         - throughput
         - equipment-utilization
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Capacity utilization (production)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Capacity utilization (production)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: throughput
     name: Throughput || İş çıkış hızı
     category: performance
@@ -158,7 +167,11 @@ items:
         - bottleneck-analysis
         - cycle-time
     src:
+      - li-glossary
       - lean-lexicon
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'throughput' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'throughput' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: schedule-adherence
     name: Schedule Adherence || Plana uyum oranı
     category: opex
@@ -216,7 +229,11 @@ items:
       usedIn:
         - tpm
     src:
+      - li-glossary
       - iso-22400
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Mean Time Between Failures (MTBF)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Mean Time Between Failures (MTBF)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: mttr
     name: Mean Time To Repair || Ortalama onarım süresi
     abbr: MTTR
@@ -244,7 +261,11 @@ items:
         - mtbf
         - fleet-availability
     src:
+      - li-glossary
       - iso-22400
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Mean Time To Repair (MTTR)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Mean Time To Repair (MTTR)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: kaizen-implementation-rate
     name: Suggestion Implementation Rate || Öneri uygulama oranı
     category: opex
@@ -304,4 +325,8 @@ items:
       related:
         - supplier-defect-rate
     src:
+      - li-glossary
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the 'Complaint Rate Per Million (DPMO)' entry in the LogisticsInnovation glossary. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Complaint Rate Per Million (DPMO)' maddesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."

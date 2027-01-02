@@ -28,6 +28,11 @@ items:
       measuredBy:
         - stops-per-route
         - on-time-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Tour planning' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Tour planning' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: route-optimization
     name: Route Optimization || Rota optimizasyonu
     sub: trn-planning
@@ -54,6 +59,11 @@ items:
       measuredBy:
         - cost-per-km
         - empty-miles-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Routing algorithm (tour planning)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Routing algorithm (tour planning)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: vehicle-routing-problem
     name: Vehicle Routing Problem || Araç rotalama problemi
     abbr: VRP
@@ -108,6 +118,11 @@ items:
         - dock-scheduling
       measuredBy:
         - on-time-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Delivery time window' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Delivery time window' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: transit-time
     name: Transit Time || Taşıma (yol) süresi
     sub: trn-planning
@@ -166,6 +181,11 @@ items:
       measuredBy:
         - empty-miles-rate
         - co2-per-tonne-km
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Empty run' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Empty run' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: backhaul
     name: Backhaul || Dönüş yükü
     sub: trn-planning
@@ -222,6 +242,11 @@ items:
       measuredBy:
         - fleet-availability
         - cost-per-km
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Fleet Manager' and 'Fleet management software' entries in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Fleet Manager' ve 'Fleet management software' maddeleriyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: fleet-productivity
     name: Fleet Productivity || Filo verimliliği
     sub: trn-fleet
@@ -294,6 +319,11 @@ items:
         - fleet-management
       measuredBy:
         - fuel-consumption
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Telematics (vehicle telematics)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Telematics (vehicle telematics)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: gps-tracking
     name: GPS Tracking || GPS takibi
     sub: trn-fleet
@@ -320,6 +350,11 @@ items:
         - eta
       measuredBy:
         - on-time-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Percentage of GPS-tracked shipments' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Percentage of GPS-tracked shipments' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: driver-management
     name: Driver Management || Sürücü yönetimi
     sub: trn-fleet

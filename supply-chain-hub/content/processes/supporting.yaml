@@ -94,6 +94,11 @@ items:
         - reverse-logistics
       measuredBy:
         - return-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Reverse Logistics' and 'Reprocessing center (returns)' entries in the LogisticsInnovation glossary. The controls, risks and advice are our own. || Tanım, LogisticsInnovation sözlüğünün 'Reverse Logistics' ve 'Reprocessing center (returns)' maddeleriyle karşılaştırıldı. Kontroller, riskler ve öneriler bize aittir."
   - slug: cross-docking-process
     name: Cross-Docking Process || Çapraz Sevkiyat Süreci
     category: logistics
@@ -138,6 +143,11 @@ items:
       measuredBy:
         - truck-turnaround-time
         - cost-per-pallet
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Cross-docking' entry in the LogisticsInnovation glossary. The controls, risks and advice are our own. || Tanım, LogisticsInnovation sözlüğünün 'Cross-docking' maddesiyle karşılaştırıldı. Kontroller, riskler ve öneriler bize aittir."
   - slug: procure-to-pay-process
     name: Procure-to-Pay Process || Satın Almadan Ödemeye Süreci
     abbr: P2P
@@ -245,6 +255,11 @@ items:
       measuredBy:
         - order-cycle-time
         - cash-conversion-cycle
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and steps compared with the 'Order-to-Cash' entry in the LogisticsInnovation glossary. The controls, risks and advice are our own. || Tanım ve adımlar, LogisticsInnovation sözlüğünün 'Order-to-Cash' maddesiyle karşılaştırıldı. Kontroller, riskler ve öneriler bize aittir."
   - slug: sales-operations-planning-process
     name: S&OP Process || S&OP Süreci
     category: scm
@@ -291,6 +306,11 @@ items:
       measuredBy:
         - forecast-accuracy
         - forecast-bias
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and the demand, supply, reconciliation and executive steps compared with the 'Sales and Operations Planning (S&OP)' entry in the LogisticsInnovation glossary. The data review step was not. The controls, risks and advice are our own. || Tanım ile talep, tedarik, uzlaştırma ve yönetim adımları, LogisticsInnovation sözlüğünün 'Sales and Operations Planning (S&OP)' maddesiyle karşılaştırıldı. Veri gözden geçirme adımı karşılaştırılmadı. Kontroller, riskler ve öneriler bize aittir."
   - slug: supplier-selection-process
     name: Supplier Selection Process || Tedarikçi Seçim Süreci
     category: procurement
@@ -336,6 +356,11 @@ items:
         - supplier-selection
       measuredBy:
         - procurement-savings-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and steps compared with the 'Supplier selection process' entry in the LogisticsInnovation glossary. The controls, risks and advice are our own. || Tanım ve adımlar, LogisticsInnovation sözlüğünün 'Supplier selection process' maddesiyle karşılaştırıldı. Kontroller, riskler ve öneriler bize aittir."
   - slug: supplier-onboarding-process
     name: Supplier Onboarding Process || Tedarikçi Devreye Alma Süreci
     category: procurement
@@ -572,6 +597,11 @@ items:
       measuredBy:
         - first-attempt-delivery
         - cost-per-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Last mile distribution' entry in the LogisticsInnovation glossary. The controls, risks and advice are our own. || Tanım, LogisticsInnovation sözlüğünün 'Last mile distribution' maddesiyle karşılaştırıldı. Kontroller, riskler ve öneriler bize aittir."
   - slug: ecommerce-fulfillment-process
     name: E-Commerce Fulfillment Process || E-Ticaret Sipariş Karşılama Süreci
     category: retail
@@ -713,6 +743,11 @@ items:
       measuredBy:
         - temperature-compliance
         - expiry-loss-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Cold chain' entry in the LogisticsInnovation glossary. The controls, risks and advice are our own. || Tanım, LogisticsInnovation sözlüğünün 'Cold chain' maddesiyle karşılaştırıldı. Kontroller, riskler ve öneriler bize aittir."
   - slug: recall-process
     name: Product Recall Process || Ürün Geri Çağırma Süreci
     category: quality
@@ -760,6 +795,11 @@ items:
         - lot-tracking
       measuredBy:
         - complaint-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The steps as used for medicines compared with the 'Recall Management (Pharmaceuticals)' entry in the LogisticsInnovation glossary. Other products were not. The controls, risks and advice are our own. || İlaçlarda uygulanan adımlar, LogisticsInnovation sözlüğünün 'Recall Management (Pharmaceuticals)' maddesiyle karşılaştırıldı. Diğer ürünler karşılaştırılmadı. Kontroller, riskler ve öneriler bize aittir."
   - slug: incident-management-process
     name: Safety Incident Process || İş Kazası ve Olay Yönetimi Süreci
     category: quality

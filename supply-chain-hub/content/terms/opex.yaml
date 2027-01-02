@@ -149,6 +149,11 @@ items:
         - process-standardization
       measuredBy:
         - return-on-investment-kpi
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Automation' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Automation' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: process-mapping
     name: Process Mapping || Süreç haritalama
     sub: opx-process
@@ -203,6 +208,11 @@ items:
       measuredBy:
         - throughput
         - capacity-utilization
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Bottleneck analysis (logistics system)' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Bottleneck analysis (logistics system)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: takt-time
     name: Takt Time || Takt süresi
     sub: opx-flow
@@ -260,7 +270,11 @@ items:
       measuredBy:
         - labor-productivity
     src:
+      - li-glossary
       - lean-lexicon
+    verified:
+      date: "2027-01-02"
+      note: "Cycle time as actual processing time, as opposed to takt time, compared with the 'Cycle time' entry in the LogisticsInnovation glossary. The other sections are our own. || Çevrim süresinin gerçek işlem süresi olduğu ve takt süresinden farkı, LogisticsInnovation sözlüğünün 'Cycle time' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: lead-time
     name: Lead Time || Akış / temin süresi
     sub: opx-flow

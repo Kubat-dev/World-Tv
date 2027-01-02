@@ -43,7 +43,7 @@ Yönetim paneli `/tr/admin` adresindedir. `ADMIN_PASSWORD` (en az 8 karakter) ve
 
 Doğrulanmış bir metin değişirse panel, doğrulama yenilenmeden ya da kaldırılmadan kaydetmez.
 
-**Şu an 555 kaydın 121'i "Doğrulanmış", 434'ü "Kaynak bekliyor" durumunda.** Doğrulananlar CIPS, FHWA, NIST, Lean Enterprise Institute, CSCMP ve FAO sayfalarıyla karşılaştırıldı; çoğunda yalnızca tanım karşılaştırıldı, neyin karşılaştırıldığı kaydın sayfasında yazar. Diğer sayfalardaki kaynak listesi, metnin karşılaştırılacağı yerleri gösterir; karşılaştırıldığı anlamına gelmez.
+**Şu an 555 kaydın 344'ü "Doğrulanmış", 211'i "Kaynak bekliyor" durumunda.** Doğrulananlar CIPS, FHWA, NIST, Lean Enterprise Institute, CSCMP ve FAO sayfaları ile LogisticsInnovation lojistik sözlüğüyle karşılaştırıldı. 223 kaydın dayanağı yalnızca bu son sözlüktür; İsviçreli bir lojistik yayınının hazırladığı editoryal bir kaynaktır, standart değildir. Kayıtların çoğunda yalnızca tanım karşılaştırıldı, neyin karşılaştırıldığı kaydın sayfasında yazar. Diğer sayfalardaki kaynak listesi, metnin karşılaştırılacağı yerleri gösterir; karşılaştırıldığı anlamına gelmez.
 
 ## Modüller
 
@@ -60,7 +60,7 @@ Doğrulanmış bir metin değişirse panel, doğrulama yenilenmeden ya da kaldı
 
 ### Kalan işler
 
-- Kalan 543 kaydı kaynaklarla karşılaştırmak. 1 Ocak 2027 denemesinde ISO siteye otomatik erişimi reddetti, Wikipedia istek sınırı koydu, CSCMP sözlüğünün PDF'i yayından kalkmıştı. ASCM, MHI, ASQ, GS1 ve CIPS siteleri geliştirme ortamının ağ izinlerinde kapalıydı.
+- Kalan 211 kaydı kaynaklarla karşılaştırmak. ISO, GS1, ASQ, OSHA, UNECE, EUR-Lex ve BLS siteleri otomatik erişimi reddediyor; Lean Enterprise Institute sözlüğünün çoğu sayfası bakımda. Bu kaynakların bir kişi tarafından açılıp karşılaştırılması gerekir.
 - Kullanıcı hesapları: favori ve eğitim ilerlemesini cihazlar arasında taşımak, yöneticilere ayrı yetki vermek
 - Kurumlar ve kısaltma anlamları için panel ekranı (şimdilik `content/organizations.yaml` ve `content/abbreviations.yaml`)
 - Terim sayısını 325'ten 10.000'e doğru artırmak

@@ -107,6 +107,11 @@ items:
         - supplier-selection-process
       measuredBy:
         - supplier-defect-rate
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: supplier-evaluation
     name: Supplier Evaluation || Tedarikçi değerlendirme
     sub: prc-supplier
@@ -133,7 +138,11 @@ items:
         - supplier-on-time-delivery
         - supplier-defect-rate
     src:
+      - cips-glossary
       - cips-knowledge
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: supplier-performance
     name: Supplier Performance || Tedarikçi performansı
     sub: prc-supplier
@@ -183,7 +192,11 @@ items:
       measuredBy:
         - supplier-lead-time-variability
     src:
+      - cips-glossary
       - cips-knowledge
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: request-for-quotation
     name: Request for Quotation || Fiyat teklifi talebi
     abbr: RFQ
@@ -213,7 +226,11 @@ items:
       measuredBy:
         - procurement-savings-rate
     src:
+      - cips-glossary
       - cips-knowledge
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: request-for-proposal
     name: Request for Proposal || Çözüm teklifi talebi
     abbr: RFP
@@ -245,7 +262,11 @@ items:
       measuredBy:
         - contract-compliance
     src:
+      - cips-glossary
       - cips-knowledge
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: request-for-information
     name: Request for Information || Bilgi talebi
     abbr: RFI
@@ -273,7 +294,11 @@ items:
       measuredBy:
         - purchase-order-cycle-time
     src:
+      - cips-glossary
       - cips-knowledge
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: purchase-order
     name: Purchase Order || Satın alma siparişi
     abbr: PO
@@ -298,6 +323,12 @@ items:
         - procure-to-pay-process
       measuredBy:
         - purchase-order-cycle-time
+    src:
+      - cips-glossary
+      - fhwa-freight-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary and the US Federal Highway Administration freight glossary. The other sections are our own. || Tanım, CIPS sözlüğü ve ABD Federal Karayolu İdaresi (FHWA) taşımacılık sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: three-way-match
     name: Three-Way Match || Üçlü eşleştirme
     sub: prc-cost
@@ -321,6 +352,11 @@ items:
         - procure-to-pay-process
       measuredBy:
         - purchase-price-variance
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: contract-management
     name: Contract Management || Sözleşme yönetimi
     sub: prc-cost
@@ -343,7 +379,11 @@ items:
       measuredBy:
         - contract-compliance
     src:
+      - cips-glossary
       - cips-knowledge
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: spend-analysis
     name: Spend Analysis || Harcama analizi
     sub: prc-cost
@@ -366,7 +406,11 @@ items:
       measuredBy:
         - spend-under-management
     src:
+      - cips-glossary
       - cips-knowledge
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: total-cost-of-ownership
     name: Total Cost of Ownership || Toplam sahip olma maliyeti
     abbr: TCO
@@ -392,7 +436,11 @@ items:
       measuredBy:
         - return-on-investment-kpi
     src:
+      - cips-glossary
       - cips-knowledge
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: cost-reduction
     name: Cost Reduction || Maliyet azaltma
     sub: prc-cost
@@ -437,6 +485,11 @@ items:
         - contract-management
       measuredBy:
         - purchase-price-variance
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: supplier-lead-time
     name: Supplier Lead Time || Tedarikçi teslim süresi
     sub: prc-supplier
@@ -460,6 +513,11 @@ items:
         - supplier-performance
       measuredBy:
         - supplier-lead-time-variability
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: supplier-compliance
     name: Supplier Compliance || Tedarikçi uyumu
     sub: prc-supplier

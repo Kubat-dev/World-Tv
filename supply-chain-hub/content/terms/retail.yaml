@@ -532,6 +532,11 @@ items:
         - store-operations
       measuredBy:
         - average-basket-value
+    src:
+      - fhwa-freight-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the US Federal Highway Administration freight glossary. The other sections are our own. || Tanım, ABD Federal Karayolu İdaresi (FHWA) taşımacılık sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: loss-prevention
     name: Loss Prevention || Kayıp önleme
     sub: ret-store
@@ -580,6 +585,11 @@ items:
         - stock-visibility
       measuredBy:
         - order-cycle-time
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: click-and-collect
     name: Click and Collect || Online al, mağazadan teslim al
     abbr: C&C

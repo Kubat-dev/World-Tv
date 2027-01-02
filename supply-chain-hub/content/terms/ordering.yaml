@@ -312,6 +312,11 @@ items:
         - minimum-stock
       measuredBy:
         - days-of-inventory
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: maximum-order-quantity
     name: Maximum Order Quantity || Maksimum sipariş miktarı
     sub: ord-params

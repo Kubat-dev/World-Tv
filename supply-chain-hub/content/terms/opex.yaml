@@ -51,7 +51,11 @@ items:
       measuredBy:
         - kaizen-implementation-rate
     src:
+      - cips-glossary
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: process-optimization
     name: Process Optimization || Süreç optimizasyonu
     sub: opx-process
@@ -172,7 +176,11 @@ items:
       measuredBy:
         - process-cycle-efficiency
     src:
+      - cips-glossary
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: bottleneck-analysis
     name: Bottleneck Analysis || Darboğaz analizi
     sub: opx-flow
@@ -278,7 +286,12 @@ items:
         - order-cycle-time
         - process-cycle-efficiency
     src:
+      - cips-glossary
+      - fhwa-freight-glossary
       - lean-lexicon
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary and the US Federal Highway Administration freight glossary. The other sections are our own. || Tanım, CIPS sözlüğü ve ABD Federal Karayolu İdaresi (FHWA) taşımacılık sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: productivity
     name: Productivity || Verimlilik (üretkenlik)
     sub: opx-flow
@@ -302,6 +315,11 @@ items:
         - capacity-utilization
       measuredBy:
         - labor-productivity
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: efficiency
     name: Efficiency || Etkenlik (kaynak verimi)
     sub: opx-flow
@@ -325,6 +343,11 @@ items:
         - effectiveness
       measuredBy:
         - process-cycle-efficiency
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: effectiveness
     name: Effectiveness || Etkililik
     sub: opx-flow
@@ -349,6 +372,11 @@ items:
         - kpi-management
       measuredBy:
         - otif
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: benchmarking
     name: Benchmarking || Kıyaslama
     sub: opx-process
@@ -371,7 +399,11 @@ items:
       measuredBy:
         - labor-productivity
     src:
+      - cips-glossary
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: best-practice
     name: Best Practice || En iyi uygulama
     sub: opx-process
@@ -416,6 +448,11 @@ items:
         - productivity
       measuredBy:
         - schedule-adherence
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: kpi-management
     name: KPI Management || KPI yönetimi
     sub: opx-process

@@ -77,6 +77,11 @@ items:
         - artificial-intelligence
       measuredBy:
         - cost-per-delivery
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: delivery-window
     name: Delivery Window || Teslimat zaman aralığı
     sub: trn-planning
@@ -129,6 +134,11 @@ items:
         - lead-time
       measuredBy:
         - on-time-delivery
+    src:
+      - fhwa-freight-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the US Federal Highway Administration freight glossary. The other sections are our own. || Tanım, ABD Federal Karayolu İdaresi (FHWA) taşımacılık sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: empty-miles
     name: Empty Miles || Boş kilometre
     sub: trn-planning
@@ -181,6 +191,12 @@ items:
       measuredBy:
         - empty-miles-rate
         - vehicle-fill-rate
+    src:
+      - cips-glossary
+      - fhwa-freight-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary and the US Federal Highway Administration freight glossary. The other sections are our own. || Tanım, CIPS sözlüğü ve ABD Federal Karayolu İdaresi (FHWA) taşımacılık sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: fleet-management
     name: Fleet Management || Filo yönetimi
     sub: trn-fleet
@@ -354,6 +370,11 @@ items:
       measuredBy:
         - mtbf
         - fleet-availability
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: predictive-maintenance
     name: Predictive Maintenance || Kestirimci bakım
     abbr: PdM
@@ -382,3 +403,8 @@ items:
         - predictive-analytics
       measuredBy:
         - mtbf
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."

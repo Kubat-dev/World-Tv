@@ -19,8 +19,12 @@ items:
     example: Training pickers is QA. Weighing finished parcels is QC. || Toplayıcıyı eğitmek QA'dır. Biten paketi tartmak QC'dir.
     guidance: Use what QC finds to improve QA. || QC'nin bulduklarını QA'yı geliştirmek için kullanın.
     src:
+      - cips-glossary
       - iso-9001
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the definitions of both in the CIPS glossary. The table, example and advice are our own. || Aradaki fark, ikisinin CIPS sözlüğündeki tanımlarıyla karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: incident-vs-accident
     name: Incident vs Accident || Incident ve Accident farkı
     category: quality
@@ -82,6 +86,11 @@ items:
         right: Critical, costly machines || Kritik ve pahalı makine
     example: Forklifts are serviced every 500 hours. The main sorter motor is watched by vibration sensors. || Forkliftler 500 saatte bakıma girer. Ana ayrıştırma motoru titreşim sensörüyle izlenir.
     guidance: Plan preventive maintenance everywhere and add predictive methods where a stop is very expensive. || Her yerde önleyici bakımı planlayın; duruşun çok pahalı olduğu yere kestirimci yöntem ekleyin.
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the definitions of both in the CIPS glossary. The table, example and advice are our own. || Aradaki fark, ikisinin CIPS sözlüğündeki tanımlarıyla karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: lot-vs-batch
     name: Lot Tracking vs Batch Management || Lot Tracking ve Batch Management farkı
     category: inventory

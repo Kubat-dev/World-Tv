@@ -23,7 +23,11 @@ items:
       measuredBy:
         - schedule-adherence
     src:
+      - cips-glossary
       - pmi-standards
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: project-charter
     name: Project Charter || Proje başlatma belgesi
     sub: prj-planning
@@ -96,7 +100,11 @@ items:
       measuredBy:
         - training-completion
     src:
+      - cips-glossary
       - pmi-standards
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: governance
     name: Project Governance || Proje yönetişimi
     sub: prj-planning
@@ -144,7 +152,11 @@ items:
       measuredBy:
         - schedule-adherence
     src:
+      - cips-glossary
       - pmi-standards
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: change-management
     name: Change Management || Değişim yönetimi
     sub: prj-delivery
@@ -166,6 +178,11 @@ items:
         - rollout
       measuredBy:
         - training-completion
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: pilot-implementation
     name: Pilot Implementation || Pilot uygulama
     sub: prj-delivery

@@ -188,6 +188,11 @@ items:
       measuredBy:
         - purchase-order-cycle-time
         - contract-compliance
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Start and end of the process compared with the CIPS glossary. The steps, controls and risks are our own. || Sürecin başlangıcı ve bitişi CIPS sözlüğü ile karşılaştırıldı. Adımlar, kontroller ve riskler bize aittir."
   - slug: order-to-cash-process
     name: Order-to-Cash Process || Siparişten Tahsilata Süreci
     abbr: O2C

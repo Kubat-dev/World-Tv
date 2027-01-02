@@ -43,7 +43,7 @@ Yönetim paneli `/tr/admin` adresindedir. `ADMIN_PASSWORD` (en az 8 karakter) ve
 
 Doğrulanmış bir metin değişirse panel, doğrulama yenilenmeden ya da kaldırılmadan kaydetmez.
 
-**Şu an 555 kaydın 12'si "Doğrulanmış", 543'ü "Kaynak bekliyor" durumunda.** Doğrulananlar Lean Enterprise Institute ve CSCMP sayfalarıyla karşılaştırıldı; neyin karşılaştırıldığı kaydın sayfasında yazar. Diğer sayfalardaki kaynak listesi, metnin karşılaştırılacağı yerleri gösterir; karşılaştırıldığı anlamına gelmez.
+**Şu an 555 kaydın 121'i "Doğrulanmış", 434'ü "Kaynak bekliyor" durumunda.** Doğrulananlar CIPS, FHWA, NIST, Lean Enterprise Institute, CSCMP ve FAO sayfalarıyla karşılaştırıldı; çoğunda yalnızca tanım karşılaştırıldı, neyin karşılaştırıldığı kaydın sayfasında yazar. Diğer sayfalardaki kaynak listesi, metnin karşılaştırılacağı yerleri gösterir; karşılaştırıldığı anlamına gelmez.
 
 ## Modüller
 

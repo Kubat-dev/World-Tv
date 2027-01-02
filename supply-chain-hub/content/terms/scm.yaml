@@ -85,6 +85,11 @@ items:
         - hoshin-kanri
       measuredBy:
         - supply-chain-cost-ratio
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: supply-chain-planning
     name: Supply Chain Planning || Tedarik zinciri planlama
     sub: scm-planning
@@ -321,6 +326,11 @@ items:
         - traceability
       measuredBy:
         - otif
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: sales-and-operations-planning
     name: Sales and Operations Planning || Satış ve operasyon planlama
     abbr: S&OP
@@ -352,7 +362,11 @@ items:
       measuredBy:
         - forecast-accuracy
     src:
+      - cips-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Balancing supply and demand in one plan compared with the CIPS glossary; the monthly rhythm was not. The other sections are our own. || Arz ve talebi tek planda dengelemesi CIPS sözlüğü ile karşılaştırıldı; aylık düzeni karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: integrated-business-planning
     name: Integrated Business Planning || Entegre iş planlama
     abbr: IBP
@@ -470,7 +484,11 @@ items:
       measuredBy:
         - supplier-lead-time-variability
     src:
+      - nist-glossary
       - ascm-scor
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the NIST glossary. The other sections are our own. || Tanım, NIST sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: supplier-management
     name: Supplier Management || Tedarikçi yönetimi
     category: procurement

@@ -28,6 +28,11 @@ items:
         - master-data
       measuredBy:
         - order-cycle-time
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: tms
     name: Transportation Management System || Taşıma yönetim sistemi
     abbr: TMS
@@ -58,6 +63,11 @@ items:
       measuredBy:
         - on-time-delivery
         - cost-per-km
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: oms
     name: Order Management System || Sipariş yönetim sistemi
     abbr: OMS
@@ -193,7 +203,11 @@ items:
       measuredBy:
         - purchase-order-cycle-time
     src:
+      - cips-glossary
       - gs1-standards
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: api
     name: Application Programming Interface || Uygulama programlama arayüzü
     abbr: API
@@ -248,7 +262,11 @@ items:
       measuredBy:
         - picking-accuracy
     src:
+      - cips-glossary
       - gs1-standards
+    verified:
+      date: "2027-01-02"
+      note: "Linear barcodes compared with the CIPS glossary; two-dimensional codes were not. The other sections are our own. || Çizgili barkod CIPS sözlüğü ile karşılaştırıldı; iki boyutlu kodlar karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: rfid
     name: Radio Frequency Identification || Radyo frekansı ile tanımlama
     abbr: RFID
@@ -280,7 +298,11 @@ items:
       measuredBy:
         - inventory-accuracy
     src:
+      - cips-glossary
       - gs1-standards
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: gtin
     name: Global Trade Item Number || Küresel ticari ürün numarası
     abbr: GTIN
@@ -337,6 +359,11 @@ items:
         - master-data
       measuredBy:
         - inventory-turnover
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: sscc
     name: Serial Shipping Container Code || Seri sevkiyat birimi kodu
     abbr: SSCC
@@ -441,6 +468,11 @@ items:
         - rfid
       measuredBy:
         - temperature-compliance
+    src:
+      - nist-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the NIST glossary. The other sections are our own. || Tanım, NIST sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: control-tower
     name: Supply Chain Control Tower || Tedarik zinciri kontrol kulesi
     sub: dig-data
@@ -488,6 +520,11 @@ items:
         - big-data
       measuredBy:
         - otif
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: predictive-analytics
     name: Predictive Analytics || Tahmine dayalı analitik
     sub: dig-data
@@ -534,6 +571,11 @@ items:
         - business-intelligence
       measuredBy:
         - forecast-accuracy
+    src:
+      - nist-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the NIST glossary. The other sections are our own. || Tanım, NIST sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: artificial-intelligence
     name: Artificial Intelligence || Yapay zekâ
     abbr: AI
@@ -559,6 +601,11 @@ items:
         - robotics
       measuredBy:
         - forecast-accuracy
+    src:
+      - nist-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the NIST glossary. The other sections are our own. || Tanım, NIST sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: machine-learning
     name: Machine Learning || Makine öğrenmesi
     abbr: ML
@@ -585,6 +632,11 @@ items:
         - algorithm-based-ordering
       measuredBy:
         - forecast-accuracy
+    src:
+      - nist-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the NIST glossary. The other sections are our own. || Tanım, NIST sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: digital-twin
     name: Digital Twin || Dijital ikiz
     sub: dig-data

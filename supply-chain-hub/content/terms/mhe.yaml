@@ -1223,6 +1223,7 @@ items:
       measuredBy:
         - pallet-utilization
     src:
+      - cips-glossary
       - mhi-glossary
       - gs1-standards
     equipment:
@@ -1236,6 +1237,9 @@ items:
         height: About 0.14 m itself || Kendisi yaklaşık 0,14 m
         cost: Very low || Çok düşük
         suits: All unit loads || Tüm birim yükler
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: barcode-scanner
     name: Barcode Scanner || Barkod okuyucu
     sub: mhe-automation

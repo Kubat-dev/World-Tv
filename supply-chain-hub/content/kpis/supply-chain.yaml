@@ -39,7 +39,11 @@ items:
       confused:
         - fill-rate
     src:
+      - cips-glossary
       - ascm-scor
+    verified:
+      date: "2027-01-02"
+      note: "The condition of complete and on time together compared with the CIPS glossary, which does not write out a rate. The target and advice are our own. || Tam ve zamanında koşulunun birlikte aranması CIPS sözlüğü ile karşılaştırıldı; sözlük oran formülü vermez. Hedef ve öneriler bize aittir."
   - slug: fill-rate
     name: Fill Rate || Sipariş karşılama oranı
     category: performance

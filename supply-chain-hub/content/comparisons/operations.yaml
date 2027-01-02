@@ -195,6 +195,11 @@ items:
         right: Balance sheet value || Bilanço değeri
     example: Counting 40 locations a day covers 10,000 in a working year. || Günde 40 göz saymak, bir iş yılında 10.000 gözü kapsar.
     guidance: Prefer cycle counting. Ask your auditor whether it can replace the yearly count. || Cycle counting tercih edin. Yıllık sayımın yerini alıp alamayacağını denetçinize sorun.
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the definitions of both in the CIPS glossary. The table, example and advice are our own. || Aradaki fark, ikisinin CIPS sözlüğündeki tanımlarıyla karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: dead-stock-vs-slow-moving-stock
     name: Dead Stock vs Slow Moving Stock || Dead Stock ve Slow Moving Stock farkı
     category: inventory

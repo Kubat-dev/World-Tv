@@ -57,6 +57,11 @@ items:
         - receiving
       measuredBy:
         - supplier-on-time-delivery
+    src:
+      - fhwa-freight-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the US Federal Highway Administration freight glossary. The other sections are our own. || Tanım, ABD Federal Karayolu İdaresi (FHWA) taşımacılık sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: outbound-logistics
     name: Outbound Logistics || Çıkış lojistiği
     sub: log-flows
@@ -85,6 +90,11 @@ items:
       measuredBy:
         - otif
         - on-time-delivery
+    src:
+      - fhwa-freight-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the US Federal Highway Administration freight glossary. The other sections are our own. || Tanım, ABD Federal Karayolu İdaresi (FHWA) taşımacılık sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: transportation-management
     name: Transportation Management || Taşıma yönetimi
     sub: log-freight
@@ -305,7 +315,11 @@ items:
       usedIn:
         - cross-docking-process
     src:
+      - cips-glossary
       - cscmp-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: direct-shipping
     name: Direct Shipping || Doğrudan sevkiyat
     sub: log-flows
@@ -448,6 +462,11 @@ items:
         - shipping
       measuredBy:
         - transit-time
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: dispatch
     name: Dispatch || Sevk (araç çıkışı)
     sub: log-yard
@@ -657,7 +676,11 @@ items:
         - cost-per-order
         - otif
     src:
+      - fhwa-freight-glossary
       - cscmp-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the US Federal Highway Administration freight glossary. The other sections are our own. || Tanım, ABD Federal Karayolu İdaresi (FHWA) taşımacılık sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: fourth-party-logistics
     name: Fourth Party Logistics || Dördüncü parti lojistik
     abbr: 4PL
@@ -786,6 +809,11 @@ items:
         - direct-shipping
       measuredBy:
         - vehicle-fill-rate
+    src:
+      - fhwa-freight-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the US Federal Highway Administration freight glossary. The other sections are our own. || Tanım, ABD Federal Karayolu İdaresi (FHWA) taşımacılık sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: ltl
     name: Less Than Truckload || Parsiyel yük
     abbr: LTL
@@ -818,6 +846,11 @@ items:
       measuredBy:
         - damage-rate
         - transit-time
+    src:
+      - fhwa-freight-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the US Federal Highway Administration freight glossary. The other sections are our own. || Tanım, ABD Federal Karayolu İdaresi (FHWA) taşımacılık sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: fcl
     name: Full Container Load || Komple konteyner yükü
     abbr: FCL
@@ -874,6 +907,11 @@ items:
         - deconsolidation
       measuredBy:
         - transit-time
+    src:
+      - fhwa-freight-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the US Federal Highway Administration freight glossary. The other sections are our own. || Tanım, ABD Federal Karayolu İdaresi (FHWA) taşımacılık sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: eta
     name: Estimated Time of Arrival || Tahmini varış zamanı
     abbr: ETA
@@ -951,6 +989,11 @@ items:
         - bill-of-lading
       measuredBy:
         - on-time-delivery
+    src:
+      - fhwa-freight-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the US Federal Highway Administration freight glossary. The other sections are our own. || Tanım, ABD Federal Karayolu İdaresi (FHWA) taşımacılık sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: advance-shipping-notice
     name: Advance Shipping Notice || Ön sevkiyat bildirimi
     abbr: ASN
@@ -1014,7 +1057,12 @@ items:
       usedIn:
         - import-process
     src:
+      - cips-glossary
+      - fhwa-freight-glossary
       - cscmp-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Receipt of goods and contract of carriage compared with the CIPS glossary and the US Federal Highway Administration freight glossary; its role as proof of ownership was not. The other sections are our own. || Teslim alma belgesi ve taşıma sözleşmesi olduğu, CIPS sözlüğü ve ABD Federal Karayolu İdaresi (FHWA) taşımacılık sözlüğü ile karşılaştırıldı; mülkiyeti temsil etmesi karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: cmr-consignment-note
     name: CMR Consignment Note || CMR taşıma senedi
     abbr: CMR
@@ -1066,7 +1114,11 @@ items:
       usedIn:
         - import-process
     src:
+      - cips-glossary
       - icc-incoterms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: customs-clearance
     name: Customs Clearance || Gümrükleme
     sub: log-docs
@@ -1092,6 +1144,11 @@ items:
         - import-process
       measuredBy:
         - transit-time
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Import and export clearance compared with the CIPS glossary; transit was not. The other sections are our own. || İthalat ve ihracat işlemleri CIPS sözlüğü ile karşılaştırıldı; transit karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: demurrage
     name: Demurrage || Demuraj (ardiye ve bekleme ücreti)
     sub: log-freight
@@ -1143,4 +1200,9 @@ items:
       measuredBy:
         - return-rate
     src:
+      - cips-glossary
+      - fhwa-freight-glossary
       - cscmp-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary and the US Federal Highway Administration freight glossary. The other sections are our own. || Tanım, CIPS sözlüğü ve ABD Federal Karayolu İdaresi (FHWA) taşımacılık sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."

@@ -28,7 +28,11 @@ items:
         - inventory-turnover
         - inventory-accuracy
     src:
+      - cips-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: stock-accuracy
     name: Stock Accuracy || Stok kayıt tutarlılığı
     sub: inv-control
@@ -136,7 +140,11 @@ items:
         - safety-stock-level
         - service-level
     src:
+      - cips-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: buffer-stock
     name: Buffer Stock || Tampon stok
     sub: inv-levels
@@ -298,7 +306,11 @@ items:
       measuredBy:
         - eoq-level
     src:
+      - cips-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: dead-stock
     name: Dead Stock || Ölü stok
     sub: inv-analysis
@@ -327,6 +339,11 @@ items:
         - markdown
       measuredBy:
         - obsolete-stock-ratio
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: slow-moving-stock
     name: Slow Moving Stock || Yavaş hareket eden stok
     sub: inv-analysis
@@ -495,7 +512,11 @@ items:
         - stockout-rate
         - service-level
     src:
+      - cips-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: out-of-stock
     name: Out of Stock || Stokta yok / raf boş
     abbr: OOS
@@ -525,6 +546,11 @@ items:
         - shelf-replenishment
       measuredBy:
         - on-shelf-availability
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: phantom-inventory
     name: Phantom Inventory || Hayalet stok
     sub: inv-control

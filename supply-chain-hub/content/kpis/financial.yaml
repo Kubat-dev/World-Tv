@@ -146,6 +146,11 @@ items:
       related:
         - payback-period
         - return-on-assets-kpi
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Gain or loss compared with initial cost, as in the CIPS glossary; the glossary does not write out a formula. The target and advice are our own. || Kazanç ya da kaybın ilk maliyete oranlanması CIPS sözlüğü ile karşılaştırıldı; sözlük açık bir formül vermez. Hedef ve öneriler bize aittir."
   - slug: payback-period
     name: Payback Period || Geri ödeme süresi
     category: finance
@@ -170,6 +175,11 @@ items:
       related:
         - return-on-investment-kpi
         - warehouse-automation
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The formula applies it to equal yearly savings. The target and advice are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Formül, tanımı her yıl eşit tasarruf varsayarak uygular. Hedef ve öneriler bize aittir."
   - slug: return-on-assets-kpi
     name: Return on Assets || Aktif kârlılığı
     abbr: ROA
@@ -221,6 +231,11 @@ items:
         - gmroi
       confused:
         - contribution-margin
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Formula compared with gross profit percentage in the CIPS glossary. The target and advice are our own. || Formül, CIPS sözlüğündeki brüt kâr yüzdesiyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: contribution-margin
     name: Contribution Margin || Katkı payı oranı
     category: finance
@@ -271,3 +286,8 @@ items:
       related:
         - working-capital
         - cash-conversion-cycle
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Formula compared with current ratio in the CIPS glossary. The target and advice are our own. || Formül, CIPS sözlüğündeki cari oranla karşılaştırıldı. Hedef ve öneriler bize aittir."

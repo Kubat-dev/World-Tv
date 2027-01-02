@@ -34,7 +34,11 @@ items:
       opposite:
         - shipping
     src:
+      - fhwa-freight-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the US Federal Highway Administration freight glossary. The other sections are our own. || Tanım, ABD Federal Karayolu İdaresi (FHWA) taşımacılık sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: inbound-processing
     name: Inbound Processing || Giriş işleme
     sub: wh-inbound
@@ -193,7 +197,11 @@ items:
       confused:
         - putaway
     src:
+      - cips-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: batch-picking
     name: Batch Picking || Toplu toplama
     sub: wh-picking
@@ -581,7 +589,11 @@ items:
       dependsOn:
         - abc-analysis
     src:
+      - cips-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: physical-inventory
     name: Physical Inventory || Genel stok sayımı
     sub: wh-storage
@@ -611,7 +623,11 @@ items:
       measuredBy:
         - inventory-accuracy
     src:
+      - cips-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: location-management
     name: Location Management || Lokasyon yönetimi
     sub: wh-storage
@@ -840,4 +856,8 @@ items:
         - inventory-accuracy
         - picking-productivity
     src:
+      - cips-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."

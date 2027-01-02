@@ -172,6 +172,11 @@ items:
         right: Several times || Birkaç kez
     example: 28 pallets to one customer go FTL. Four pallets go LTL. || Tek müşteriye 28 palet FTL, dört palet LTL gider.
     guidance: Ask for both prices when the truck would be about half full. || Araç yarı dolu olacaksa iki fiyatı da isteyin.
+    src:
+      - fhwa-freight-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the definitions of both in the US Federal Highway Administration freight glossary. The table, example and advice are our own. || Aradaki fark, ikisinin ABD Federal Karayolu İdaresi (FHWA) taşımacılık sözlüğü içindeki tanımlarıyla karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: fcl-vs-lcl
     name: FCL vs LCL || FCL ve LCL farkı
     category: logistics
@@ -232,7 +237,11 @@ items:
     example: "50,000 cartons by drawing: RFQ. A new returns service: RFP. || Çizime göre 50.000 koli: RFQ. Yeni iade hizmeti: RFP."
     guidance: If you cannot describe exactly what you need, send an RFI or RFP first. || İhtiyacınızı tam tarif edemiyorsanız önce RFI ya da RFP gönderin.
     src:
+      - cips-glossary
       - cips-knowledge
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the definitions of both in the CIPS glossary. The table, example and advice are our own. || Aradaki fark, ikisinin CIPS sözlüğündeki tanımlarıyla karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: cost-reduction-vs-avoidance
     name: Cost Reduction vs Cost Avoidance || Cost Reduction ve Cost Avoidance farkı
     category: procurement

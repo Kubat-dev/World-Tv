@@ -132,7 +132,11 @@ items:
       measuredBy:
         - eoq-level
     src:
+      - cips-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: ordering-cost
     name: Ordering Cost || Sipariş verme maliyeti
     sub: fin-cost
@@ -184,6 +188,11 @@ items:
       measuredBy:
         - cost-per-order
         - contribution-margin
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: cost-optimization
     name: Cost Optimization || Maliyet optimizasyonu
     sub: fin-cost
@@ -229,6 +238,11 @@ items:
       measuredBy:
         - working-capital-ratio
         - cash-conversion-cycle
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: return-on-investment
     name: Return on Investment || Yatırım getirisi
     abbr: ROI
@@ -254,6 +268,11 @@ items:
       measuredBy:
         - return-on-investment-kpi
         - payback-period
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: return-on-assets
     name: Return on Assets || Varlık getirisi
     abbr: ROA

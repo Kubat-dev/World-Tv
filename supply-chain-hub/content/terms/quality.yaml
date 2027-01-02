@@ -30,8 +30,12 @@ items:
         - first-pass-yield
         - audit-score
     src:
+      - cips-glossary
       - iso-9001
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: quality-control
     name: Quality Control || Kalite kontrol
     abbr: QC
@@ -62,7 +66,11 @@ items:
         - damage-rate
         - supplier-defect-rate
     src:
+      - cips-glossary
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: iso-9001
     name: ISO 9001 Quality Management || ISO 9001 kalite yönetimi
     abbr: ISO 9001
@@ -88,7 +96,11 @@ items:
       measuredBy:
         - audit-score
     src:
+      - cips-glossary
       - iso-9001
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: iso-14001
     name: ISO 14001 Environmental Management || ISO 14001 çevre yönetimi
     abbr: ISO 14001
@@ -116,7 +128,11 @@ items:
       measuredBy:
         - co2-per-tonne-km
     src:
+      - cips-glossary
       - iso-14001
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: iso-45001
     name: ISO 45001 Occupational Health and Safety || ISO 45001 iş sağlığı ve güvenliği
     abbr: ISO 45001
@@ -198,7 +214,11 @@ items:
       measuredBy:
         - incident-rate
     src:
+      - cips-glossary
       - iso-45001
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: near-miss
     name: Near Miss || Ramak kala
     sub: qua-safety
@@ -304,7 +324,11 @@ items:
       measuredBy:
         - first-pass-yield
     src:
+      - cips-glossary
       - iso-9001
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: corrective-action
     name: Corrective Action || Düzeltici faaliyet
     sub: qua-quality
@@ -410,7 +434,11 @@ items:
       measuredBy:
         - audit-score
     src:
+      - cips-glossary
       - iso-9001
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: compliance
     name: Compliance || Uyum
     sub: qua-standards
@@ -433,6 +461,11 @@ items:
         - supplier-compliance
       measuredBy:
         - audit-score
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: haccp
     name: Hazard Analysis and Critical Control Points || Tehlike analizi ve kritik kontrol noktaları
     abbr: HACCP
@@ -459,6 +492,9 @@ items:
         - temperature-compliance
     src:
       - codex-haccp
+    verified:
+      date: "2027-01-02"
+      note: "Definition and the seven principles compared with the Codex HACCP text published by FAO (1997 revision, since updated). The other sections are our own. || Tanım ve yedi ilke, FAO'nun yayımladığı Codex HACCP metniyle (1997 düzenlemesi, sonradan güncellendi) karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: cold-chain-compliance
     name: Cold Chain Compliance || Soğuk zincir uyumu
     sub: qua-standards

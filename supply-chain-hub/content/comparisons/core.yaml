@@ -42,6 +42,11 @@ items:
         right: Goal reached at any price || Ne pahasına olursa olsun hedef
     example: A full truck on the cheapest route is efficient. If it arrives after the store has closed, it is not effective. || En ucuz rotadaki dolu araç efficient'tır. Mağaza kapandıktan sonra varırsa effective değildir.
     guidance: Check effectiveness first, then improve efficiency. || Önce effectiveness'ı kontrol edin, sonra efficiency'yi artırın.
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the definitions of both in the CIPS glossary. The table, example and advice are our own. || Aradaki fark, ikisinin CIPS sözlüğündeki tanımlarıyla karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: productivity-vs-performance
     name: Productivity vs Performance || Productivity ve Performance farkı
     category: opex
@@ -99,6 +104,11 @@ items:
         right: Lower freight cost, on-time arrival || Düşük navlun, zamanında varış
     example: The TMS plans the truck for 15:00. The WMS releases picking so that the goods stand at the dock at 14:30. || TMS aracı 15:00'e planlar. WMS toplamayı, ürün 14:30'da rampada olacak şekilde açar.
     guidance: Start with the area where errors or cost are larger. Connect both when shipping times matter. || Hatanın ya da maliyetin büyük olduğu alandan başlayın. Sevk saati önemliyse ikisini bağlayın.
+    src:
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the definitions of both in the CIPS glossary. The table, example and advice are our own. || Aradaki fark, ikisinin CIPS sözlüğündeki tanımlarıyla karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: agv-vs-amr
     name: AGV vs AMR || AGV ve AMR farkı
     category: mhe

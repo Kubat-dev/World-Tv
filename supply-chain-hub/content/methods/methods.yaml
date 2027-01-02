@@ -85,7 +85,11 @@ items:
         - sigma-dpmo
         - first-pass-yield
     src:
+      - cips-glossary
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The history, steps and advice were not compared. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Tarihçe, adımlar ve öneriler karşılaştırılmadı."
   - slug: lean-six-sigma
     name: Lean Six Sigma || Yalın Altı Sigma
     def: A combined approach that uses lean to speed up flow and Six Sigma to remove variation. || Akışı hızlandırmak için yalını, değişkenliği gidermek için Altı Sigma'yı birlikte kullanan yaklaşım.
@@ -364,7 +368,11 @@ items:
         - five-why
         - pareto-analysis
     src:
+      - cips-glossary
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "Definition and Kaoru Ishikawa as its creator compared with the CIPS glossary. The steps and advice were not compared. || Tanım ve yöntemi Kaoru Ishikawa'nın geliştirdiği bilgisi CIPS sözlüğü ile karşılaştırıldı. Adımlar ve öneriler karşılaştırılmadı."
   - slug: pareto-analysis
     name: Pareto Analysis || Pareto Analizi
     def: Ranking causes by size to find the few that create most of the effect. || Etkinin çoğunu yaratan az sayıdaki nedeni bulmak için nedenleri büyüklüğüne göre sıralama.
@@ -396,7 +404,11 @@ items:
         - root-cause-analysis
         - fishbone-diagram
     src:
+      - cips-glossary
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "Definition and the 80/20 rule compared with the CIPS glossary. The history, steps and advice were not compared. || Tanım ve 80/20 kuralı CIPS sözlüğü ile karşılaştırıldı. Tarihçe, adımlar ve öneriler karşılaştırılmadı."
   - slug: value-stream-mapping
     name: Value Stream Mapping || Değer Akışı Haritalama
     abbr: VSM
@@ -472,6 +484,9 @@ items:
         - standard-work
     src:
       - lean-lexicon
+    verified:
+      date: "2027-01-02"
+      note: "Definition and the principles of going to see and asking why with respect compared with an article by John Shook at the Lean Enterprise Institute. The steps and advice are our own. || Tanım ile gidip görme ve saygıyla neden diye sorma ilkeleri, Lean Enterprise Institute'ta yayımlanan John Shook yazısıyla karşılaştırıldı. Adımlar ve öneriler bize aittir."
   - slug: standard-work
     name: Standard Work || Standart İş
     def: The best currently known way to do a task, described by sequence, timing and the stock needed in process. || Bir işin bilinen en iyi yapılış biçimi; sıra, süre ve süreç içi stokla tanımlanır.
@@ -509,6 +524,9 @@ items:
         - first-pass-yield
     src:
       - lean-lexicon
+    verified:
+      date: "2027-01-02"
+      note: "The three elements (timing, sequence, stock in process) and Ohno's view that there is no improvement without a standard compared with Lean Enterprise Institute pages. The steps and advice are our own. || Üç unsur (süre, sıra, süreç içi stok) ve Ohno'nun standart olmadan iyileştirme olmaz görüşü, Lean Enterprise Institute sayfalarıyla karşılaştırıldı. Adımlar ve öneriler bize aittir."
   - slug: visual-management
     name: Visual Management || Görsel Yönetim
     def: Showing the state of the work so clearly that anyone can tell normal from abnormal at a glance. || İşin durumunu, herkesin normal ile anormali bir bakışta ayırt edebileceği açıklıkta gösterme.
@@ -579,8 +597,12 @@ items:
         - picking-accuracy
         - first-pass-yield
     src:
+      - cips-glossary
       - lean-lexicon
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The history, steps and advice were not compared. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Tarihçe, adımlar ve öneriler karşılaştırılmadı."
   - slug: kanban
     name: Kanban || Kanban
     def: A signal, such as a card or empty bin, that authorises the supply or production of a set quantity. || Belirli bir miktarın tedarik edilmesi ya da üretilmesine izin veren kart veya boş kutu gibi sinyal.
@@ -620,7 +642,11 @@ items:
       measuredBy:
         - stockout-rate
     src:
+      - cips-glossary
       - lean-lexicon
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The history, steps and advice were not compared. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Tarihçe, adımlar ve öneriler karşılaştırılmadı."
   - slug: smed
     name: Single-Minute Exchange of Die || Tekli Dakikalarda Kalıp Değişimi
     abbr: SMED
@@ -853,7 +879,11 @@ items:
       measuredBy:
         - complaint-rate
     src:
+      - cips-glossary
       - asq-resources
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The history, steps and advice were not compared. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Tarihçe, adımlar ve öneriler karşılaştırılmadı."
   - slug: heijunka
     name: Heijunka || Heijunka (iş yükü dengeleme)
     def: Levelling the volume and mix of work over time so that demand peaks do not hit the process directly. || Talep dalgalarının sürece doğrudan çarpmaması için iş hacmini ve karmasını zamana dengeli yayma.
@@ -891,7 +921,11 @@ items:
       measuredBy:
         - overtime-rate
     src:
+      - cips-glossary
       - lean-lexicon
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The history, steps and advice were not compared. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Tarihçe, adımlar ve öneriler karşılaştırılmadı."
   - slug: theory-of-constraints
     name: Theory of Constraints || Kısıtlar Teorisi
     abbr: TOC
@@ -926,4 +960,8 @@ items:
         - throughput
         - capacity-utilization
     src:
+      - cips-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the CIPS glossary. The history, steps and advice were not compared. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Tarihçe, adımlar ve öneriler karşılaştırılmadı."

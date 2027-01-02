@@ -244,6 +244,12 @@ items:
         - order-constraints
       measuredBy:
         - vehicle-fill-rate
+    src:
+      - oracle-scaling
+      - toolsgroup-truckload
+    verified:
+      date: "2027-01-02"
+      note: "Adjusting an order to minimums, price brackets and truckloads was compared with a guide by Oracle, and filling the truck with later needs with a datasheet by ToolsGroup. Storage limits were not. The other sections are our own. || Siparişin minimumlara, fiyat kademelerine ve araç yüküne göre ayarlanması Oracle kılavuzuyla, aracın sonraki ihtiyaçlarla doldurulması ToolsGroup belgesiyle karşılaştırıldı. Depo sınırı karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: order-frequency
     name: Order Frequency || Sipariş sıklığı
     sub: ord-params

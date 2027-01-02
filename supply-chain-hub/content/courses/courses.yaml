@@ -71,6 +71,15 @@ items:
           - Whether the gain is worth the cash tied up || Kazancın bağlanan nakde değip değmediği
         answer: 2
         why: Service and its cost belong together. Doubling stock for one point may be poor value. || Hizmet ve bedeli birlikte değerlendirilir. Bir puan için stoğu ikiye katlamak kötü bir takas olabilir.
+    src:
+      - cscmp-terms
+      - ecampus-logistics
+      - cips-glossary
+      - li-glossary
+      - ibm-think
+    verified:
+      date: "2027-01-02"
+      note: "The place of logistics, the three flows, demand and supply planning, S&OP, OTIF, turnover and cash cycle were compared with the sources listed. The OTIF question was calculated again. The remark on late information was not compared. The lesson texts, questions and advice are our own; this is not an official course. || Lojistiğin yeri, üç akış, talep ve tedarik planlama, S&OP, OTIF, devir hızı ve nakit döngüsü listelenen kaynaklarla karşılaştırıldı. OTIF sorusu yeniden hesaplandı. Geç bilgiyle ilgili yorum karşılaştırılmadı. Ders metinleri, sorular ve öneriler bize aittir; resmî bir eğitim değildir."
   - slug: course-warehouse-operations
     name: Warehouse Operations || Depo Operasyonları
     category: warehouse
@@ -148,6 +157,15 @@ items:
           - POS || POS
         answer: 1
         why: The WMS manages locations and tasks. An ERP normally knows only the quantity per site. || WMS gözleri ve görevleri yönetir. ERP genellikle yalnızca tesis bazında miktarı bilir.
+    src:
+      - gt-warehouse-science
+      - li-glossary
+      - cips-glossary
+      - cscmp-terms
+      - gao-inventory-counts
+    verified:
+      date: "2027-01-02"
+      note: "The process steps, picking methods, labour share of picking, reverse loading, cycle counts and the WMS were compared with the sources listed. The remark on packing as the last cheap check was not. The lesson texts, questions and advice are our own; this is not an official course. || Süreç adımları, toplama yöntemleri, toplamanın işçilik payı, ters sırada yükleme, döngüsel sayım ve WMS listelenen kaynaklarla karşılaştırıldı. Paketlemenin son ucuz kontrol olduğu yorumu karşılaştırılmadı. Ders metinleri, sorular ve öneriler bize aittir; resmî bir eğitim değildir."
   - slug: course-logistics-management
     name: Logistics Management || Lojistik Yönetimi
     category: logistics
@@ -224,6 +242,16 @@ items:
           - More paper documents || Daha çok basılı belge
         answer: 1
         why: The cost of a route is shared by its deliveries, so more stops lower the cost of each. || Rota maliyeti teslimatlara bölünür; çok durak her birinin maliyetini düşürür.
+    src:
+      - trade-gov-incoterms
+      - fhwa-freight-glossary
+      - li-glossary
+      - cips-glossary
+      - cscmp-terms
+      - upper-stops
+    verified:
+      date: "2027-01-02"
+      note: "Load types, Incoterms and what they leave out, cross docking, ETD and ETA, and last mile measures were compared with the sources listed. The half-load rule of thumb and the ranking of cost levers were not. The lesson texts, questions and advice are our own; this is not an official course. || Yük tipleri, Incoterms ve kapsam dışı bıraktıkları, çapraz sevkiyat, ETD ve ETA ile son kilometre ölçüleri listelenen kaynaklarla karşılaştırıldı. Yarım yük pratik kuralı ve maliyet etkenlerinin sıralaması karşılaştırılmadı. Ders metinleri, sorular ve öneriler bize aittir; resmî bir eğitim değildir."
   - slug: course-inventory-management
     name: Inventory Management || Stok Yönetimi
     category: inventory
@@ -298,6 +326,14 @@ items:
           - Transport and labour || Taşıma ve iş gücü
         answer: 0
         why: The minimum of the total lies where yearly ordering and holding cost meet. || Toplamın en düşük noktası, yıllık sipariş ve elde tutma maliyetinin buluştuğu yerdir.
+    src:
+      - ecampus-operations
+      - cips-glossary
+      - li-glossary
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Cycle stock, safety stock, reorder point, order quantity, ABC, XYZ, FEFO, FIFO and phantom inventory were compared with the sources listed. The reorder point figures were calculated again, and the equality of the two costs follows from the formula in the textbook. The lesson texts, questions and advice are our own; this is not an official course. || Çevrim stoğu, emniyet stoğu, sipariş noktası, sipariş miktarı, ABC, XYZ, FEFO, FIFO ve hayalet stok listelenen kaynaklarla karşılaştırıldı. Sipariş noktası rakamları yeniden hesaplandı; iki maliyetin eşitliği ders kitabındaki formülden çıkar. Ders metinleri, sorular ve öneriler bize aittir; resmî bir eğitim değildir."
   - slug: course-retail-operations
     name: Retail Operations || Perakende Operasyonları
     category: retail
@@ -373,6 +409,16 @@ items:
           - More price labels || Daha çok fiyat etiketi
         answer: 0
         why: Without one reliable stock record the web shop sells goods that are not there. || Güvenilir tek stok kaydı olmadan web mağazası olmayan ürünü satar.
+    src:
+      - shopify-retail
+      - lumen-retail
+      - igd-catman
+      - li-glossary
+      - cscmp-terms
+      - racklify-trade-promo
+    verified:
+      date: "2027-01-02"
+      note: "Shelf and stock availability, planogram, facings, promotion and markdown, the dip after a promotion and omnichannel were compared with the sources listed. The case-size rule for shelf capacity was not. The lesson texts, questions and advice are our own; this is not an official course. || Raf ve stok bulunurluğu, planogram, önyüz, promosyon ve fiyat indirimi, promosyon sonrası düşüş ve omnichannel listelenen kaynaklarla karşılaştırıldı. Raf kapasitesi için koli kuralı karşılaştırılmadı. Ders metinleri, sorular ve öneriler bize aittir; resmî bir eğitim değildir."
   - slug: course-operational-excellence
     name: Operational Excellence || Operasyonel Mükemmellik
     category: opex
@@ -448,6 +494,15 @@ items:
           - 3 || 3
         answer: 2
         why: 84 ÷ 30 = 2.8, rounded up to 3. Two stations would need 42 seconds per order. || 84 ÷ 30 = 2,8; yukarı yuvarlanınca 3. İki istasyon sipariş başına 42 saniye demektir.
+    src:
+      - lean-lexicon
+      - epa-lean-metrics
+      - epa-lean-toolkit
+      - cips-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Waste, value stream mapping, 5 Whys, A3, PDCA, standard work, takt time, poka-yoke and the bottleneck were compared with the sources listed. The takt time and station questions were calculated again. How fast results fade was not compared. The lesson texts, questions and advice are our own; this is not an official course. || İsraf, değer akışı haritası, 5 Neden, A3, PDCA, standart iş, takt süresi, poka-yoke ve darboğaz listelenen kaynaklarla karşılaştırıldı. Takt süresi ve istasyon soruları yeniden hesaplandı. Sonuçların ne kadar sürede kaybolduğu karşılaştırılmadı. Ders metinleri, sorular ve öneriler bize aittir; resmî bir eğitim değildir."
   - slug: course-lean-six-sigma
     name: Lean Six Sigma || Yalın Altı Sigma
     category: opex
@@ -519,6 +574,13 @@ items:
           - The cost of errors is high || Hata maliyeti yüksekse
         answer: 0
         why: If the cause and the fix are known, just do it with a short PDCA cycle. || Neden ve çözüm biliniyorsa kısa PDCA döngüsüyle hemen uygulayın.
+    src:
+      - li-glossary
+      - cips-glossary
+      - mit-sc1x
+    verified:
+      date: "2027-01-02"
+      note: "The DMAIC phases, Pareto, DPMO and first pass yield were compared with the sources listed, and the difference between correlation and cause with the MIT course notes. The DPMO question was calculated again. The advice on problem statements and on when to skip DMAIC was not compared. The lesson texts, questions and advice are our own; this is not an official course. || DMAIC aşamaları, Pareto, DPMO ve ilk seferde doğru oranı listelenen kaynaklarla, birlikte görülme ile neden arasındaki fark MIT ders notlarıyla karşılaştırıldı. DPMO sorusu yeniden hesaplandı. Problem tanımı ve DMAIC'in ne zaman gereksiz olduğu önerisi karşılaştırılmadı. Ders metinleri, sorular ve öneriler bize aittir; resmî bir eğitim değildir."
   - slug: course-kpi-management
     name: KPI Management || KPI Yönetimi
     category: performance
@@ -592,6 +654,14 @@ items:
           - Its definition and data source || Tanımı ve veri kaynağı
         answer: 2
         why: Without a definition and source the same name can mean different things. || Tanım ve kaynak olmadan aynı ad farklı anlamlara gelebilir.
+    src:
+      - cips-glossary
+      - li-glossary
+      - cscmp-terms
+      - epa-lean-metrics
+    verified:
+      date: "2027-01-02"
+      note: "The measures and the choice of measures that serve a goal were compared with the sources listed. The OTIF total and the OEE question were calculated again. The effect of pay on errors was not compared. The lesson texts, questions and advice are our own; this is not an official course. || Ölçüler ve hedefe hizmet eden ölçü seçimi listelenen kaynaklarla karşılaştırıldı. OTIF toplamı ve OEE sorusu yeniden hesaplandı. Ücretin hataya etkisi karşılaştırılmadı. Ders metinleri, sorular ve öneriler bize aittir; resmî bir eğitim değildir."
   - slug: course-digital-supply-chain
     name: Digital Supply Chain || Dijital Tedarik Zinciri
     category: digital
@@ -670,6 +740,15 @@ items:
           - It is always in 3D || Her zaman 3 boyutludur
         answer: 1
         why: The twin is connected to the real object and stays up to date. || İkiz gerçek nesneye bağlıdır ve güncel kalır.
+    src:
+      - cips-glossary
+      - cscmp-terms
+      - li-glossary
+      - ibm-think
+      - nist-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The systems, GTIN, SSCC, EDI, API, control tower, digital twin and analytics were compared with the sources listed. The advice on data ownership was not. The lesson texts, questions and advice are our own; this is not an official course. || Sistemler, GTIN, SSCC, EDI, API, kontrol kulesi, dijital ikiz ve analitik listelenen kaynaklarla karşılaştırıldı. Veri sahipliği önerisi karşılaştırılmadı. Ders metinleri, sorular ve öneriler bize aittir; resmî bir eğitim değildir."
   - slug: course-warehouse-automation
     name: Warehouse Automation || Depo Otomasyonu
     category: mhe
@@ -740,10 +819,18 @@ items:
           - Raise stock || Stoğu artırmak
         answer: 1
         why: Automation makes a bad process run faster, not better. || Otomasyon kötü süreci iyileştirmez, yalnızca hızlandırır.
-      - question: Why does a shuttle system keep working when one shuttle fails? || Bir mekik arızalanınca sistem neden çalışmaya devam eder?
+      - question: Why can a system with a shuttle on every level keep working when one shuttle fails? || Her katında ayrı mekik olan bir sistem, bir mekik arızalanınca neden çalışmaya devam edebilir?
         options:
           - It has no motors || Motoru yoktur
           - People take over all levels || Tüm katları çalışanlar üstlenir
           - Other levels have their own shuttles || Diğer katların kendi mekikleri vardır
         answer: 2
-        why: Shuttles work independently per level, while a mini load aisle depends on one crane. || Mekikler her katta bağımsız çalışır; mini load koridoru tek vince bağlıdır.
+        why: When each level has its own shuttle, one failure stops only that level. In designs where shuttles change levels, or when a lift fails, ask the supplier how work goes on. || Her katın kendi mekiği varsa bir arıza yalnızca o katı durdurur. Mekiklerin kat değiştirdiği tasarımlarda ya da asansör arızasında işin nasıl süreceğini tedarikçiye sorun.
+    src:
+      - li-glossary
+      - cips-glossary
+      - ibm-automation-first
+      - racklify-shuttle
+    verified:
+      date: "2027-01-02"
+      note: "The equipment, the WCS, payback and the advice to simplify a process before automating it were compared with the sources listed. The payback question was calculated again. Which technology suits which flow, relative prices and the 20 percent test were not compared. The lesson texts, questions and advice are our own; this is not an official course. || Ekipmanlar, WCS, geri ödeme süresi ve otomasyondan önce süreci sadeleştirme önerisi listelenen kaynaklarla karşılaştırıldı. Geri ödeme sorusu yeniden hesaplandı. Hangi teknolojinin hangi akışa uyduğu, fiyat kıyası ve yüzde 20 testi karşılaştırılmadı. Ders metinleri, sorular ve öneriler bize aittir; resmî bir eğitim değildir."

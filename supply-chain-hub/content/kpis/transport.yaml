@@ -443,6 +443,11 @@ items:
       related:
         - route-optimization
         - cost-per-delivery
+    src:
+      - upper-stops
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the help page by Upper. The page does not write out the division. The target and advice are our own. || Tanım, Upper'ın yardım sayfasıyla karşılaştırıldı. Sayfa bölme işlemini açıkça yazmaz. Hedef ve öneriler bize aittir."
   - slug: co2-per-tonne-km
     name: CO2 per Tonne-Kilometre || Ton-kilometre başına CO2
     category: scm

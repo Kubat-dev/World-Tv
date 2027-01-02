@@ -164,6 +164,11 @@ items:
         - markdown
         - sell-through-rate
         - gross-margin
+    src:
+      - oracle-mfp
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the measure list by Oracle, which divides markdown by net sales. Oracle uses this base for markdowns at the till and a stock-based one for permanent markdowns. Price cuts on one item are usually given against the original price. The target and advice are our own. || Tanım ve formül, indirimi net satışa bölen Oracle ölçü listesiyle karşılaştırıldı. Oracle bu tabanı kasadaki indirimler için kullanır, kalıcı indirimde stoğu taban alır. Tek ürünün indirimi ise genellikle ilk fiyata göre verilir. Hedef ve öneriler bize aittir."
   - slug: average-basket-value
     name: Average Basket Value || Ortalama sepet tutarı
     abbr: ABV
@@ -287,6 +292,11 @@ items:
       related:
         - click-and-collect
         - order-cycle-time
+    src:
+      - racklify-bopis
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the BOPIS metrics page by Racklify. It measures until the order is ready; here the clock stops at the message to the customer. The target and advice are our own. || Tanım, Racklify'ın BOPIS ölçüleri sayfasıyla karşılaştırıldı. Kaynak siparişin hazır olduğu ana kadar ölçer; burada süre müşteriye giden mesajla biter. Hedef ve öneriler bize aittir."
   - slug: units-per-transaction
     name: Units per Transaction || Fiş başına ürün adedi
     abbr: UPT

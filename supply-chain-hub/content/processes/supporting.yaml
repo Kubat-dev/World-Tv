@@ -515,6 +515,13 @@ items:
       measuredBy:
         - sell-through-rate
         - planogram-compliance
+    src:
+      - oracle-catman
+      - sps-launch
+      - sps-shelf
+    verified:
+      date: "2027-01-02"
+      note: "Replacing an item, estimating from similar items and planning space were compared with a guide by Oracle. Product data and staged launch were compared with SPS Commerce, which writes for suppliers, and the later review of shelf and sales with its planogram guide. The controls, risks and advice are our own. || Ürün değiştirme, benzer ürüne göre tahmin ve alan planı Oracle kılavuzuyla karşılaştırıldı. Ürün verisi ve kademeli lansman, tedarikçiler için yazılan SPS Commerce rehberiyle, sonraki raf ve satış değerlendirmesi aynı firmanın planogram rehberiyle karşılaştırıldı. Kontroller, riskler ve öneriler bize aittir."
   - slug: promotion-process
     name: Promotion Execution Process || Promosyon Uygulama Süreci
     category: retail
@@ -563,6 +570,13 @@ items:
       measuredBy:
         - sell-through-rate
         - markdown-rate
+    src:
+      - racklify-lift
+      - racklify-trade-promo
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "All six steps were compared with two guides by Racklify, and the planning step also with 'Promotion Planning' in the glossary shared by CSCMP. Agreeing on returns with the supplier was not. The controls, risks and advice are our own. || Altı adımın tümü Racklify'ın iki rehberiyle, planlama adımı ayrıca CSCMP'nin paylaştığı sözlüğün 'Promotion Planning' maddesiyle karşılaştırıldı. Tedarikçiyle iade anlaşması karşılaştırılmadı. Kontroller, riskler ve öneriler bize aittir."
   - slug: last-mile-process
     name: Last Mile Delivery Process || Son Kilometre Teslimat Süreci
     category: logistics

@@ -352,6 +352,13 @@ items:
       related:
         - route-optimization
         - transportation-management
+    src:
+      - sap-transport
+      - ms-freight
+      - gt-warehouse-science
+    verified:
+      date: "2027-01-02"
+      note: "Collecting needs, planning, vehicle assignment, loading status, tracking and analysis were compared with guides by SAP and Microsoft, and loading in reverse stop order with Warehouse & Distribution Science. Dispatch, handover and proof of delivery were not. Both guides add freight cost settlement, which is not a step here. The controls, risks and advice are our own. || İhtiyaçların toplanması, planlama, araç atama, yükleme durumu, takip ve analiz SAP ve Microsoft kılavuzlarıyla, durak sırasının tersine yükleme Warehouse & Distribution Science kitabıyla karşılaştırıldı. Sevk, teslim ve teslimat kanıtı karşılaştırılmadı. Kılavuzlar navlun mutabakatını da ekler; burada ayrı adım değildir. Kontroller, riskler ve öneriler bize aittir."
   - slug: operational-excellence-process
     name: Operational Excellence Process || Operasyonel Mükemmellik Süreci
     category: opex

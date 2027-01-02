@@ -263,7 +263,13 @@ items:
     example: 200 extra bottles in the store are safety stock. 30 minutes of cartons before the packing line are buffer stock. || Mağazadaki 200 ek şişe safety stock'tur. Paketleme hattı önündeki 30 dakikalık koli buffer stock'tur.
     guidance: Agree on the meaning in your company before you compare figures. || Rakamları karşılaştırmadan önce şirketinizde anlamı kararlaştırın.
     src:
+      - cips-glossary
+      - cscmp-terms
+      - mrpeasy-decoupling
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Use as one term was compared with the CIPS glossary and the glossary shared by CSCMP. Stock between steps was compared with an article by MRPeasy, which calls it decoupling inventory. The size row was not compared. The table, example and advice are our own. || Tek terim olarak kullanımı CIPS sözlüğü ve CSCMP'nin paylaştığı sözlükle karşılaştırıldı. Adımlar arası stok, buna decoupling inventory diyen MRPeasy yazısıyla karşılaştırıldı. Büyüklük satırı karşılaştırılmadı. Tablo, örnek ve öneriler bize aittir."
   - slug: stock-accuracy-vs-inventory-accuracy
     name: Stock Accuracy vs Inventory Accuracy || Stock Accuracy ve Inventory Accuracy farkı
     category: inventory

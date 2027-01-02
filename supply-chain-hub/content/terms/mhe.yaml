@@ -177,6 +177,9 @@ items:
         efficiency: High for loading and short moves || Yükleme ve kısa mesafede yüksek
         cost: Low to medium || Düşük-orta
         suits: Docks, yards, factories and low racks || Rampa, saha, fabrika ve alçak raflar
+    verified:
+      date: "2027-01-02"
+      note: "The counterweight principle was compared with Appendix A of 29 CFR 1910.178. The position of load and weight was not. The other sections are our own. || Karşı ağırlık ilkesi, 29 CFR 1910.178 Ek A ile karşılaştırıldı. Yükün ve ağırlığın konumu karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: vna-truck
     name: Very Narrow Aisle Truck || Çok dar koridor istifleme aracı
     abbr: VNA
@@ -1261,6 +1264,7 @@ items:
       measuredBy:
         - space-utilization
     src:
+      - hse-hsg76
       - mhi-glossary
     equipment:
       group: storage
@@ -1276,6 +1280,9 @@ items:
         space: Medium to very high by type || Tipe göre orta-çok yüksek
         cost: Medium || Orta
         suits: Nearly all pallet warehouses || Neredeyse tüm palet depoları
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with paragraph 631 of HSE guide HSG76. The guide does not name steel or the number of levels. The other sections are our own. || Tanım, HSE'nin HSG76 rehberinin 631. paragrafıyla karşılaştırıldı. Rehber çelik malzemeyi ve kat sayısını anmaz. Diğer bölümler bize aittir."
   - slug: pallet
     name: Pallet || Palet
     sub: mhe-pallet

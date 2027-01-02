@@ -517,6 +517,11 @@ items:
         - stockout
       measuredBy:
         - stockout-rate
+    src:
+      - igd-catman
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Understock' entry in the IGD category management glossary. The glossary means stock on the shelf; safety stock was not compared. The other sections are our own. || Tanım, IGD kategori yönetimi sözlüğünün 'Understock' maddesiyle karşılaştırıldı. Sözlük raftaki stoğu kasteder; emniyet stoğu karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: stockout
     name: Stockout || Stok tükenmesi
     sub: inv-levels
@@ -611,6 +616,11 @@ items:
         - shrinkage
       measuredBy:
         - inventory-accuracy
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'Phantom Inventory'. The guide uses the word for any mismatch between system and shelf; here it means only stock that is missing in reality. The other sections are our own. || Tanım, Shopify'ın 'Phantom Inventory' rehberiyle karşılaştırıldı. Rehber sözcüğü sistem ile gerçek arasındaki her fark için kullanır; burada yalnızca gerçekte olmayan stok kastedilir. Diğer bölümler bize aittir."
   - slug: shrinkage
     name: Shrinkage || Fire (kayıp)
     sub: inv-control
@@ -854,6 +864,11 @@ items:
         - quality-control
       measuredBy:
         - inventory-accuracy
+    src:
+      - cfr-210-3
+    verified:
+      date: "2027-01-02"
+      note: "The meaning of batch and batch number was compared with 21 CFR 210.3, a US rule for medicines. Other sectors were not compared. The other sections are our own. || Parti ve parti numarasının anlamı, ABD'nin ilaçlara ilişkin 21 CFR 210.3 kuralıyla karşılaştırıldı. Diğer sektörler karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: lot-tracking
     name: Lot Tracking || Lot takibi
     sub: inv-rotation

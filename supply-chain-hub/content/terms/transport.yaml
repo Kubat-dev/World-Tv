@@ -379,6 +379,11 @@ items:
       measuredBy:
         - incident-rate
         - fuel-consumption
+    src:
+      - ibm-think
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the IBM page 'What is fleet management?'. The other sections are our own. || Tanım, IBM'in 'What is fleet management?' sayfasıyla karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: preventive-maintenance
     name: Preventive Maintenance || Önleyici bakım
     abbr: PM

@@ -304,6 +304,11 @@ items:
         - occupational-health-safety
       measuredBy:
         - incident-rate
+    src:
+      - hse-hsg245
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the glossary in HSE guide HSG245. HSE counts injury and ill health only; damage is included here. The other sections are our own. || Tanım, HSE'nin HSG245 rehberindeki tanımla karşılaştırıldı. HSE yalnızca yaralanma ve hastalığı sayar; burada maddi hasar da vardır. Diğer bölümler bize aittir."
   - slug: non-conformance
     name: Non-Conformance || Uygunsuzluk
     abbr: NC
@@ -363,7 +368,12 @@ items:
       measuredBy:
         - complaint-rate
     src:
+      - cfr-117
+      - cfr-820-100
       - iso-9001
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 21 CFR 117.150 for food and the former 21 CFR 820.100 for medical devices, which was in force until February 2026. The other sections are our own. || Tanım, gıdaya ilişkin 21 CFR 117.150 ve tıbbi cihazlara ilişkin, Şubat 2026'ya kadar yürürlükte olan 21 CFR 820.100 ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: preventive-action
     name: Preventive Action || Önleyici faaliyet
     sub: qua-quality
@@ -390,7 +400,11 @@ items:
       measuredBy:
         - near-miss-reporting-rate
     src:
+      - cfr-820-100
       - iso-9001
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the former 21 CFR 820.100 for medical devices, which was in force until February 2026. The other sections are our own. || Tanım, tıbbi cihazlara ilişkin, Şubat 2026'ya kadar yürürlükte olan 21 CFR 820.100 ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: capa
     name: Corrective and Preventive Action || Düzeltici ve önleyici faaliyet
     abbr: CAPA
@@ -419,6 +433,11 @@ items:
         - capa-process
       measuredBy:
         - complaint-rate
+    src:
+      - cfr-820-100
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the former 21 CFR 820.100 for medical devices, which was in force until February 2026. The other sections are our own. || Tanım, tıbbi cihazlara ilişkin, Şubat 2026'ya kadar yürürlükte olan 21 CFR 820.100 ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: audit
     name: Audit || Denetim
     sub: qua-quality
@@ -532,8 +551,12 @@ items:
       measuredBy:
         - temperature-compliance
     src:
+      - cfr-1-908
       - ec-gdp
       - codex-haccp
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 21 CFR 1.908, which covers food transport in the US. Storage and medicines were not compared. The other sections are our own. || Tanım, ABD'de gıda taşımasını düzenleyen 21 CFR 1.908 ile karşılaştırıldı. Depolama ve ilaçlar karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: gmp
     name: Good Manufacturing Practice || İyi üretim uygulamaları
     abbr: GMP

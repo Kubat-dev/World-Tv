@@ -116,7 +116,11 @@ items:
       measuredBy:
         - forecast-accuracy
     src:
+      - ibm-think
       - ascm-scor
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the IBM page 'What is supply chain planning?'. The other sections are our own. || Tanım, IBM'in 'What is supply chain planning?' sayfasıyla karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: supply-chain-execution
     name: Supply Chain Execution || Tedarik zinciri yürütme
     sub: scm-planning
@@ -142,6 +146,11 @@ items:
         - tms
       measuredBy:
         - otif
+    src:
+      - ibm-think
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the IBM pages 'What is supply chain planning?' and 'What is supply chain optimization?', which separate planning from execution. The other sections are our own. || Tanım, planlamayı uygulamadan ayıran 'What is supply chain planning?' ve 'What is supply chain optimization?' IBM sayfalarıyla karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: demand-planning
     name: Demand Planning || Talep planlama
     sub: scm-planning
@@ -171,7 +180,11 @@ items:
         - forecast-accuracy
         - forecast-bias
     src:
+      - ibm-think
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the IBM page 'What is demand planning?'. The other sections are our own. || Tanım, IBM'in 'What is demand planning?' sayfasıyla karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: supply-planning
     name: Supply Planning || Arz planlama
     sub: scm-planning
@@ -221,6 +234,11 @@ items:
       measuredBy:
         - days-of-inventory
         - service-level
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'Inventory Planning'. Setting levels for each location was not compared. The other sections are our own. || Tanım, Shopify'ın 'Inventory Planning' rehberiyle karşılaştırıldı. Her lokasyon için düzey belirleme karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: production-planning
     name: Production Planning || Üretim planlama
     sub: scm-planning
@@ -278,6 +296,11 @@ items:
         - distribution-center
       measuredBy:
         - stock-availability
+    src:
+      - ibm-think
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the IBM page 'What is supply chain planning?'. The page covers transport networks and warehouses; stock allocation by region was not compared. The other sections are our own. || Tanım, IBM'in 'What is supply chain planning?' sayfasıyla karşılaştırıldı. Sayfa taşıma ağını ve depoları kapsar; stoğun bölgelere dağıtımı karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: network-optimization
     name: Network Optimization || Ağ optimizasyonu
     sub: scm-foundations
@@ -403,6 +426,11 @@ items:
         - supply-chain-strategy
       measuredBy:
         - working-capital-ratio
+    src:
+      - ibm-think
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the IBM page 'What is integrated business planning?'. The other sections are our own. || Tanım, IBM'in 'What is integrated business planning?' sayfasıyla karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: mrp
     name: Material Requirements Planning || Malzeme ihtiyaç planlaması
     abbr: MRP
@@ -531,7 +559,11 @@ items:
         - supplier-on-time-delivery
         - supplier-defect-rate
     src:
+      - ibm-think
       - cips-knowledge
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the IBM page 'What is supplier management?'. Ending a relationship was not compared. The other sections are our own. || Tanım, IBM'in 'What is supplier management?' sayfasıyla karşılaştırıldı. İlişkinin sonlandırılması karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: order-management
     name: Order Management || Sipariş yönetimi
     category: ordering
@@ -589,6 +621,11 @@ items:
         - supply-chain-management
       measuredBy:
         - co2-per-tonne-km
+    src:
+      - ibm-think
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the IBM page 'What is sustainable supply chain management?'. The other sections are our own. || Tanım, IBM'in 'What is sustainable supply chain management?' sayfasıyla karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: circular-supply-chain
     name: Circular Supply Chain || Döngüsel tedarik zinciri
     sub: scm-risk

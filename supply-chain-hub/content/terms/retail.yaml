@@ -24,6 +24,11 @@ items:
       measuredBy:
         - sales-per-square-metre
         - on-shelf-availability
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'Retail Operations'. The other sections are our own. || Tanım, Shopify'ın 'Retail Operations' rehberiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: store-operations
     name: Store Operations || Mağaza operasyonları
     sub: ret-store
@@ -131,6 +136,11 @@ items:
       measuredBy:
         - sales-per-square-metre
         - gmroi
+    src:
+      - igd-catman
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Space Management' entry in the IGD category management glossary. Dividing space by contribution is our addition. The other sections are our own. || Tanım, IGD kategori yönetimi sözlüğünün 'Space Management' maddesiyle karşılaştırıldı. Alanı katkıya göre bölme ölçütü bize aittir. Diğer bölümler bize aittir."
   - slug: category-management
     name: Category Management || Kategori yönetimi
     sub: ret-commercial
@@ -185,6 +195,11 @@ items:
       measuredBy:
         - units-per-transaction
         - sell-through-rate
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'What Is Merchandising?'. The guide also counts advertising; choosing the right time was not compared. The other sections are our own. || Tanım, Shopify'ın 'What Is Merchandising?' rehberiyle karşılaştırıldı. Rehber reklamı da sayar; doğru zaman kısmı karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: visual-merchandising
     name: Visual Merchandising || Görsel mağazacılık
     abbr: VM
@@ -209,6 +224,11 @@ items:
         - store-layout
       measuredBy:
         - conversion-rate
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'Visual Merchandising'. The other sections are our own. || Tanım, Shopify'ın 'Visual Merchandising' rehberiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: shelf-replenishment
     name: Shelf Replenishment || Raf dolumu
     sub: ret-shelf
@@ -264,6 +284,12 @@ items:
         - shelf-capacity
       measuredBy:
         - planogram-compliance
+    src:
+      - igd-catman
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Facing' and 'Horizontal Facings' entries in the IGD category management glossary. IGD defines a facing as the shelf space one product takes; here it is the visible unit in that space. The second meaning, pulling goods forward, was compared with the Shopify guide 'Retail Terms'. The other sections are our own. || Tanım, IGD kategori yönetimi sözlüğünün 'Facing' ve 'Horizontal Facings' maddeleriyle karşılaştırıldı. IGD facing'i bir ürünün rafta kapladığı alan olarak tanımlar; burada o alanda görünen ürün birimi kastedilir. Ürünü öne çekme anlamı Shopify'ın 'Retail Terms' rehberiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: shelf-capacity
     name: Shelf Capacity || Raf kapasitesi
     sub: ret-shelf
@@ -343,6 +369,11 @@ items:
         - product-listing-process
       measuredBy:
         - sell-through-rate
+    src:
+      - igd-catman
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the 'Range Management' entry in the IGD category management glossary. Online channels were not compared. The other sections are our own. || Tanım, IGD kategori yönetimi sözlüğünün 'Range Management' maddesiyle karşılaştırıldı. Çevrim içi kanallar karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: store-layout
     name: Store Layout || Mağaza yerleşim planı
     sub: ret-store
@@ -391,6 +422,11 @@ items:
       measuredBy:
         - sales-per-square-metre
         - labor-productivity
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'Store Performance'. The other sections are our own. || Tanım, Shopify'ın 'Store Performance' rehberiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: store-compliance
     name: Store Compliance || Mağaza standartlarına uyum
     sub: ret-store
@@ -570,6 +606,11 @@ items:
         - stock-adjustment
       measuredBy:
         - shrinkage-rate
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'What Is Loss Prevention?'. Warehouses were not compared. The other sections are our own. || Tanım, Shopify'ın 'What Is Loss Prevention?' rehberiyle karşılaştırıldı. Depolar karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: omnichannel-retail
     name: Omnichannel Retail || Çok kanallı bütünleşik perakende
     sub: ret-omni
@@ -756,3 +797,8 @@ items:
         - warehouse-automation
       measuredBy:
         - cost-per-order
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'Micro Fulfillment'. That it is usually automated was not compared. The other sections are our own. || Tanım, Shopify'ın 'Micro Fulfillment' rehberiyle karşılaştırıldı. Genellikle otomasyonlu olduğu karşılaştırılmadı. Diğer bölümler bize aittir."

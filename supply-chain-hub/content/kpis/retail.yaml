@@ -89,6 +89,11 @@ items:
         - store-productivity
         - space-management
         - store-layout
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the Shopify guide 'Retail Math'. The guide divides by the total retail area in square feet; the selling area in square metres is used here. The target and advice are our own. || Tanım ve formül, Shopify'ın 'Retail Math' rehberiyle karşılaştırıldı. Rehber toplam perakende alanına (feet kare) böler; burada metrekare olarak satış alanı kullanılır. Hedef ve öneriler bize aittir."
   - slug: sell-through-rate
     name: Sell-Through Rate || Satış gerçekleşme oranı
     category: retail
@@ -175,6 +180,11 @@ items:
         - point-of-sale
         - merchandising
         - conversion-rate
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with average transaction value in the Shopify guide 'Retail Terms'. The guide includes taxes and fees; net sales are used here. The target and advice are our own. || Tanım ve formül, Shopify'ın 'Retail Terms' rehberindeki average transaction value ile karşılaştırıldı. Rehber vergi ve ek ücretleri de katar; burada net satış kullanılır. Hedef ve öneriler bize aittir."
   - slug: conversion-rate
     name: Store Conversion Rate || Mağaza dönüşüm oranı
     category: retail
@@ -286,3 +296,8 @@ items:
       related:
         - average-basket-value
         - merchandising
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the Shopify guide 'Retail Metrics'. It is called basket size there. The target and advice are our own. || Tanım ve formül, Shopify'ın 'Retail Metrics' rehberiyle karşılaştırıldı. Orada adı basket size olarak geçer. Hedef ve öneriler bize aittir."

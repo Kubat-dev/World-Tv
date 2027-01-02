@@ -24,6 +24,11 @@ items:
       measuredBy:
         - kaizen-implementation-rate
         - oee
+    src:
+      - ibm-think
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the IBM page 'What is operational excellence?'. The other sections are our own. || Tanım, IBM'in 'What is operational excellence?' sayfasıyla karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: continuous-improvement
     name: Continuous Improvement || Sürekli iyileştirme
     abbr: CI
@@ -79,6 +84,11 @@ items:
         - operational-excellence
       measuredBy:
         - process-cycle-efficiency
+    src:
+      - ibm-think
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the IBM page 'What is process optimization?'. Working within limits is our addition. The other sections are our own. || Tanım, IBM'in 'What is process optimization?' sayfasıyla karşılaştırıldı. Sınırlar içinde kalma vurgusu bize aittir. Diğer bölümler bize aittir."
   - slug: process-standardization
     name: Process Standardization || Süreç standardizasyonu
     sub: opx-process
@@ -100,6 +110,11 @@ items:
         - standard-operating-procedure
       measuredBy:
         - audit-score
+    src:
+      - epa-sop
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with section 1.3 of EPA guidance QA/G-6, which describes consistent work despite staff changes. Sites were not compared. The other sections are our own. || Tanım, personel değişse de işin tutarlı yapılmasını anlatan EPA QA/G-6 rehberinin 1.3 bölümüyle karşılaştırıldı. Tesisler arası kısım karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: standard-operating-procedure
     name: Standard Operating Procedure || Standart operasyon prosedürü
     abbr: SOP
@@ -126,6 +141,11 @@ items:
         - gmp
       measuredBy:
         - training-completion
+    src:
+      - epa-sop
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with section 1.1 of EPA guidance QA/G-6. The other sections are our own. || Tanım, EPA'nın QA/G-6 rehberinin 1.1 bölümüyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: process-automation
     name: Process Automation || Süreç otomasyonu
     sub: opx-process
@@ -510,6 +530,11 @@ items:
         - operational-governance
       measuredBy:
         - order-cycle-time
+    src:
+      - ibm-think
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the IBM page 'What is business process management?'. The contrast with departments is our own. The other sections are our own. || Tanım, IBM'in 'What is business process management?' sayfasıyla karşılaştırıldı. Departmanlarla karşıtlık bize aittir. Diğer bölümler bize aittir."
   - slug: operational-governance
     name: Operational Governance || Operasyonel yönetişim
     sub: opx-process

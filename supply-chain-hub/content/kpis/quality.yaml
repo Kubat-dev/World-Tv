@@ -190,6 +190,11 @@ items:
         - near-miss
         - accident
         - occupational-health-safety
+    src:
+      - cfr-50-1
+    verified:
+      date: "2027-01-02"
+      note: "Formula and the 200,000-hour base compared with 30 CFR 50.1, a US mining rule. Which injuries are recordable was not compared. The target and advice are our own. || Formül ve 200.000 saatlik taban, ABD'nin madencilik kuralı 30 CFR 50.1 ile karşılaştırıldı. Hangi yaralanmaların kayda girdiği karşılaştırılmadı. Hedef ve öneriler bize aittir."
   - slug: near-miss-reporting-rate
     name: Near Miss Reporting Rate || Ramak kala bildirim oranı
     category: quality

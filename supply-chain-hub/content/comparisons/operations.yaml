@@ -43,6 +43,11 @@ items:
         right: Rates, tracking, live stock || Fiyat, takip, canlı stok
     example: Orders go to suppliers by EDI each night. The web shop asks for delivery dates by API. || Siparişler her gece EDI ile gider. Web mağazası teslim tarihini API ile sorar.
     guidance: Use EDI with large established partners and APIs where a live answer is needed. Both can work side by side. || Büyük ve yerleşik ortaklarla EDI, canlı yanıt gereken yerde API kullanın. İkisi birlikte çalışabilir.
+    src:
+      - ibm-think
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the IBM page 'EDI vs. API'. The page adds that modern EDI can also run in near real time. The table, example and advice are our own. || Aradaki fark, IBM'in 'EDI vs. API' sayfasıyla karşılaştırıldı. Sayfa, modern EDI’nin gerçek zamana yakın da çalışabildiğini ekler. Tablo, örnek ve öneriler bize aittir."
   - slug: erp-vs-wms
     name: ERP vs WMS || ERP ve WMS farkı
     category: digital

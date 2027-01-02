@@ -596,6 +596,11 @@ items:
         - statistical-forecast
       measuredBy:
         - forecast-accuracy
+    src:
+      - ibm-think
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the IBM page 'What is predictive analytics?'. The other sections are our own. || Tanım, IBM'in 'What is predictive analytics?' sayfasıyla karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: big-data
     name: Big Data || Büyük veri
     sub: dig-data

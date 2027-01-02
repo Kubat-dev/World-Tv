@@ -480,6 +480,11 @@ items:
       measuredBy:
         - packing-productivity
         - order-accuracy
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'Warehouse Management'. The other sections are our own. || Tanım, Shopify'ın 'Warehouse Management' rehberiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: sorting
     name: Sorting || Ayrıştırma
     sub: wh-outbound
@@ -858,6 +863,12 @@ items:
       measuredBy:
         - space-utilization
         - cost-per-pallet
+    src:
+      - shopify-retail
+      - hse-hsg76
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'Warehouse Design Ideas' and the design section of HSE guide HSG76. The other sections are our own. || Tanım, Shopify'ın 'Warehouse Design Ideas' rehberi ve HSE'nin HSG76 rehberinin tasarım bölümüyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: warehouse-layout
     name: Warehouse Layout || Depo yerleşim planı
     sub: wh-design
@@ -882,6 +893,11 @@ items:
       measuredBy:
         - space-utilization
         - picking-productivity
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'Warehouse Design Ideas'. Definition and the U-shaped and straight layouts were covered. The other sections are our own. || Tanım, Shopify'ın 'Warehouse Design Ideas' rehberiyle karşılaştırıldı. Tanımın yanı sıra U tipi ve düz yerleşim de karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: warehouse-capacity
     name: Warehouse Capacity || Depo kapasitesi
     sub: wh-design

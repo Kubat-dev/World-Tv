@@ -43,7 +43,7 @@ Yönetim paneli `/tr/admin` adresindedir. `ADMIN_PASSWORD` (en az 8 karakter) ve
 
 Doğrulanmış bir metin değişirse panel, doğrulama yenilenmeden ya da kaldırılmadan kaydetmez.
 
-**Şu an 555 kaydın 344'ü "Doğrulanmış", 211'i "Kaynak bekliyor" durumunda.** Doğrulananlar CIPS, FHWA, NIST, Lean Enterprise Institute, CSCMP ve FAO sayfaları ile LogisticsInnovation lojistik sözlüğüyle karşılaştırıldı. 223 kaydın dayanağı yalnızca bu son sözlüktür; İsviçreli bir lojistik yayınının hazırladığı editoryal bir kaynaktır, standart değildir. Kayıtların çoğunda yalnızca tanım karşılaştırıldı, neyin karşılaştırıldığı kaydın sayfasında yazar. Diğer sayfalardaki kaynak listesi, metnin karşılaştırılacağı yerleri gösterir; karşılaştırıldığı anlamına gelmez.
+**Şu an 555 kaydın 407'si "Doğrulanmış", 148'i "Kaynak bekliyor" durumunda.** Doğrulananlar CIPS, FHWA, NIST, Lean Enterprise Institute, CSCMP, FAO, HSE, EPA ve IGD sayfaları, ABD federal kuralları (eCFR), LogisticsInnovation lojistik sözlüğü ile IBM ve Shopify rehberleriyle karşılaştırıldı. 223 kaydın dayanağı yalnızca LogisticsInnovation sözlüğüdür; İsviçreli bir lojistik yayınının hazırladığı editoryal bir kaynaktır. IBM ve Shopify rehberlerini de yazılım üreticileri hazırlar. Bunlar standart değildir. Kayıtların çoğunda yalnızca tanım karşılaştırıldı, neyin karşılaştırıldığı kaydın sayfasında yazar. Diğer sayfalardaki kaynak listesi, metnin karşılaştırılacağı yerleri gösterir; karşılaştırıldığı anlamına gelmez.
 
 ## Modüller
 
@@ -60,7 +60,7 @@ Doğrulanmış bir metin değişirse panel, doğrulama yenilenmeden ya da kaldı
 
 ### Kalan işler
 
-- Kalan 211 kaydı kaynaklarla karşılaştırmak. ISO, GS1, ASQ, OSHA, UNECE, EUR-Lex ve BLS siteleri otomatik erişimi reddediyor; Lean Enterprise Institute sözlüğünün çoğu sayfası bakımda. Bu kaynakların bir kişi tarafından açılıp karşılaştırılması gerekir.
+- Kalan 148 kaydı kaynaklarla karşılaştırmak. ISO, GS1, ASQ, OSHA, UNECE, EUR-Lex, BLS, NetSuite ile İngiltere ve Kanada'nın proje yönetimi sözlükleri otomatik erişimi reddediyor; MHI sözlüğüne bağlanılamadı; Lean Enterprise Institute sözlüğünün çoğu sayfası bakımda. Bu kaynakların bir kişi tarafından açılıp karşılaştırılması gerekir.
 - Kullanıcı hesapları: favori ve eğitim ilerlemesini cihazlar arasında taşımak, yöneticilere ayrı yetki vermek
 - Kurumlar ve kısaltma anlamları için panel ekranı (şimdilik `content/organizations.yaml` ve `content/abbreviations.yaml`)
 - Terim sayısını 325'ten 10.000'e doğru artırmak

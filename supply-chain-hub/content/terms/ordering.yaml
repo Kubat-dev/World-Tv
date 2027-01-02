@@ -29,6 +29,11 @@ items:
       measuredBy:
         - on-shelf-availability
         - stockout-rate
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'Stock Replenishment'. The other sections are our own. || Tanım, Shopify'ın 'Stock Replenishment' rehberiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: automated-replenishment
     name: Automated Replenishment || Otomatik ikmal
     sub: ord-replenish
@@ -58,6 +63,11 @@ items:
       measuredBy:
         - on-shelf-availability
         - days-of-inventory
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'Inventory Replenishment'. The other sections are our own. || Tanım, Shopify'ın 'Inventory Replenishment' rehberiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: demand-forecasting
     name: Demand Forecasting || Talep tahmini
     sub: ord-forecast
@@ -141,6 +151,11 @@ items:
         - promotion-process
       measuredBy:
         - forecast-accuracy
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'AI Sales Forecasting'. The other sections are our own. || Tanım, Shopify'ın 'AI Sales Forecasting' rehberiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: statistical-forecast
     name: Statistical Forecast || İstatistiksel tahmin
     sub: ord-forecast
@@ -412,6 +427,11 @@ items:
       measuredBy:
         - stockout-rate
         - days-of-inventory
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'Stock Replenishment'. The guide names the reorder point and reorder quantity; other settings were not compared. The other sections are our own. || Tanım, Shopify'ın 'Stock Replenishment' rehberiyle karşılaştırıldı. Rehber sipariş noktasını ve sipariş miktarını anar; diğer ayarlar karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: dynamic-replenishment
     name: Dynamic Replenishment || Dinamik ikmal
     sub: ord-replenish

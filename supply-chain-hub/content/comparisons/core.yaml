@@ -228,7 +228,11 @@ items:
     example: Procurement signs a two-year film contract. Purchasing orders ten pallets from it every month. || Procurement iki yıllık film sözleşmesi yapar. Purchasing her ay bu sözleşmeden on palet sipariş eder.
     guidance: Many companies use both words for one team. Ask which tasks are meant. || Birçok şirket iki kelimeyi tek ekip için kullanır. Hangi görevlerin kastedildiğini sorun.
     src:
+      - shopify-retail
       - cips-knowledge
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with the Shopify guide 'Procurement vs. Purchasing'. The table, example and advice are our own. || Aradaki fark, Shopify'ın 'Procurement vs. Purchasing' rehberiyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: safety-stock-vs-buffer-stock
     name: Safety Stock vs Buffer Stock || Safety Stock ve Buffer Stock farkı
     category: inventory

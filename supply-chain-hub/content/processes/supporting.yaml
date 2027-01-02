@@ -453,6 +453,11 @@ items:
       measuredBy:
         - forecast-accuracy
         - forecast-bias
+    src:
+      - ibm-think
+    verified:
+      date: "2027-01-02"
+      note: "The steps were compared with the key steps on the IBM page 'What is demand planning?'. The controls, risks and advice are our own. || Adımlar, IBM'in 'What is demand planning?' sayfasındaki temel adımlarla karşılaştırıldı. Kontroller, riskler ve öneriler bize aittir."
   - slug: product-listing-process
     name: New Product Listing Process || Yeni Ürün Listeleme Süreci
     category: retail
@@ -651,6 +656,11 @@ items:
         - order-cycle-time
         - packing-productivity
         - cost-per-order
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'Order Fulfillment'. Grouping orders and sorting were not compared. The controls, risks and advice are our own. || Tanım, Shopify'ın 'Order Fulfillment' rehberiyle karşılaştırıldı. Siparişleri gruplama ve ayrıştırma karşılaştırılmadı. Kontroller, riskler ve öneriler bize aittir."
   - slug: click-and-collect-process
     name: Click and Collect Process || Mağazadan Teslim Süreci
     category: retail
@@ -694,6 +704,11 @@ items:
       measuredBy:
         - click-and-collect-ready-time
         - cancellation-rate
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'What is BOPIS?'. Collecting, packing, setting aside and handing over are also described there. Substitutes and the code check were not compared. The controls, risks and advice are our own. || Tanım, Shopify'ın 'What is BOPIS?' rehberiyle karşılaştırıldı. Toplama, paketleme, ayırma ve teslim de orada anlatılır. Muadil ürün ve kod kontrolü karşılaştırılmadı. Kontroller, riskler ve öneriler bize aittir."
   - slug: cold-chain-process
     name: Cold Chain Process || Soğuk Zincir Süreci
     category: scm
@@ -843,6 +858,11 @@ items:
       measuredBy:
         - incident-rate
         - near-miss-reporting-rate
+    src:
+      - hse-hsg245
+    verified:
+      date: "2027-01-02"
+      note: "The steps were compared with HSE guide HSG245. Legal deadlines were not. The controls, risks and advice are our own. || Adımlar, HSE'nin HSG245 rehberiyle karşılaştırıldı. Yasal süreler karşılaştırılmadı. Kontroller, riskler ve öneriler bize aittir."
   - slug: capa-process
     name: CAPA Process || Düzeltici ve Önleyici Faaliyet Süreci
     category: quality
@@ -885,6 +905,11 @@ items:
       measuredBy:
         - audit-score
         - complaint-rate
+    src:
+      - cfr-820-100
+    verified:
+      date: "2027-01-02"
+      note: "The analysis, action and verification steps were compared with the former 21 CFR 820.100, which was in force until February 2026. Immediate containment was not compared. The controls, risks and advice are our own. || Analiz, uygulama ve doğrulama adımları, Şubat 2026'ya kadar yürürlükte olan 21 CFR 820.100 ile karşılaştırıldı. Etkiyi hemen durdurma adımı karşılaştırılmadı. Kontroller, riskler ve öneriler bize aittir."
   - slug: wms-implementation-process
     name: WMS Implementation Process || WMS Devreye Alma Süreci
     category: project
@@ -1124,6 +1149,12 @@ items:
         - mtbf
         - mttr
         - fleet-availability
+    src:
+      - osha-pit
+      - cfr-396-3
+    verified:
+      date: "2027-01-02"
+      note: "The daily check, reporting, planned service and repair steps were compared with 29 CFR 1910.178 and 49 CFR 396.3. Conveyors and the failure analysis were not. The controls, risks and advice are our own. || Günlük kontrol, bildirim, planlı bakım ve onarım adımları 29 CFR 1910.178 ve 49 CFR 396.3 ile karşılaştırıldı. Konveyörler ve arıza analizi karşılaştırılmadı. Kontroller, riskler ve öneriler bize aittir."
   - slug: wave-picking-process
     name: Wave Planning and Picking Process || Dalga Planlama ve Toplama Süreci
     category: warehouse

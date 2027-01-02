@@ -277,3 +277,8 @@ items:
       related:
         - fill-rate
         - supplier-on-time-delivery
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with the Shopify guide 'What Is Fill Rate?'. It is called vendor fill rate there. The target and advice are our own. || Tanım ve formül, Shopify'ın 'What Is Fill Rate?' rehberiyle karşılaştırıldı. Orada adı vendor fill rate olarak geçer. Hedef ve öneriler bize aittir."

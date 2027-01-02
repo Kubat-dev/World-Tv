@@ -27,7 +27,12 @@ items:
         - spend-under-management
         - procurement-savings-rate
     src:
+      - ibm-think
+      - shopify-retail
       - cips-knowledge
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the IBM page 'What is procurement?' and the Shopify guide 'Procurement vs. Purchasing'. The other sections are our own. || Tanım, IBM'in 'What is procurement?' sayfası ve Shopify'ın 'Procurement vs. Purchasing' rehberiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: purchasing
     name: Purchasing || Satın alma
     sub: prc-sourcing
@@ -53,7 +58,11 @@ items:
       measuredBy:
         - purchase-order-cycle-time
     src:
+      - shopify-retail
       - cips-knowledge
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'Procurement vs. Purchasing'. The other sections are our own. || Tanım, Shopify'ın 'Procurement vs. Purchasing' rehberiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: strategic-sourcing
     name: Strategic Sourcing || Stratejik kaynak bulma
     sub: prc-sourcing
@@ -80,7 +89,11 @@ items:
       measuredBy:
         - procurement-savings-rate
     src:
+      - ibm-think
       - cips-knowledge
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the IBM page 'What is source to pay?'. The other sections are our own. || Tanım, IBM'in 'What is source to pay?' sayfasıyla karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: supplier-selection
     name: Supplier Selection || Tedarikçi seçimi
     sub: prc-sourcing
@@ -166,6 +179,11 @@ items:
         - supplier-on-time-delivery
         - supplier-fill-rate
         - supplier-defect-rate
+    src:
+      - far-42-15
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with FAR 42.1501, which records quality, cost, schedule and cooperation. Quantity was not compared. The other sections are our own. || Tanım; kalite, maliyet, takvim ve iş birliğini kaydeden FAR 42.1501 ile karşılaştırıldı. Miktar karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: supplier-relationship-management
     name: Supplier Relationship Management || Tedarikçi ilişkileri yönetimi
     abbr: SRM

@@ -66,7 +66,11 @@ items:
     example: Changing the label template after an error is corrective. Changing it at the other sites before they have the error is preventive. || Hatadan sonra etiket şablonunu değiştirmek corrective'dir. Hata yaşanmayan tesislerde değiştirmek preventive'dir.
     guidance: After every corrective action ask where else the same could happen. || Her düzeltici faaliyetten sonra aynı sorunun başka nerede çıkabileceğini sorun.
     src:
+      - cfr-820-100
       - iso-9001
+    verified:
+      date: "2027-01-02"
+      note: "The difference was compared with the former 21 CFR 820.100, which separates existing and potential causes. It was in force until February 2026. The table, example and advice are our own. || Aradaki fark, mevcut ve olası nedenleri ayıran, Şubat 2026'ya kadar yürürlükte olan 21 CFR 820.100 ile karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: preventive-vs-predictive-maintenance
     name: Preventive vs Predictive Maintenance || Preventive ve Predictive Maintenance farkı
     category: transport
@@ -110,3 +114,8 @@ items:
         right: Release and picking || Serbest bırakma ve toplama
     example: Batch 4471 is blocked by batch management. Lot tracking shows that 14 stores already have it. || 4471 partisi batch management ile bloke edilir. Lot tracking 14 mağazada olduğunu gösterir.
     guidance: Food and pharma need both. || Gıda ve ilaçta ikisi de gerekir.
+    src:
+      - cfr-210-3
+    verified:
+      date: "2027-01-02"
+      note: "That lot and batch are close to synonyms was compared with 21 CFR 210.3, where a lot is a batch or a part of one. The split between tracking and management is our own. The table, example and advice are our own. || Lot ile partinin neredeyse eş anlamlı olduğu, lotu bir parti ya da partinin bir bölümü sayan 21 CFR 210.3 ile karşılaştırıldı. Takip ile yönetim arasındaki ayrım bize aittir. Tablo, örnek ve öneriler bize aittir."

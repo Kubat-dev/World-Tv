@@ -206,6 +206,11 @@ items:
         - wms-implementation-process
       measuredBy:
         - return-on-investment-kpi
+    src:
+      - cfr-271-5
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'pilot project' in 49 CFR 271.5, a US rail safety rule. The other sections are our own. || Tanım, ABD'nin demiryolu güvenliği kuralı 49 CFR 271.5'teki 'pilot project' ile karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: rollout
     name: Rollout || Yaygınlaştırma
     sub: prj-delivery

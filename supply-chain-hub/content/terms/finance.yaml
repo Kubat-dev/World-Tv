@@ -176,7 +176,11 @@ items:
       measuredBy:
         - eoq-level
     src:
+      - shopify-retail
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the Shopify guide 'Economic Order Quantity'. The guide gives the cost per order; that it does not depend on order size is an assumption of its formula. The other sections are our own. || Tanım, Shopify'ın 'Economic Order Quantity' rehberiyle karşılaştırıldı. Rehber sipariş başına maliyeti verir; miktardan bağımsız olması formülün varsayımıdır. Diğer bölümler bize aittir."
   - slug: cost-to-serve
     name: Cost to Serve || Hizmet etme maliyeti
     abbr: CTS
@@ -230,6 +234,11 @@ items:
         - total-cost-of-ownership
       measuredBy:
         - supply-chain-cost-ratio
+    src:
+      - ibm-think
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the IBM page 'What is cost optimization?'. The page names cost and quality; risk was not compared. The other sections are our own. || Tanım, IBM'in 'What is cost optimization?' sayfasıyla karşılaştırıldı. Sayfa maliyet ve kaliteyi anar; risk kısmı karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: working-capital
     name: Working Capital || İşletme sermayesi
     sub: fin-capital

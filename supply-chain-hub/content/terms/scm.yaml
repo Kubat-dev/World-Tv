@@ -1029,3 +1029,481 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Carbon Footprint' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Carbon Footprint' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: ddmrp
+    name: Demand Driven MRP || Talep odaklı malzeme ihtiyaç planlaması
+    abbr: DDMRP
+    sub: scm-planning
+    def: A planning method that places stock buffers at chosen points and refills them from real demand. || Seçilen noktalara stok tamponu koyan ve bunları gerçek talebe göre dolduran planlama yöntemi.
+    operation: Each buffer has red, yellow and green zones. Planners look first at the buffers that are deepest in red. || Her tamponun kırmızı, sarı ve yeşil bölgesi vardır. Planlamacı önce kırmızının en derinindekine bakar.
+    principle: Buffers stop a swing before it passes to the next step. || Tamponlar dalgayı sonraki adıma geçmeden durdurur.
+    purpose: Plan calmly when forecasts are poor. || Tahmin zayıfken sakin planlama yapmak.
+    example: With normal MRP a change of 50 pieces moved 30 orders. With three buffers the change ends at the first one. || Klasik MRP'de 50 adetlik değişim 30 siparişi oynatırdı. Üç tamponla değişim ilkinde durur.
+    pros:
+      - Fewer urgent changes || Daha az acil değişiklik
+    cons:
+      - Buffers must be set and kept up to date || Tamponlar ayarlanmalı ve güncel tutulmalıdır
+    sentence: We plan key parts with DDMRP. || Ana parçaları DDMRP ile planlıyoruz.
+    syn:
+      - Demand driven material requirements planning
+    ind:
+      - manufacturing
+    rel:
+      similar:
+        - mrp
+      related:
+        - buffer-stock
+        - decoupling-point
+        - bullwhip-effect
+      usedIn:
+        - demand-planning-process
+      measuredBy:
+        - stock-availability
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Demand Driven MRP (DDMRP)' in the LogisticsInnovation glossary. The coloured zones were not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Demand Driven MRP (DDMRP)' maddesi ile karşılaştırıldı. Renkli bölgeler karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: master-production-schedule
+    name: Master Production Schedule || Ana üretim programı
+    abbr: MPS
+    sub: scm-planning
+    def: The top-level plan that sets which finished products a factory makes, how many and when. || Fabrikanın hangi mamulü, ne kadar ve ne zaman üreteceğini belirleyen üst düzey plan.
+    operation: It turns the monthly plan into weekly quantities per product. MRP then calculates the parts. || Aylık planı ürün bazında haftalık miktarlara çevirir. Parçaları ardından MRP hesaplar.
+    principle: It must fit the capacity, or every plan below it is wrong. || Kapasiteye uymalıdır; yoksa altındaki tüm planlar yanlış olur.
+    purpose: Connect sales promises with the factory. || Satış sözünü fabrikaya bağlamak.
+    example: The plan for May is 4,000 chairs. The schedule says 1,200 red ones in week 1 and 800 blue ones in week 2. || Mayıs planı 4.000 sandalyedir. Program 1. haftaya 1.200 kırmızı, 2. haftaya 800 mavi yazar.
+    pros:
+      - One plan for sales and production || Satış ve üretim için tek plan
+    cons:
+      - Frequent changes cause unrest || Sık değişiklik huzursuzluk yaratır
+    sentence: The order is not in the master production schedule. || Sipariş ana üretim programında yok.
+    ind:
+      - manufacturing
+    rel:
+      partOf:
+        - production-planning
+      related:
+        - mrp
+        - sales-and-operations-planning
+        - frozen-zone
+      usedIn:
+        - sales-operations-planning-process
+      measuredBy:
+        - schedule-adherence
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Master Production Schedule (MPS)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Master Production Schedule (MPS)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: bill-of-materials
+    name: Bill of Materials || Ürün ağacı
+    abbr: BOM
+    sub: scm-planning
+    def: The structured list of all parts and materials, with quantities, needed to make one product. || Bir ürünü yapmak için gereken tüm parça ve malzemelerin miktarlarıyla düzenli listesi.
+    operation: Each level shows what goes into the level above. The system multiplies it by the planned quantity. || Her düzey bir üsttekine ne girdiğini gösterir. Sistem bunu planlanan miktarla çarpar.
+    principle: One wrong line is wrong in every product made. || Tek yanlış satır üretilen her üründe yanlıştır.
+    purpose: Know what to buy and what a product costs. || Ne alınacağını ve ürünün maliyetini bilmek.
+    example: A table needs 1 top, 4 legs and 16 screws. For 250 tables the system asks for 4,000 screws. || Bir masa 1 tabla, 4 ayak ve 16 vida ister. 250 masa için sistem 4.000 vida hesaplar.
+    pros:
+      - Basis for buying, cost and kits || Satın alma, maliyet ve set için temel
+    cons:
+      - Design changes must be entered at once || Tasarım değişikliği hemen işlenmelidir
+    sentence: The glue is missing in the bill of materials. || Ürün ağacında yapıştırıcı eksik.
+    syn:
+      - Bill of material
+      - Malzeme listesi
+    ind:
+      - manufacturing
+      - electronics
+      - automotive
+    rel:
+      usedIn:
+        - mrp
+        - kitting
+        - procure-to-pay-process
+      related:
+        - master-data
+        - independent-demand
+      measuredBy:
+        - schedule-adherence
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Bill of Materials' in the LogisticsInnovation glossary and 'Bill of Material (BOM)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Bill of Materials' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Bill of Material (BOM)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: configure-to-order
+    name: Configure-to-Order || Siparişe yapılandırma
+    abbr: CTO
+    sub: scm-planning
+    def: The customer builds a product from set options by fixed rules, and the company makes that version. || Müşterinin ürünü belirli seçeneklerden sabit kurallarla oluşturması ve şirketin bu sürümü üretmesi.
+    operation: A configurator shows only valid combinations, then creates the parts list and the work steps. || Yapılandırıcı yalnızca geçerli birleşimleri gösterir, sonra parça listesini ve iş adımlarını oluşturur.
+    principle: The choice is wide, but nothing outside the rules is possible. || Seçenek çoktur ama kuralların dışına çıkılamaz.
+    purpose: Sell individual products without individual design work. || Ayrı tasarım yapmadan kişiye özel ürün satmak.
+    example: A truck buyer picks engine, cab and axles online. The system blocks the small engine with the long trailer. || Kamyon alıcısı motoru, kabini ve aksları internetten seçer. Sistem uzun dorseyle küçük motoru engeller.
+    pros:
+      - No orders that cannot be built || Üretilemeyecek sipariş olmaz
+    cons:
+      - Rules need constant care || Kurallar sürekli bakım ister
+    sentence: The server is configure-to-order. || Sunucu siparişe göre yapılandırılır.
+    ind:
+      - electronics
+      - automotive
+    rel:
+      similar:
+        - assemble-to-order
+      related:
+        - mass-customization
+        - bill-of-materials
+      usedIn:
+        - order-to-cash-process
+      measuredBy:
+        - order-cycle-time
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Configure-to-Order (CTO)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Configure-to-Order (CTO)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: mass-customization
+    name: Mass Customization || Kitlesel özelleştirme
+    sub: scm-foundations
+    def: Making products to individual wishes at a cost close to that of mass production. || Kişisel isteğe göre ürünü seri üretime yakın maliyetle yapma.
+    operation: Standard parts are combined in many ways, and flexible machines or late steps add the personal part. || Standart parçalar çok biçimde birleştirilir; kişisel kısmı esnek makineler ya da son adımlar ekler.
+    principle: Vary what the customer sees, standardise what the customer does not. || Müşterinin gördüğünü çeşitlendirin, görmediğini standartlaştırın.
+    purpose: Give each customer a choice without the price of handwork. || El işi fiyatı olmadan her müşteriye seçenek sunmak.
+    example: A shoe maker offers a name on the heel. The shoe is standard, the print takes 40 seconds, and customers pay 12 more. || Ayakkabı üreticisi topuğa isim basar. Ayakkabı standarttır, baskı 40 saniye sürer, müşteri 12 fazla öder.
+    pros:
+      - Higher price without much more cost || Az ek maliyetle daha yüksek fiyat
+    cons:
+      - Returned goods cannot be sold again || İade edilen ürün yeniden satılamaz
+    sentence: Mass customization works with few basic parts. || Kitlesel özelleştirme az sayıda temel parçayla çalışır.
+    ind:
+      - fashion
+      - automotive
+      - electronics
+    rel:
+      related:
+        - configure-to-order
+        - postponement
+      usedIn:
+        - order-to-cash-process
+      measuredBy:
+        - order-cycle-time
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Mass Customization' in the LogisticsInnovation glossary and 'Mass Customization' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Mass Customization' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Mass Customization' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: engineer-to-order
+    name: Engineer-to-Order || Siparişe tasarım
+    abbr: ETO
+    sub: scm-planning
+    def: The product is designed for the customer's order before production can begin. || Üretim başlamadan önce ürünün müşteri siparişi için tasarlanması.
+    operation: "The order starts as a project: specification, drawings, approval, buying, production. || Sipariş proje olarak başlar: şartname, çizim, onay, satın alma, üretim."
+    principle: Much of the time is spent before the first part exists. || Sürenin büyük kısmı ilk parça ortaya çıkmadan harcanır.
+    purpose: Build what has never been built before. || Daha önce yapılmamış olanı yapmak.
+    example: A bridge crane takes 30 weeks, 14 of them for design. Ordering the steel during design saves five. || Köprülü vinç 30 hafta sürer, 14'ü tasarımdır. Çeliği tasarım sırasında sipariş etmek beş hafta kazandırır.
+    pros:
+      - Exact fit for the customer || Müşteriye tam uyum
+    cons:
+      - Cost and date are hard to estimate || Maliyet ve tarih zor tahmin edilir
+    sentence: Special machines are engineer-to-order. || Özel makineler siparişe tasarlanır.
+    ind:
+      - construction
+      - manufacturing
+    rel:
+      similar:
+        - make-to-order
+      related:
+        - project-management
+        - order-lead-time
+      usedIn:
+        - order-to-cash-process
+      measuredBy:
+        - schedule-adherence
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Engineer-to-Order' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Engineer-to-Order' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: frozen-zone
+    name: Frozen Zone || Dondurulmuş dönem
+    sub: scm-planning
+    def: The next days or weeks in the plan in which scheduled orders may no longer be changed. || Planda, programlanmış siparişlerin artık değiştirilemediği en yakın gün ya da haftalar.
+    operation: Changes in demand are taken into the plan after the zone. Exceptions need a named approval. || Talep değişikliği bu dönemden sonraki plana alınır. İstisna için belirli bir kişinin onayı gerekir.
+    principle: Calm in the near term, freedom later. || Yakın dönemde sakinlik, sonrasında serbestlik.
+    purpose: Let the factory finish what it has started. || Fabrikanın başladığını bitirmesini sağlamak.
+    example: The next two weeks are frozen. A rush order goes to week 3, and the line avoids three extra set-ups. || Önümüzdeki iki hafta dondurulmuştur. Acil sipariş 3. haftaya alınır, hat üç ek hazırlıktan kurtulur.
+    pros:
+      - Stable production || İstikrarlı üretim
+    cons:
+      - Slow reaction if it is too long || Çok uzunsa yavaş tepki
+    sentence: Week 2 is inside the frozen zone. || 2. hafta dondurulmuş dönemin içinde.
+    syn:
+      - Frozen period
+    ind:
+      - manufacturing
+    rel:
+      partOf:
+        - master-production-schedule
+      related:
+        - planning-horizon
+        - order-lead-time
+      usedIn:
+        - sales-operations-planning-process
+      measuredBy:
+        - schedule-adherence
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Frozen Zone' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Frozen Zone' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: planning-horizon
+    name: Planning Horizon || Planlama ufku
+    sub: scm-planning
+    def: How far into the future a planning system looks. || Planlama sisteminin geleceğe ne kadar baktığı.
+    operation: It is set at least as long as the longest total lead time, so every order can still be placed in time. || En uzun toplam tedarik süresi kadar ayarlanır; böylece her sipariş zamanında verilebilir.
+    principle: What lies beyond the horizon surprises you. || Ufkun ötesindeki şey sizi şaşırtır.
+    purpose: See needs early enough to act. || İhtiyacı harekete geçecek kadar erken görmek.
+    example: A chip needs 26 weeks. With a horizon of 20 weeks the system always reports it six weeks too late. || Bir çip 26 hafta ister. 20 haftalık ufukla sistem onu hep altı hafta geç bildirir.
+    pros:
+      - Long-lead parts are ordered in time || Uzun süreli parçalar zamanında sipariş edilir
+    cons:
+      - Far plans are uncertain || Uzak planlar belirsizdir
+    sentence: Our planning horizon is 12 months. || Planlama ufkumuz 12 aydır.
+    ind:
+      - manufacturing
+      - cross-industry
+    rel:
+      related:
+        - mrp
+        - frozen-zone
+        - supplier-lead-time
+        - demand-planning
+      usedIn:
+        - demand-planning-process
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Planning Horizon' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Planning Horizon' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: capacity-planning
+    name: Capacity Planning || Kapasite planlama
+    sub: scm-planning
+    def: Making sure that machines, space, vehicles and people are available when and where they are needed. || Makine, alan, araç ve insanın gerektiği zamanda ve yerde hazır olmasını sağlama.
+    operation: The planned volume is turned into hours or places and compared with what exists. Gaps are closed by staff, shifts, rent or later dates. || Planlanan hacim saat ya da göze çevrilip mevcutla karşılaştırılır. Açık; çalışan, vardiya, kira ya da ileri tarihle kapatılır.
+    principle: Plan below 100 percent, because every day has surprises. || Her gün sürpriz olduğundan yüzde 100'ün altında planlayın.
+    purpose: Avoid both idle resources and broken promises. || Hem boş kaynaktan hem tutulmayan sözden kaçınmak.
+    example: 12,000 order lines at 80 lines an hour need 150 hours. 18 people with 7.5 hours give 135, so two more are needed. || Saatte 80 satırla 12.000 satır 150 saat ister. 7,5 saat çalışan 18 kişi 135 saat verir; iki kişi daha gerekir.
+    pros:
+      - Problems are seen before the peak || Sorunlar yoğunluktan önce görülür
+    cons:
+      - Only as good as the forecast || Ancak tahmin kadar iyidir
+    sentence: Capacity planning shows a gap on Friday. || Kapasite planı cuma günü açık gösteriyor.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - warehouse-capacity
+        - production-planning
+        - bottleneck-analysis
+      usedIn:
+        - sales-operations-planning-process
+      measuredBy:
+        - capacity-utilization
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Capacity Planning' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Capacity Planning' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: nearshoring
+    name: Nearshoring || Yakın ülkeden tedarik
+    sub: scm-foundations
+    def: Moving production, buying or services to a nearby country. || Üretimi, satın almayı ya da hizmeti yakın bir ülkeye taşıma.
+    operation: The company compares landed cost, lead time and risk, then moves the products for which speed counts. || Şirket varış maliyeti, süre ve riski karşılaştırır, hızın önemli olduğu ürünleri taşır.
+    principle: Higher wages can be paid back by shorter ways and less stock. || Yüksek işçilik, kısa yol ve düşük stokla geri kazanılabilir.
+    purpose: Get closer to the market and its changes. || Pazara ve değişimine yaklaşmak.
+    example: Dresses from far away need 10 weeks, from the neighbour country 2. They cost 8 percent more, but far fewer end in the sale. || Uzaktan gelen elbise 10, komşu ülkeden gelen 2 hafta sürer. Yüzde 8 pahalıdır ama indirime kalan çok daha azdır.
+    pros:
+      - Shorter and safer supply || Daha kısa ve güvenli tedarik
+    cons:
+      - Often higher unit cost || Çoğu zaman daha yüksek birim maliyet
+    sentence: Nearshoring cut our lead time by half. || Yakın ülkeden tedarik süremizi yarıya indirdi.
+    ind:
+      - fashion
+      - automotive
+      - electronics
+    rel:
+      opposite:
+        - offshoring
+      related:
+        - supply-chain-strategy
+        - supplier-lead-time
+        - landed-cost
+      usedIn:
+        - supplier-selection-process
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Nearshoring' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Nearshoring' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: offshoring
+    name: Offshoring || Denizaşırı üretim
+    sub: scm-foundations
+    def: Moving operations such as manufacturing from the home country to another country. || Üretim gibi faaliyetleri kendi ülkesinden başka bir ülkeye taşıma.
+    operation: The company opens its own site or uses a partner there and ships the goods back. || Şirket orada kendi tesisini açar ya da bir ortak kullanır ve malı geri taşır.
+    principle: Offshoring is about where, outsourcing is about who. || Offshoring işin nerede, dış kaynak kullanımı kim tarafından yapıldığıyla ilgilidir.
+    purpose: Use lower cost or special skills abroad. || Yurt dışındaki düşük maliyet ya da uzmanlıktan yararlanmak.
+    example: Production moves and unit cost falls by 25 percent. Six weeks of goods at sea and two flights a year for quality take back a third of it. || Üretim taşınır, birim maliyet yüzde 25 düşer. Denizdeki altı haftalık mal ve kalite ziyaretleri bunun üçte birini geri alır.
+    pros:
+      - Lower production cost || Daha düşük üretim maliyeti
+    cons:
+      - Long ways and less control || Uzun yol ve daha az kontrol
+    sentence: Offshoring made our supply chain longer. || Denizaşırı üretim tedarik zincirimizi uzattı.
+    ind:
+      - manufacturing
+      - electronics
+    rel:
+      opposite:
+        - nearshoring
+      confused:
+        - outsourcing
+      related:
+        - global-sourcing
+        - in-transit-inventory
+      usedIn:
+        - supplier-selection-process
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Offshoring' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Offshoring' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: make-or-buy
+    name: Make-or-Buy Decision || Üret ya da satın al kararı
+    sub: scm-foundations
+    def: The decision whether a company makes a part or service itself or buys it. || Şirketin bir parçayı ya da hizmeti kendisi mi yapacağı yoksa satın mı alacağı kararı.
+    operation: Costs that really change are compared, then quality, capacity, knowledge and risk. || Gerçekten değişen maliyetler karşılaştırılır, ardından kalite, kapasite, bilgi ve risk değerlendirilir.
+    principle: Costs that stay after the decision do not belong in it. || Karardan sonra da kalan maliyet hesaba girmez.
+    purpose: Put money and people where they bring most. || Parayı ve insanı en çok kazandıran yere koymak.
+    example: Own production costs 9 per piece, 3 of it rent that stays. The offer of 7 looks cheaper, but against 6 it is not. || Kendi üretim parça başına 9'dur, 3'ü zaten kalacak kiradır. 7'lik teklif ucuz görünür ama 6 ile kıyaslanınca değildir.
+    pros:
+      - Conscious use of own capacity || Kendi kapasitesini bilinçli kullanma
+    cons:
+      - Hard to reverse once knowledge is gone || Bilgi gidince geri dönmek zordur
+    sentence: Packaging is a make-or-buy decision. || Ambalaj bir üret ya da satın al kararıdır.
+    ind:
+      - manufacturing
+      - cross-industry
+    rel:
+      related:
+        - outsourcing
+        - core-competency
+        - variable-cost
+        - total-cost-of-ownership
+      usedIn:
+        - supplier-selection-process
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Make-or-buy' in the LogisticsInnovation glossary and 'Make-or-buy decision' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Make-or-buy' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Make-or-buy decision' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: core-competency
+    name: Core Competency || Temel yetkinlik
+    sub: scm-foundations
+    def: A strength that is central to a company, brings value to customers, is hard to copy and can be used for many products. || Şirket için merkezî olan, müşteriye değer katan, taklidi zor ve birçok üründe kullanılabilen güçlü yön.
+    operation: Managers test each activity against these points. What passes is developed, the rest can be bought. || Yöneticiler her faaliyeti bu ölçütlerle sınar. Geçeni geliştirir, kalanı satın alabilir.
+    principle: What you do often is not always what you do best. || Sık yaptığınız şey her zaman en iyi yaptığınız şey değildir.
+    purpose: Know what must never be given away. || Neyin asla elden çıkarılmaması gerektiğini bilmek.
+    example: A web shop is proud of its warehouse. Customers come for its advice and choice, so logistics is given to a partner and advice is not. || Web mağazası deposuyla övünür. Müşteri danışmanlığı ve çeşidi için gelir; lojistik ortağa verilir, danışmanlık verilmez.
+    pros:
+      - Clear focus || Açık odak
+    cons:
+      - Companies judge themselves too kindly || Şirketler kendini fazla iyi değerlendirir
+    sentence: Design is our core competency. || Tasarım temel yetkinliğimizdir.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - make-or-buy
+        - outsourcing
+        - supply-chain-strategy
+      usedIn:
+        - supplier-selection-process
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Core Competency' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Core Competency' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: contract-manufacturing
+    name: Contract Manufacturing || Fason üretim
+    sub: scm-foundations
+    def: Another company makes products that are sold under your name. || Sizin adınızla satılan ürünleri başka bir firmanın üretmesi.
+    operation: You give recipe, design and quality rules. The partner makes, often packs, and delivers finished goods. || Siz reçeteyi, tasarımı ve kalite kurallarını verirsiniz. Ortak üretir, çoğu zaman paketler ve teslim eder.
+    principle: The name on the pack carries the blame. || Sorumluluk paketteki isimdedir.
+    purpose: Sell products without owning a factory. || Fabrika sahibi olmadan ürün satmak.
+    example: A small brand lets a dairy make its ice cream. When a batch is bad, customers write to the brand, not to the dairy. || Küçük bir marka dondurmasını mandıraya yaptırır. Parti bozuk çıkınca müşteriler mandıraya değil markaya yazar.
+    pros:
+      - Fast start with little capital || Az sermayeyle hızlı başlangıç
+    cons:
+      - The partner learns your product || Ortak ürününüzü öğrenir
+    sentence: Our tea is made by contract manufacturing. || Çayımız fason üretiliyor.
+    syn:
+      - Co-packer
+      - Co-packing
+      - Toll manufacturing
+    ind:
+      - fmcg
+      - pharma
+      - electronics
+    rel:
+      partOf:
+        - outsourcing
+      related:
+        - private-label
+        - quality-assurance
+        - supplier-management
+      usedIn:
+        - supplier-onboarding-process
+      measuredBy:
+        - supplier-defect-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Contract Manufacturing', 'Co-Packer' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Contract Manufacturing', 'Co-Packer' maddeleri ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: center-of-gravity-method
+    name: Center-of-Gravity Method || Ağırlık merkezi yöntemi
+    sub: scm-foundations
+    def: A method that finds the approximate place for a distribution centre where transport cost is lowest. || Dağıtım merkezi için taşıma maliyetinin en düşük olduğu yaklaşık yeri bulan yöntem.
+    operation: The map position of each customer and supplier is weighted by its volume, and the average is calculated. || Her müşteri ve tedarikçinin harita konumu hacmiyle ağırlıklandırılır ve ortalaması alınır.
+    principle: Large volumes pull the point towards themselves. || Büyük hacimler noktayı kendine çeker.
+    purpose: Start the search for a site in the right region. || Yer aramasına doğru bölgeden başlamak.
+    example: Two cities lie 300 km apart and take 200 and 100 pallets. The point is 100 km from the larger one, perhaps in a lake, so the real search begins there. || 300 km arayla iki şehir 200 ve 100 palet alır. Nokta büyük olana 100 km'dir; göle denk gelebilir, gerçek arama buradan başlar.
+    pros:
+      - Quick and easy to explain || Hızlı ve anlatması kolay
+    cons:
+      - Ignores roads, land prices and staff || Yol, arazi fiyatı ve çalışanı dikkate almaz
+    sentence: The centre of gravity is near Eskişehir. || Ağırlık merkezi Eskişehir yakınında.
+    syn:
+      - Gravity model
+    ind:
+      - 3pl
+      - retail
+      - fmcg
+    rel:
+      partOf:
+        - network-optimization
+      related:
+        - distribution-center
+        - transportation-cost
+      usedIn:
+        - transportation-process
+      measuredBy:
+        - cost-per-km
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Center-of-Gravity Approach' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Center-of-Gravity Approach' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

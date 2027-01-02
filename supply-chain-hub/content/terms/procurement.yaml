@@ -716,3 +716,218 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Approved Vendor List (AVL)' in the 2013 glossary shared by CSCMP. Approval by product group was not compared. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Approved Vendor List (AVL)' maddesi ile karşılaştırıldı. Ürün grubu bazında onay karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: kraljic-matrix
+    name: Kraljic Matrix || Kraljic matrisi
+    sub: prc-sourcing
+    def: A model that sorts what a company buys by supply risk and by purchasing volume. || Şirketin satın aldıklarını tedarik riski ve satın alma hacmine göre sınıflandıran model.
+    operation: "Two axes give four fields: routine, leverage, bottleneck and strategic items. Each field has its own way of buying. || İki eksen dört alan verir: rutin, kaldıraç, darboğaz ve stratejik kalemler. Her alanın satın alma yolu farklıdır."
+    principle: Not every item deserves the same attention. || Her kalem aynı ilgiyi hak etmez.
+    purpose: Choose the right way of buying for each group. || Her grup için doğru satın alma yolunu seçmek.
+    example: "Paper is routine: automate it. A special seal costs little but has one maker: hold stock. Nobody would see this in a list by price. || Kâğıt rutindir: otomatikleştirin. Özel conta ucuzdur ama tek üreticisi vardır: stok tutun. Fiyata göre listede bu görünmez."
+    pros:
+      - Clear picture on one page || Tek sayfada açık tablo
+    cons:
+      - Risk is judged by opinion || Risk görüşe göre değerlendirilir
+    sentence: The seal is a bottleneck item in the Kraljic matrix. || Conta, Kraljic matrisinde darboğaz kalemidir.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - strategic-sourcing
+        - spend-analysis
+        - supplier-relationship-management
+      usedIn:
+        - supplier-selection-process
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Kraljic Matrix' in the LogisticsInnovation glossary. The names of the four fields were not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Kraljic Matrix' maddesi ile karşılaştırıldı. Dört alanın adları karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: global-sourcing
+    name: Global Sourcing || Küresel tedarik
+    sub: prc-sourcing
+    def: Buying materials, parts or services worldwide. || Malzeme, parça ya da hizmeti dünya genelinden satın alma.
+    operation: Buyers look for suppliers in many countries and compare total cost, quality, time and risk. || Satın almacılar birçok ülkede tedarikçi arar; toplam maliyet, kalite, süre ve riski karşılaştırır.
+    principle: The world offers choice, and distance sends its own bill. || Dünya seçenek sunar, mesafe de kendi faturasını keser.
+    purpose: Find the best supplier, not the nearest. || En yakını değil en iyi tedarikçiyi bulmak.
+    example: A part costs 30 percent less overseas. After freight, duty and three months of stock 9 percent is left, still worth it. || Parça denizaşırı ülkede yüzde 30 ucuzdur. Navlun, vergi ve üç aylık stoktan sonra yüzde 9 kalır; yine de değer.
+    pros:
+      - More choice and better prices || Daha çok seçenek ve daha iyi fiyat
+    cons:
+      - Long lead times and currency risk || Uzun süre ve kur riski
+    sentence: Global sourcing found two new suppliers. || Küresel tedarik iki yeni tedarikçi buldu.
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - local-sourcing
+      related:
+        - landed-cost
+        - offshoring
+        - incoterms
+      usedIn:
+        - supplier-selection-process
+        - import-process
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Global Sourcing' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Global Sourcing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: local-sourcing
+    name: Local Sourcing || Yerel tedarik
+    sub: prc-sourcing
+    def: Preferring suppliers close to the company's own factory, warehouse or market. || Şirketin kendi fabrikasına, deposuna ya da pazarına yakın tedarikçileri tercih etme.
+    operation: Buyers set a distance, build up suppliers there and visit them often. || Satın almacılar bir mesafe belirler, orada tedarikçi geliştirir ve sık ziyaret eder.
+    principle: A short way helps most when needs change often. || İhtiyaç sık değişiyorsa kısa yol en çok o zaman işe yarar.
+    purpose: Get small quantities fast and support the region. || Küçük miktarı hızlı almak ve bölgeyi desteklemek.
+    example: A kitchen buys lettuce from a farm 15 km away. It orders at eight and cooks at eleven, without any stock. || Bir mutfak marulu 15 km ötedeki çiftlikten alır. Sekizde sipariş verir, on birde pişirir, hiç stok tutmaz.
+    pros:
+      - Fast, fresh and flexible || Hızlı, taze ve esnek
+    cons:
+      - Less choice and often a higher price || Daha az seçenek ve çoğu zaman yüksek fiyat
+    sentence: We use local sourcing for vegetables. || Sebzede yerel tedarik kullanıyoruz.
+    ind:
+      - food
+      - construction
+      - grocery
+    rel:
+      opposite:
+        - global-sourcing
+      related:
+        - supplier-lead-time
+        - sustainable-supply-chain
+      usedIn:
+        - supplier-selection-process
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Local Sourcing' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Local Sourcing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: sole-sourcing
+    name: Sole Sourcing || Zorunlu tek kaynak
+    sub: prc-sourcing
+    def: Buying from the only supplier that exists for a product or service. || Bir ürün ya da hizmetin var olan tek tedarikçisinden satın alma.
+    operation: The buyer secures supply with long contracts and stock, and works on a second source or another design. || Satın almacı uzun sözleşme ve stokla tedariki güvenceye alır, ikinci kaynak ya da başka tasarım üzerinde çalışır.
+    principle: In single sourcing you choose one. In sole sourcing there is only one. || Tek kaynaktan tedarikte siz birini seçersiniz. Zorunlu tek kaynakta zaten bir tane vardır.
+    purpose: Recognise dependence and manage it. || Bağımlılığı fark etmek ve yönetmek.
+    example: A patented valve has one maker. The company keeps four months of stock and lets its engineers test a design without the valve. || Patentli vananın tek üreticisi vardır. Şirket dört aylık stok tutar ve mühendislerine vanasız tasarım denetir.
+    pros:
+      - The product is available at all || Ürün en azından bulunabilir
+    cons:
+      - No price competition || Fiyat rekabeti yok
+    sentence: This valve is sole sourced. || Bu vana zorunlu tek kaynaktan alınıyor.
+    syn:
+      - Sole source
+    ind:
+      - electronics
+      - pharma
+      - aviation
+    rel:
+      confused:
+        - single-sourcing
+      related:
+        - supply-chain-risk-management
+        - safety-stock
+        - kraljic-matrix
+      usedIn:
+        - supplier-selection-process
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Sole sourcing' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Sole sourcing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: blanket-order
+    name: Blanket Order || Çerçeve sipariş
+    sub: prc-sourcing
+    def: One purchase order for a longer period with several delivery dates, often at fixed prices. || Daha uzun bir dönem için, birkaç teslim tarihi içeren ve çoğu zaman sabit fiyatlı tek satın alma siparişi.
+    operation: Total quantity, price and period are agreed once. Deliveries are then called off as needed. || Toplam miktar, fiyat ve dönem bir kez kararlaştırılır. Teslimatlar gerektikçe çağrılır.
+    principle: Negotiate once, receive many times. || Bir kez pazarlık edin, çok kez teslim alın.
+    purpose: Save paperwork for things needed again and again. || Sürekli gereken ürünlerde evrak işini azaltmak.
+    example: 52 orders a year for gloves become one order with weekly deliveries, and the price falls by 6 percent. || Yılda 52 eldiven siparişi, haftalık teslimatlı tek siparişe dönüşür ve fiyat yüzde 6 düşer.
+    pros:
+      - Better price and less work || Daha iyi fiyat ve daha az iş
+    cons:
+      - The full quantity may have to be taken || Toplam miktarı almak zorunda kalınabilir
+    sentence: The gloves are on a blanket order. || Eldivenler çerçeve siparişte.
+    syn:
+      - Blanket purchase order
+      - Framework order
+    ind:
+      - manufacturing
+      - cross-industry
+    rel:
+      related:
+        - purchase-order
+        - contract-management
+        - call-off-order
+      usedIn:
+        - procure-to-pay-process
+      measuredBy:
+        - purchase-order-cycle-time
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Blanket Purchase Order' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Blanket Purchase Order' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: call-off-order
+    name: Call-Off Order || Çağrı siparişi
+    sub: prc-sourcing
+    def: A request for part of a quantity that was already agreed in a framework or blanket order. || Çerçeve anlaşmada ya da siparişte kararlaştırılmış miktarın bir bölümünü isteme.
+    operation: The user names quantity and date. Price and conditions are already fixed. || Kullanıcı miktarı ve tarihi bildirir. Fiyat ve koşullar zaten bellidir.
+    principle: The contract is made once, the timing is decided each time. || Sözleşme bir kez yapılır, zamana her seferinde karar verilir.
+    purpose: Get goods only when they are needed. || Malı yalnızca gerektiğinde almak.
+    example: 12,000 cartons are agreed for the year. On Monday the warehouse calls off 900 for Thursday without asking purchasing. || Yıl için 12.000 koli kararlaştırılmıştır. Depo pazartesi, satın almaya sormadan perşembeye 900 koli çağırır.
+    pros:
+      - Quick and without negotiation || Hızlı ve pazarlıksız
+    cons:
+      - Someone must watch the remaining quantity || Kalan miktarı birinin izlemesi gerekir
+    sentence: Send the call-off order today. || Çağrı siparişini bugün gönderin.
+    ind:
+      - manufacturing
+      - automotive
+    rel:
+      dependsOn:
+        - blanket-order
+      related:
+        - purchase-order
+        - reorder-point
+      usedIn:
+        - procure-to-pay-process
+      measuredBy:
+        - supplier-on-time-delivery
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Call-off order' in the LogisticsInnovation glossary and 'Call-off Orders' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Call-off order' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Call-off Orders' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: expediting
+    name: Expediting || Hızlandırma
+    sub: prc-supplier
+    def: Special action to move an order or shipment faster than normal because it has become urgent. || Acil hâle gelen bir sipariş ya da sevkiyatı normalden hızlı ilerletmek için yapılan özel girişim.
+    operation: The buyer calls the supplier, asks for partial delivery or faster transport and follows each step. || Satın almacı tedarikçiyi arar, kısmi teslimat ya da hızlı taşıma ister ve her adımı izler.
+    principle: If everything is urgent, nothing is. || Her şey acilse hiçbir şey acil değildir.
+    purpose: Prevent a stop or a missed promise. || Duruşu ya da tutulmayan sözü önlemek.
+    example: Bearings are late and the line stops on Thursday. 200 of 2,000 come by air, and the rest follows by truck. || Rulmanlar gecikir, hat perşembe duracaktır. 2.000 adedin 200'ü uçakla gelir, kalanı kamyonla izler.
+    pros:
+      - Saves the day || Günü kurtarır
+    cons:
+      - Costly, and it hides poor planning || Pahalıdır ve kötü planlamayı gizler
+    sentence: We are expediting the bearings. || Rulmanları hızlandırıyoruz.
+    ind:
+      - manufacturing
+      - cross-industry
+    rel:
+      related:
+        - purchase-order
+        - supplier-lead-time
+        - exception-management
+      usedIn:
+        - procure-to-pay-process
+      measuredBy:
+        - supplier-on-time-delivery
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Expediting' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Expediting' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

@@ -600,3 +600,217 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Cost of Goods Sold (COGS)' in the 2013 glossary shared by CSCMP. The retail formula was not compared. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Cost of Goods Sold (COGS)' maddesi ile karşılaştırıldı. Perakende formülü karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: days-sales-outstanding
+    name: Days Sales Outstanding || Ortalama tahsilat süresi
+    abbr: DSO
+    sub: fin-capital
+    def: The average number of days customers take to pay their invoices. || Müşterilerin faturalarını ödemesi için geçen ortalama gün sayısı.
+    operation: Open receivables are divided by sales and multiplied by the days of the period. || Açık alacaklar satışa bölünür ve dönemin gün sayısıyla çarpılır.
+    principle: A sale is finished when the money arrives. || Satış, para gelince tamamlanır.
+    purpose: See how long money is tied up with customers. || Paranın müşteride ne kadar beklediğini görmek.
+    example: Receivables are 300,000 and yearly sales 2,190,000. 300,000 ÷ 2,190,000 × 365 = 50 days, although the terms say 30. || Alacaklar 300.000, yıllık satış 2.190.000'dir. 300.000 ÷ 2.190.000 × 365 = 50 gün eder; oysa vade 30 gündür.
+    pros:
+      - Early sign of payment problems || Ödeme sorununun erken işareti
+    cons:
+      - One large late customer distorts it || Geciken tek büyük müşteri sonucu bozar
+    sentence: DSO rose to 50 days. || Tahsilat süresi 50 güne çıktı.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - working-capital
+      opposite:
+        - days-payable-outstanding
+      usedIn:
+        - order-to-cash-process
+      measuredBy:
+        - cash-conversion-cycle
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Days Sales Outstanding (DSO)' in the LogisticsInnovation glossary and 'Days Sales Outstanding (DSO)' in the 2013 glossary shared by CSCMP. The formula was not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Days Sales Outstanding (DSO)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Days Sales Outstanding (DSO)' maddesi ile karşılaştırıldı. Formül karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: days-payable-outstanding
+    name: Days Payable Outstanding || Ortalama ödeme süresi
+    abbr: DPO
+    sub: fin-capital
+    def: The average number of days a company takes to pay its suppliers. || Şirketin tedarikçilerine ödeme yapması için geçen ortalama gün sayısı.
+    operation: Payables are divided by the purchases of a year and multiplied by 365. Some companies use the cost of goods sold instead of purchases. || Borçlar yıllık alımlara bölünür ve 365 ile çarpılır. Bazı şirketler alım yerine satılan malın maliyetini kullanır.
+    principle: A long term is a loan from the supplier. || Uzun vade tedarikçiden alınmış borçtur.
+    purpose: Balance own cash against fair treatment of suppliers. || Kendi nakdini tedarikçiye adil davranmayla dengelemek.
+    example: A company stretches payment from 30 to 75 days. Cash looks better until a small supplier fails and two parts are missing. || Şirket ödemeyi 30'dan 75 güne uzatır. Küçük bir tedarikçi batıp iki parça eksilene kadar nakit iyi görünür.
+    pros:
+      - Frees cash || Nakit sağlar
+    cons:
+      - Hurts weak suppliers || Zayıf tedarikçiye zarar verir
+    sentence: Our DPO is 45 days. || Ortalama ödeme süremiz 45 gün.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - working-capital
+      opposite:
+        - days-sales-outstanding
+      usedIn:
+        - procure-to-pay-process
+      measuredBy:
+        - cash-conversion-cycle
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with 'Days Payable Outstanding (DPO)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım ve formül, CSCMP'nin paylaştığı 2013 sözlüğünün 'Days Payable Outstanding (DPO)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: opportunity-cost
+    name: Opportunity Cost || Fırsat maliyeti
+    sub: fin-cost
+    def: The benefit you give up because money is tied up in stock and cannot be used elsewhere. || Para stokta bağlı olduğu ve başka yerde kullanılamadığı için vazgeçilen kazanç.
+    operation: The average value of stock is multiplied by the company's cost of capital. || Ortalama stok değeri şirketin sermaye maliyetiyle çarpılır.
+    principle: It stands on no invoice, and yet it is real. || Hiçbir faturada yazmaz ama gerçektir.
+    purpose: Include the use of money in stock decisions. || Paranın kullanımını stok kararına katmak.
+    example: Stock worth 800,000 at a cost of capital of 9 percent costs 72,000 a year before rent is even counted. || Yüzde 9 sermaye maliyetiyle 800.000'lik stok, kira hiç sayılmadan yılda 72.000'e mal olur.
+    pros:
+      - Honest view of stock || Stoka dürüst bakış
+    cons:
+      - Depends on the chosen rate || Seçilen orana bağlıdır
+    sentence: Add the opportunity cost to the calculation. || Hesaba fırsat maliyetini ekleyin.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - inventory-carrying-cost
+      related:
+        - working-capital
+        - holding-cost
+      usedIn:
+        - sales-operations-planning-process
+      measuredBy:
+        - inventory-carrying-cost-rate
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Opportunity costs (inventory holding)' in the LogisticsInnovation glossary and 'Opportunity Cost' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Opportunity costs (inventory holding)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Opportunity Cost' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: cost-driver
+    name: Cost Driver || Maliyet etkeni
+    sub: fin-cost
+    def: The event or factor that makes an activity cost more or less. || Bir faaliyetin maliyetini artıran ya da azaltan olay veya etken.
+    operation: "For each activity the team asks what makes the work grow: lines, pallets, stops or changes. || Ekip her faaliyet için işi neyin büyüttüğünü sorar: satır, palet, durak ya da değişiklik."
+    principle: Change the driver and the cost follows. || Etkeni değiştirin, maliyet onu izler.
+    purpose: Save at the cause and not at the symptom. || Belirtide değil nedende tasarruf etmek.
+    example: "Picking cost rises although sales are flat. The driver is lines per order: customers order the same goods in smaller steps. || Satış aynıyken toplama maliyeti artar. Etken sipariş satırıdır: müşteriler aynı malı daha küçük adımlarla ister."
+    pros:
+      - Shows where action works || Nerede önlem alınacağını gösterir
+    cons:
+      - Several drivers can act together || Birkaç etken birlikte etki edebilir
+    sentence: Order lines are our main cost driver. || Ana maliyet etkenimiz sipariş satırıdır.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - activity-based-costing
+      related:
+        - cost-optimization
+        - warehousing-cost
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - cost-per-order
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Cost Driver' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Cost Driver' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: economies-of-scale
+    name: Economies of Scale || Ölçek ekonomisi
+    sub: fin-cost
+    def: The cost per unit falls as the volume grows. || Hacim büyüdükçe birim maliyetin düşmesi.
+    operation: Fixed cost is shared by more units, and larger lots get better prices and fuller vehicles. || Sabit maliyet daha çok birime bölünür; büyük parti daha iyi fiyat ve daha dolu araç getirir.
+    principle: Beyond a certain size coordination eats the gain. || Belli bir büyüklükten sonra kazancı koordinasyon yer.
+    purpose: Explain why size can be an advantage. || Büyüklüğün neden avantaj olabileceğini açıklamak.
+    example: Two warehouses with 5,000 orders each cost 6 per order. One with 10,000 costs 4.50, but delivery takes a day longer. || 5.000 siparişlik iki depoda sipariş başı maliyet 6'dır. 10.000'lik tek depoda 4,50'dir ama teslimat bir gün uzar.
+    pros:
+      - Lower unit cost || Daha düşük birim maliyet
+    cons:
+      - Less flexible || Daha az esnek
+    sentence: The merger brings economies of scale. || Birleşme ölçek ekonomisi sağlıyor.
+    syn:
+      - Economy of scale
+    ind:
+      - cross-industry
+    rel:
+      dependsOn:
+        - fixed-cost
+      related:
+        - consolidation
+        - break-even-point
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - cost-per-order
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Economy of Scale' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Economy of Scale' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: capital-expenditure
+    name: Capital Expenditure || Yatırım harcaması
+    abbr: CAPEX
+    sub: fin-capital
+    def: Money spent at the start on machines, equipment or buildings that are used for years. || Yıllarca kullanılacak makine, ekipman ya da bina için başta harcanan para.
+    operation: The need is described, calculated and approved. The cost is then spread over the years of use. || İhtiyaç tanımlanır, hesaplanır ve onaylanır. Maliyet kullanım yıllarına yayılır.
+    principle: Capital expenditure is paid once, operating cost every month. || Yatırım harcaması bir kez, işletme gideri her ay ödenir.
+    purpose: Separate long-term investment from daily cost. || Uzun vadeli yatırımı günlük giderden ayırmak.
+    example: Ten forklifts cost 300,000 to buy or 7,000 a month to rent. Buying is cheaper after four years but ties up money today. || On forklift 300.000'e alınır ya da ayda 7.000'e kiralanır. Satın almak dört yıl sonra ucuzdur ama parayı bugün bağlar.
+    pros:
+      - The asset belongs to the company || Varlık şirkete aittir
+    cons:
+      - Money is bound for years || Para yıllarca bağlanır
+    sentence: The sorter is capital expenditure. || Ayrıştırma sistemi yatırım harcamasıdır.
+    syn:
+      - Investment cost
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - return-on-investment
+        - net-present-value
+        - fixed-cost
+      usedIn:
+        - wms-implementation-process
+      measuredBy:
+        - payback-period
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'CAPEX' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'CAPEX' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: factoring
+    name: Factoring || Faktoring
+    sub: fin-capital
+    def: Selling open invoices to a finance company to get the money at once. || Parayı hemen almak için açık faturaları bir finans kuruluşuna satma.
+    operation: The company sends the invoice, receives most of the amount within days and the rest, less a fee, when the customer pays. || Şirket faturayı gönderir, tutarın çoğunu birkaç günde, kalanını müşteri ödeyince ücret düşülerek alır.
+    principle: You pay a fee for time. || Zaman için ücret ödersiniz.
+    purpose: Pay wages and suppliers before customers pay. || Müşteri ödemeden ücretleri ve tedarikçileri ödemek.
+    example: A carrier pays fuel daily and gets its money after 60 days. Factoring at 2 percent lets it accept a second large customer. || Nakliyeci yakıtı her gün öder, parasını 60 günde alır. Yüzde 2'lik faktoring ikinci büyük müşteriyi kabul etmesini sağlar.
+    pros:
+      - Cash without a bank loan || Banka kredisiz nakit
+    cons:
+      - Costs part of the margin || Kârın bir kısmını götürür
+    sentence: We use factoring for large invoices. || Büyük faturalarda faktoring kullanıyoruz.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - days-sales-outstanding
+        - working-capital
+      usedIn:
+        - order-to-cash-process
+      measuredBy:
+        - cash-conversion-cycle
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Factoring (trade receivables)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Factoring (trade receivables)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

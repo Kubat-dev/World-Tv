@@ -484,3 +484,93 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Modal split' in the LogisticsInnovation glossary and 'Modal Split' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Modal split' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Modal Split' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: tachograph
+    name: Tachograph || Takograf
+    sub: trn-fleet
+    def: A device in the vehicle that records driving, working and rest times, speed and distance. || Araçta sürüş, çalışma ve dinlenme sürelerini, hızı ve mesafeyi kaydeden cihaz.
+    operation: The driver logs in with a card. Data is read out regularly and compared with the legal limits. || Sürücü kartıyla giriş yapar. Veri düzenli okunur ve yasal sınırlarla karşılaştırılır.
+    principle: The plan must fit the driver's hours, not the other way round. || Plan sürücünün süresine uymalıdır, tersi değil.
+    purpose: Prevent accidents caused by tired drivers. || Yorgun sürücülerin yol açtığı kazaları önlemek.
+    example: A route is planned with ten hours of driving. The records show that the driver must rest before the last stop, so the route is divided. || Rota on saat sürüşle planlanır. Kayıtlar sürücünün son duraktan önce dinlenmesi gerektiğini gösterir; rota bölünür.
+    pros:
+      - Proof in checks and accidents || Denetim ve kazada kanıt
+    cons:
+      - Errors in use count as violations || Kullanım hatası ihlal sayılır
+    sentence: Read out the tachograph every month. || Takografı her ay okutun.
+    ind:
+      - 3pl
+    rel:
+      related:
+        - driver-management
+        - telematics
+        - compliance
+      usedIn:
+        - transportation-process
+      measuredBy:
+        - audit-score
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Tachograph (speed recorder)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Tachograph (speed recorder)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: tail-lift
+    name: Tail Lift || Hidrolik yükleme platformu
+    sub: trn-fleet
+    def: A platform on the truck that raises and lowers goods between the ground and the loading area. || Kamyonda malı zemin ile yükleme alanı arasında indirip kaldıran platform.
+    operation: The driver rolls the goods onto the platform, secures them, lowers it and rolls them off. || Sürücü malı platforma alır, emniyete alır, indirir ve çeker.
+    principle: The truck brings its own ramp. || Kamyon rampasını yanında getirir.
+    purpose: Deliver to places without a dock. || Rampası olmayan yere teslim etmek.
+    example: A shop orders a pallet but has no dock. Without the note tail lift needed the truck goes back full. || Mağaza palet sipariş eder ama rampası yoktur. Siparişe hidrolik platform gerektiği yazılmazsa kamyon dolu döner.
+    pros:
+      - Reaches almost every address || Neredeyse her adrese ulaşır
+    cons:
+      - Costs payload and needs inspection || Taşıma kapasitesi götürür, muayene ister
+    sentence: We need a truck with a tail lift. || Hidrolik platformlu kamyon gerekiyor.
+    ind:
+      - retail
+      - 3pl
+    rel:
+      related:
+        - dock-leveller
+        - last-mile-delivery
+        - unloading
+        - roll-container
+      usedIn:
+        - last-mile-process
+      measuredBy:
+        - first-attempt-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Tail lift (lifting platform)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Tail lift (lifting platform)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: horizontal-collaboration
+    name: Horizontal Collaboration || Yatay iş birliği
+    sub: trn-planning
+    def: Several shippers, sometimes competitors, combine their freight to fill vehicles better and lower the cost for each. || Birkaç göndericinin, bazen rakiplerin, araçları daha iyi doldurmak ve maliyeti düşürmek için yüklerini birleştirmesi.
+    operation: A neutral partner collects the plans, builds shared loads and divides the cost by agreed rules. || Tarafsız bir firma planları toplar, ortak yük oluşturur, maliyeti anlaşılan kurala göre böler.
+    principle: Compete on the shelf, not on the road. || Rekabet yolda değil rafta olmalıdır.
+    purpose: Use capacity that no one could fill alone. || Kimsenin tek başına dolduramayacağı kapasiteyi kullanmak.
+    example: A maker of heavy drinks and one of light snacks supply the same store. Together they fill both the weight and the space of one truck. || Ağır içecek ile hafif atıştırmalık üreticisi aynı mağazaya gider. Birlikte tek kamyonun hem ağırlığını hem hacmini doldurur.
+    pros:
+      - Fewer trucks and lower cost || Daha az kamyon, daha düşük maliyet
+    cons:
+      - Data and competition law need care || Veri ve rekabet hukuku dikkat ister
+    sentence: Horizontal collaboration filled the truck. || Yatay iş birliği kamyonu doldurdu.
+    ind:
+      - fmcg
+      - retail
+    rel:
+      related:
+        - consolidation
+        - city-logistics
+        - empty-miles
+      usedIn:
+        - transportation-process
+      measuredBy:
+        - vehicle-fill-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Horizontal Collaboration' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Horizontal Collaboration' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

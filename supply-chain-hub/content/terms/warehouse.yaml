@@ -1349,3 +1349,333 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Task Interleaving' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Task Interleaving' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: push-back-rack
+    name: Push-Back Rack || İtmeli raf
+    sub: wh-storage
+    def: A pallet rack with wheeled carts on a gentle slope. Each new pallet pushes the earlier ones back. || Hafif eğimde tekerlekli arabaları olan palet rafı. Her yeni palet öncekileri geriye iter.
+    operation: The truck loads and takes from the same aisle. When a pallet leaves, the next one rolls forward. || Araç aynı koridordan yükler ve alır. Palet çıkınca arkadaki öne kayar.
+    principle: The last pallet in is the first one out. || Son giren palet ilk çıkar.
+    purpose: Store several pallets deep without driving into the rack. || Rafın içine girmeden birkaç palet derinliğinde depolamak.
+    example: Four pallets of one product share a lane. It suits goods without a date, while yoghurt belongs in a flow rack. || Aynı ürünün dört paleti bir kanalda durur. Tarihsiz mala uygundur; yoğurdun yeri kayar raftır.
+    pros:
+      - Dense storage from one aisle || Tek koridordan yoğun depolama
+    cons:
+      - No FIFO || FIFO sağlamaz
+    sentence: The slow pallets are in the push-back rack. || Yavaş paletler itmeli rafta.
+    syn:
+      - Push back racking
+    ind:
+      - fmcg
+      - food
+    rel:
+      partOf:
+        - racking-system
+      similar:
+        - flow-rack
+      related:
+        - lifo
+        - pallet
+      usedIn:
+        - slotting-process
+      measuredBy:
+        - space-utilization
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Push Back Rack' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Push Back Rack' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: double-deep-storage
+    name: Double-Deep Storage || Çift derinlikli depolama
+    sub: wh-storage
+    def: Two load units are stored one behind the other in the same rack opening. || Aynı raf gözünde iki yük biriminin arka arkaya depolanması.
+    operation: A truck with long forks reaches the rear place. Both places normally hold the same item. || Uzun çatallı araç arka göze uzanır. İki gözde normalde aynı ürün bulunur.
+    principle: Half the aisles go, and with them direct access to half the pallets. || Koridorların yarısı gider, paletlerin yarısına doğrudan erişim de gider.
+    purpose: Win space while keeping simple racks. || Basit rafı koruyarak yer kazanmak.
+    example: A warehouse holds ten pallets of most items and changes to double deep. For its 300 items with one pallet it keeps single racks. || Çoğu ürününden on palet tutan depo çift derinliğe geçer. Tek paletlik 300 ürünü için tek derinlikli rafları korur.
+    pros:
+      - More pallets on the same floor || Aynı alanda daha çok palet
+    cons:
+      - The rear pallet is blocked by the front one || Arkadaki palet öndekinin arkasında kalır
+    sentence: Zone B is double deep. || B bölgesi çift derinliklidir.
+    ind:
+      - fmcg
+      - 3pl
+    rel:
+      partOf:
+        - racking-system
+      related:
+        - reach-truck
+        - space-utilization
+        - honeycombing
+      usedIn:
+        - slotting-process
+      measuredBy:
+        - pallet-utilization
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Double-deep storage' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Double-deep storage' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: high-bay-warehouse
+    name: High-Bay Warehouse || Yüksek raflı depo
+    sub: wh-design
+    def: A warehouse with very high racks, usually from about 12 metres, where pallets are mostly moved automatically. || Genellikle yaklaşık 12 metreden başlayan çok yüksek raflı, paletlerin çoğunlukla otomatik taşındığı depo.
+    operation: Stacker cranes run in narrow aisles and bring pallets to a transfer point at the front. || İstif vinçleri dar koridorlarda çalışır ve paleti öndeki aktarma noktasına getirir.
+    principle: Build up where land is expensive. || Arazinin pahalı olduğu yerde yukarı doğru inşa edin.
+    purpose: Store many pallets on a small plot. || Küçük arsada çok palet depolamak.
+    example: 20,000 pallets need a hall the size of three football fields, or a 35-metre high-bay warehouse on a quarter of it. || 20.000 palet ya üç futbol sahası büyüklüğünde bir salon ya da bunun dörtte birinde 35 metrelik yüksek raflı depo ister.
+    pros:
+      - Little land per pallet || Palet başına az arazi
+    cons:
+      - Expensive and hard to change || Pahalı ve değiştirmesi zor
+    sentence: The high-bay warehouse runs at night without light. || Yüksek raflı depo gece ışıksız çalışır.
+    ind:
+      - fmcg
+      - automotive
+      - food
+    rel:
+      related:
+        - as-rs
+        - warehouse-design
+        - vna-truck
+      usedIn:
+        - slotting-process
+      measuredBy:
+        - space-utilization
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'High-bay warehouse' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'High-bay warehouse' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: random-storage
+    name: Random Storage || Serbest yerleşimli depolama
+    sub: wh-storage
+    def: Goods may be stored in any suitable free place, which the system chooses at putaway. || Malın uygun herhangi bir boş göze konabilmesi; gözü yerleştirme anında sistemin seçmesi.
+    operation: The WMS looks at size and weight, offers a place and remembers it. || WMS ölçü ve ağırlığa bakar, göz önerir ve kaydeder.
+    principle: Order lives in the system, not on the shelf. || Düzen rafta değil sistemdedir.
+    purpose: Use every free place. || Her boş gözü kullanmak.
+    example: Shoes lie next to shampoo and look like chaos. The handheld knows each place, and 15 percent more goods fit in. || Ayakkabı şampuanın yanında durur ve karışık görünür. El terminali her yeri bilir ve yüzde 15 daha çok mal sığar.
+    pros:
+      - High use of space || Yüksek alan kullanımı
+    cons:
+      - Without the system nothing can be found || Sistem olmadan hiçbir şey bulunamaz
+    sentence: The reserve area uses random storage. || Yedek alanda serbest yerleşim kullanılıyor.
+    syn:
+      - Chaotic storage
+      - Floating storage
+      - Kaotik depolama
+    ind:
+      - 3pl
+      - ecommerce
+    rel:
+      opposite:
+        - fixed-location-storage
+      related:
+        - putaway
+        - bin-location
+        - wms
+      usedIn:
+        - slotting-process
+      measuredBy:
+        - space-utilization
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Random-Location Storage' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Random-Location Storage' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: fixed-location-storage
+    name: Fixed-Location Storage || Sabit yerleşimli depolama
+    sub: wh-storage
+    def: Each item has its own set place in the warehouse. || Her ürünün depoda kendine ait belirli bir yeri vardır.
+    operation: Places are assigned by speed and size. Extra stock goes to an overflow area and refills the fixed place. || Yerler hız ve ölçüye göre verilir. Fazla stok taşma alanına gider ve sabit gözü besler.
+    principle: The place must be large enough for the highest stock, so it is often half empty. || Göz en yüksek stoka yetmelidir; bu yüzden çoğu zaman yarı boştur.
+    purpose: Let pickers find goods from memory and by sight. || Toplayıcının ürünü ezbere ve bakarak bulmasını sağlamak.
+    example: In a workshop each screw size has its own drawer. Nobody needs a scanner, and an empty drawer is seen at once. || Atölyede her vida ölçüsünün kendi çekmecesi vardır. Kimse okuyucu kullanmaz, boş çekmece hemen görülür.
+    pros:
+      - Easy to learn || Kolay öğrenilir
+    cons:
+      - Wastes space || Alan israfı
+    sentence: Fast items have fixed locations. || Hızlı ürünlerin yeri sabittir.
+    syn:
+      - Dedicated storage
+    ind:
+      - retail
+      - manufacturing
+    rel:
+      opposite:
+        - random-storage
+      related:
+        - slotting
+        - bin-location
+        - replenishment
+      usedIn:
+        - slotting-process
+      measuredBy:
+        - picking-productivity
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Fixed-Location Storage' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Fixed-Location Storage' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: pick-and-pass
+    name: Pick and Pass || Bölgeden bölgeye toplama
+    sub: wh-picking
+    def: The order box travels from zone to zone, and each picker adds only the items of their own zone. || Sipariş kutusunun bölgeden bölgeye ilerlemesi ve her toplayıcının yalnızca kendi bölgesinin ürünlerini eklemesi.
+    operation: A conveyor or cart brings the box. The picker adds the items and sends it on. || Kutuyu konveyör ya da araba getirir. Toplayıcı ürünleri ekler ve ileri gönderir.
+    principle: The box walks, the people do not. || Kutu yürür, insan yürümez.
+    purpose: Cut walking in a wide range of small goods. || Çok çeşitli küçük üründe yürümeyi azaltmak.
+    example: Four zones work in a row. Zone 3 has the bestsellers and always has a queue, so the bestsellers are spread over all four. || Dört bölge sırayla çalışır. Çok satanlar 3. bölgededir ve orada hep kuyruk olur; çok satanlar dört bölgeye dağıtılır.
+    pros:
+      - No sorting at the end || Sonda ayrıştırma gerekmez
+    cons:
+      - The slowest zone sets the speed || Hızı en yavaş bölge belirler
+    sentence: Small items are picked by pick and pass. || Küçük ürünler bölgeden bölgeye toplanıyor.
+    ind:
+      - ecommerce
+      - pharma
+    rel:
+      similar:
+        - zone-picking
+      related:
+        - conveyor-system
+        - picking
+        - pick-to-light
+      usedIn:
+        - wave-picking-process
+      measuredBy:
+        - picking-productivity
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Pick and Pass' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Pick and Pass' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: dunnage
+    name: Dunnage || Dolgu ve sabitleme malzemesi
+    sub: wh-outbound
+    def: Material put in packages, holds and containers to protect goods from damage. || Malı hasardan korumak için paket, ambar ve konteynerlere konan malzeme.
+    operation: Paper, air bags, foam or wood fill the gaps and hold the goods in place. || Kâğıt, hava yastığı, köpük ya da ahşap boşlukları doldurur ve malı sabitler.
+    principle: Goods that cannot move rarely break. || Hareket edemeyen mal nadiren kırılır.
+    purpose: Bring goods through the journey undamaged. || Malı yolculuktan hasarsız çıkarmak.
+    example: Ten pallets stand in a container with a gap of 30 cm. An air bag for 4 prevents a claim for 4,000. || Konteynerdeki on palet arasında 30 cm boşluk vardır. 4'lük hava yastığı 4.000'lik hasarı önler.
+    pros:
+      - Cheap protection || Ucuz koruma
+    cons:
+      - Creates waste || Atık oluşturur
+    sentence: Fill the gap with dunnage. || Boşluğu dolgu malzemesiyle doldurun.
+    ind:
+      - maritime
+      - ecommerce
+      - manufacturing
+    rel:
+      related:
+        - packing
+        - load-securing
+        - stretch-wrap
+      usedIn:
+        - outbound-logistics-process
+      measuredBy:
+        - damage-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Dunnage' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Dunnage' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: stretch-wrap
+    name: Stretch Wrap || Streç film
+    sub: wh-outbound
+    def: An elastic plastic film wound tightly around a pallet to hold and protect the load. || Yükü tutmak ve korumak için paletin çevresine gergin sarılan esnek plastik film.
+    operation: A machine or worker winds it from the pallet foot upwards with overlapping layers. || Makine ya da çalışan, palet ayağından başlayıp yukarıya doğru katları bindirerek sarar.
+    principle: The film must also hold the pallet itself, not only the boxes. || Film yalnızca kolileri değil paletin kendisini de tutmalıdır.
+    purpose: Turn single boxes into one stable unit. || Tek tek kolileri sağlam bir birime çevirmek.
+    example: The wrap begins above the wooden pallet. In the first curve the boxes slide off as one block. || Film ahşap paletin üstünden başlar. İlk virajda koliler tek blok hâlinde kayıp düşer.
+    pros:
+      - Cheap and quick || Ucuz ve hızlı
+    cons:
+      - Plastic waste || Plastik atık
+    sentence: Wrap the pallet with three layers at the foot. || Paletin dibini üç kat streçleyin.
+    syn:
+      - Stretch film
+      - Streç
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - pallet
+        - load-securing
+        - packing
+        - palletizer
+      usedIn:
+        - outbound-logistics-process
+      measuredBy:
+        - perfect-pallet-rate
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Stretch film' in the LogisticsInnovation glossary and 'Stretch Wrap' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Stretch film' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Stretch Wrap' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: cube-out
+    name: Cube Out || Hacimce dolma
+    sub: wh-outbound
+    def: The space of a truck, container or warehouse is completely filled. || Kamyonun, konteynerin ya da deponun hacminin tamamen dolması.
+    operation: Loads are planned so that boxes fit to the roof. Light goods reach this point before the weight limit. || Yük, koliler tavana kadar sığacak biçimde planlanır. Hafif mal bu noktaya ağırlık sınırından önce gelir.
+    principle: Light goods run out of space, heavy goods out of weight. || Hafif mal hacmi, ağır mal ağırlığı önce bitirir.
+    purpose: Use the space that is paid for. || Parası ödenen hacmi kullanmak.
+    example: A truck with crisps is full at 6 tonnes, one with water reaches its weight limit at half height. Mixed, both trucks work better. || Cips yüklü kamyon 6 tonda dolar, su yüklü kamyon yarı yükseklikte ağırlık sınırına gelir. Karışık yüklenince ikisi de daha iyi dolar.
+    pros:
+      - Lower cost per piece || Parça başına daha düşük maliyet
+    cons:
+      - Tight loads are slow to unload || Sıkı yük yavaş boşalır
+    sentence: The truck cubes out at 6 tonnes. || Kamyon 6 tonda hacimce doluyor.
+    ind:
+      - fmcg
+      - ecommerce
+      - 3pl
+    rel:
+      related:
+        - loading
+        - volumetric-weight
+        - consolidation
+      usedIn:
+        - outbound-logistics-process
+      measuredBy:
+        - cube-utilization
+        - weight-utilization
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Cube Out' in the 2013 glossary shared by CSCMP. The comparison of light and heavy goods was not compared. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Cube Out' maddesi ile karşılaştırıldı. Hafif ve ağır mal kıyası karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: public-warehouse
+    name: Public Warehouse || Genel depo
+    sub: wh-design
+    def: A business that stores goods for many different companies, usually month by month. || Birçok farklı firmanın malını genellikle aylık olarak depolayan işletme.
+    operation: The customer pays for the places and movements used. Staff and equipment belong to the warehouse. || Müşteri kullandığı göz ve hareket için öder. Çalışan ve ekipman depoya aittir.
+    principle: Pay for space only while you need it. || Alana yalnızca gerektiği sürece ödeyin.
+    purpose: Cover peaks without building. || İnşa etmeden yoğunluğu karşılamak.
+    example: A toy company needs 3,000 extra places from September to December. A public warehouse costs more per pallet but nothing in spring. || Oyuncak firması eylülden aralığa 3.000 ek göz ister. Genel depo palet başına pahalıdır ama baharda hiçbir maliyeti yoktur.
+    pros:
+      - Flexible and without investment || Esnek ve yatırımsız
+    cons:
+      - Less influence on service || Hizmet üzerinde daha az etki
+    sentence: We store the season goods in a public warehouse. || Sezon malını genel depoda tutuyoruz.
+    ind:
+      - 3pl
+      - cross-industry
+    rel:
+      similar:
+        - third-party-logistics
+      confused:
+        - contract-logistics
+      related:
+        - warehouse-capacity
+        - variable-cost
+      usedIn:
+        - warehouse-operations-process
+      measuredBy:
+        - cost-per-pallet
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Public Warehouse' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Public Warehouse' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

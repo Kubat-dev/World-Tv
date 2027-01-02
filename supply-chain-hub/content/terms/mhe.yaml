@@ -1415,3 +1415,232 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Slip-Sheet' in the LogisticsInnovation glossary and 'Slip Sheet' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Slip-Sheet' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Slip Sheet' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: euro-pallet
+    name: Euro Pallet || Euro palet
+    sub: mhe-pallet
+    def: A standard wooden pallet of 1200 × 800 mm that can be lifted from four sides and is exchanged between companies. || Dört yönden kaldırılabilen ve firmalar arasında değiştirilen 1200 × 800 mm standart ahşap palet.
+    operation: At delivery the receiver gives back the same number of equal empty pallets, or a debt is recorded. || Teslimatta alıcı aynı sayıda ve nitelikte boş palet verir ya da borç kaydedilir.
+    principle: One size fits racks, trucks and machines in many countries. || Tek ölçü birçok ülkede raf, kamyon ve makineye uyar.
+    purpose: Avoid moving goods from one pallet type to another. || Malın bir palet türünden diğerine aktarılmasını önlemek.
+    example: A carrier brings 33 good pallets and gets back 30, three of them broken. Without a signed note it loses six pallets. || Taşıyıcı 33 sağlam palet getirir, üçü kırık 30 palet geri alır. İmzalı belge yoksa altı palet kaybeder.
+    pros:
+      - Exchange instead of waste || Atık yerine değişim
+    cons:
+      - Quality and debts must be watched || Kalite ve borç takip edilmelidir
+    sentence: We need 20 empty Euro pallets. || 20 boş Euro palet gerekiyor.
+    syn:
+      - EUR pallet
+      - EPAL pallet
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - pallet
+      related:
+        - pallet-management
+        - racking-system
+      usedIn:
+        - inbound-logistics-process
+      measuredBy:
+        - pallet-utilization
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Euro pallet' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Euro pallet' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: roll-container
+    name: Roll Container || Tekerlekli kafes
+    sub: mhe-pallet
+    def: A trolley with wheels and mesh sides for moving goods by hand without a forklift. || Malı forkliftsiz, elle taşımaya yarayan, tekerlekli ve kafes duvarlı araba.
+    operation: The warehouse fills it in the order of the shop. The driver rolls it in and takes empty ones back. || Depo, mağazanın düzenine göre doldurur. Sürücü içeri iter ve boşları geri alır.
+    principle: From picking to the shelf the goods are touched only twice. || Toplamadan rafa kadar mala yalnızca iki kez dokunulur.
+    purpose: Supply small shops without a dock or a forklift. || Rampası ve forklifti olmayan küçük mağazayı beslemek.
+    example: The container is filled by aisle. In the shop it stands beside the shelf, and refilling takes 25 minutes instead of 40. || Kafes reyona göre doldurulur. Mağazada rafın yanında durur, dolum 40 yerine 25 dakika sürer.
+    pros:
+      - No forklift needed || Forklift gerekmez
+    cons:
+      - Uses truck space badly and can tip over || Araç hacmini kötü kullanır, devrilebilir
+    sentence: The store received 14 roll containers. || Mağazaya 14 tekerlekli kafes geldi.
+    syn:
+      - Roll cage
+      - Cage trolley
+    ind:
+      - grocery
+      - retail
+    rel:
+      similar:
+        - pallet
+      related:
+        - store-operations
+        - shelf-replenishment
+        - tail-lift
+      usedIn:
+        - retail-replenishment-process
+      measuredBy:
+        - vehicle-fill-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Roll container' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Roll container' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: carousel
+    name: Storage Carousel || Döner depolama sistemi
+    sub: mhe-automation
+    def: Storage equipment whose bins turn in a loop and bring the goods to the picker. || Gözleri bir döngüde dönerek ürünü toplayıcıya getiren depolama ekipmanı.
+    operation: The system turns the needed bin to the opening. The loop can be horizontal or vertical. || Sistem gereken gözü açıklığa döndürür. Döngü yatay ya da dikey olabilir.
+    principle: While one unit turns, the picker works at the next. || Bir ünite dönerken toplayıcı diğerinde çalışır.
+    purpose: Pick small parts quickly in little space. || Küçük parçaları az alanda hızlı toplamak.
+    example: One picker at a single carousel waits 40 percent of the time. With three side by side there is always one ready. || Tek ünitede toplayıcı sürenin yüzde 40'ını beklemekle geçirir. Yan yana üç ünitede hep biri hazırdır.
+    pros:
+      - No walking and protected goods || Yürüme yok, ürün korunur
+    cons:
+      - One person per opening || Her açıklıkta tek kişi çalışır
+    sentence: The screws are in the carousel. || Vidalar döner sistemde.
+    syn:
+      - Carousel
+    ind:
+      - pharma
+      - electronics
+      - ecommerce
+    rel:
+      similar:
+        - vertical-lift-module
+      related:
+        - goods-to-person
+        - piece-picking
+      usedIn:
+        - slotting-process
+      measuredBy:
+        - picking-productivity
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Carousel' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Carousel' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: collaborative-robot
+    name: Collaborative Robot || İş birlikçi robot
+    sub: mhe-automation
+    def: A robot built to work safely close to people. || İnsanların yakınında güvenle çalışmak üzere yapılmış robot.
+    operation: Sensors stop it at contact, its speed is limited, and staff teach it by moving its arm. || Temasta algılayıcılar durdurur, hızı sınırlıdır; çalışanlar kolunu hareket ettirerek öğretir.
+    principle: It takes the repeated movement, the person keeps the judgement. || Tekrarlanan hareketi robot, kararı insan üstlenir.
+    purpose: Automate small tasks without a fence. || Küçük işleri çitsiz otomatikleştirmek.
+    example: A robot arm sets boxes on a pallet while a worker checks labels beside it. The heavy lifting is gone, the worker is not. || Robot kolu kolileri palete dizer, yanındaki çalışan etiketleri kontrol eder. Ağır kaldırma biter, çalışanın işi sürer.
+    pros:
+      - Quick to install and move || Hızlı kurulur ve taşınır
+    cons:
+      - Slower and weaker than a fenced robot || Çit içindeki robottan daha yavaş ve zayıf
+    sentence: The cobot packs the light boxes. || Hafif kolileri iş birlikçi robot paketliyor.
+    syn:
+      - Cobot
+    ind:
+      - manufacturing
+      - ecommerce
+    rel:
+      related:
+        - robotics
+        - amr
+        - palletizer
+        - risk-assessment
+      usedIn:
+        - warehouse-operations-process
+      measuredBy:
+        - labor-productivity
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Collaborative robot (cobot)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Collaborative robot (cobot)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: palletizer
+    name: Palletizer || Paletleme makinesi
+    sub: mhe-automation
+    def: A machine that stacks boxes, bags or containers on pallets by a set pattern. || Koli, torba ya da kapları belirlenmiş bir düzene göre palete dizen makine.
+    operation: Boxes arrive on a conveyor, are turned and grouped in layers, and each layer is set on the pallet. || Koliler konveyörle gelir, döndürülüp kat kat gruplanır ve her kat palete konur.
+    principle: A good pattern locks the boxes into each other. || İyi düzen kolileri birbirine kilitler.
+    purpose: Replace heavy repeated lifting. || Ağır ve tekrarlı kaldırmanın yerini almak.
+    example: Two people stack 600 boxes an hour. The machine makes 1,800, but only as long as all boxes have known sizes. || İki kişi saatte 600 koli dizer. Makine 1.800 dizer, ancak tüm kolilerin ölçüsü bilindiği sürece.
+    pros:
+      - Even, stable pallets || Düzgün ve sağlam paletler
+    cons:
+      - Mixed box sizes slow it down || Karışık koli ölçüleri yavaşlatır
+    sentence: The palletizer stopped because of a torn bag. || Paletleme makinesi yırtık torba yüzünden durdu.
+    ind:
+      - fmcg
+      - food
+      - manufacturing
+    rel:
+      related:
+        - pallet
+        - stretch-wrap
+        - collaborative-robot
+        - conveyor-system
+      usedIn:
+        - outbound-logistics-process
+      measuredBy:
+        - perfect-pallet-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'palletizer' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'palletizer' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: exoskeleton
+    name: Exoskeleton || Dış iskelet
+    sub: mhe-automation
+    def: A support worn on the body that takes load off the worker during lifting, bending or overhead work. || Kaldırma, eğilme ya da baş üstü çalışmada yükü azaltan, vücuda giyilen destek.
+    operation: Springs or motors store and return force. The worker tries it, adjusts it and wears it for certain tasks. || Yay ya da motorlar kuvveti depolayıp geri verir. Çalışan dener, ayarlar ve belirli işlerde giyer.
+    principle: First remove the heavy lift. Support what remains. || Önce ağır kaldırmayı ortadan kaldırın, kalanı destekleyin.
+    purpose: Relieve back and shoulders. || Sırtı ve omuzları rahatlatmak.
+    example: Unloading loose parcels cannot be automated at one site. Ten workers test exoskeletons for a month, and seven want to keep them. || Bir tesiste dökme paket boşaltma otomatikleştirilemez. On çalışan bir ay dış iskelet dener, yedisi kullanmayı sürdürmek ister.
+    pros:
+      - Less strain in hard tasks || Zor işlerde daha az zorlanma
+    cons:
+      - Not comfortable for everyone || Herkes için rahat değildir
+    sentence: The exoskeleton supports the back. || Dış iskelet sırtı destekler.
+    ind:
+      - 3pl
+      - manufacturing
+    rel:
+      related:
+        - ergonomics
+        - occupational-health-safety
+      usedIn:
+        - warehouse-operations-process
+      measuredBy:
+        - incident-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'exoskeleton' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'exoskeleton' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: overhead-conveyor
+    name: Overhead Conveyor || Askılı konveyör
+    sub: mhe-conveyor
+    def: A conveyor that carries goods hanging from a rail, in bags or on hangers. || Malı raydan sarkan torba ya da askılarda taşıyan konveyör.
+    operation: Bags are filled at a station, run under the ceiling, wait in a buffer and come down in the right order. || Torbalar istasyonda doldurulur, tavan altında ilerler, tamponda bekler ve doğru sırayla iner.
+    principle: It uses the space under the roof and leaves the floor free. || Çatı altındaki hacmi kullanır, zemini boş bırakır.
+    purpose: Transport, buffer and sort in one system. || Tek sistemde taşımak, bekletmek ve ayırmak.
+    example: Returned dresses hang in the buffer. Half are sold again within three days without ever going back to a shelf. || İade elbiseler tamponda asılı durur. Yarısı hiç rafa dönmeden üç gün içinde yeniden satılır.
+    pros:
+      - Free floor below || Altta boş zemin
+    cons:
+      - The building must carry the load || Bina yükü taşımalıdır
+    sentence: Hanging garments run on the overhead conveyor. || Askılı giysiler askılı konveyörde ilerliyor.
+    syn:
+      - Pocket sorter
+    ind:
+      - fashion
+      - automotive
+    rel:
+      partOf:
+        - conveyor-system
+      related:
+        - sorting
+        - warehouse-layout
+      usedIn:
+        - returns-process
+      measuredBy:
+        - throughput
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Overhead conveyor system' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Overhead conveyor system' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

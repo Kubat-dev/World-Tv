@@ -659,3 +659,315 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'One-Piece Flow' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'One-Piece Flow' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: jidoka
+    name: Jidoka || Jidoka (insan dokunuşlu otomasyon)
+    sub: opx-flow
+    def: Machines and people notice a fault themselves and stop at once, so that no faulty part goes on. || Makine ve insanların hatayı kendilerinin fark edip hemen durması; böylece hatalı parçanın ilerlememesi.
+    operation: The machine detects, stops and calls. People correct the fault and remove the cause before restarting. || Makine algılar, durur ve çağırır. İnsanlar hatayı düzeltir, nedenini kaldırır ve yeniden başlatır.
+    principle: A short stop now is cheaper than a sorted pallet later. || Şimdiki kısa duruş, sonradan ayıklanan paletten ucuzdur.
+    purpose: Build quality in and free people from watching machines. || Kaliteyi sürecin içinde oluşturmak, insanı makine beklemekten kurtarmak.
+    example: A label printer runs empty. The old line sent 300 boxes without labels, the new one stops after the first. || Etiket yazıcısı boşalır. Eski hat 300 etiketsiz koli gönderirdi, yenisi ilk kolide durur.
+    pros:
+      - Faults stay where they begin || Hata başladığı yerde kalır
+    cons:
+      - Many stops at the beginning || Başlangıçta çok duruş
+    sentence: Jidoka stopped the line in time. || Jidoka hattı zamanında durdurdu.
+    syn:
+      - Autonomation
+    ind:
+      - manufacturing
+      - automotive
+    rel:
+      partOf:
+        - lean-management
+      related:
+        - andon
+        - poka-yoke
+        - heijunka
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - first-pass-yield
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Jidoka' in the LogisticsInnovation glossary and 'Jidoka' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Jidoka' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Jidoka' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: mura
+    name: Mura || Mura (düzensizlik)
+    sub: opx-flow
+    def: The Japanese word for unevenness in a process. || Süreçteki düzensizliği anlatan Japonca sözcük.
+    operation: It shows as rush and quiet by turns. Levelling orders, shifts and deliveries reduces it. || Sırayla yoğunluk ve durgunluk olarak görülür. Sipariş, vardiya ve teslimatı dengelemek azaltır.
+    principle: Uneven work causes both overload and waste. || Düzensiz iş hem aşırı yük hem israf doğurur.
+    purpose: Find the cause behind peaks. || Yığılmanın ardındaki nedeni bulmak.
+    example: 60 percent of the week leaves on Friday because of a sales bonus. Moving the bonus date fills Monday and ends the overtime. || Satış primi yüzünden haftanın yüzde 60'ı cuma çıkar. Prim tarihini değiştirmek pazartesiyi doldurur ve fazla mesaiyi bitirir.
+    pros:
+      - Looking for it solves several problems at once || Aranması birkaç sorunu birden çözer
+    cons:
+      - The cause often lies in another department || Nedeni çoğu zaman başka bölümdedir
+    sentence: The Friday peak is mura. || Cuma yoğunluğu muradır.
+    ind:
+      - manufacturing
+      - 3pl
+    rel:
+      related:
+        - muri
+        - waste-elimination
+        - heijunka
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - overtime-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Mura' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Mura' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: muri
+    name: Muri || Muri (aşırı yük)
+    sub: opx-flow
+    def: The Japanese word for overloading people or machines. || İnsan ya da makinenin aşırı yüklenmesini anlatan Japonca sözcük.
+    operation: Teams look for lifting that is too heavy, pace that is too fast and machines without a pause, and set standards that can be kept. || Ekipler fazla ağır yükü, fazla hızlı tempoyu ve hiç durmayan makineyi arar, uyulabilir standart koyar.
+    principle: What is overloaded breaks, be it a back or a bearing. || Aşırı yüklenen kırılır; bel de olsa rulman da olsa.
+    purpose: Protect people and machines and keep work steady. || İnsanı ve makineyi korumak, işi istikrarlı tutmak.
+    example: A target of 120 lines an hour is reached by running. After three months errors and sick days have cost more than the gain. || Saatte 120 satır hedefine koşarak ulaşılır. Üç ay sonra hata ve hastalık günleri kazançtan pahalıya gelmiştir.
+    pros:
+      - Safer and steadier work || Daha güvenli ve dengeli iş
+    cons:
+      - Often mistaken for diligence || Çoğu zaman çalışkanlık sanılır
+    sentence: Lifting 30 kg all day is muri. || Bütün gün 30 kg kaldırmak muridir.
+    ind:
+      - manufacturing
+      - 3pl
+    rel:
+      related:
+        - mura
+        - waste-elimination
+        - ergonomics
+        - standard-work
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - absenteeism-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Muri' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Muri' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: genchi-genbutsu
+    name: Genchi Genbutsu || Genchi Genbutsu (git ve yerinde gör)
+    sub: opx-process
+    def: A lean idea that means go and see the situation yourself before you judge or decide. || Karar vermeden önce durumu gidip kendi gözünüzle görmeyi anlatan yalın düşünce.
+    operation: Managers go to the place, watch the work, ask those who do it and only then discuss solutions. || Yönetici yerine gider, işi izler, yapanlara sorar, çözümü ancak sonra konuşur.
+    principle: A report shows a number, the place shows the reason. || Rapor rakamı, iş yeri nedeni gösterir.
+    purpose: Base decisions on facts. || Kararı gerçeğe dayandırmak.
+    example: The report says pickers are slow in aisle 12. On site it takes a minute to see that the lamp there is broken. || Rapor 12. koridorda toplamanın yavaş olduğunu söyler. Yerinde bakınca lambanın bozuk olduğu bir dakikada görülür.
+    pros:
+      - Quick and true understanding || Hızlı ve doğru anlama
+    cons:
+      - Needs time that managers rarely plan || Yöneticilerin nadiren ayırdığı zamanı ister
+    sentence: "Genchi genbutsu: let us look at it. || Genchi genbutsu: gidip bakalım."
+    syn:
+      - Go and see
+    ind:
+      - manufacturing
+      - cross-industry
+    rel:
+      similar:
+        - gemba-walk
+      related:
+        - root-cause-analysis
+        - a3-problem-solving
+      usedIn:
+        - operational-excellence-process
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Genchi Genbutsu' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Genchi Genbutsu' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: obeya
+    name: Obeya || Obeya (proje odası)
+    sub: opx-process
+    def: A large room where a team shows its plans, progress and problems on the walls and meets regularly. || Ekibin plan, ilerleme ve sorunlarını duvarlarda gösterdiği ve düzenli toplandığı büyük oda.
+    operation: Charts hang in a fixed order. In a short meeting each team reports only what is off plan. || Grafikler sabit düzende asılıdır. Kısa toplantıda her ekip yalnızca plandan sapanı anlatır.
+    principle: When everybody sees the same wall, there is one truth. || Herkes aynı duvara bakınca tek gerçek vardır.
+    purpose: Decide quickly across departments. || Bölümler arasında hızlı karar vermek.
+    example: IT planned the go-live for the week of the stock count. On the wall both dates stood side by side, and it was seen on the first day. || Bilgi işlem canlı geçişi sayım haftasına koymuştu. Duvarda iki tarih yan yana durunca ilk gün fark edildi.
+    pros:
+      - Problems and decisions in one place || Sorun ve karar tek yerde
+    cons:
+      - Old charts make it a museum || Eski grafikler odayı müzeye çevirir
+    sentence: We meet in the obeya at nine. || Dokuzda obeyada buluşuyoruz.
+    ind:
+      - manufacturing
+      - cross-industry
+    rel:
+      partOf:
+        - visual-management
+      related:
+        - project-management
+        - kpi-management
+        - milestone
+      usedIn:
+        - operational-excellence-process
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Obeya' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Obeya' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: drum-buffer-rope
+    name: Drum-Buffer-Rope || Davul-tampon-ip
+    abbr: DBR
+    sub: opx-flow
+    def: A way to run production by the pace of its bottleneck, with a buffer before it and a signal that releases new work. || Üretimi darboğazın hızına göre, önünde tampon ve yeni işi serbest bırakan sinyalle yürütme yöntemi.
+    operation: The drum is the bottleneck, the buffer protects it from waiting, and the rope lets material in only as fast as it works. || Davul darboğazdır, tampon onu beklemekten korur, ip malzemeyi ancak onun hızında içeri alır.
+    principle: An hour lost at the bottleneck is lost for the whole factory. || Darboğazda kaybedilen saat tüm fabrikanın kaybıdır.
+    purpose: Get the most output with little work in process. || Az süreç içi stokla en yüksek çıktıyı almak.
+    example: Painting handles 50 doors an hour, sawing 80. Sawing now starts only 50, and the pile in the hall disappears with the same output. || Boya saatte 50, kesim 80 kapı işler. Kesim artık yalnızca 50 başlatır; çıktı aynıyken salondaki yığın kaybolur.
+    pros:
+      - Calm process with clear priority || Açık öncelikle sakin süreç
+    cons:
+      - Other machines stand still at times || Diğer makineler zaman zaman durur
+    sentence: Painting is the drum. || Davul boya istasyonudur.
+    ind:
+      - manufacturing
+    rel:
+      partOf:
+        - theory-of-constraints
+      related:
+        - bottleneck-analysis
+        - buffer-stock
+        - work-in-process
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - throughput
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Drum-Buffer-Rope (DBR)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Drum-Buffer-Rope (DBR)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: littles-law
+    name: Little's Law || Little yasası
+    sub: opx-process
+    def: The average stock in a system equals average throughput multiplied by average time in the system. || Sistemdeki ortalama stok, ortalama çıktı ile sistemde geçen ortalama sürenin çarpımına eşittir.
+    operation: If two of the three values are known, the third can be calculated. || Üç değerden ikisi bilinirse üçüncüsü hesaplanır.
+    principle: To get faster, either finish more or start less. || Hızlanmak için ya daha çok bitirin ya daha az başlatın.
+    purpose: Check plans with one simple calculation. || Planı tek basit hesapla denetlemek.
+    example: A returns desk has 600 parcels and finishes 150 a day, so a parcel waits about four days. To reach two days, only 300 may lie there. || İade masasında 600 paket vardır, günde 150 biter; bir paket yaklaşık dört gün bekler. İki güne inmek için en çok 300 paket olmalıdır.
+    pros:
+      - Works for goods, orders and people || Mal, sipariş ve insan için geçerlidir
+    cons:
+      - Holds for averages in a stable system || Dengeli sistemde ve ortalamalar için geçerlidir
+    sentence: By Little's law the wait is four days. || Little yasasına göre bekleme dört gündür.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - work-in-process
+        - lead-time
+        - cycle-time
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - throughput
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Little's Law' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Little's Law' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: kaizen-blitz
+    name: Kaizen Blitz || Kaizen etkinliği
+    sub: opx-process
+    def: A short, focused improvement of one process to find and remove waste quickly. || Tek bir süreçteki israfı hızla bulup gidermek için yapılan kısa ve odaklı iyileştirme.
+    operation: A mixed team leaves its normal work for a few days, measures, tries changes at once and sets the new standard. || Karma ekip birkaç gün normal işini bırakır, ölçer, değişikliği hemen dener ve yeni standardı belirler.
+    principle: Try it today instead of planning it for a year. || Bir yıl planlamak yerine bugün deneyin.
+    purpose: Get a visible result in days. || Günler içinde görünür sonuç almak.
+    example: In four days a team moves packing tables and tape. Steps per parcel fall from 22 to 9. || Ekip dört günde paketleme masalarını ve bantları taşır. Paket başına adım 22'den 9'a düşer.
+    pros:
+      - Quick success motivates || Hızlı başarı motive eder
+    cons:
+      - Without follow-up old habits return || Takip edilmezse eski alışkanlıklar döner
+    sentence: The kaizen blitz starts on Monday. || Kaizen etkinliği pazartesi başlıyor.
+    syn:
+      - Kaizen event
+    ind:
+      - manufacturing
+      - 3pl
+    rel:
+      partOf:
+        - kaizen
+      related:
+        - waste-elimination
+        - five-s
+        - value-stream-mapping
+      usedIn:
+        - operational-excellence-process
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Kaizen Blitz' in the 2013 glossary shared by CSCMP. The length of a few days was not compared. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Kaizen Blitz' maddesi ile karşılaştırıldı. Birkaç günlük süre karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: swimlane-diagram
+    name: Swimlane Diagram || Kulvar diyagramı
+    sub: opx-process
+    def: A process diagram with one row for each department or person, showing who does which step. || Her bölüm ya da kişi için bir satır bulunan, hangi adımı kimin yaptığını gösteren süreç diyagramı.
+    operation: Steps run from left to right, and a line that changes the row is a handover. || Adımlar soldan sağa ilerler; satır değiştiren çizgi bir devirdir.
+    principle: Most time is lost where the line crosses a lane. || Zaman en çok çizginin kulvar değiştirdiği yerde kaybolur.
+    purpose: Make handovers visible. || Devirleri görünür kılmak.
+    example: A credit note crosses six lanes and takes 11 days, with 40 minutes of real work. Two lanes are removed. || Bir iade faturası altı kulvardan geçer ve 11 gün sürer; gerçek iş 40 dakikadır. İki kulvar kaldırılır.
+    pros:
+      - Clear roles at a glance || Bir bakışta açık roller
+    cons:
+      - Large processes do not fit on a page || Büyük süreç tek sayfaya sığmaz
+    sentence: Draw the returns as a swimlane diagram. || İadeleri kulvar diyagramı olarak çizin.
+    syn:
+      - Swim lane
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - process-mapping
+      related:
+        - responsibility-matrix
+        - standard-operating-procedure
+      usedIn:
+        - operational-excellence-process
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Swimlane' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Swimlane' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: cross-training
+    name: Cross-Training || Çok yönlü eğitim
+    sub: opx-process
+    def: Training employees for several areas so that they can be used where they are needed. || Çalışanları gerektiği yerde görev alabilmeleri için birden çok alanda eğitme.
+    operation: A table shows who can do what. Gaps are closed by training, and people change places regularly. || Tablo kimin ne yapabildiğini gösterir. Eksikler eğitimle kapatılır, çalışanlar düzenli yer değiştirir.
+    principle: Each important task needs at least two people who can do it. || Her önemli işi yapabilen en az iki kişi olmalıdır.
+    purpose: Stay able to work in peaks and absences. || Yoğunlukta ve devamsızlıkta çalışabilir kalmak.
+    example: Only one person can release dangerous goods. When that person is ill, the truck waits. Afterwards three more are trained. || Tehlikeli maddeyi yalnızca bir kişi onaylayabilir. O kişi hastalanınca kamyon bekler. Sonrasında üç kişi daha eğitilir.
+    pros:
+      - Flexible team and more varied work || Esnek ekip ve daha çeşitli iş
+    cons:
+      - Skills fade without practice || Kullanılmayan beceri körelir
+    sentence: Cross-training saved the Saturday shift. || Çok yönlü eğitim cumartesi vardiyasını kurtardı.
+    ind:
+      - 3pl
+      - retail
+      - manufacturing
+    rel:
+      related:
+        - standard-work
+        - capacity-planning
+        - productivity
+      usedIn:
+        - warehouse-operations-process
+      measuredBy:
+        - training-completion
+        - overtime-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Cross-training (logistics staff)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Cross-training (logistics staff)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

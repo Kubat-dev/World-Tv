@@ -1862,3 +1862,1134 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'cabotage' in the LogisticsInnovation glossary and 'Cabotage' in the 2013 glossary shared by CSCMP. How many countries limit it was not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'cabotage' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Cabotage' maddesi ile karşılaştırıldı. Kaç ülkenin sınırladığı karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: tare-weight
+    name: Tare Weight || Dara
+    sub: log-freight
+    def: The weight of the empty vehicle, container or packaging without the goods. || Aracın, konteynerin ya da ambalajın mal olmadan, boş ağırlığı.
+    operation: The full unit is weighed, the tare is subtracted, and the net weight of the goods remains. || Dolu birim tartılır, dara çıkarılır, geriye malın net ağırlığı kalır.
+    principle: Gross weight equals net weight plus tare. || Brüt ağırlık, net ağırlık ile daranın toplamıdır.
+    purpose: Find the real weight of the goods without unloading them. || Malı boşaltmadan gerçek ağırlığını bulmak.
+    example: A truck weighs 28,400 kg full and 14,900 kg empty. It carries 13,500 kg of grain. || Kamyon dolu 28.400 kg, boş 14.900 kg gelir. Taşıdığı tahıl 13.500 kg'dır.
+    pros:
+      - One weighing is enough when the tare is known || Dara biliniyorsa tek tartım yeter
+    cons:
+      - An old tare value falsifies every net weight || Eski dara değeri her net ağırlığı bozar
+    sentence: The tare weight is printed on the container door. || Dara, konteynerin kapısında yazar.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - volumetric-weight
+        - loading
+      usedIn:
+        - outbound-logistics-process
+      measuredBy:
+        - weight-utilization
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Tare weight' in the LogisticsInnovation glossary and 'Tare Weight' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Tare weight' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Tare Weight' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: carriage-paid-to
+    name: Carriage Paid To || Taşıma ödenmiş teslim
+    abbr: CPT
+    sub: log-freight
+    def: An Incoterms rule where the seller pays the transport to an agreed place, but not the insurance. || Satıcının kararlaştırılan yere kadar taşımayı ödediği, sigortayı ise ödemediği Incoterms kuralı.
+    operation: The seller clears the goods for export and books the transport. The buyer insures them if wanted. || Satıcı ihracat işlemini yapar ve taşımayı ayarlar. Alıcı isterse malı sigortalar.
+    principle: Paying for the journey does not mean carrying its risk, so check both points in the rule. || Yolculuğu ödemek riskini taşımak demek değildir; kuralda ikisini ayrı ayrı kontrol edin.
+    purpose: Give the buyer a price with freight while leaving insurance to the buyer. || Alıcıya navlun dâhil fiyat vermek, sigortayı alıcıya bırakmak.
+    example: Goods sold CPT are damaged on the road. The buyer thought freight included insurance and now has no cover. || CPT satılan mal yolda hasar görür. Alıcı navlunun sigortayı da kapsadığını sanmıştır, güvencesi yoktur.
+    pros:
+      - Works for every mode of transport || Her taşıma moduna uyar
+    cons:
+      - Easily misunderstood by the buyer || Alıcı tarafından kolayca yanlış anlaşılır
+    sentence: The price is CPT Ankara. || Fiyat CPT Ankara'dır.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - incoterms
+      similar:
+        - carriage-and-insurance-paid-to
+      related:
+        - free-carrier
+      usedIn:
+        - import-process
+      measuredBy:
+        - supply-chain-cost-ratio
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'CPT (Carriage Paid To)' in the LogisticsInnovation glossary and 'Carriage Paid To (CPT)' in the 2013 glossary shared by CSCMP. The point where risk passes was not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'CPT (Carriage Paid To)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Carriage Paid To (CPT)' maddesi ile karşılaştırıldı. Riskin geçtiği nokta karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: carriage-and-insurance-paid-to
+    name: Carriage and Insurance Paid To || Taşıma ve sigorta ödenmiş teslim
+    abbr: CIP
+    sub: log-freight
+    def: An Incoterms rule where the seller pays transport and insurance to an agreed place. || Satıcının kararlaştırılan yere kadar taşımayı ve sigortayı ödediği Incoterms kuralı.
+    operation: The seller books both and sends the buyer the insurance papers. || Satıcı ikisini de ayarlar ve sigorta belgesini alıcıya gönderir.
+    principle: It is CPT plus insurance. || CPT'ye sigorta eklenmiş hâlidir.
+    purpose: Offer the buyer an insured journey in one price. || Alıcıya tek fiyatla sigortalı yolculuk sunmak.
+    example: A laboratory buys a microscope CIP. The case falls at the airport, and the claim is paid because cover was part of the sale. || Laboratuvar CIP ile mikroskop alır. Kasa havalimanında düşer; sigorta satışa dâhil olduğundan hasar ödenir.
+    pros:
+      - Fewer gaps in insurance cover || Sigortada daha az boşluk
+    cons:
+      - The buyer does not choose the insurer || Sigortacıyı alıcı seçemez
+    sentence: We ship samples CIP by air. || Numuneleri havayoluyla CIP gönderiyoruz.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - incoterms
+      similar:
+        - carriage-paid-to
+        - cost-insurance-freight
+      usedIn:
+        - import-process
+      measuredBy:
+        - supply-chain-cost-ratio
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'CIP (Carriage and Insurance Paid To)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'CIP (Carriage and Insurance Paid To)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: delivered-at-place
+    name: Delivered at Place || Belirtilen yerde teslim
+    abbr: DAP
+    sub: log-freight
+    def: An Incoterms rule where the seller brings the goods to the agreed destination, ready for unloading. || Satıcının malı kararlaştırılan varış yerine, boşaltmaya hazır hâlde getirdiği Incoterms kuralı.
+    operation: The seller organises the whole journey. The buyer unloads and handles import. || Tüm yolculuğu satıcı düzenler. Boşaltma ve ithalat alıcıdadır.
+    principle: The seller's work ends on the vehicle, not on the ramp. || Satıcının işi rampada değil aracın üzerinde biter.
+    purpose: Let the seller control transport without taking over import duty. || İthalat vergisini üstlenmeden taşımayı satıcıya bırakmak.
+    example: A machine arrives DAP, but the buyer has no crane. The truck waits four hours, and the buyer pays the waiting time. || Makine DAP gelir ama alıcının vinci yoktur. Kamyon dört saat bekler, bekleme ücretini alıcı öder.
+    pros:
+      - Delivery to the door with clear roles || Açık rollerle kapıya teslim
+    cons:
+      - Unloading is often forgotten in planning || Boşaltma planlamada sıkça unutulur
+    sentence: We deliver DAP to your factory. || Fabrikanıza DAP teslim ediyoruz.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - incoterms
+      similar:
+        - delivered-at-place-unloaded
+      confused:
+        - delivered-duty-paid
+      usedIn:
+        - import-process
+      measuredBy:
+        - supply-chain-cost-ratio
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'DAP (Delivered at Place)' in the LogisticsInnovation glossary. That import is the buyer's task was not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'DAP (Delivered at Place)' maddesi ile karşılaştırıldı. İthalatın alıcının işi olduğu karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: delivered-at-place-unloaded
+    name: Delivered at Place Unloaded || Belirtilen yerde boşaltılmış teslim
+    abbr: DPU
+    sub: log-freight
+    def: An Incoterms rule where the seller delivers the goods already unloaded at the agreed place. || Satıcının malı kararlaştırılan yerde boşaltılmış olarak teslim ettiği Incoterms kuralı.
+    operation: The seller arranges transport and also the crane or truck needed for unloading. || Satıcı taşımayı ve boşaltma için gereken vinç ya da forklifti de ayarlar.
+    principle: The one difference from DAP is who unloads. || DAP'tan tek farkı boşaltmayı kimin yaptığıdır.
+    purpose: Help buyers who have no equipment at the site. || Sahasında ekipman olmayan alıcıya kolaylık sağlamak.
+    example: Steel beams go to an open building site. The seller sends a truck with its own crane and sells DPU. || Çelik kirişler açık bir şantiyeye gider. Satıcı vinçli kamyon gönderir ve DPU satar.
+    pros:
+      - The buyer needs no lifting equipment || Alıcının kaldırma ekipmanına ihtiyacı olmaz
+    cons:
+      - The seller must know the site well || Satıcı sahayı iyi bilmelidir
+    sentence: Beams are sold DPU building site. || Kirişler DPU şantiye satılıyor.
+    ind:
+      - cross-industry
+      - construction
+    rel:
+      partOf:
+        - incoterms
+      similar:
+        - delivered-at-place
+      related:
+        - unloading
+      usedIn:
+        - import-process
+      measuredBy:
+        - supply-chain-cost-ratio
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'DPU (Delivered at Place Unloaded)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'DPU (Delivered at Place Unloaded)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: free-alongside-ship
+    name: Free Alongside Ship || Gemi doğrultusunda teslim
+    abbr: FAS
+    sub: log-freight
+    def: An Incoterms rule for sea freight where the seller places the goods beside the ship in the port of loading. || Satıcının malı yükleme limanında geminin yanına bıraktığı deniz taşımacılığı Incoterms kuralı.
+    operation: The seller brings the goods to the quay. The buyer pays loading and sea freight. || Satıcı malı rıhtıma getirir. Yükleme ve deniz navlunu alıcıya aittir.
+    principle: FAS ends beside the ship, FOB ends on board. || FAS geminin yanında, FOB gemide biter.
+    purpose: Suit bulk and heavy goods that the buyer loads with its own contractor. || Alıcının kendi yüklenicisiyle yüklediği dökme ve ağır mala uymak.
+    example: Logs are laid on the quay FAS. The ship is two days late, and the storage is now the buyer's cost. || Tomruklar FAS ile rıhtıma bırakılır. Gemi iki gün gecikir, bekleme maliyeti artık alıcınındır.
+    pros:
+      - The buyer controls loading || Yüklemeyi alıcı yönetir
+    cons:
+      - Not suited to containers || Konteynere uygun değildir
+    sentence: The timber is sold FAS Mersin. || Kereste FAS Mersin satılıyor.
+    ind:
+      - maritime
+    rel:
+      partOf:
+        - incoterms
+      similar:
+        - free-on-board
+      usedIn:
+        - import-process
+      measuredBy:
+        - supply-chain-cost-ratio
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'FAS (Free Alongside Ship)' in the LogisticsInnovation glossary and 'Free Alongside Ship (FAS)' in the 2013 glossary shared by CSCMP. The advice on containers was not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'FAS (Free Alongside Ship)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Free Alongside Ship (FAS)' maddesi ile karşılaştırıldı. Konteynerle ilgili uyarı karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: cost-and-freight
+    name: Cost and Freight || Masraflar ve navlun
+    abbr: CFR
+    sub: log-freight
+    def: An Incoterms rule for sea freight where the price contains the goods and the freight to the destination port, without insurance. || Fiyatın malı ve varış limanına kadar navlunu içerdiği, sigortayı içermediği deniz taşımacılığı Incoterms kuralı.
+    operation: The seller books and pays the ship. The buyer arranges insurance. || Satıcı gemiyi ayarlar ve öder. Sigortayı alıcı yapar.
+    principle: It is CIF without the I. || CIF'in sigortasız hâlidir.
+    purpose: Serve buyers who have their own yearly insurance. || Kendi yıllık sigortası olan alıcıya uymak.
+    example: An importer insures all its shipments under one policy. It asks for CFR, so it does not pay twice for cover. || İthalatçı tüm sevkiyatını tek poliçeyle sigortalar. İki kez sigorta ödememek için CFR ister.
+    pros:
+      - No double insurance || Çift sigorta olmaz
+    cons:
+      - Without a policy of its own the buyer is not covered || Kendi poliçesi yoksa alıcı güvencesizdir
+    sentence: The offer is CFR Izmir. || Teklif CFR İzmir'dir.
+    ind:
+      - maritime
+    rel:
+      partOf:
+        - incoterms
+      similar:
+        - cost-insurance-freight
+      related:
+        - free-on-board
+      usedIn:
+        - import-process
+      measuredBy:
+        - supply-chain-cost-ratio
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Cost and Freight (CFR)' in the 2013 glossary shared by CSCMP. The absence of insurance follows from the separate CIF entry. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Cost and Freight (CFR)' maddesi ile karşılaştırıldı. Sigortanın dışarıda kaldığı, ayrı CIF maddesinden anlaşılır. Diğer bölümler bize aittir."
+  - slug: authorised-economic-operator
+    name: Authorised Economic Operator || Yetkilendirilmiş yükümlü
+    abbr: AEO
+    sub: log-docs
+    def: A voluntary status that customs gives to companies it considers reliable and secure. || Gümrüğün güvenilir ve emniyetli bulduğu firmalara verdiği gönüllü statü.
+    operation: The company proves good records, solvency and safe sites. Customs audits it and grants the status. || Firma düzenli kayıt, mali yeterlilik ve güvenli tesis kanıtlar. Gümrük denetler ve statüyü verir.
+    principle: Trust is earned once by audit and then saves checks every day. || Güven denetimle bir kez kazanılır, sonra her gün kontrol azaltır.
+    purpose: Move goods over borders with fewer delays. || Malı sınırdan daha az gecikmeyle geçirmek.
+    example: Two importers bring the same goods. The one with the status is inspected less often and plans a shorter lead time. || İki ithalatçı aynı malı getirir. Statüsü olan daha az kontrol edilir ve daha kısa tedarik süresi planlar.
+    pros:
+      - Faster customs handling || Daha hızlı gümrük işlemi
+    cons:
+      - Long preparation and regular review || Uzun hazırlık ve düzenli yeniden inceleme
+    sentence: Our forwarder is an authorised economic operator. || Taşıma organizatörümüz yetkilendirilmiş yükümlüdür.
+    syn:
+      - Authorized economic operator
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - customs-clearance
+        - compliance
+        - export-control
+      usedIn:
+        - import-process
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Authorised Economic Operator (AEO)' in the LogisticsInnovation glossary. The list of conditions was not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Authorised Economic Operator (AEO)' maddesi ile karşılaştırıldı. Koşulların listesi karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: ata-carnet
+    name: ATA Carnet || ATA karnesi
+    sub: log-docs
+    def: An international customs document for taking goods abroad for a time, such as samples or equipment, without paying duty at each border. || Numune ya da ekipman gibi malların her sınırda vergi ödenmeden geçici olarak yurt dışına çıkarılmasını sağlayan uluslararası gümrük belgesi.
+    operation: The owner lists the goods, gets the carnet before travel, has it stamped at each border and returns it. || Mal sahibi ürünleri listeler, yolculuktan önce karneyi alır, her sınırda damgalatır ve geri verir.
+    principle: Everything on the list must come back. What is sold abroad needs normal import. || Listedeki her şey geri dönmelidir. Yurt dışında satılan mal normal ithalat ister.
+    purpose: Make trade fairs, repairs and film work abroad simple. || Yurt dışındaki fuar, onarım ve çekim işlerini kolaylaştırmak.
+    example: A company takes a machine to a fair in three countries with one document. A visitor wants to buy it there, and import duty must be settled first. || Şirket makineyi tek belgeyle üç ülkedeki fuara götürür. Ziyaretçi orada almak isterse önce ithalat vergisi ödenmelidir.
+    pros:
+      - One document for several borders || Birçok sınır için tek belge
+    cons:
+      - A missing stamp leads to a claim for duty || Eksik damga vergi talebi doğurur
+    sentence: The exhibition goods travel on an ATA carnet. || Fuar malzemesi ATA karnesiyle gidiyor.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - customs-clearance
+        - customs-duty
+        - certificate-of-origin
+      usedIn:
+        - import-process
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'ATA Carnet' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'ATA Carnet' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: delivery-note
+    name: Delivery Note || İrsaliye
+    sub: log-docs
+    def: The paper or file that travels with a delivery and shows what goods and how many were sent. || Teslimatla birlikte giden, hangi maldan kaç adet gönderildiğini gösteren belge.
+    operation: The sender prints it at dispatch. The receiver compares it with the goods and signs. || Gönderici sevkte düzenler. Alıcı malla karşılaştırır ve imzalar.
+    principle: It proves what was sent, not what must be paid. || Ne ödeneceğini değil ne gönderildiğini kanıtlar.
+    purpose: Give the receiver a basis for checking the delivery. || Alıcıya teslimatı kontrol edeceği bir dayanak vermek.
+    example: The note says 48 boxes, the ramp counts 47. The difference is written on the note before signing, and the claim is accepted. || İrsaliyede 48, rampada 47 koli vardır. Fark imzadan önce belgeye yazılır ve talep kabul edilir.
+    pros:
+      - Differences are clear at once || Fark hemen görülür
+    cons:
+      - Signing without counting gives the proof away || Saymadan imzalamak kanıtı kaybettirir
+    sentence: Write the missing box on the delivery note. || Eksik koliyi irsaliyeye yazın.
+    syn:
+      - Sevk irsaliyesi
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - commercial-invoice
+      related:
+        - proof-of-delivery
+        - receiving
+        - packing-list
+      usedIn:
+        - inbound-logistics-process
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Delivery note' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Delivery note' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: customs-duty
+    name: Customs Duty || Gümrük vergisi
+    sub: log-docs
+    def: A tax that a state charges on goods that cross its border, as a percentage or a fixed amount. || Devletin sınırından geçen maldan yüzde ya da sabit tutar olarak aldığı vergi.
+    operation: The commodity code gives the rate, and the declared value and origin complete the calculation. || Oranı gümrük tarife kodu verir; beyan edilen kıymet ve menşe hesabı tamamlar.
+    principle: The same product can have different rates, depending on where it was made. || Aynı ürünün oranı, üretildiği yere göre değişebilir.
+    purpose: Raise income and protect local producers. || Gelir sağlamak ve yerli üreticiyi korumak.
+    example: Goods worth 10,000 at 6.5 percent cost 650 in duty. With proof of origin from a partner country the rate falls to zero. || 10.000 değerindeki mal yüzde 6,5 ile 650 vergi öder. Anlaşmalı ülkeden menşe kanıtıyla oran sıfıra iner.
+    pros:
+      - Can be calculated before buying || Satın almadan önce hesaplanabilir
+    cons:
+      - Rates can change at short notice || Oranlar kısa sürede değişebilir
+    sentence: Customs duty is part of landed cost. || Gümrük vergisi varış maliyetinin parçasıdır.
+    syn:
+      - Tariff
+      - Import duty
+    ind:
+      - cross-industry
+    rel:
+      dependsOn:
+        - commodity-code
+      similar:
+        - anti-dumping-duty
+      related:
+        - landed-cost
+        - customs-clearance
+      usedIn:
+        - import-process
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Customs duty' in the LogisticsInnovation glossary and 'Tariff' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Customs duty' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Tariff' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: anti-dumping-duty
+    name: Anti-Dumping Duty || Dampinge karşı vergi
+    sub: log-docs
+    def: An extra import duty on goods sold below their normal price. || Normal fiyatının altında satılan mallara konan ek ithalat vergisi.
+    operation: After a complaint the authority investigates the price and the harm to local industry, then sets a duty for the product and country. || Şikâyet üzerine makam fiyatı ve yerli sanayiye zararı inceler, sonra ürün ve ülke için vergi belirler.
+    principle: It comes on top of the normal duty. || Normal verginin üzerine eklenir.
+    purpose: Balance unfair prices. || Haksız fiyatı dengelemek.
+    example: Screws look 30 percent cheaper from one country. An extra duty of 40 percent makes the local offer the better one. || Vidalar bir ülkeden yüzde 30 ucuz görünür. Yüzde 40 ek vergi yerli teklifi daha iyi yapar.
+    pros:
+      - Protects fair competition || Adil rekabeti korur
+    cons:
+      - Can surprise importers with high cost || İthalatçıyı yüksek maliyetle şaşırtabilir
+    sentence: Check anti-dumping duty before you order. || Siparişten önce dampinge karşı vergiyi kontrol edin.
+    ind:
+      - manufacturing
+      - cross-industry
+    rel:
+      similar:
+        - customs-duty
+      related:
+        - landed-cost
+        - certificate-of-origin
+      usedIn:
+        - import-process
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Anti-dumping duty' in the LogisticsInnovation glossary and 'Anti-Dumping Duty' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Anti-dumping duty' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Anti-Dumping Duty' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: short-sea-shipping
+    name: Short Sea Shipping || Kısa mesafe deniz taşımacılığı
+    sub: log-freight
+    def: Sea transport over short distances, often along the coast, as an alternative to long road trips. || Çoğu zaman kıyı boyunca, uzun karayolu seferlerine seçenek olan kısa mesafeli deniz taşımacılığı.
+    operation: Trucks bring trailers or containers to a nearby port, a ship covers the main leg, and trucks deliver. || Kamyon dorse ya da konteyneri yakın limana getirir, ana yolu gemi gider, teslimatı yine kamyon yapar.
+    principle: It pays off when the sea leg is long enough to cover two port handlings. || Deniz yolu iki liman elleçlemesini karşılayacak kadar uzunsa kazandırır.
+    purpose: Take freight off crowded roads. || Kalabalık yollardaki yükü azaltmak.
+    example: A trailer needs two days by road and three by ship. For flooring without a fixed date the ship is cheaper and cleaner. || Dorse karadan iki, gemiyle üç gün sürer. Kesin tarihi olmayan parke için gemi daha ucuz ve temizdir.
+    pros:
+      - Lower emissions per tonne || Ton başına daha düşük salım
+    cons:
+      - Depends on sailing times || Kalkış saatlerine bağlıdır
+    sentence: We moved this lane to short sea shipping. || Bu hattı kısa mesafe deniz taşımacılığına aldık.
+    ind:
+      - maritime
+    rel:
+      related:
+        - modal-split
+        - intermodal-transportation
+        - roll-on-roll-off
+      usedIn:
+        - transportation-process
+      measuredBy:
+        - co2-per-tonne-km
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Short-Sea Shipping' in the LogisticsInnovation glossary and 'Short Sea Shipping' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Short-Sea Shipping' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Short Sea Shipping' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: roll-on-roll-off
+    name: Roll-On/Roll-Off || Ro-Ro taşımacılığı
+    abbr: RoRo
+    sub: log-freight
+    def: Sea transport on ships where vehicles and trailers drive on at the start and off at the end. || Araç ve dorselerin kalkışta sürülerek bindiği, varışta sürülerek indiği gemi taşımacılığı.
+    operation: Ramps connect ship and quay. Trucks, cars and wheeled loads are parked and lashed on the decks. || Rampalar gemiyi rıhtıma bağlar. Kamyon, otomobil ve tekerlekli yükler güvertede park edilip bağlanır.
+    principle: What rolls needs no crane. || Tekerlekli yük vinç istemez.
+    purpose: Load and unload vehicles fast. || Araçları hızlı yükleyip boşaltmak.
+    example: A truck drives onto the evening ferry. Overnight it crosses the sea and delivers in the morning without reloading. || Kamyon akşam gemisine biner. Gece denizi geçer ve yük aktarılmadan sabah teslim eder.
+    pros:
+      - Short time in port || Limanda kısa süre
+    cons:
+      - Wheels and gaps use much ship space || Tekerlek ve boşluklar gemide çok yer kaplar
+    sentence: The cars travel by RoRo ship. || Otomobiller Ro-Ro gemisiyle gidiyor.
+    syn:
+      - Ro-Ro
+    ind:
+      - automotive
+      - maritime
+    rel:
+      related:
+        - short-sea-shipping
+        - multimodal-transportation
+      usedIn:
+        - transportation-process
+      measuredBy:
+        - transit-time
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Roll-On, Roll-Off (RO-RO)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Roll-On, Roll-Off (RO-RO)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: container-freight-station
+    name: Container Freight Station || Konteyner yük istasyonu
+    abbr: CFS
+    sub: log-freight
+    def: A facility where part loads of several shippers are packed into containers or unpacked from them. || Birkaç göndericinin parça yüklerinin konteynere doldurulduğu ya da konteynerden boşaltıldığı tesis.
+    operation: Goods arrive by truck, wait for the cut-off time, and are stuffed by destination. On the import side they are sorted by receiver. || Mal kamyonla gelir, kapanış saatini bekler ve varış yerine göre doldurulur. İthalatta alıcıya göre ayrılır.
+    principle: The container is full, although no shipper has a full load. || Hiçbir göndericinin yükü tam olmasa da konteyner doludur.
+    purpose: Make sea freight possible for small volumes. || Küçük hacimler için deniz taşımasını mümkün kılmak.
+    example: Two pallets reach the station one hour after closing. They miss the ship and wait a week. || İki palet istasyona kapanıştan bir saat sonra ulaşır. Gemiyi kaçırır ve bir hafta bekler.
+    pros:
+      - Small loads share the cost || Küçük yükler maliyeti paylaşır
+    cons:
+      - Extra handling and waiting || Ek elleçleme ve bekleme
+    sentence: Deliver to the container freight station by Thursday. || Perşembeye kadar konteyner yük istasyonuna teslim edin.
+    ind:
+      - maritime
+      - 3pl
+    rel:
+      related:
+        - lcl
+        - consolidation
+        - deconsolidation
+        - nvocc
+      usedIn:
+        - import-process
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Container Freight Station (CFS)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Container Freight Station (CFS)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: consignee
+    name: Consignee || Alıcı (gönderilen)
+    sub: log-docs
+    def: The party to whom a shipment is sent and delivered. || Sevkiyatın gönderildiği ve teslim edildiği taraf.
+    operation: The name stands in the transport document, and the carrier hands the goods over to this party. || Adı taşıma belgesinde yazar; taşıyıcı malı bu tarafa teslim eder.
+    principle: The receiver of the goods is not always the one who buys them. || Malı teslim alan her zaman satın alan değildir.
+    purpose: Make clear who may take the goods. || Malı kimin teslim alabileceğini netleştirmek.
+    example: A retailer buys the goods, but its logistics provider is the consignee because the goods go to that warehouse. || Malı perakendeci satın alır, ama mal lojistik firmasının deposuna gittiği için gönderilen bu firmadır.
+    pros:
+      - Clear right to receive || Açık teslim alma hakkı
+    cons:
+      - A wrong name holds the goods || Yanlış isim malı bekletir
+    sentence: The consignee must sign. || Gönderilen imzalamalıdır.
+    syn:
+      - Receiver
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - consignor
+      related:
+        - notify-party
+        - bill-of-lading
+      usedIn:
+        - transportation-process
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Consignee' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Consignee' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: consignor
+    name: Consignor || Gönderici
+    sub: log-docs
+    def: The party that sends a shipment, usually the seller. || Sevkiyatı gönderen taraf; çoğunlukla satıcı.
+    operation: The consignor packs and labels the goods, gives the carrier correct data and hands the goods over. || Gönderici malı paketler, etiketler, taşıyıcıya doğru bilgi verir ve malı teslim eder.
+    principle: The carrier can only work as well as the data it receives. || Taşıyıcı ancak aldığı bilgi kadar iyi çalışabilir.
+    purpose: Name who answers for packing and data at the start. || Başlangıçta ambalaj ve bilgiden kimin sorumlu olduğunu belirlemek.
+    example: The weight on the document is 400 kg too low. The truck is overloaded, and the police ask the consignor. || Belgede ağırlık 400 kg eksik yazar. Kamyon aşırı yüklenmiştir ve sorumlu olarak gönderici aranır.
+    pros:
+      - One contact for questions at origin || Çıkış noktasında tek muhatap
+    cons:
+      - Errors at the start travel with the goods || Baştaki hata malla birlikte yol alır
+    sentence: Ask the consignor for the weight. || Ağırlığı göndericiye sorun.
+    syn:
+      - Shipper
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - consignee
+      related:
+        - shipment
+        - packing-list
+      usedIn:
+        - transportation-process
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Consignor' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Consignor' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: notify-party
+    name: Notify Party || İhbar tarafı
+    sub: log-docs
+    def: The person or company that the carrier informs when a shipment arrives. || Sevkiyat vardığında taşıyıcının haber verdiği kişi ya da firma.
+    operation: The name is written in the bill of lading. Before or at arrival the carrier sends an arrival notice. || Adı konşimentoya yazılır. Taşıyıcı varışta ya da öncesinde varış ihbarı gönderir.
+    principle: Being informed gives no right to the goods. || Haberdar edilmek mal üzerinde hak vermez.
+    purpose: Let someone prepare customs and pickup in time. || Gümrük ve teslim almanın zamanında hazırlanmasını sağlamak.
+    example: The notify party is a broker that closed last year. Nobody reads the notice, and storage cost runs for six days. || İhbar tarafı geçen yıl kapanan bir gümrük müşaviridir. İhbarı kimse okumaz, altı gün depolama ücreti işler.
+    pros:
+      - Early preparation at the port || Limanda erken hazırlık
+    cons:
+      - Old contact data causes cost || Eski iletişim bilgisi maliyet doğurur
+    sentence: Put our broker as the notify party. || İhbar tarafı olarak gümrük müşavirimizi yazın.
+    ind:
+      - maritime
+      - cross-industry
+    rel:
+      related:
+        - consignee
+        - bill-of-lading
+        - eta
+      usedIn:
+        - import-process
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Notify Party' in the LogisticsInnovation glossary and 'Arrival Notice' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Notify Party' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Arrival Notice' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: dry-port
+    name: Dry Port || Kara limanı
+    sub: log-freight
+    def: An inland terminal with a direct rail or ship link to a seaport that takes over port work such as handling, storage and customs. || Deniz limanına doğrudan demiryolu ya da su yoluyla bağlı, elleçleme, depolama ve gümrük gibi liman işlerini üstlenen iç terminal.
+    operation: Containers leave the seaport by train in blocks and are cleared and handed over inland. || Konteynerler limandan blok trenle ayrılır, gümrük ve teslim iç bölgede yapılır.
+    principle: The port moves closer to the customer. || Liman müşteriye yaklaşır.
+    purpose: Relieve crowded seaports and shorten truck trips. || Kalabalık limanı rahatlatmak ve kamyon yolunu kısaltmak.
+    example: Trucks waited five hours at the coast. Now a daily train brings 60 containers inland, and trucks drive only 30 km. || Kamyonlar kıyıda beş saat beklerdi. Artık günlük tren 60 konteyneri içeri getirir, kamyonlar yalnızca 30 km gider.
+    pros:
+      - Less truck traffic at the coast || Kıyıda daha az kamyon trafiği
+    cons:
+      - Needs steady volume to fill trains || Treni doldurmak için düzenli hacim ister
+    sentence: Pick up the container at the dry port. || Konteyneri kara limanından alın.
+    syn:
+      - Inland port
+    ind:
+      - maritime
+      - 3pl
+    rel:
+      related:
+        - intermodal-transportation
+        - customs-clearance
+        - container-freight-station
+      usedIn:
+        - import-process
+      measuredBy:
+        - truck-turnaround-time
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Dry Port' in the LogisticsInnovation glossary and 'Inland Port' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Dry Port' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Inland Port' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: hub-and-spoke
+    name: Hub-and-Spoke Network || Topla-dağıt ağı
+    sub: log-flows
+    def: A transport network where shipments go through one or more central hubs instead of directly from region to region. || Sevkiyatların bölgeden bölgeye doğrudan değil, bir ya da birkaç merkezden geçtiği taşıma ağı.
+    operation: Each region sends one vehicle to the hub. Goods are sorted there and leave with the vehicle for their destination. || Her bölge merkeze bir araç gönderir. Mal orada ayrılır ve varış bölgesinin aracıyla çıkar.
+    principle: Few full routes replace many empty ones. || Az sayıda dolu hat, çok sayıda boş hattın yerini alır.
+    purpose: Reach every region daily with few vehicles. || Az araçla her bölgeye her gün ulaşmak.
+    example: Ten depots that all drive to each other need 90 routes. With one hub 20 are enough. || Birbirine giden on depo 90 hat ister. Tek merkezle 20 hat yeter.
+    pros:
+      - Better filled vehicles || Daha dolu araçlar
+    cons:
+      - A problem at the hub stops everything || Merkezdeki sorun her şeyi durdurur
+    sentence: Parcels are sorted at the hub overnight. || Paketler gece merkezde ayrılır.
+    syn:
+      - Hub and spoke system
+    ind:
+      - 3pl
+      - ecommerce
+      - aviation
+    rel:
+      opposite:
+        - direct-shipping
+      related:
+        - consolidation
+        - sorting
+        - network-optimization
+      usedIn:
+        - transportation-process
+      measuredBy:
+        - vehicle-fill-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Hub-and-spoke system' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Hub-and-spoke system' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: volumetric-weight
+    name: Volumetric Weight || Hacimsel ağırlık
+    sub: log-freight
+    def: A weight calculated from the size of a parcel, so that light but large shipments pay for the space they take. || Hafif ama büyük gönderilerin kapladığı yeri ödemesi için paketin ölçülerinden hesaplanan ağırlık.
+    operation: Length, width and height are multiplied and divided by a number set by the carrier. The higher of real and volumetric weight is charged. || Uzunluk, genişlik ve yükseklik çarpılıp taşıyıcının belirlediği sayıya bölünür. Gerçek ve hacimsel ağırlıktan yüksek olanı ücretlendirilir.
+    principle: Air in the box costs money. || Kutudaki hava para eder.
+    purpose: Price space fairly. || Yeri adil fiyatlamak.
+    example: A box of 60 × 40 × 40 cm weighs 5 kg. Divided by 5,000 it counts as 19.2 kg, so a smaller box saves real money. || 60 × 40 × 40 cm'lik kutu 5 kg gelir. 5.000'e bölününce 19,2 kg sayılır; daha küçük kutu gerçekten tasarruf sağlar.
+    pros:
+      - Rewards compact packing || Sıkı paketlemeyi ödüllendirir
+    cons:
+      - Divisors differ by carrier || Bölen sayı taşıyıcıya göre değişir
+    sentence: The parcel is charged by volumetric weight. || Paket hacimsel ağırlıkla ücretlendiriliyor.
+    syn:
+      - Dimensional weight
+      - Desi
+    ind:
+      - ecommerce
+      - aviation
+    rel:
+      related:
+        - tare-weight
+        - packing
+      usedIn:
+        - outbound-logistics-process
+      measuredBy:
+        - cube-utilization
+        - cost-per-order
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Volumetric weight (freightable weight)' in the LogisticsInnovation glossary. The divisor in the example is an assumption. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Volumetric weight (freightable weight)' maddesi ile karşılaştırıldı. Örnekteki bölen sayı varsayımdır. Diğer bölümler bize aittir."
+  - slug: freight-manifest
+    name: Freight Manifest || Yük manifestosu
+    sub: log-docs
+    def: The list of all shipments on one vehicle, ship or aircraft. || Bir araç, gemi ya da uçaktaki tüm sevkiyatların listesi.
+    operation: It is built while loading and shows receiver, number of pieces, type and weight per shipment. || Yükleme sırasında oluşturulur; sevkiyat başına alıcı, parça sayısı, tür ve ağırlığı gösterir.
+    principle: A packing list describes one shipment, a manifest the whole vehicle. || Çeki listesi tek sevkiyatı, manifesto bütün aracı anlatır.
+    purpose: Tell carrier, terminal and authorities what is on board. || Taşıyıcıya, terminale ve yetkililere neyin yüklü olduğunu bildirmek.
+    example: After a breakdown the goods move to a second truck. The manifest shows all 18 shipments, and one missing pallet is found at once. || Arıza sonrası mal ikinci kamyona geçer. Manifesto 18 sevkiyatın hepsini gösterir, eksik palet hemen bulunur.
+    pros:
+      - Full overview of the load || Yükün tam görünümü
+    cons:
+      - Late changes are easily missed || Son dakika değişikliği kolayca atlanır
+    sentence: The driver has the manifest. || Manifesto sürücüde.
+    syn:
+      - Cargo manifest
+    ind:
+      - 3pl
+      - maritime
+      - aviation
+    rel:
+      similar:
+        - packing-list
+      related:
+        - bill-of-lading
+        - loading
+      usedIn:
+        - transportation-process
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Goods Manifesto' in the LogisticsInnovation glossary and 'Manifest' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Goods Manifesto' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Manifest' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: merge-in-transit
+    name: Merge in Transit || Yolda birleştirme
+    sub: log-flows
+    def: Parts of one order from several suppliers are joined on the way, so the customer receives one delivery. || Bir siparişin farklı tedarikçilerden gelen parçalarının yolda birleştirilip müşteriye tek teslimat yapılması.
+    operation: Suppliers send their parts to a meeting point near the customer. When all are there, one vehicle delivers. || Tedarikçiler parçaları müşteriye yakın buluşma noktasına gönderir. Hepsi gelince tek araç teslim eder.
+    principle: The order is complete without ever being stored by the seller. || Sipariş satıcıda hiç depolanmadan tamamlanır.
+    purpose: Save stock and spare the customer several deliveries. || Stoktan tasarruf etmek ve müşteriyi çok teslimattan kurtarmak.
+    example: A computer comes from one maker and the screen from another. They meet at a parcel depot and arrive together. || Bilgisayar bir, ekran başka üreticiden gelir. Kargo deposunda buluşur ve birlikte teslim edilir.
+    pros:
+      - One delivery without own stock || Kendi stoku olmadan tek teslimat
+    cons:
+      - The slowest part sets the date || Tarihi en yavaş parça belirler
+    sentence: Screen and computer are merged in transit. || Ekran ile bilgisayar yolda birleştiriliyor.
+    ind:
+      - ecommerce
+      - electronics
+    rel:
+      similar:
+        - cross-docking
+      related:
+        - drop-shipping
+        - consolidation
+        - delivery
+      usedIn:
+        - ecommerce-fulfillment-process
+      measuredBy:
+        - otif
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Merge in Transit' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Merge in Transit' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: cash-on-delivery
+    name: Cash on Delivery || Kapıda ödeme
+    abbr: COD
+    sub: log-flows
+    def: The parcel is handed over only when the customer pays the amount, and the carrier passes the money to the sender. || Paketin ancak müşteri tutarı ödeyince verilmesi; parayı taşıyıcının göndericiye aktarması.
+    operation: The amount is in the shipment data. The driver collects cash or card, and the carrier pays the sender later. || Tutar gönderi verisindedir. Sürücü nakit ya da kartla tahsil eder, taşıyıcı parayı sonra göndericiye öder.
+    principle: The risk moves from buyer to seller, because a refused parcel was sent for nothing. || Risk alıcıdan satıcıya geçer; reddedilen paket boşuna gönderilmiştir.
+    purpose: Win customers who do not want to pay in advance. || Önceden ödemek istemeyen müşteriyi kazanmak.
+    example: Of 100 parcels 14 are refused at the door. The shop pays the way there and back for each. || 100 paketin 14'ü kapıda reddedilir. Mağaza her biri için gidiş ve dönüşü öder.
+    pros:
+      - Builds trust with new customers || Yeni müşteride güven oluşturur
+    cons:
+      - More refused parcels and later money || Daha çok ret ve geç gelen para
+    sentence: Cash on delivery costs extra. || Kapıda ödeme ek ücretlidir.
+    ind:
+      - ecommerce
+    rel:
+      related:
+        - last-mile-delivery
+        - proof-of-delivery
+        - working-capital
+      usedIn:
+        - last-mile-process
+      measuredBy:
+        - first-attempt-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Cash on Delivery (COD)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Cash on Delivery (COD)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: load-securing
+    name: Load Securing || Yük emniyeti
+    sub: log-yard
+    def: All measures that keep goods from sliding, tipping or falling during normal driving. || Normal sürüşte malın kaymasını, devrilmesini ya da düşmesini önleyen tüm önlemler.
+    operation: Gaps are filled, heavy goods are placed low, and straps, nets or anti-slip mats hold the load. || Boşluklar doldurulur, ağır mal alta konur; kayış, ağ ya da kaymaz altlık yükü tutar.
+    principle: A load must be held in every direction, above all to the front when braking. || Yük her yönde tutulmalıdır; en çok da frenlemede öne doğru.
+    purpose: Protect people on the road and the goods. || Yoldaki insanları ve malı korumak.
+    example: A heavy pallet stands alone in an empty trailer. At the first hard stop it hits the front wall, because nobody used a strap. || Ağır bir palet boş dorsede tek başına durur. Kayış takılmadığından ilk sert frende ön duvara çarpar.
+    pros:
+      - Fewer accidents and damages || Daha az kaza ve hasar
+    cons:
+      - Takes time at every loading || Her yüklemede zaman alır
+    sentence: Check load securing before departure. || Kalkıştan önce yük emniyetini kontrol edin.
+    syn:
+      - Cargo securing
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - loading
+      related:
+        - occupational-health-safety
+        - dunnage
+        - stretch-wrap
+      usedIn:
+        - outbound-logistics-process
+      measuredBy:
+        - damage-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Load securing' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Load securing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: swap-body
+    name: Swap Body || Taşınabilir kasa
+    sub: log-freight
+    def: A load unit with folding legs that a truck can set down and pick up again without a crane. || Katlanır ayakları olan, kamyonun vinçsiz bırakıp yeniden alabildiği yük birimi.
+    operation: The truck lowers its chassis, the legs carry the body, and the truck drives out from under it. || Kamyon şasisini indirir, kasayı ayaklar taşır, kamyon altından çıkar.
+    principle: The vehicle moves on while the load waits. || Yük beklerken araç yola devam eder.
+    purpose: Separate driving time from loading time. || Sürüş süresini yükleme süresinden ayırmak.
+    example: Two trucks meet halfway at night and exchange bodies. Both drivers sleep at home, and both loads arrive. || İki kamyon gece yarı yolda buluşup kasaları değiştirir. İki sürücü de evinde uyur, iki yük de varır.
+    pros:
+      - Less waiting at the ramp || Rampada daha az bekleme
+    cons:
+      - Needs suitable trucks and firm ground || Uygun kamyon ve sağlam zemin ister
+    sentence: Put the swap body at door 7. || Taşınabilir kasayı 7 numaralı kapıya bırakın.
+    ind:
+      - 3pl
+      - retail
+    rel:
+      related:
+        - intermodal-transportation
+        - drop-and-hook
+        - yard-management
+      usedIn:
+        - transportation-process
+      measuredBy:
+        - fleet-availability
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Swap body (swap body)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Swap body (swap body)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: freight-exchange
+    name: Freight Exchange || Yük borsası
+    sub: log-freight
+    def: An online marketplace where loads looking for a truck meet trucks looking for a load. || Araç arayan yüklerle yük arayan araçların buluştuğu çevrim içi pazar yeri.
+    operation: Shippers post a load with route and date. Carriers search, offer a price and agree with the shipper. || Yük sahibi hattı ve tarihi yazar. Taşıyıcılar arar, fiyat verir ve anlaşır.
+    principle: It fills gaps. It does not replace contracts for daily volume. || Boşlukları doldurur. Günlük hacim için sözleşmenin yerini tutmaz.
+    purpose: Find capacity or a return load quickly. || Kapasite ya da dönüş yükünü hızla bulmak.
+    example: A truck is empty 500 km from home. On the exchange the driver's office finds a load for most of the way back. || Kamyon evinden 500 km uzakta boş kalır. Ofis borsada dönüş yolunun çoğu için yük bulur.
+    pros:
+      - Fewer empty trips || Daha az boş sefer
+    cons:
+      - Unknown partners must be checked || Tanınmayan taraflar kontrol edilmelidir
+    sentence: We found the return load on a freight exchange. || Dönüş yükünü yük borsasında bulduk.
+    syn:
+      - Load board
+    ind:
+      - 3pl
+    rel:
+      related:
+        - backhaul
+        - empty-miles
+        - carrier-management
+      usedIn:
+        - transportation-process
+      measuredBy:
+        - empty-miles-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Digital freight exchange' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Digital freight exchange' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: drop-and-hook
+    name: Drop and Hook || Bırak-al dorse değişimi
+    sub: log-yard
+    def: The driver leaves a full trailer at the customer and drives away at once with another one. || Sürücünün dolu dorseyi müşteride bırakıp hemen başka bir dorseyle ayrılması.
+    operation: The site keeps spare trailers. They are loaded or unloaded when a door is free. || Tesiste yedek dorseler bulunur. Kapı boşaldığında yüklenir ya da boşaltılırlar.
+    principle: Trailers are cheap to let wait, drivers are not. || Dorseyi bekletmek ucuz, sürücüyü bekletmek pahalıdır.
+    purpose: Take waiting for the ramp out of the driver's day. || Rampa beklemesini sürücünün gününden çıkarmak.
+    example: Live unloading took two hours. With drop and hook the driver leaves after 20 minutes and makes one more trip a day. || Beklemeli boşaltma iki saat sürerdi. Bırak-al ile sürücü 20 dakikada ayrılır ve günde bir sefer daha yapar.
+    pros:
+      - More trips per truck || Araç başına daha çok sefer
+    cons:
+      - Needs more trailers and yard space || Daha çok dorse ve saha ister
+    sentence: This customer works with drop and hook. || Bu müşteri bırak-al yöntemiyle çalışıyor.
+    syn:
+      - Drop trailer
+    ind:
+      - 3pl
+      - retail
+      - fmcg
+    rel:
+      similar:
+        - swap-body
+      related:
+        - yard-management
+        - loading
+        - dock-scheduling
+      usedIn:
+        - dock-appointment-process
+      measuredBy:
+        - truck-turnaround-time
+        - detention-time
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Drop and Hook', 'Drop Trailers' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Drop and Hook', 'Drop Trailers' maddeleri ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: transshipment
+    name: Transshipment || Aktarma
+    sub: log-flows
+    def: Moving goods from one vehicle to another at a point between origin and destination. || Malın, çıkış ile varış arasındaki bir noktada bir araçtan diğerine aktarılması.
+    operation: The unit arrives, is unloaded or lifted, waits for its connection and continues on the next vehicle. || Birim gelir, indirilir, bağlantısını bekler ve sonraki araçla yola devam eder.
+    principle: Each transfer saves transport cost but adds time and risk. || Her aktarma taşıma maliyetini düşürür, süre ve risk ekler.
+    purpose: Connect long and short routes or different modes. || Uzun ve kısa hatları ya da farklı modları birbirine bağlamak.
+    example: A container changes ship in a large port. The first ship is a day late, and the next connection leaves a week later. || Konteyner büyük bir limanda gemi değiştirir. İlk gemi bir gün gecikir, sonraki bağlantı bir hafta sonradır.
+    pros:
+      - Reaches places without a direct service || Doğrudan hattı olmayan yerlere ulaşır
+    cons:
+      - Missed connections and damage || Kaçan bağlantı ve hasar
+    sentence: The route includes one transshipment. || Hatta bir aktarma var.
+    ind:
+      - maritime
+      - 3pl
+      - aviation
+    rel:
+      similar:
+        - cross-docking
+      related:
+        - hub-and-spoke
+        - transit-time
+        - intermodal-transportation
+      usedIn:
+        - transportation-process
+      measuredBy:
+        - damage-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Transshipment', 'Transshipment (transport chain)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Transshipment', 'Transshipment (transport chain)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: contract-logistics
+    name: Contract Logistics || Sözleşmeli lojistik
+    sub: log-flows
+    def: A long-term contract in which a provider runs a tailored set of logistics services for one customer. || Hizmet sağlayıcının tek bir müşteri için özel bir lojistik hizmet paketini uzun süreli sözleşmeyle yürütmesi.
+    operation: Both sides define volume, services, measures and price, and the provider builds the site and team for them. || Taraflar hacmi, hizmeti, ölçüleri ve fiyatı belirler; sağlayıcı buna göre tesis ve ekip kurar.
+    principle: The term must be long enough to pay back the investment. || Süre, yatırımı geri ödeyecek kadar uzun olmalıdır.
+    purpose: Get a custom solution without running it yourself. || Kendisi yürütmeden özel bir çözüm elde etmek.
+    example: A tyre maker signs for five years. The provider builds special racks, which would never pay off in a one-year contract. || Lastik üreticisi beş yıllık imza atar. Sağlayıcı özel raflar kurar; bir yıllık sözleşmede bu yatırım geri dönmezdi.
+    pros:
+      - Stable service and shared improvement || İstikrarlı hizmet ve ortak iyileştirme
+    cons:
+      - Hard to leave early || Erken çıkmak zordur
+    sentence: Our spare parts run under contract logistics. || Yedek parçalarımız sözleşmeli lojistikle yönetiliyor.
+    ind:
+      - 3pl
+      - retail
+      - automotive
+    rel:
+      similar:
+        - third-party-logistics
+      related:
+        - outsourcing
+        - contract-management
+        - kpi-management
+      usedIn:
+        - supplier-selection-process
+      measuredBy:
+        - service-level
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Contract logistics' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Contract logistics' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: city-logistics
+    name: City Logistics || Kentsel lojistik
+    sub: log-flows
+    def: Organising supply and waste traffic in a city across companies, to bundle goods and reduce trips, emissions and noise. || Şehirdeki tedarik ve atık trafiğini şirketler arasında düzenleyerek yükü birleştirmek, sefer, salım ve gürültüyü azaltmak.
+    operation: Goods for one district are collected at the edge of the city and delivered by few small vehicles. || Bir semtin yükü şehir kenarında toplanır ve az sayıda küçük araçla dağıtılır.
+    principle: The street is shared, so the delivery should be too. || Sokak ortaktır, teslimat da ortak olmalıdır.
+    purpose: Keep shops supplied and streets liveable. || Mağazaları beslerken sokakları yaşanabilir tutmak.
+    example: Nine carriers serve one shopping street every morning. Bundled, three electric vans are enough. || Bir alışveriş caddesine her sabah dokuz taşıyıcı gelir. Yük birleştirilince üç elektrikli kamyonet yeter.
+    pros:
+      - Less traffic and noise || Daha az trafik ve gürültü
+    cons:
+      - Competitors must work together || Rakiplerin birlikte çalışması gerekir
+    sentence: The city supports a city logistics project. || Belediye bir kentsel lojistik projesini destekliyor.
+    ind:
+      - retail
+      - ecommerce
+    rel:
+      related:
+        - last-mile-delivery
+        - micro-hub
+        - horizontal-collaboration
+        - sustainable-supply-chain
+      usedIn:
+        - last-mile-process
+      measuredBy:
+        - stops-per-route
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'City logistics' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'City logistics' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: micro-hub
+    name: Micro-Hub || Mikro dağıtım noktası
+    sub: log-flows
+    def: A small transfer point close to the delivery area where parcels change from large vehicles to cargo bikes or small electric vans. || Teslimat bölgesine yakın, paketlerin büyük araçtan kargo bisikletine ya da küçük elektrikli araca geçtiği küçük aktarma noktası.
+    operation: A truck fills the hub early in the morning, and bikes make several short rounds during the day. || Kamyon sabah erken noktayı doldurur, bisikletler gün boyu kısa turlar yapar.
+    principle: It transfers parcels. A micro-fulfilment centre also stores and picks goods. || Paketi aktarır. Mikro sipariş karşılama merkezi ise ürün de depolar ve toplar.
+    purpose: Deliver where vans are slow or not allowed. || Kamyonetin yavaş kaldığı ya da giremediği yere teslim etmek.
+    example: In an old town vans need 12 minutes per stop, mostly for parking. From a hub in a garage the bike needs five. || Eski şehirde kamyonet durak başına çoğu park için 12 dakika harcar. Otoparktaki noktadan çıkan bisiklete beş dakika yeter.
+    pros:
+      - Quick stops without parking trouble || Park sorunu olmadan hızlı durak
+    cons:
+      - City space is rare and costly || Şehirde yer az ve pahalıdır
+    sentence: The micro-hub serves 400 addresses. || Mikro dağıtım noktası 400 adrese hizmet veriyor.
+    ind:
+      - ecommerce
+      - 3pl
+    rel:
+      partOf:
+        - city-logistics
+      related:
+        - last-mile-delivery
+        - micro-fulfillment-center
+      usedIn:
+        - last-mile-process
+      measuredBy:
+        - cost-per-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Micro-hub' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Micro-hub' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: embargo
+    name: Embargo || Ambargo
+    sub: log-docs
+    def: A restriction by a state on trade or payments with certain countries, organisations or persons. || Devletin belirli ülke, kuruluş ya da kişilerle ticarete veya ödemeye koyduğu kısıtlama.
+    operation: The company checks countries, goods and partners against official lists before each order. || Şirket her siparişten önce ülkeyi, malı ve tarafları resmî listelerle karşılaştırır.
+    principle: Also indirect deliveries through a third country can break it. || Üçüncü ülke üzerinden dolaylı teslimat da ambargoyu ihlal edebilir.
+    purpose: Put political pressure on others without force. || Güç kullanmadan siyasi baskı uygulamak.
+    example: A harmless pump is ordered by a trader in a neighbouring country. The end user is on the list, and the order is stopped. || Zararsız bir pompayı komşu ülkedeki bir tüccar sipariş eder. Son kullanıcı listededir, sipariş durdurulur.
+    pros:
+      - Clear rule once it is checked || Kontrol edildiğinde açık kural
+    cons:
+      - Lists change often || Listeler sık değişir
+    sentence: This country is under embargo. || Bu ülkeye ambargo uygulanıyor.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - export-control
+        - compliance
+        - supply-chain-risk-management
+      usedIn:
+        - import-process
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'embargo' in the LogisticsInnovation glossary. The CSCMP entry of this name has the wrong text and was not used. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'embargo' maddesi ile karşılaştırıldı. CSCMP sözlüğünün bu adlı maddesindeki metin yanlış olduğundan kullanılmadı. Diğer bölümler bize aittir."
+  - slug: export-control
+    name: Export Control || İhracat kontrolü
+    sub: log-docs
+    def: State supervision of the export of sensitive goods and technology, which may need a licence. || Hassas mal ve teknolojinin ihracatının devletçe denetlenmesi; bazı durumlarda izin gerekmesi.
+    operation: Goods are classified, receiver and use are checked, and a licence is requested if the rules ask for one. || Mal sınıflandırılır, alıcı ve kullanım amacı kontrol edilir, kural gerektiriyorsa izin istenir.
+    principle: Normal products can also be controlled if they have a military use. || Askerî kullanımı olan sıradan ürünler de denetime girebilir.
+    purpose: Keep dangerous technology out of the wrong hands. || Tehlikeli teknolojinin yanlış ellere geçmesini önlemek.
+    example: A maker sells sensors for cars. One type is also fit for rockets, so each export needs a licence and six extra weeks. || Üretici otomobil için sensör satar. Bir tipi rokete de uygundur; her ihracat izin ve altı ek hafta ister.
+    pros:
+      - Protects company and staff from penalties || Şirketi ve çalışanı cezadan korur
+    cons:
+      - Longer delivery times || Daha uzun teslim süresi
+    sentence: Export control has released the order. || İhracat kontrolü siparişi onayladı.
+    syn:
+      - Export license
+    ind:
+      - electronics
+      - aviation
+      - chemicals
+    rel:
+      related:
+        - embargo
+        - commodity-code
+        - compliance
+      usedIn:
+        - outbound-logistics-process
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Export control' in the LogisticsInnovation glossary and 'Export License' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Export control' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Export License' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: marine-insurance
+    name: Marine Insurance || Nakliyat sigortası
+    sub: log-freight
+    def: Insurance against loss of or damage to cargo during transport by water. || Su yoluyla taşıma sırasında yükün kaybına ya da hasarına karşı sigorta.
+    operation: The owner insures a value, reports damage at once and proves it with documents and photos. || Mal sahibi bir değeri sigortalar, hasarı hemen bildirir, belge ve fotoğrafla kanıtlar.
+    principle: The liability of a carrier is limited and often far below the value of the goods. || Taşıyıcının sorumluluğu sınırlıdır ve çoğu zaman malın değerinin çok altındadır.
+    purpose: Turn a rare large loss into a small fixed cost. || Seyrek ama büyük kaybı küçük sabit maliyete çevirmek.
+    example: A container falls into the sea with goods worth 90,000. The carrier pays a small part, the insurer pays the rest. || İçinde 90.000'lik mal bulunan konteyner denize düşer. Taşıyıcı küçük bir kısmını, kalanını sigorta öder.
+    pros:
+      - Protects cash after a loss || Kayıptan sonra nakdi korur
+    cons:
+      - Poor packing can be excluded || Kötü ambalaj kapsam dışı kalabilir
+    sentence: Is the shipment covered by marine insurance? || Sevkiyatın nakliyat sigortası var mı?
+    syn:
+      - Cargo insurance
+    ind:
+      - maritime
+      - cross-industry
+    rel:
+      related:
+        - cost-insurance-freight
+        - shipment
+        - supply-chain-risk-management
+      usedIn:
+        - import-process
+      measuredBy:
+        - damage-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Marine Insurance' in the 2013 glossary shared by CSCMP. The limits of carrier liability were not compared. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Marine Insurance' maddesi ile karşılaştırıldı. Taşıyıcı sorumluluğunun sınırı karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: spare-parts-logistics
+    name: Spare Parts Logistics || Yedek parça lojistiği
+    sub: log-flows
+    def: Planning and moving parts so that machines and vehicles can be repaired at the right place and time. || Makine ve araçların doğru yerde ve zamanda onarılabilmesi için parçaların planlanması ve taşınması.
+    operation: Parts are grouped by how critical they are. Critical ones stay near the user, the others in one central store. || Parçalar ne kadar kritik olduklarına göre gruplanır. Kritikler kullanıcıya yakın, diğerleri merkez depoda durur.
+    principle: The cost of the standing machine decides, not the price of the part. || Kararı parçanın fiyatı değil, duran makinenin maliyeti verir.
+    purpose: Keep equipment running for its whole life. || Ekipmanı ömrü boyunca çalışır tutmak.
+    example: A belt for 15 is missing and a line stands for a day at a cost of 40,000. Since then two belts lie next to the line. || 15'lik bir kayış bulunamaz, hat bir gün durur ve 40.000'e mal olur. O günden beri hattın yanında iki kayış durur.
+    pros:
+      - Short repair times || Kısa onarım süresi
+    cons:
+      - Many parts that rarely move || Nadiren hareket eden çok parça
+    sentence: Spare parts logistics works day and night. || Yedek parça lojistiği gece gündüz çalışır.
+    ind:
+      - automotive
+      - manufacturing
+      - aviation
+    rel:
+      related:
+        - base-stock-system
+        - non-moving-stock
+        - preventive-maintenance
+        - serial-number
+      usedIn:
+        - equipment-maintenance-process
+      measuredBy:
+        - mttr
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Spare parts logistics' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Spare parts logistics' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

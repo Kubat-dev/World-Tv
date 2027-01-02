@@ -918,3 +918,164 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Direct Store Delivery (DSD)' in the LogisticsInnovation glossary and 'Direct Store Delivery (DSD)' in the 2013 glossary shared by CSCMP. Shelf filling by the driver was not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Direct Store Delivery (DSD)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Direct Store Delivery (DSD)' maddesi ile karşılaştırıldı. Sürücünün rafı doldurması karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: private-label
+    name: Private Label || Özel marka
+    sub: ret-commercial
+    def: Products that carry the store's own name or a brand that belongs to the store. || Mağazanın kendi adını ya da mağazaya ait bir markayı taşıyan ürünler.
+    operation: The retailer sets recipe, pack and price, and a manufacturer makes the product. || Perakendeci reçeteyi, paketi ve fiyatı belirler, ürünü bir üretici yapar.
+    principle: The store earns more per piece and also carries more of the risk. || Mağaza adet başına daha çok kazanır, riskin de daha fazlasını taşır.
+    purpose: Offer a good price that nobody else can copy exactly. || Kimsenin birebir sunamayacağı iyi bir fiyat vermek.
+    example: Branded pasta costs 2.00 and earns 0.40. The store's own sells for 1.50 and earns 0.55. || Markalı makarna 2,00'dır ve 0,40 kazandırır. Mağazanın kendi ürünü 1,50'ye satılır ve 0,55 kazandırır.
+    pros:
+      - Higher margin and loyalty || Daha yüksek marj ve sadakat
+    cons:
+      - A quality problem hurts the whole store || Kalite sorunu tüm mağazaya zarar verir
+    sentence: The private label pasta sells best. || En çok özel markalı makarna satıyor.
+    syn:
+      - Store brand
+      - Market markası
+    ind:
+      - grocery
+      - retail
+    rel:
+      related:
+        - contract-manufacturing
+        - assortment-planning
+        - category-management
+      usedIn:
+        - product-listing-process
+      measuredBy:
+        - gross-margin
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Private Label' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Private Label' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: endless-aisle
+    name: Endless Aisle || Sonsuz reyon
+    sub: ret-omni
+    def: Customers in the store can order from the whole online range, including what is not on the shelf. || Mağazadaki müşterinin, rafta olmayanlar dâhil tüm çevrim içi çeşitten sipariş verebilmesi.
+    operation: A tablet or screen shows all sizes and colours. Staff order, and the goods go to the home or the store. || Tablet ya da ekran tüm beden ve renkleri gösterir. Çalışan sipariş verir, ürün eve ya da mağazaya gider.
+    principle: The shelf ends, the range does not. || Raf biter, çeşit bitmez.
+    purpose: Save the sale when a size is missing. || Beden bulunmadığında satışı kurtarmak.
+    example: The shoe is there in 41 but not in 42. Instead of leaving, the customer orders 42 at the screen and has it the next day. || Ayakkabının 41'i var, 42'si yoktur. Müşteri çıkıp gitmek yerine ekrandan 42 sipariş eder ve ertesi gün alır.
+    pros:
+      - Large range in small stores || Küçük mağazada geniş çeşit
+    cons:
+      - Staff must like to offer it || Çalışanların bunu önermeye istekli olması gerekir
+    sentence: We sold the coat through the endless aisle. || Paltoyu sonsuz reyondan sattık.
+    ind:
+      - fashion
+      - retail
+      - electronics
+    rel:
+      partOf:
+        - omnichannel-retail
+      related:
+        - ship-from-store
+        - out-of-stock
+        - drop-shipping
+      usedIn:
+        - ecommerce-fulfillment-process
+      measuredBy:
+        - conversion-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Endless Aisle' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Endless Aisle' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: open-to-buy
+    name: Open-to-Buy || Kalan alım bütçesi
+    abbr: OTB
+    sub: ret-commercial
+    def: The part of the buying budget for a period that has not been ordered yet. || Bir dönemin alım bütçesinin henüz sipariş edilmemiş bölümü.
+    operation: Planned sales plus planned closing stock, less stock on hand and goods on order, gives the free amount. || Planlanan satış artı planlanan kapanış stoku, eksi eldeki stok ve siparişteki mal, serbest tutarı verir.
+    principle: Keep some budget free for what sells better than expected. || Beklenenden iyi satan ürün için bütçe ayırın.
+    purpose: Avoid buying too much too early. || Çok erken çok fazla almaktan kaçınmak.
+    example: Sales 100,000 plus closing stock 60,000, less stock 70,000 and orders 50,000, leaves 40,000 to buy. || Satış 100.000 artı kapanış stoku 60.000, eksi stok 70.000 ve sipariş 50.000, alım için 40.000 bırakır.
+    pros:
+      - Control before the money is spent || Para harcanmadan kontrol
+    cons:
+      - Needs up-to-date plans || Güncel plan gerektirir
+    sentence: We still have 40,000 open-to-buy. || Hâlâ 40.000 alım bütçemiz var.
+    ind:
+      - fashion
+      - retail
+    rel:
+      related:
+        - assortment-planning
+        - sales-forecast
+        - purchasing
+        - markdown
+      usedIn:
+        - product-listing-process
+      measuredBy:
+        - sell-through-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Open-to-Buy (OTB)' in the 2013 glossary shared by CSCMP. The formula was not compared. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Open-to-Buy (OTB)' maddesi ile karşılaştırıldı. Formül karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: pop-up-store
+    name: Pop-Up Store || Geçici mağaza
+    sub: ret-store
+    def: A shop that opens only for a short time, for example for a season or a campaign. || Yalnızca kısa bir süre, örneğin bir sezon ya da kampanya için açılan mağaza.
+    operation: The space is rented for days or weeks, set up with simple furniture and supplied in small deliveries. || Alan günlük ya da haftalık kiralanır, basit mobilyayla kurulur, küçük teslimatlarla beslenir.
+    principle: There is no back room, so delivery must be frequent and exact. || Arka depo yoktur; bu yüzden teslimat sık ve tam olmalıdır.
+    purpose: Meet short demand or test a place. || Kısa süreli talebi karşılamak ya da bir yeri denemek.
+    example: A shop for gifts opens in November and closes in January. What is left goes back to the warehouse in one day, if it was planned. || Hediyelik mağazası kasımda açılır, ocakta kapanır. Planlandıysa kalan mal bir günde depoya döner.
+    pros:
+      - Low risk test of a market || Pazarı düşük riskle deneme
+    cons:
+      - High effort for a short time || Kısa süre için yüksek emek
+    sentence: The pop-up store closes on Sunday. || Geçici mağaza pazar günü kapanıyor.
+    ind:
+      - fashion
+      - retail
+    rel:
+      related:
+        - store-operations
+        - campaign-management
+        - store-layout
+      usedIn:
+        - promotion-process
+      measuredBy:
+        - sales-per-square-metre
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Pop-Up Store' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Pop-Up Store' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: scan-based-trading
+    name: Scan-Based Trading || Okutmaya dayalı ticaret
+    abbr: SBT
+    sub: ret-commercial
+    def: The retailer pays the supplier only when a product is scanned at the checkout. || Perakendecinin tedarikçiye ancak ürün kasada okutulduğunda ödeme yapması.
+    operation: Checkout data goes to the supplier each day. It is the basis for payment and for the next delivery. || Kasa verisi her gün tedarikçiye gider. Ödeme ve sonraki teslimat buna göre yapılır.
+    principle: Until the beep at the checkout the goods belong to the supplier. || Kasadaki okutma sesine kadar mal tedarikçinindir.
+    purpose: Save counting at delivery and share sales data. || Teslimatta sayımı azaltmak ve satış verisini paylaşmak.
+    example: Of 100 magazines delivered 71 are scanned and paid, 25 go back, and 4 are missing. The contract must say who pays for those four. || Teslim edilen 100 derginin 71'i okutulup ödenir, 25'i geri gider, 4'ü kayıptır. Bu dördünü kimin ödeyeceği sözleşmede yazmalıdır.
+    pros:
+      - Quick delivery and less capital for the store || Hızlı teslimat ve mağazada daha az sermaye
+    cons:
+      - Losses lead to disputes || Kayıplar anlaşmazlık doğurur
+    sentence: Magazines run on scan-based trading. || Dergiler okutmaya dayalı ticaretle yönetilir.
+    ind:
+      - grocery
+      - retail
+    rel:
+      similar:
+        - consignment-stock
+      related:
+        - point-of-sale
+        - vendor-managed-inventory
+        - direct-store-delivery
+      usedIn:
+        - retail-replenishment-process
+      measuredBy:
+        - shrinkage-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Scan-Based Trading (SBT)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Scan-Based Trading (SBT)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

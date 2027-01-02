@@ -748,3 +748,236 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'FMEA (Failure Mode and Effects Analysis)' in the LogisticsInnovation glossary and 'Failure Modes Effects Analysis (FMEA)' in the 2013 glossary shared by CSCMP. The three ratings were not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'FMEA (Failure Mode and Effects Analysis)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Failure Modes Effects Analysis (FMEA)' maddesi ile karşılaştırıldı. Üç puanlama ölçütü karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: total-quality-management
+    name: Total Quality Management || Toplam kalite yönetimi
+    abbr: TQM
+    sub: qua-quality
+    def: A way of managing in which everyone in the company works all the time on better quality for the customer. || Şirketteki herkesin müşteri için sürekli daha iyi kalite üzerinde çalıştığı yönetim yaklaşımı.
+    operation: Managers set the goal, teams measure and improve their own work, and suppliers are included. || Yöneticiler hedefi koyar, ekipler kendi işini ölçer ve iyileştirir, tedarikçiler de katılır.
+    principle: Quality is built by everybody and not checked in by one department. || Kaliteyi tek bir bölüm kontrolle eklemez, herkes oluşturur.
+    purpose: Win customers for the long term. || Müşteriyi uzun vadede kazanmak.
+    example: Complaints came from wrong addresses. Not the quality team but the order desk found the cause and changed the form. || Şikâyetler yanlış adresten doğuyordu. Nedeni kalite ekibi değil sipariş masası buldu ve formu değiştirdi.
+    pros:
+      - Involves all staff || Tüm çalışanları katar
+    cons:
+      - Takes years and steady leadership || Yıllar ve istikrarlı liderlik ister
+    sentence: TQM begins with the management. || Toplam kalite yönetimi yönetimle başlar.
+    ind:
+      - manufacturing
+      - cross-industry
+    rel:
+      related:
+        - continuous-improvement
+        - iso-9001
+        - six-sigma
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - first-pass-yield
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Total Quality Management (TQM)' in the LogisticsInnovation glossary and 'Total Quality Management (TQM)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Total Quality Management (TQM)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Total Quality Management (TQM)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: eight-d-report
+    name: 8D Report || 8D raporu
+    abbr: 8D
+    sub: qua-quality
+    def: A structured method and report for solving a quality problem in eight steps. || Bir kalite sorununu sekiz adımda çözen yapılandırılmış yöntem ve raporu.
+    operation: The team describes the problem, protects the customer at once, finds the cause, corrects it, checks the effect and prevents a repeat. || Ekip sorunu tanımlar, müşteriyi hemen korur, nedeni bulur, düzeltir, etkisini kontrol eder ve tekrarını önler.
+    principle: First stop the damage, then look for the cause. || Önce zararı durdurun, sonra nedeni arayın.
+    purpose: Give the customer a clear and complete answer. || Müşteriye açık ve eksiksiz yanıt vermek.
+    example: A car maker finds 12 cracked clips. Within a day all stock is checked, and after two weeks the report shows a worn tool as the cause. || Otomobil üreticisi 12 çatlak klips bulur. Bir günde tüm stok kontrol edilir, iki hafta sonra rapor nedenin aşınmış kalıp olduğunu gösterir.
+    pros:
+      - The same order of work for every problem || Her sorun için aynı çalışma düzeni
+    cons:
+      - Too heavy for small errors || Küçük hatalar için fazla ağır
+    sentence: The customer wants an 8D report by Friday. || Müşteri cumaya kadar 8D raporu istiyor.
+    syn:
+      - 8D method
+      - Eight disciplines
+    ind:
+      - automotive
+      - manufacturing
+    rel:
+      similar:
+        - a3-problem-solving
+      related:
+        - corrective-action
+        - root-cause-analysis
+        - non-conformance
+      usedIn:
+        - capa-process
+      measuredBy:
+        - complaint-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with '8D Report' in the LogisticsInnovation glossary. The content of the steps was not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün '8D Report' maddesi ile karşılaştırıldı. Adımların içeriği karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: good-distribution-practice
+    name: Good Distribution Practice || İyi dağıtım uygulamaları
+    abbr: GDP
+    sub: qua-standards
+    def: The quality rules for storing, transporting and distributing medicines so that they stay safe and genuine. || İlaçların güvenli ve gerçek kalması için depolama, taşıma ve dağıtımına ilişkin kalite kuralları.
+    operation: The rules cover staff, rooms, temperature, records, suppliers and recalls. Inspectors check the sites. || Kurallar çalışan, alan, sıcaklık, kayıt, tedarikçi ve geri çağırmayı kapsar. Denetçiler tesisleri inceler.
+    principle: Good production is worthless if the medicine is spoiled on the way. || İlaç yolda bozulursa iyi üretimin değeri kalmaz.
+    purpose: Protect patients until the last step. || Hastayı son adıma kadar korumak.
+    example: A truck with insulin shows 14 degrees for two hours. The load is blocked until a qualified person decides, even if the boxes look perfect. || İnsülin taşıyan kamyon iki saat 14 derece gösterir. Koliler kusursuz görünse de yetkili kişi karar verene kadar yük bloke edilir.
+    pros:
+      - Trust in the whole chain || Tüm zincirde güven
+    cons:
+      - High effort for records || Kayıt için yüksek çaba
+    sentence: The carrier works under GDP. || Taşıyıcı iyi dağıtım uygulamalarıyla çalışıyor.
+    ind:
+      - pharma
+    rel:
+      similar:
+        - gmp
+      related:
+        - cold-chain-management
+        - traceability
+        - quarantine
+      usedIn:
+        - cold-chain-process
+      measuredBy:
+        - temperature-compliance
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Good Distribution Practice (GDP)' in the LogisticsInnovation glossary and 'Good Distribution Practices' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Good Distribution Practice (GDP)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Good Distribution Practices' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: statistical-process-control
+    name: Statistical Process Control || İstatistiksel süreç kontrolü
+    abbr: SPC
+    sub: qua-quality
+    def: Watching a process with measured values and limits, to tell normal variation from a special cause. || Normal dalgalanmayı özel nedenden ayırmak için süreci ölçüm ve sınırlarla izleme.
+    operation: Samples are measured and drawn on a chart with an upper and a lower limit. A point outside starts a search. || Örnekler ölçülür ve üst, alt sınırlı grafiğe işlenir. Sınır dışındaki nokta araştırma başlatır.
+    principle: Do not react to noise, and do react to signals. || Gürültüye değil sinyale tepki verin.
+    purpose: Correct a process before it makes faulty goods. || Süreci hatalı ürün üretmeden düzeltmek.
+    example: Bags weigh 498 to 503 g. Seven values in a row rise slowly, and the filler is adjusted before a single bag is too heavy. || Torbalar 498 ile 503 g arasındadır. Art arda yedi değer yavaşça artar; tek torba bile fazla ağır olmadan dolum ayarlanır.
+    pros:
+      - Early warning || Erken uyarı
+    cons:
+      - Staff need training to read charts || Grafiği okumak için eğitim gerekir
+    sentence: Statistical process control runs at the filler. || Dolum makinesinde istatistiksel süreç kontrolü var.
+    ind:
+      - manufacturing
+      - food
+    rel:
+      related:
+        - six-sigma
+        - quality-control
+        - acceptance-sampling
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - sigma-dpmo
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Statistical Process Control (SPC)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Statistical Process Control (SPC)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: acceptance-sampling
+    name: Acceptance Sampling || Kabul örneklemesi
+    sub: qua-quality
+    def: Checking a sample from a lot and deciding on the whole lot by the result. || Partiden örnek kontrol edip sonuca göre tüm parti hakkında karar verme.
+    operation: A plan gives the sample size and the faults allowed. The sample is taken at random from different boxes. || Plan örnek sayısını ve izin verilen hatayı verir. Örnek farklı kolilerden rastgele alınır.
+    principle: A sample from the top box says nothing about the lot. || En üstteki koliden alınan örnek parti hakkında bir şey söylemez.
+    purpose: Judge quality when checking everything is too slow or destroys the goods. || Hepsini kontrol etmek çok yavaşsa ya da ürünü bozuyorsa kaliteyi değerlendirmek.
+    example: To test a match you must burn it. So 50 of 10,000 are burned, and the rest is accepted or refused. || Kibriti denemek için yakmak gerekir. 10.000 kibritten 50'si yakılır, kalanı kabul ya da reddedilir.
+    pros:
+      - Fast and cheap || Hızlı ve ucuz
+    cons:
+      - A bad lot can pass by chance || Kötü parti şansla geçebilir
+    sentence: New suppliers go through acceptance sampling. || Yeni tedarikçilere kabul örneklemesi uygulanır.
+    ind:
+      - manufacturing
+      - fashion
+      - electronics
+    rel:
+      dependsOn:
+        - acceptable-quality-level
+      similar:
+        - statistical-process-control
+      related:
+        - receiving
+        - quality-control
+      usedIn:
+        - inbound-logistics-process
+      measuredBy:
+        - supplier-defect-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Acceptance Sampling' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Acceptance Sampling' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: safety-data-sheet
+    name: Safety Data Sheet || Güvenlik bilgi formu
+    abbr: SDS
+    sub: qua-safety
+    def: A document that describes the hazards of a chemical and how to handle, store, transport and dispose of it safely. || Bir kimyasalın tehlikelerini ve güvenli kullanım, depolama, taşıma ve bertarafını anlatan belge.
+    operation: The supplier sends it with the product. It has 16 sections, and staff must be able to reach it at work. || Tedarikçi ürünle birlikte gönderir. 16 bölümü vardır ve çalışanlar iş yerinde ona ulaşabilmelidir.
+    principle: Read it before the first drum arrives, not after it leaks. || İlk varil gelmeden okuyun, sızdıktan sonra değil.
+    purpose: Protect people who work with the substance. || Maddeyle çalışan insanları korumak.
+    example: A cleaner leaks in the warehouse. The sheet says no water and which gloves to wear, and the team acts in two minutes. || Depoda bir temizlik maddesi sızar. Form su kullanılmayacağını ve hangi eldivenin giyileceğini yazar; ekip iki dakikada harekete geçer.
+    pros:
+      - Clear help in an emergency || Acil durumda açık yardım
+    cons:
+      - Old versions stay in folders || Eski sürümler klasörlerde kalır
+    sentence: The safety data sheet hangs at the rack. || Güvenlik bilgi formu rafta asılı.
+    syn:
+      - Material safety data sheet
+      - MSDS
+    ind:
+      - chemicals
+      - pharma
+      - 3pl
+    rel:
+      related:
+        - dangerous-goods
+        - occupational-health-safety
+        - risk-assessment
+      usedIn:
+        - incident-management-process
+      measuredBy:
+        - audit-score
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Safety Data Sheet' in the LogisticsInnovation glossary and 'Material Safety Data Sheet (MSDS)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Safety Data Sheet' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Material Safety Data Sheet (MSDS)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: ergonomics
+    name: Ergonomics || Ergonomi
+    sub: qua-safety
+    def: Designing workplaces, tools and tasks to fit people, so that they stay healthy. || İş yerini, aletleri ve işleri insana uydurarak sağlığını korumak.
+    operation: Heights, weights, reach and repetition are checked, and the work is changed, not the person. || Yükseklik, ağırlık, uzanma ve tekrar incelenir; insan değil iş değiştirilir.
+    principle: Heavy and fast items belong between knee and shoulder. || Ağır ve hızlı ürünlerin yeri diz ile omuz arasıdır.
+    purpose: Prevent strain, mistakes and sick leave. || Zorlanmayı, hatayı ve hastalık iznini önlemek.
+    example: Packing tables are 15 cm too low for tall staff. Adjustable tables cost 400 each, and back complaints fall within months. || Paketleme masaları uzun boylu çalışan için 15 cm alçaktır. Ayarlı masa 400'e mal olur, sırt şikâyetleri aylar içinde azalır.
+    pros:
+      - Healthier staff and better output || Daha sağlıklı çalışan ve daha iyi çıktı
+    cons:
+      - The benefit is seen late || Faydası geç görülür
+    sentence: Ergonomics starts with the table height. || Ergonomi masa yüksekliğiyle başlar.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - occupational-health-safety
+        - exoskeleton
+        - warehouse-layout
+        - slotting
+      usedIn:
+        - warehouse-operations-process
+      measuredBy:
+        - absenteeism-rate
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'ergonomics' in the LogisticsInnovation glossary and 'Ergonomic' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'ergonomics' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Ergonomic' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

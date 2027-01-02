@@ -81,3 +81,40 @@
 - {"abbr": "EPC", "means": "Engineering, Procurement and Construction || Mühendislik, tedarik ve inşaat", "sector": "Construction || İnşaat"}
 - {"abbr": "VA", "means": "Value Added || Katma değer", "sector": "Lean || Yalın"}
 - {"abbr": "RACI", "means": "Responsible, Accountable, Consulted, Informed || Yapan, hesap veren, danışılan, bilgilendirilen", "sector": "Project management || Proje yönetimi", "term": "responsibility-matrix"}
+- {"abbr": "CPT", "means": "Carriage Paid To || Taşıma ödenmiş teslim", "sector": "Logistics || Lojistik", "term": "carriage-paid-to"}
+- {"abbr": "CIP", "means": "Carriage and Insurance Paid To || Taşıma ve sigorta ödenmiş teslim", "sector": "Logistics || Lojistik", "term": "carriage-and-insurance-paid-to"}
+- {"abbr": "DAP", "means": "Delivered at Place || Belirtilen yerde teslim", "sector": "Logistics || Lojistik", "term": "delivered-at-place"}
+- {"abbr": "DPU", "means": "Delivered at Place Unloaded || Belirtilen yerde boşaltılmış teslim", "sector": "Logistics || Lojistik", "term": "delivered-at-place-unloaded"}
+- {"abbr": "FAS", "means": "Free Alongside Ship || Gemi doğrultusunda teslim", "sector": "Logistics || Lojistik", "term": "free-alongside-ship"}
+- {"abbr": "CFR", "means": "Cost and Freight || Masraflar ve navlun", "sector": "Logistics || Lojistik", "term": "cost-and-freight"}
+- {"abbr": "AEO", "means": "Authorised Economic Operator || Yetkilendirilmiş yükümlü", "sector": "Logistics || Lojistik", "term": "authorised-economic-operator"}
+- {"abbr": "RoRo", "means": "Roll-On/Roll-Off || Ro-Ro taşımacılığı", "sector": "Logistics || Lojistik", "term": "roll-on-roll-off"}
+- {"abbr": "CFS", "means": "Container Freight Station || Konteyner yük istasyonu", "sector": "Logistics || Lojistik", "term": "container-freight-station"}
+- {"abbr": "COD", "means": "Cash on Delivery || Kapıda ödeme", "sector": "Logistics || Lojistik", "term": "cash-on-delivery"}
+- {"abbr": "L4L", "means": "Lot-for-Lot || İhtiyaç kadar sipariş", "sector": "Inventory planning || Stok planlama", "term": "lot-for-lot"}
+- {"abbr": "FOQ", "means": "Fixed Order Quantity || Sabit sipariş miktarı", "sector": "Inventory planning || Stok planlama", "term": "fixed-order-quantity"}
+- {"abbr": "DDMRP", "means": "Demand Driven MRP || Talep odaklı malzeme ihtiyaç planlaması", "sector": "Supply chain planning || Tedarik zinciri planlama", "term": "ddmrp"}
+- {"abbr": "MPS", "means": "Master Production Schedule || Ana üretim programı", "sector": "Supply chain planning || Tedarik zinciri planlama", "term": "master-production-schedule"}
+- {"abbr": "BOM", "means": "Bill of Materials || Ürün ağacı", "sector": "Supply chain planning || Tedarik zinciri planlama", "term": "bill-of-materials"}
+- {"abbr": "CTO", "means": "Configure-to-Order || Siparişe yapılandırma", "sector": "Supply chain planning || Tedarik zinciri planlama", "term": "configure-to-order"}
+- {"abbr": "ETO", "means": "Engineer-to-Order || Siparişe tasarım", "sector": "Supply chain planning || Tedarik zinciri planlama", "term": "engineer-to-order"}
+- {"abbr": "DSO", "means": "Days Sales Outstanding || Ortalama tahsilat süresi", "sector": "Finance || Finans", "term": "days-sales-outstanding"}
+- {"abbr": "DPO", "means": "Days Payable Outstanding || Ortalama ödeme süresi", "sector": "Finance || Finans", "term": "days-payable-outstanding"}
+- {"abbr": "CAPEX", "means": "Capital Expenditure || Yatırım harcaması", "sector": "Finance || Finans", "term": "capital-expenditure"}
+- {"abbr": "TQM", "means": "Total Quality Management || Toplam kalite yönetimi", "sector": "Quality || Kalite", "term": "total-quality-management"}
+- {"abbr": "8D", "means": "8D Report || 8D raporu", "sector": "Quality || Kalite", "term": "eight-d-report"}
+- {"abbr": "GDP", "means": "Good Distribution Practice || İyi dağıtım uygulamaları", "sector": "Quality || Kalite", "term": "good-distribution-practice"}
+- {"abbr": "SPC", "means": "Statistical Process Control || İstatistiksel süreç kontrolü", "sector": "Quality || Kalite", "term": "statistical-process-control"}
+- {"abbr": "SDS", "means": "Safety Data Sheet || Güvenlik bilgi formu", "sector": "Quality || Kalite", "term": "safety-data-sheet"}
+- {"abbr": "DBR", "means": "Drum-Buffer-Rope || Davul-tampon-ip", "sector": "Lean || Yalın", "term": "drum-buffer-rope"}
+- {"abbr": "MES", "means": "Manufacturing Execution System || Üretim yürütme sistemi", "sector": "Information technology || Bilgi teknolojileri", "term": "manufacturing-execution-system"}
+- {"abbr": "LPN", "means": "License Plate Number || Palet kimlik numarası", "sector": "Information technology || Bilgi teknolojileri", "term": "license-plate-number"}
+- {"abbr": "QR", "means": "QR Code || Karekod", "sector": "Information technology || Bilgi teknolojileri", "term": "qr-code"}
+- {"abbr": "OTB", "means": "Open-to-Buy || Kalan alım bütçesi", "sector": "Retail || Perakende", "term": "open-to-buy"}
+- {"abbr": "SBT", "means": "Scan-Based Trading || Okutmaya dayalı ticaret", "sector": "Retail || Perakende", "term": "scan-based-trading"}
+- {"abbr": "EPAL", "means": "European Pallet Association || Avrupa Palet Birliği", "sector": "Logistics || Lojistik", "term": "euro-pallet"}
+- {"abbr": "GDP", "means": "Gross Domestic Product || Gayrisafi yurt içi hasıla", "sector": "Economics || Ekonomi"}
+- {"abbr": "COD", "means": "Chemical Oxygen Demand || Kimyasal oksijen ihtiyacı", "sector": "Environment || Çevre"}
+- {"abbr": "FAS", "means": "Final Assembly Schedule || Son montaj programı", "sector": "Manufacturing || Üretim"}
+- {"abbr": "CIP", "means": "Continuous Improvement Process || Sürekli iyileştirme süreci", "sector": "Lean || Yalın", "term": "continuous-improvement"}
+- {"abbr": "MSDS", "means": "Material Safety Data Sheet || Malzeme güvenlik bilgi formu", "sector": "Quality || Kalite", "term": "safety-data-sheet"}

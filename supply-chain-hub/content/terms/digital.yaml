@@ -1029,3 +1029,171 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Data Warehouse' in the LogisticsInnovation glossary and 'Data Warehouse' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Data Warehouse' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Data Warehouse' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: manufacturing-execution-system
+    name: Manufacturing Execution System || Üretim yürütme sistemi
+    abbr: MES
+    sub: dig-systems
+    def: Software between business planning and the machines that controls and records production as it happens. || İş planlaması ile makineler arasında, üretimi gerçekleşirken yöneten ve kaydeden yazılım.
+    operation: It takes orders from the ERP, guides the work at each station, collects quantities and faults and reports back. || ERP'den siparişi alır, her istasyonda işi yönlendirir, miktar ve hataları toplar, geri bildirir.
+    principle: The ERP knows what should happen, the MES knows what is happening. || ERP ne olması gerektiğini, MES ne olduğunu bilir.
+    purpose: See and control the shop floor now, not tomorrow. || Üretim sahasını yarın değil şimdi görmek ve yönetmek.
+    example: At ten a machine makes too many faulty parts. The MES shows it at ten past, the daily report would have shown it tomorrow. || Saat onda makine çok hatalı parça üretir. MES bunu onu on geçe gösterir, günlük rapor ertesi gün gösterirdi.
+    pros:
+      - Live data and full traceability || Canlı veri ve tam izlenebilirlik
+    cons:
+      - Costly to connect to old machines || Eski makinelere bağlaması pahalı
+    sentence: The MES stopped the order. || Siparişi MES durdurdu.
+    ind:
+      - manufacturing
+      - automotive
+      - pharma
+    rel:
+      related:
+        - erp
+        - work-in-process
+        - aps
+        - traceability
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - oee
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Manufacturing Execution System (MES)' in the LogisticsInnovation glossary and 'Manufacturing Execution Systems (MES)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Manufacturing Execution System (MES)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Manufacturing Execution Systems (MES)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: license-plate-number
+    name: License Plate Number || Palet kimlik numarası
+    abbr: LPN
+    sub: dig-id
+    def: A unique barcode number on a pallet or container that stands for everything on it in the system. || Palet ya da kap üzerindeki, sistemde üzerindeki her şeyi temsil eden benzersiz barkod numarası.
+    operation: At receiving the number is linked with item, quantity and lot. Later one scan moves the whole pallet. || Mal kabulde numara ürün, miktar ve partiyle eşleştirilir. Sonra tek okutma bütün paleti taşır.
+    principle: Scan the pallet, not the boxes. || Kolileri değil paleti okutun.
+    purpose: Move and trace whole units quickly. || Bütün birimleri hızla taşımak ve izlemek.
+    example: A pallet has 60 boxes of three items. Without the number a move takes 60 scans, with it one. || Palette üç üründen 60 koli vardır. Numara olmadan taşıma 60 okutma ister, numarayla bir okutma yeter.
+    pros:
+      - Fewer scans || Daha az okutma
+    cons:
+      - Boxes moved without a booking make it wrong || Kaydedilmeden alınan koli bilgiyi bozar
+    sentence: Scan the license plate number first. || Önce palet kimlik numarasını okutun.
+    syn:
+      - License plate
+    ind:
+      - 3pl
+      - ecommerce
+    rel:
+      similar:
+        - sscc
+      related:
+        - barcode
+        - wms
+        - putaway
+      usedIn:
+        - inbound-logistics-process
+      measuredBy:
+        - dock-to-stock-time
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'License Plate (LPN)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'License Plate (LPN)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: qr-code
+    name: QR Code || Karekod
+    abbr: QR
+    sub: dig-id
+    def: A square two-dimensional code that stores text, numbers or a web address and can be read by phones. || Metin, sayı ya da internet adresi saklayan ve telefonla okunabilen kare biçimli iki boyutlu kod.
+    operation: The code is printed or shown on a screen, and a camera reads it from any direction. || Kod basılır ya da ekranda gösterilir, kamera her yönden okur.
+    principle: It holds far more than a line barcode and still works with slight damage. || Çizgi barkoddan çok daha fazlasını taşır ve hafif hasarda da çalışır.
+    purpose: Bring people or systems to information with one scan. || Tek okutmayla insanı ya da sistemi bilgiye ulaştırmak.
+    example: Each rack carries a code that opens its inspection form. The inspector scans it, and nobody looks for paper. || Her rafta denetim formunu açan bir kod vardır. Denetçi okutur, kimse kâğıt aramaz.
+    pros:
+      - Any phone can read it || Her telefon okuyabilir
+    cons:
+      - False codes can lead to harmful pages || Sahte kod zararlı sayfaya götürebilir
+    sentence: Scan the QR code at the gate. || Kapıdaki karekodu okutun.
+    ind:
+      - retail
+      - cross-industry
+    rel:
+      similar:
+        - data-matrix
+        - barcode
+      related:
+        - traceability
+        - proof-of-delivery
+      usedIn:
+        - last-mile-process
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'QR code' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'QR code' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: data-matrix
+    name: Data Matrix Code || Data Matrix kodu
+    sub: dig-id
+    def: A two-dimensional code that holds much data on a very small area, often used on small parts. || Çok küçük alana çok veri sığdıran, çoğunlukla küçük parçalarda kullanılan iki boyutlu kod.
+    operation: It is printed or lasered directly on the part and read with a camera scanner. || Doğrudan parçaya basılır ya da lazerle işlenir, kameralı okuyucuyla okunur.
+    principle: Where a barcode does not fit, this one often does. || Barkodun sığmadığı yere çoğu zaman bu kod sığar.
+    purpose: Mark every single small item. || Her küçük parçayı ayrı ayrı işaretlemek.
+    example: A circuit board has 8 mm of free space. The code with serial number and date fits, and ten years later it can still be read. || Devre kartında 8 mm boş yer vardır. Seri numarası ve tarih içeren kod sığar, on yıl sonra da okunur.
+    pros:
+      - Very small and robust || Çok küçük ve dayanıklı
+    cons:
+      - Needs a camera scanner || Kameralı okuyucu gerekir
+    sentence: The data matrix is on the lid. || Data Matrix kodu kapağın üzerinde.
+    syn:
+      - 2D barcode
+      - Karekod (Data Matrix)
+    ind:
+      - pharma
+      - electronics
+      - automotive
+    rel:
+      similar:
+        - qr-code
+        - barcode
+      related:
+        - serial-number
+        - traceability
+        - gtin
+      usedIn:
+        - recall-process
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Data Matrix Code' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Data Matrix Code' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: simulation
+    name: Simulation || Simülasyon
+    sub: dig-data
+    def: Testing a system in a computer model with changing conditions before changing the real one. || Gerçek sistemi değiştirmeden önce bilgisayar modelinde değişen koşullarla deneme.
+    operation: The process is modelled with real times and their variation. Many runs show what usually and what sometimes happens. || Süreç gerçek süreler ve değişkenlikleriyle modellenir. Çok sayıda deneme genelde ve bazen ne olduğunu gösterir.
+    principle: Averages hide queues, simulation shows them. || Ortalama kuyrukları gizler, simülasyon gösterir.
+    purpose: Make mistakes where they cost nothing. || Hatayı bedava olduğu yerde yapmak.
+    example: On paper four doors are enough for 40 trucks. In the model trucks come in bunches and wait 50 minutes, so a fifth door is planned. || Kâğıt üzerinde 40 kamyona dört kapı yeter. Modelde kamyonlar toplu gelir ve 50 dakika bekler; beşinci kapı planlanır.
+    pros:
+      - Ideas are tested without risk || Fikirler risksiz denenir
+    cons:
+      - Wrong input gives a nice-looking wrong answer || Yanlış veri güzel görünen yanlış sonuç verir
+    sentence: The simulation shows a queue at ten. || Simülasyon saat onda kuyruk gösteriyor.
+    ind:
+      - manufacturing
+      - 3pl
+      - cross-industry
+    rel:
+      similar:
+        - digital-twin
+      related:
+        - warehouse-design
+        - capacity-planning
+        - bottleneck-analysis
+      usedIn:
+        - sales-operations-planning-process
+      measuredBy:
+        - throughput
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Simulation' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Simulation' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

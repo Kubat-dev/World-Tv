@@ -394,3 +394,94 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Milestone' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Milestone' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: feasibility-study
+    name: Feasibility Study || Fizibilite çalışması
+    sub: prj-planning
+    def: An early study that checks whether a project can be done technically and makes sense economically. || Projenin teknik olarak yapılabilir ve ekonomik olarak anlamlı olup olmadığını inceleyen ön çalışma.
+    operation: A small team checks data, solutions, cost, risks and law, and recommends to go on, to change or to stop. || Küçük bir ekip veri, çözüm, maliyet, risk ve mevzuatı inceler; devam, değişiklik ya da vazgeçme önerir.
+    principle: A clear no is also a good result. || Açık bir hayır da iyi bir sonuçtur.
+    purpose: Spend a little before spending much. || Çok harcamadan önce az harcamak.
+    example: Robots were planned for an old hall. In three weeks the study finds that the floor is too uneven, and 2 million are not wasted. || Eski salona robot planlanmıştı. Çalışma üç haftada zeminin fazla bozuk olduğunu bulur, 2 milyon boşa gitmez.
+    pros:
+      - Early stop of bad ideas || Kötü fikirleri erken durdurma
+    cons:
+      - Wishes can colour the result || İstekler sonucu etkileyebilir
+    sentence: The feasibility study ends in May. || Fizibilite çalışması mayısta bitiyor.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - project-charter
+        - return-on-investment
+        - risk-assessment
+      usedIn:
+        - wms-implementation-process
+      measuredBy:
+        - payback-period
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Feasibility study (logistics project)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Feasibility study (logistics project)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: hypercare
+    name: Hypercare || Yoğun destek dönemi
+    sub: prj-delivery
+    def: The time right after a system starts in which extra support solves problems quickly. || Sistem devreye alındıktan hemen sonra, ek desteğin sorunları hızla çözdüğü dönem.
+    operation: Project staff sit on the floor, collect problems in one list and meet daily. It ends when agreed limits are reached. || Proje ekibi sahada bulunur, sorunları tek listede toplar ve her gün toplanır. Kararlaştırılan sınırlara ulaşınca biter.
+    principle: Go-live is not the end of the project. || Canlı geçiş projenin sonu değildir.
+    purpose: Bring users safely to normal work. || Kullanıcıyı güvenle normal işleyişe taşımak.
+    example: On day one there are 90 questions, in week four five a day. Then the normal help desk takes over. || İlk gün 90 soru gelir, dördüncü haftada günde beş. O zaman işi normal destek masası devralır.
+    pros:
+      - Small problems stay small || Küçük sorun küçük kalır
+    cons:
+      - Binds the best people for weeks || En iyi çalışanları haftalarca bağlar
+    sentence: Hypercare lasts four weeks. || Yoğun destek dönemi dört hafta sürer.
+    syn:
+      - Hypercare phase
+    ind:
+      - cross-industry
+    rel:
+      dependsOn:
+        - go-live
+      related:
+        - rollout
+        - post-implementation-review
+        - change-management
+      usedIn:
+        - wms-implementation-process
+      measuredBy:
+        - incident-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Hypercare phase' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Hypercare phase' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: gap-analysis
+    name: Gap Analysis || Fark analizi
+    sub: prj-planning
+    def: Comparing the present state with the goal and writing down the difference. || Mevcut durumu hedefle karşılaştırıp farkı yazıya dökme.
+    operation: Requirements are listed, each is rated as met, partly met or missing, and the gaps become tasks. || Gereklilikler listelenir, her biri karşılandı, kısmen ya da eksik diye işaretlenir; farklar işe dönüşür.
+    principle: A gap without an owner stays a gap. || Sorumlusu olmayan fark, fark olarak kalır.
+    purpose: Know what is missing before you start. || Başlamadan önce neyin eksik olduğunu bilmek.
+    example: A warehouse wants a quality certificate. Of 60 points 41 are met, and the 19 others show that training records are the main work. || Depo kalite belgesi almak ister. 60 maddenin 41'i karşılanır; kalan 19, asıl işin eğitim kayıtları olduğunu gösterir.
+    pros:
+      - Turns a goal into tasks || Hedefi işe çevirir
+    cons:
+      - The present state is often described too well || Mevcut durum çoğu zaman olduğundan iyi anlatılır
+    sentence: The gap analysis shows 19 open points. || Fark analizi 19 açık madde gösteriyor.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - benchmarking
+        - process-mapping
+        - audit
+      usedIn:
+        - wms-implementation-process
+      measuredBy:
+        - audit-score
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Gap analysis' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Gap analysis' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

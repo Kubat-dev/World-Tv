@@ -1288,3 +1288,65 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Serial number (logistics reference)' in the LogisticsInnovation glossary and 'Serial Number' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Serial number (logistics reference)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Serial Number' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: cycle-stock
+    name: Cycle Stock || Çevrim stoku
+    sub: inv-levels
+    def: The part of stock that comes from ordering in lots and is used up between two deliveries. || Partiler hâlinde sipariş vermekten doğan ve iki teslimat arasında tüketilen stok bölümü.
+    operation: It is highest right after a delivery and falls to zero before the next. Its average is half the order quantity. || Teslimattan hemen sonra en yüksektir, sonrakinden önce sıfıra iner. Ortalaması sipariş miktarının yarısıdır.
+    principle: Cycle stock is for selling, safety stock is for surprises. || Çevrim stoku satış, emniyet stoğu sürprizler içindir.
+    purpose: Cover normal demand until the next delivery. || Sonraki teslimata kadar normal talebi karşılamak.
+    example: 1,000 pieces a month mean 500 in cycle stock on average. Ordering 250 each week brings this down to 125. || Ayda 1.000 adet sipariş, ortalama 500 çevrim stoku demektir. Haftada 250 sipariş bunu 125'e indirir.
+    pros:
+      - Falls easily with smaller orders || Küçük siparişle kolayca düşer
+    cons:
+      - Smaller orders mean more deliveries || Küçük sipariş daha çok teslimat demektir
+    sentence: Smaller lots reduce cycle stock. || Küçük partiler çevrim stokunu azaltır.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - safety-stock
+      related:
+        - economic-order-quantity
+        - order-frequency
+        - average-inventory
+      usedIn:
+        - retail-replenishment-process
+      measuredBy:
+        - inventory-turnover
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Cycle Stock' in the LogisticsInnovation glossary. The rule of half the order quantity was not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Cycle Stock' maddesi ile karşılaştırıldı. Sipariş miktarının yarısı kuralı karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: perpetual-inventory
+    name: Perpetual Inventory || Sürekli envanter
+    sub: inv-control
+    def: A way of keeping records where each receipt, issue and correction is booked when it happens. || Her girişin, çıkışın ve düzeltmenin gerçekleştiği anda kaydedildiği kayıt yöntemi.
+    operation: Scanners book each movement, and the stock figure is always current. Cycle counts check it. || El terminalleri her hareketi kaydeder, stok rakamı hep günceldir. Döngüsel sayım bunu doğrular.
+    principle: Book first, move on second. || Önce kaydedin, sonra devam edin.
+    purpose: Know the stock without closing for a full count. || Tam sayım için kapatmadan stoku bilmek.
+    example: A shop that counted once a year learned of losses in January. With perpetual records a gap shows up the same week. || Yılda bir sayan mağaza kaybı ocakta öğrenirdi. Sürekli kayıtla fark aynı hafta ortaya çıkar.
+    pros:
+      - Current figures for ordering || Sipariş için güncel rakam
+    cons:
+      - Each missed scan stays in the record || Kaçan her okutma kayıtta kalır
+    sentence: Our WMS keeps a perpetual inventory. || WMS'imiz sürekli envanter tutuyor.
+    ind:
+      - cross-industry
+    rel:
+      similar:
+        - book-inventory
+      related:
+        - cycle-counting
+        - wms
+        - stock-accuracy
+      usedIn:
+        - cycle-counting-process
+      measuredBy:
+        - inventory-accuracy
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Perpetual Inventory' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Perpetual Inventory' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

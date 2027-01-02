@@ -842,3 +842,354 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Moving average (demand forecast)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Moving average (demand forecast)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: independent-demand
+    name: Independent Demand || Bağımsız talep
+    sub: ord-forecast
+    def: Demand that does not come from another product of the company, typically the demand of end customers. || Şirketin başka bir ürününden kaynaklanmayan talep; tipik olarak son müşteri talebi.
+    operation: Independent demand is forecast. Demand for its parts is then calculated from the bill of materials. || Bağımsız talep tahmin edilir. Parçaların talebi ise ürün ağacından hesaplanır.
+    principle: Forecast the bicycle, calculate the wheels. || Bisikleti tahmin edin, tekerleği hesaplayın.
+    purpose: Choose the right planning method for each item. || Her ürün için doğru planlama yöntemini seçmek.
+    example: 500 bicycles are forecast, so 1,000 wheels are needed. Only the 60 wheels sold as spare parts need a forecast of their own. || 500 bisiklet tahmin edilir, demek ki 1.000 tekerlek gerekir. Yalnızca yedek parça satılan 60 tekerlek ayrıca tahmin ister.
+    pros:
+      - Less forecasting work || Daha az tahmin işi
+    cons:
+      - Some items have both kinds of demand || Bazı ürünlerde iki talep türü birden vardır
+    sentence: Spare wheels have independent demand. || Yedek tekerleklerin talebi bağımsızdır.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - demand-forecasting
+        - mrp
+        - bill-of-materials
+      usedIn:
+        - demand-planning-process
+      measuredBy:
+        - forecast-accuracy
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Independent Demand' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Independent Demand' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: newsvendor-model
+    name: Newsvendor Model || Gazeteci çocuk modeli
+    sub: ord-params
+    def: A model for goods that are ordered only once before the sales period and lose their value afterwards. || Satış döneminden önce yalnızca bir kez sipariş edilen ve sonrasında değerini yitiren ürünler için model.
+    operation: It compares the cost of one piece too few with the cost of one too many and finds the best quantity. || Bir eksiğin maliyetini bir fazlanın maliyetiyle karşılaştırır ve en iyi miktarı bulur.
+    principle: The higher the lost margin, the more you should order above the average. || Kaçan kâr ne kadar yüksekse ortalamanın o kadar üzerinde sipariş verilmelidir.
+    purpose: Decide a one-time order with open eyes. || Tek seferlik siparişe bilinçli karar vermek.
+    example: A calendar costs 4, sells for 10 and is worth nothing in January. Missing one loses 6, one too many loses 4, so order so that stock lasts in 60 percent of cases. || Takvim 4'e alınır, 10'a satılır, ocakta değersizdir. Eksik bir adet 6, fazla bir adet 4 kaybettirir; stok vakaların yüzde 60'ında yetecek kadar sipariş edilmelidir.
+    pros:
+      - Simple logic for season goods || Sezon ürünleri için basit mantık
+    cons:
+      - Needs an idea of how demand varies || Talebin nasıl değiştiğini bilmeyi gerektirir
+    sentence: We order calendars with the newsvendor model. || Takvimleri gazeteci çocuk modeliyle sipariş ediyoruz.
+    syn:
+      - Newsboy model
+    ind:
+      - fashion
+      - food
+      - retail
+    rel:
+      similar:
+        - economic-order-quantity
+      related:
+        - markdown
+        - overstock
+        - understock
+      usedIn:
+        - demand-planning-process
+      measuredBy:
+        - sell-through-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Newsvendor model (newsboy problem)' in the LogisticsInnovation glossary. The calculation in the example was not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Newsvendor model (newsboy problem)' maddesi ile karşılaştırıldı. Örnekteki hesap karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: lot-for-lot
+    name: Lot-for-Lot || İhtiyaç kadar sipariş
+    abbr: L4L
+    sub: ord-params
+    def: A rule that orders or makes exactly the quantity needed for each period. || Her dönem için tam gereken miktarı sipariş eden ya da üreten kural.
+    operation: MRP calculates the net need and creates one order of the same size. || MRP net ihtiyacı hesaplar ve aynı büyüklükte bir sipariş oluşturur.
+    principle: No stock is left over, but every period has its own set-up. || Artan stok kalmaz, ancak her dönemin ayrı hazırlığı olur.
+    purpose: Keep stock of costly items near zero. || Pahalı ürünlerin stokunu sıfıra yakın tutmak.
+    example: Needs are 40, 0, 65 and 20 in four weeks. Three orders of 40, 65 and 20 follow, and nothing stays in the store. || Dört haftanın ihtiyacı 40, 0, 65 ve 20'dir. 40, 65 ve 20'lik üç sipariş çıkar, depoda bir şey kalmaz.
+    pros:
+      - Lowest stock || En düşük stok
+    cons:
+      - Many orders and set-ups || Çok sipariş ve hazırlık
+    sentence: Motors are ordered lot-for-lot. || Motorlar ihtiyaç kadar sipariş edilir.
+    ind:
+      - manufacturing
+    rel:
+      opposite:
+        - fixed-order-quantity
+      related:
+        - mrp
+        - economic-order-quantity
+        - one-piece-flow
+      usedIn:
+        - procure-to-pay-process
+      measuredBy:
+        - inventory-turnover
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Lot-for-Lot' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Lot-for-Lot' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: fixed-order-quantity
+    name: Fixed Order Quantity || Sabit sipariş miktarı
+    abbr: FOQ
+    sub: ord-params
+    def: Each replenishment order has the same size, or a multiple of it. || Her ikmal siparişinin aynı büyüklükte ya da bunun katı olması.
+    operation: The quantity follows pack sizes, price breaks or the best lot. It is ordered whenever stock reaches the reorder point. || Miktar paket ölçüsüne, fiyat kademesine ya da en uygun partiye göre belirlenir. Stok yeniden sipariş noktasına indikçe verilir.
+    principle: The quantity is fixed, the time varies. || Miktar sabit, zaman değişkendir.
+    purpose: Order in sizes that fit pallets and prices. || Palet ve fiyata uyan büyüklükte sipariş vermek.
+    example: A pallet holds 480 bottles. The shop always orders 480, sometimes after nine days and sometimes after fifteen. || Bir palet 480 şişe alır. Mağaza hep 480 sipariş eder; bazen dokuz, bazen on beş günde.
+    pros:
+      - Full pallets and simple handling || Tam palet ve kolay elleçleme
+    cons:
+      - Stock must be watched all the time || Stok sürekli izlenmelidir
+    sentence: The fixed order quantity is one pallet. || Sabit sipariş miktarı bir palettir.
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - periodic-review
+      related:
+        - reorder-point
+        - economic-order-quantity
+        - minimum-order-quantity
+      usedIn:
+        - procure-to-pay-process
+      measuredBy:
+        - reorder-point-level
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Fixed Order Quantity' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Fixed Order Quantity' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: periodic-review
+    name: Periodic Review System || Dönemsel gözden geçirme sistemi
+    sub: ord-replenish
+    def: Stock is checked at fixed intervals, and each order is as large as needed at that time. || Stokun sabit aralıklarla kontrol edilmesi ve her siparişin o anki ihtiyaç kadar verilmesi.
+    operation: On the set day the system subtracts stock and open orders from a target level and orders the rest. || Belirlenen günde sistem hedef seviyeden stoku ve açık siparişi düşer, kalanı sipariş eder.
+    principle: The time is fixed, the quantity varies. || Zaman sabit, miktar değişkendir.
+    purpose: Order many items of one supplier together. || Aynı tedarikçinin birçok ürününü birlikte sipariş etmek.
+    example: The dairy comes every Tuesday and Friday. All 60 items are checked on the evening before and ordered in one go. || Süt firması her salı ve cuma gelir. 60 ürünün tamamı önceki akşam kontrol edilip tek seferde sipariş edilir.
+    pros:
+      - Fits delivery days and saves work || Teslimat gününe uyar, iş azaltır
+    cons:
+      - More safety stock, because nobody looks in between || Arada bakılmadığından daha çok emniyet stoğu
+    sentence: Dairy runs on periodic review. || Süt ürünleri dönemsel gözden geçirmeyle yönetilir.
+    syn:
+      - Periodic review
+      - Fixed reorder cycle
+    ind:
+      - retail
+      - grocery
+    rel:
+      opposite:
+        - fixed-order-quantity
+      related:
+        - order-cycle
+        - order-frequency
+        - safety-stock
+      usedIn:
+        - retail-replenishment-process
+      measuredBy:
+        - stock-availability
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Ordering rhythm procedure' in the LogisticsInnovation glossary and 'Fixed Reorder Cycle Inventory Model' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Ordering rhythm procedure' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Fixed Reorder Cycle Inventory Model' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: backorder
+    name: Backorder || Bekleyen sipariş
+    sub: ord-params
+    def: An accepted order that waits because the goods are out of stock and is delivered when they arrive. || Kabul edilmiş ama ürün stokta olmadığı için bekleyen ve ürün gelince teslim edilen sipariş.
+    operation: The system keeps the order open, reserves the next receipt for it and informs the customer of the date. || Sistem siparişi açık tutar, sonraki girişi ona ayırır ve müşteriye tarihi bildirir.
+    principle: The sale is late, not lost, as long as the customer agrees to wait. || Müşteri beklemeyi kabul ettiği sürece satış kaybolmaz, gecikir.
+    purpose: Keep the order of a customer who can wait. || Bekleyebilen müşterinin siparişini korumak.
+    example: 30 customers wait for a sofa. The new delivery of 25 is reserved by order date, and five get an honest later date. || 30 müşteri bir koltuğu bekler. Gelen 25 adet sipariş tarihine göre ayrılır, beş müşteriye dürüst bir ileri tarih verilir.
+    pros:
+      - Keeps the sale || Satışı korur
+    cons:
+      - Second delivery and more questions || İkinci teslimat ve daha çok soru
+    sentence: Your backorder ships on Monday. || Bekleyen siparişiniz pazartesi gönderilecek.
+    syn:
+      - Back order
+    ind:
+      - ecommerce
+      - manufacturing
+    rel:
+      confused:
+        - lost-sale
+      related:
+        - stockout
+        - order-management
+        - available-to-promise
+      usedIn:
+        - order-to-cash-process
+      measuredBy:
+        - backorder-rate
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Backorder' in the LogisticsInnovation glossary and 'Back Order' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Backorder' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Back Order' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: lost-sale
+    name: Lost Sale || Kaçan satış
+    sub: ord-forecast
+    def: A sale that could have happened but did not, usually because the product was not there. || Gerçekleşebilecekken, çoğunlukla ürün bulunmadığı için gerçekleşmeyen satış.
+    operation: It cannot be measured directly. It is estimated from normal sales per hour and the time without stock. || Doğrudan ölçülemez. Saatlik normal satış ve stoksuz geçen süreden tahmin edilir.
+    principle: Sales data shows what was sold, not what was wanted. || Satış verisi isteneni değil satılanı gösterir.
+    purpose: Show the price of empty shelves. || Boş rafın bedelini göstermek.
+    example: A snack sells 8 an hour and is missing for five hours. About 40 sales are lost, and the next forecast would be too low without a correction. || Bir atıştırmalık saatte 8 satar ve beş saat bulunmaz. Yaklaşık 40 satış kaçar; düzeltilmezse sonraki tahmin düşük kalır.
+    pros:
+      - Makes the loss visible || Kaybı görünür kılar
+    cons:
+      - Only an estimate, since some customers buy another brand || Yalnızca tahmindir; bazı müşteriler başka marka alır
+    sentence: We lost 40 sales on Saturday. || Cumartesi 40 satış kaçırdık.
+    ind:
+      - retail
+      - ecommerce
+    rel:
+      confused:
+        - backorder
+      related:
+        - out-of-stock
+        - demand-forecasting
+      usedIn:
+        - demand-planning-process
+      measuredBy:
+        - on-shelf-availability
+        - stockout-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Lost Sale' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Lost Sale' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: joint-replenishment
+    name: Joint Replenishment || Ortak ikmal
+    sub: ord-replenish
+    def: Several items from one supplier or route are ordered together, so the fixed cost is paid only once. || Aynı tedarikçiden ya da hattan gelen birkaç ürünün birlikte sipariş edilmesi; sabit maliyetin bir kez ödenmesi.
+    operation: When one item needs an order, the system adds others that will soon need one. || Bir ürünün siparişi gerektiğinde sistem, yakında gerekecek diğerlerini de ekler.
+    principle: The second item on the truck travels almost for free. || Kamyondaki ikinci ürün neredeyse ücretsiz gider.
+    purpose: Fill trucks and save ordering cost. || Kamyonu doldurmak ve sipariş maliyetinden tasarruf etmek.
+    example: Item A must be ordered today, B in three days. Ordering both today fills the pallet and saves one delivery for 80. || A ürünü bugün, B üç gün sonra sipariş edilmelidir. İkisini bugün vermek paleti doldurur ve 80'lik bir teslimatı kurtarır.
+    pros:
+      - Lower cost per item || Ürün başına daha düşük maliyet
+    cons:
+      - Some goods come earlier than needed || Bazı ürünler gerekenden erken gelir
+    sentence: Order these two items jointly. || Bu iki ürünü ortak sipariş edin.
+    ind:
+      - retail
+      - fmcg
+    rel:
+      related:
+        - periodic-review
+        - ordering-cost
+        - consolidation
+      usedIn:
+        - retail-replenishment-process
+      measuredBy:
+        - vehicle-fill-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Group order (Joint Replenishment)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Group order (Joint Replenishment)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: seasonality
+    name: Seasonality || Mevsimsellik
+    sub: ord-forecast
+    def: A pattern in demand that returns at the same time each year, month or week, and the factor that describes it. || Talepte her yıl, ay ya da hafta aynı zamanda yinelenen düzen ve bunu anlatan katsayı.
+    operation: The average sale of a season is divided by the overall average. The forecast is multiplied by this factor. || Sezon ortalaması genel ortalamaya bölünür. Tahmin bu katsayıyla çarpılır.
+    principle: A pattern needs at least two cycles of data before you can trust it. || Düzene güvenmek için en az iki döngülük veri gerekir.
+    purpose: Plan stock and staff before the peak. || Yoğunluktan önce stok ve çalışan planlamak.
+    example: Soup sells 100 a week on average and 160 in January. The factor is 1.6, so a base of 110 gives a January forecast of 176. || Çorba haftada ortalama 100, ocakta 160 satar. Katsayı 1,6'dır; 110'luk tabanla ocak tahmini 176 olur.
+    pros:
+      - Better forecast before peaks || Yoğunluk öncesi daha iyi tahmin
+    cons:
+      - A promotion can look like a season || Promosyon sezon gibi görünebilir
+    sentence: Soup has strong seasonality. || Çorbanın mevsimselliği güçlüdür.
+    ind:
+      - retail
+      - fashion
+      - grocery
+    rel:
+      related:
+        - statistical-forecast
+        - anticipation-stock
+        - sales-forecast
+      usedIn:
+        - demand-planning-process
+      measuredBy:
+        - forecast-accuracy
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Seasonality' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Seasonality' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: delphi-method
+    name: Delphi Method || Delfi yöntemi
+    sub: ord-forecast
+    def: A forecasting method where independent experts answer questions in several rounds until their views come closer. || Bağımsız uzmanların görüşler yakınlaşana kadar birkaç tur soru yanıtladığı tahmin yöntemi.
+    operation: Answers are collected without names, summarised and sent back. Experts can then change their view. || Yanıtlar isimsiz toplanır, özetlenir ve geri gönderilir. Uzmanlar görüşünü değiştirebilir.
+    principle: Without names the loudest voice has no advantage. || İsim olmayınca en yüksek sesin üstünlüğü kalmaz.
+    purpose: Forecast when there is no data. || Veri olmadığında tahmin yapmak.
+    example: A new product has no history. Six experts first say 5,000 to 40,000, and after the third round 14,000 to 18,000. || Yeni ürünün geçmişi yoktur. Altı uzman ilk turda 5.000 ile 40.000, üçüncü turda 14.000 ile 18.000 arasını söyler.
+    pros:
+      - Uses knowledge that no system has || Hiçbir sistemde olmayan bilgiyi kullanır
+    cons:
+      - Slow, and agreement is no proof || Yavaştır ve uzlaşma kanıt değildir
+    sentence: We used the Delphi method for the launch. || Lansman için Delfi yöntemini kullandık.
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - statistical-forecast
+      related:
+        - demand-forecasting
+        - supply-chain-risk-management
+      usedIn:
+        - demand-planning-process
+      measuredBy:
+        - forecast-accuracy
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Delphi Method' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Delphi Method' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: outlier
+    name: Outlier || Aykırı değer
+    sub: ord-forecast
+    def: A data value that lies far away from the others. || Diğerlerinden çok uzakta duran veri değeri.
+    operation: The system marks values outside a limit. A planner looks for the cause and keeps, corrects or removes them. || Sistem sınır dışındaki değerleri işaretler. Planlamacı nedenini arar, değeri tutar, düzeltir ya da çıkarır.
+    principle: Ask why before you delete. || Silmeden önce nedenini sorun.
+    purpose: Keep one strange week from spoiling the forecast. || Tek bir garip haftanın tahmini bozmasını önlemek.
+    example: Monthly sales are around 100, once 500. The cause was one order for a hotel opening, so the forecast uses 100. || Aylık satış 100 civarındadır, bir kez 500 olur. Nedeni otel açılışı için tek siparişti; tahminde 100 kullanılır.
+    pros:
+      - Cleaner base for planning || Planlama için daha temiz taban
+    cons:
+      - A real change can be deleted by mistake || Gerçek bir değişim yanlışlıkla silinebilir
+    sentence: March is an outlier. || Mart aykırı değerdir.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - demand-forecasting
+        - data-cleansing
+        - sales-forecast
+      usedIn:
+        - demand-planning-process
+      measuredBy:
+        - forecast-accuracy
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Outlier' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Outlier' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

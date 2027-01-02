@@ -1387,3 +1387,31 @@ items:
     verified:
       date: "2027-01-02"
       note: "Reading barcodes and passing the data to a system compared with the 'Mobile Data Collection (MDE)' entry in the LogisticsInnovation glossary. The other sections are our own. || Barkod okuma ve veriyi sisteme aktarma, LogisticsInnovation sözlüğünün 'Mobile Data Collection (MDE)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: slip-sheet
+    name: Slip Sheet || Kayar ara levha
+    sub: mhe-pallet
+    def: A thin sheet of board or plastic that carries a load in place of a pallet. || Paletin yerine yükü taşıyan ince karton ya da plastik levha.
+    operation: A special attachment grips the edge of the sheet, pulls the load on and pushes it off. || Özel ataşman levhanın kenarını kavrar, yükü üzerine çeker ve iter.
+    principle: It saves the height and weight of a pallet in every load. || Her yükte paletin yüksekliğini ve ağırlığını kazandırır.
+    purpose: Use more of a container on long one-way trips. || Uzun ve tek yönlü seferlerde konteyneri daha iyi doldurmak.
+    example: Without pallets a container takes one more layer of cartons. But the receiver has no push-pull truck and must unload by hand. || Paletsiz konteyner bir kat daha koli alır. Ancak alıcıda itme çekme ataşmanı yoktur, boşaltma elle yapılır.
+    pros:
+      - More goods per container || Konteyner başına daha çok mal
+    cons:
+      - Both ends need the right attachment || İki uçta da uygun ataşman gerekir
+    sentence: Export loads travel on slip sheets. || İhracat yükleri ara levhayla taşınır.
+    ind:
+      - fmcg
+      - 3pl
+    rel:
+      similar:
+        - pallet
+      related:
+        - cube-utilization
+        - loading
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Slip-Sheet' in the LogisticsInnovation glossary and 'Slip Sheet' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Slip-Sheet' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Slip Sheet' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

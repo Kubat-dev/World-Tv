@@ -458,3 +458,29 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: modal-split
+    name: Modal Split || Taşıma modu dağılımı
+    sub: trn-planning
+    def: The share of each mode, such as road, rail, water and air, in total transport. || Karayolu, demiryolu, su yolu ve havayolu gibi modların toplam taşımadaki payı.
+    operation: Tonnes or tonne-kilometres are added up per mode and divided by the total. || Ton ya da ton-kilometre her mod için toplanır ve genel toplama bölünür.
+    principle: "The base matters: rail looks larger in tonne-kilometres than in tonnes, because it runs long distances. || Taban önemlidir: demiryolu uzun mesafe taşıdığı için ton-kilometrede, tondakinden daha büyük görünür."
+    purpose: Show where transport can move to a cheaper or cleaner mode. || Taşımanın daha ucuz ya da temiz moda nerede geçebileceğini göstermek.
+    example: A company carries 800 tonnes by road and 200 by rail. Rail has 20 percent of the modal split by weight. || Bir firma 800 tonu karayoluyla, 200 tonu demiryoluyla taşır. Ağırlığa göre demiryolunun payı yüzde 20'dir.
+    pros:
+      - Makes emission goals concrete || Emisyon hedefini somutlaştırır
+    cons:
+      - Hides differences between routes || Hatlar arasındaki farkı gizler
+    sentence: We want to raise rail in our modal split. || Mod dağılımımızda demiryolunun payını artırmak istiyoruz.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - intermodal-transportation
+        - co2-per-tonne-km
+        - transportation-management
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Modal split' in the LogisticsInnovation glossary and 'Modal Split' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Modal split' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Modal Split' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

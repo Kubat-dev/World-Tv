@@ -312,3 +312,85 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with section 13.4 of Oguz's Project Management and corrected: the book places the review at the end of the project. Measuring benefits months later is our own advice. The other sections are our own. || Tanım, Oguz'un Project Management kitabının 13.4 bölümüyle karşılaştırıldı ve düzeltildi: kitap bu değerlendirmeyi proje sonuna koyar. Faydayı aylar sonra ölçmek bizim önerimizdir. Diğer bölümler bize aittir."
+  - slug: responsibility-matrix
+    name: Responsibility Matrix || Sorumluluk matrisi
+    sub: prj-planning
+    def: A table that shows who is responsible for each task of a project or process. || Proje ya da süreçteki her işten kimin sorumlu olduğunu gösteren tablo.
+    operation: Tasks stand in rows and people in columns. A letter shows who does it, who answers for it, who is asked and who is informed. || Satırlarda işler, sütunlarda kişiler bulunur. Harf; kimin yaptığını, kimin hesap verdiğini, kime danışıldığını ve kimin bilgilendirildiğini gösterir.
+    principle: Each task has exactly one person who answers for it. || Her işin hesabını veren tam olarak bir kişi vardır.
+    purpose: Prevent tasks that two people do or nobody does. || İki kişinin yaptığı ya da kimsenin yapmadığı işleri önlemek.
+    example: Labels were late because purchasing and warehouse each thought the other ordered them. The matrix names one of them. || Etiketler gecikti; satın alma ile depo, siparişi diğerinin verdiğini sanıyordu. Matris birini belirler.
+    pros:
+      - Gaps become visible || Boşluklar görünür olur
+    cons:
+      - Too many names make it useless || Çok fazla isim tabloyu işe yaramaz kılar
+    sentence: Check the responsibility matrix before you ask. || Sormadan önce sorumluluk matrisine bakın.
+    syn:
+      - RACI matrix
+      - RACI
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - stakeholder-management
+        - project-charter
+        - governance
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Responsibility matrix (logistics process)' in the LogisticsInnovation glossary and 'Responsibility Matrix' in the 2013 glossary shared by CSCMP. The four letters were not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Responsibility matrix (logistics process)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Responsibility Matrix' maddesi ile karşılaştırıldı. Dört harf karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: work-breakdown-structure
+    name: Work Breakdown Structure || İş kırılım yapısı
+    abbr: WBS
+    sub: prj-planning
+    def: A complete breakdown of a project into the products, services and tasks that it needs. || Projenin gerektirdiği ürün, hizmet ve işlere eksiksiz bölünmesi.
+    operation: The goal is divided into parts, and each part again, until one person can plan and estimate it. || Hedef parçalara, her parça da tek kişinin planlayıp tahmin edebileceği büyüklüğe kadar yeniden bölünür.
+    principle: What is not in the structure is not in the project. || Yapıda olmayan iş projede de yoktur.
+    purpose: Find all work before time and money are fixed. || Süre ve bütçe kesinleşmeden tüm işi bulmak.
+    example: A warehouse move was planned with racks and trucks. The breakdown also shows 3,000 new location labels that nobody had thought of. || Depo taşıması raf ve araçlarla planlanmıştı. Kırılım, kimsenin düşünmediği 3.000 yeni lokasyon etiketini de gösterir.
+    pros:
+      - Basis for schedule and budget || Takvim ve bütçenin temeli
+    cons:
+      - Too much detail is hard to maintain || Fazla ayrıntının bakımı zordur
+    sentence: Add training to the work breakdown structure. || Eğitimi iş kırılım yapısına ekleyin.
+    ind:
+      - construction
+      - cross-industry
+    rel:
+      related:
+        - project-timeline
+        - project-charter
+        - milestone
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Work Breakdown Structure (WBS)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Work Breakdown Structure (WBS)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: milestone
+    name: Milestone || Kilometre taşı
+    sub: prj-planning
+    def: A fixed point in a project where a result must be ready or a decision is made. || Projede bir sonucun hazır olması ya da karar verilmesi gereken sabit nokta.
+    operation: It has a date, a condition and an owner. At the date the team says yes or no. || Tarihi, koşulu ve sorumlusu vardır. O tarihte ekip evet ya da hayır der.
+    principle: It takes no time itself. It only shows whether work is done. || Kendisi zaman almaz. Yalnızca işin bitip bitmediğini gösterir.
+    purpose: See early whether the project is on time. || Projenin zamanında olup olmadığını erken görmek.
+    example: The milestone says test passed with fewer than five open faults. On the date there are 14, so go-live moves before customers notice. || Kilometre taşı, beşten az açık hatayla testin geçmesidir. O gün 14 hata vardır; canlı geçiş müşteri fark etmeden ertelenir.
+    pros:
+      - Clear yes or no || Açık evet ya da hayır
+    cons:
+      - A vague condition is always met on paper || Belirsiz koşul kâğıt üzerinde hep sağlanır
+    sentence: The next milestone is 1 March. || Sonraki kilometre taşı 1 Mart.
+    ind:
+      - cross-industry
+    rel:
+      usedIn:
+        - project-timeline
+      related:
+        - go-live
+        - work-breakdown-structure
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Milestone' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Milestone' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

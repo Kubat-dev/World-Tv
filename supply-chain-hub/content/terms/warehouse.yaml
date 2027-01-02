@@ -987,3 +987,365 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with the CIPS glossary. The other sections are our own. || Tanım, CIPS sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: bonded-warehouse
+    name: Bonded Warehouse || Antrepo
+    sub: wh-storage
+    def: A warehouse approved by customs where goods are stored until duty is paid or they are released in another way. || Malların, vergisi ödenene ya da başka bir yolla serbest bırakılana kadar saklandığı, gümrükçe onaylı depo.
+    operation: Goods enter with customs papers, every movement is recorded, and duty is paid for the part that leaves for the market. || Mal gümrük belgesiyle girer, her hareket kaydedilir, piyasaya çıkan kısmın vergisi ödenir.
+    principle: Duty falls due when goods leave, not when they arrive. || Vergi mal geldiğinde değil çıktığında doğar.
+    purpose: Delay duty payment and keep goods ready near the market. || Vergi ödemesini ertelemek ve malı pazara yakın hazır tutmak.
+    example: An importer stores 10 containers of wine and clears one each month, so duty is spread over ten months. || İthalatçı 10 konteyner şarabı antrepoya koyar ve her ay birini çeker; vergi on aya yayılır.
+    pros:
+      - Better cash flow || Daha iyi nakit akışı
+    cons:
+      - Strict records and permits || Katı kayıt ve izin düzeni
+    sentence: The goods are still in the bonded warehouse. || Mal hâlâ antrepoda.
+    syn:
+      - Gümrüklü depo
+    ind:
+      - cross-industry
+      - fmcg
+    rel:
+      related:
+        - customs-clearance
+        - storage
+        - landed-cost
+      usedIn:
+        - import-process
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Bonded Warehouse' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Bonded Warehouse' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: kitting
+    name: Kitting || Set hazırlama
+    sub: wh-outbound
+    def: Putting together all parts of a set before they are needed, so that they move as one unit. || Bir setin tüm parçalarını ihtiyaçtan önce bir araya getirip tek birim hâlinde hareket ettirme.
+    operation: Parts are picked from a list, placed in a tray or box, checked and booked as a kit. || Parçalar listeden toplanır, tepsiye ya da kutuya konur, kontrol edilir ve set olarak kaydedilir.
+    principle: Searching is done once, away from the line or the packing table. || Arama işi bir kez, hattın ya da paketleme masasının dışında yapılır.
+    purpose: Save time where the parts are used. || Parçaların kullanıldığı yerde zaman kazanmak.
+    example: Each bicycle needs 32 small parts. A kit with all 32 comes to the worker, and a missing part is seen before assembly. || Her bisiklet 32 küçük parça ister. 32 parçalık set çalışana gelir, eksik parça montajdan önce görülür.
+    pros:
+      - Fewer missing parts || Daha az eksik parça
+    cons:
+      - An extra handling step || Ek bir elleçleme adımı
+    sentence: Kitting starts one hour before assembly. || Set hazırlama montajdan bir saat önce başlar.
+    ind:
+      - manufacturing
+      - ecommerce
+      - automotive
+    rel:
+      related:
+        - packing
+        - assemble-to-order
+        - picking
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Kitting' in the LogisticsInnovation glossary and 'Kitting' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Kitting' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Kitting' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: flow-rack
+    name: Flow Rack || Kayar raf
+    sub: wh-storage
+    def: A rack with slightly sloping rollers where goods loaded at the back move to the picking side by themselves. || Hafif eğimli makaraları olan, arkadan yüklenen malın toplama tarafına kendiliğinden kaydığı raf.
+    operation: One aisle fills and another picks, so the two jobs do not meet. || Bir koridordan doldurulur, diğerinden toplanır; iki iş karşılaşmaz.
+    principle: What goes in first comes out first. || İlk giren ilk çıkar.
+    purpose: Keep many items close to the picker with automatic rotation. || Otomatik rotasyonla çok ürünü toplayıcının yakınında tutmak.
+    example: Yoghurt cases enter at the back. The picker always finds the oldest case in front without looking at dates. || Yoğurt kolileri arkadan girer. Toplayıcı tarihe bakmadan en eski koliyi önde bulur.
+    pros:
+      - Short ways and FIFO without effort || Kısa yol ve zahmetsiz FIFO
+    cons:
+      - Damaged cartons get stuck || Hasarlı koliler takılır
+    sentence: Fast items are in the flow rack. || Hızlı ürünler kayar rafta.
+    syn:
+      - Carton flow rack
+      - Gravity flow rack
+    ind:
+      - ecommerce
+      - food
+      - fmcg
+    rel:
+      partOf:
+        - racking-system
+      related:
+        - fifo
+        - case-picking
+        - piece-picking
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'flow rack' in the LogisticsInnovation glossary and 'Flow Rack' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'flow rack' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Flow Rack' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: cantilever-rack
+    name: Cantilever Rack || Konsol kollu raf
+    sub: wh-storage
+    def: A rack with arms instead of a closed frame, made for long goods such as pipes and boards. || Kapalı çerçeve yerine kolları olan, boru ve levha gibi uzun mallar için raf.
+    operation: Goods lie across several arms, and trucks reach them from the open front. || Mal birkaç kolun üzerine yatar, araçlar açık ön yüzden ulaşır.
+    principle: There is no post in front, so length is not limited by the rack opening. || Önde dikme olmadığından uzunluk raf gözüyle sınırlanmaz.
+    purpose: Store long goods off the floor and within reach. || Uzun malı yerden yukarıda ve erişilebilir tutmak.
+    example: Six-metre steel bars lay on the floor in layers. On cantilever arms each size can be taken without moving the others. || Altı metrelik çelik çubuklar yerde üst üste durur. Konsol raflarda her ölçü diğerleri oynatılmadan alınır.
+    pros:
+      - Direct access to long goods || Uzun mala doğrudan erişim
+    cons:
+      - Arm load limits must be respected || Kol taşıma sınırına uyulmalıdır
+    sentence: Pipes go to the cantilever rack. || Borular konsol kollu rafa gider.
+    ind:
+      - construction
+      - manufacturing
+    rel:
+      partOf:
+        - racking-system
+      related:
+        - side-loader
+        - storage
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Cantilever rack' in the LogisticsInnovation glossary and 'Cantilever Rack' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Cantilever rack' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Cantilever Rack' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: block-stacking
+    name: Block Stacking || Blok istif
+    sub: wh-storage
+    def: Storing pallets or boxes directly on the floor, next to and on top of each other, without racks. || Palet ya da kolileri rafsız olarak doğrudan zemine, yan yana ve üst üste depolama.
+    operation: Lanes are marked on the floor, and one item is stored per lane. || Zemine şeritler çizilir, her şeritte tek ürün tutulur.
+    principle: The last pallet in is the first one out, unless the lane is open at both ends. || Şerit iki uçtan açık değilse son giren palet ilk çıkar.
+    purpose: Store large volumes of few items cheaply. || Az çeşit, yüksek hacimli malı ucuza depolamak.
+    example: A drinks maker stacks water four high in lanes of 20 pallets. The same system would fail for 500 different spare parts. || İçecek üreticisi suyu 20 paletlik şeritlerde dört kat istifler. Aynı sistem 500 farklı yedek parçada işe yaramaz.
+    pros:
+      - No cost for racks || Raf maliyeti yok
+    cons:
+      - Height is limited by what the lowest box can carry || Yüksekliği en alttaki kolinin dayanımı sınırlar
+    sentence: Water is block stacked near the docks. || Su rampaların yanında blok istiflenir.
+    syn:
+      - Block storage
+    ind:
+      - fmcg
+      - food
+      - construction
+    rel:
+      related:
+        - pallet
+        - lifo
+        - space-utilization
+        - honeycombing
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Block storage' in the LogisticsInnovation glossary and 'Block Stacking' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Block storage' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Block Stacking' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: honeycombing
+    name: Honeycombing || Peteklenme
+    sub: wh-storage
+    def: Empty space that cannot be used because partly emptied lanes or places are blocked for other goods. || Kısmen boşalan şerit ya da gözlere başka mal konamadığı için kullanılamayan boş alan.
+    operation: It appears when pallets are taken out one by one from a lane reserved for one item. || Tek ürüne ayrılmış şeritten paletler birer birer alındıkça ortaya çıkar.
+    principle: A warehouse can be full in the system of lanes and still have much air. || Depo şerit düzenine göre dolu görünürken içinde çok boşluk olabilir.
+    purpose: Explain why real capacity is lower than the drawing says. || Gerçek kapasitenin neden çizimdekinden düşük olduğunu açıklamak.
+    example: Twenty lanes of ten pallets hold 110 pallets. No lane is free, yet 90 places are empty. || Onar paletlik yirmi şeritte 110 palet vardır. Boş şerit yoktur ama 90 yer boştur.
+    pros:
+      - Measuring it shows where to change lane length || Ölçümü, şerit boyunun nerede değişeceğini gösterir
+    cons:
+      - Filling the gaps needs extra moves || Boşluğu doldurmak ek hareket ister
+    sentence: Shorter lanes reduced honeycombing. || Kısa şeritler peteklenmeyi azalttı.
+    syn:
+      - Honeycomb loss
+    ind:
+      - fmcg
+      - 3pl
+    rel:
+      related:
+        - block-stacking
+        - space-utilization
+        - re-slotting
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Honeycombing', 'Honeycomb Loss' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Honeycombing', 'Honeycomb Loss' maddeleri ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: pick-to-light
+    name: Pick-to-Light || Işıkla toplama
+    abbr: PTL
+    sub: wh-picking
+    def: Paperless picking where lights at the storage places show what to take and how many. || Depolama gözlerindeki ışıkların neyin, kaç adet alınacağını gösterdiği kâğıtsız toplama.
+    operation: The order is started, lights go on, the picker takes the shown quantity and presses a button. || Sipariş başlatılır, ışıklar yanar, toplayıcı gösterilen adedi alır ve düğmeye basar.
+    principle: The eyes find a light faster than a line on paper. || Göz ışığı, kâğıttaki satırdan daha hızlı bulur.
+    purpose: Speed up picking in a small area with many orders. || Dar alanda çok siparişte toplamayı hızlandırmak.
+    example: A cosmetics warehouse fits lights to its 300 fastest items only. They make up most of the lines. || Kozmetik deposu yalnızca en hızlı 300 ürününe ışık takar. Satırların çoğu bu ürünlerdendir.
+    pros:
+      - Quick to learn, hands stay free || Kolay öğrenilir, eller serbest kalır
+    cons:
+      - A device is needed at every place || Her göz için cihaz gerekir
+    sentence: The fast zone uses pick-to-light. || Hızlı bölge ışıkla toplama kullanıyor.
+    syn:
+      - Pick-by-light
+    ind:
+      - ecommerce
+      - pharma
+      - fmcg
+    rel:
+      similar:
+        - put-to-light
+        - voice-picking
+      related:
+        - piece-picking
+        - picking-accuracy
+        - wms
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Pick-by-Light' in the LogisticsInnovation glossary and 'Pick-to-Light' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Pick-by-Light' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Pick-to-Light' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: put-to-light
+    name: Put-to-Light || Işıkla dağıtma
+    sub: wh-picking
+    def: Lights show into which order or store box, and how many, already picked goods must be put. || Toplanmış ürünün hangi sipariş ya da mağaza kutusuna, kaç adet konacağını ışıkların göstermesi.
+    operation: The worker scans an item, lights go on at the boxes that need it, and each put is confirmed. || Çalışan ürünü okutur, ihtiyacı olan kutularda ışık yanar, her koyma onaylanır.
+    principle: "It is picking turned around: one item goes to many orders. || Toplamanın tersidir: tek ürün çok siparişe gider."
+    purpose: Divide a batch quickly and without errors. || Toplu toplanan malı hızlı ve hatasız ayırmak.
+    example: 120 T-shirts are picked at once for 40 stores. At the put wall each store box lights up with its number. || 40 mağaza için 120 tişört tek seferde toplanır. Dağıtma duvarında her mağaza kutusu adediyle yanar.
+    pros:
+      - Fast sorting for many small orders || Çok sayıda küçük siparişte hızlı ayrıştırma
+    cons:
+      - Wrong puts are hard to find later || Yanlış konan ürün sonradan zor bulunur
+    sentence: Store orders are divided by put-to-light. || Mağaza siparişleri ışıkla dağıtılır.
+    ind:
+      - ecommerce
+      - retail
+      - fashion
+    rel:
+      similar:
+        - pick-to-light
+      usedIn:
+        - batch-picking
+      related:
+        - sorting
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Put-to-Light' in the LogisticsInnovation glossary and 'Put-to-light' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Put-to-Light' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Put-to-light' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: voice-picking
+    name: Voice Picking || Sesle toplama
+    sub: wh-picking
+    def: Paperless picking where the system speaks through a headset and the picker confirms by voice. || Sistemin kulaklıkla konuştuğu, toplayıcının sesle onayladığı kâğıtsız toplama.
+    operation: The system names a place, the picker reads out a check number, hears the quantity and confirms it. || Sistem lokasyonu söyler, toplayıcı kontrol numarasını okur, adedi duyar ve onaylar.
+    principle: Hands and eyes stay on the goods. || Eller ve gözler malda kalır.
+    purpose: Raise accuracy where gloves or heavy cases make a screen difficult. || Eldiven ya da ağır kolinin ekran kullanımını zorlaştırdığı yerde doğruluğu artırmak.
+    example: In a freezer at minus 22 degrees pickers wear thick gloves. Voice replaces the buttons they could not press. || Eksi 22 derecelik dondurucuda toplayıcılar kalın eldiven giyer. Ses, basamadıkları düğmelerin yerini alır.
+    pros:
+      - Both hands are free || İki el de serbest
+    cons:
+      - Noise and long shifts with a headset can tire people || Gürültü ve uzun süre kulaklık yorabilir
+    sentence: The cold store moved to voice picking. || Soğuk depo sesle toplamaya geçti.
+    syn:
+      - Pick-by-voice
+    ind:
+      - grocery
+      - food
+      - 3pl
+    rel:
+      similar:
+        - pick-to-light
+      related:
+        - case-picking
+        - picking-accuracy
+        - wms
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Pick-by-Voice' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Pick-by-Voice' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: pick-list
+    name: Pick List || Toplama listesi
+    sub: wh-picking
+    def: The list of items to take from stock for one or more orders, with place and quantity. || Bir ya da daha çok sipariş için stoktan alınacak ürünlerin yer ve miktarla listesi.
+    operation: The system sorts the lines along the walking route and sends them to paper or a handheld. || Sistem satırları yürüme yoluna göre sıralar, kâğıda ya da el terminaline gönderir.
+    principle: The order of the lines decides the distance walked. || Yürünen mesafeyi satırların sırası belirler.
+    purpose: Tell the picker exactly where to go and what to take. || Toplayıcıya tam olarak nereye gidip ne alacağını söylemek.
+    example: The list was sorted by item number, so pickers crossed the hall nine times. Sorted by location, one round is enough. || Liste ürün numarasına göre sıralıydı; toplayıcı salonu dokuz kez geçiyordu. Lokasyona göre sıralanınca tek tur yeter.
+    pros:
+      - Simple and cheap || Basit ve ucuz
+    cons:
+      - Paper cannot warn of a wrong item || Kâğıt yanlış üründe uyaramaz
+    sentence: The pick list has 24 lines. || Toplama listesinde 24 satır var.
+    syn:
+      - Picklist
+    ind:
+      - cross-industry
+    rel:
+      usedIn:
+        - picking
+      related:
+        - bin-location
+        - wms
+        - order-accuracy
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Picklist' in the LogisticsInnovation glossary and 'Pick List' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Picklist' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Pick List' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: goods-to-person
+    name: Goods-to-Person || Ürünün çalışana gelmesi
+    abbr: GTP
+    sub: wh-picking
+    def: Picking where machines bring the goods to the worker instead of the worker walking to them. || Çalışanın ürüne yürümesi yerine makinelerin ürünü çalışana getirdiği toplama.
+    operation: A system brings a bin, the worker takes the shown quantity, and the bin goes back. || Sistem kutuyu getirir, çalışan gösterilen adedi alır, kutu geri gider.
+    principle: It removes walking, which is often the largest part of picking time. || Çoğu zaman toplama süresinin en büyük parçası olan yürümeyi kaldırır.
+    purpose: Reach high output per worker in little space. || Az alanda çalışan başına yüksek çıktı almak.
+    example: A picker walked 12 km a day for 80 lines an hour. At the station bins arrive in turn and 300 lines are possible. || Toplayıcı saatte 80 satır için günde 12 km yürürdü. İstasyonda kutular sırayla gelir ve 300 satır mümkün olur.
+    pros:
+      - High output and a good working height || Yüksek çıktı ve uygun çalışma yüksekliği
+    cons:
+      - If the system stops, all picking stops || Sistem durursa tüm toplama durur
+    sentence: Small parts are picked goods-to-person. || Küçük parçalar ürünün çalışana gelmesiyle toplanır.
+    syn:
+      - Goods-to-man
+    ind:
+      - ecommerce
+      - pharma
+      - electronics
+    rel:
+      related:
+        - mini-load-system
+        - shuttle-system
+        - amr
+        - picking-productivity
+    src:
+      - li-glossary
+      - gt-warehouse-science
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Goods-to-Person' in the LogisticsInnovation glossary. The share of walking was compared with Warehouse & Distribution Science; the output figures are an invented example. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Goods-to-Person' maddesi ile karşılaştırıldı. Yürümenin payı Warehouse & Distribution Science kitabıyla karşılaştırıldı; çıktı rakamları kurgusal örnektir. Diğer bölümler bize aittir."
+  - slug: task-interleaving
+    name: Task Interleaving || Görev birleştirme
+    sub: wh-storage
+    def: Combining putaway and picking tasks so that a truck does not drive back empty. || Aracın boş dönmemesi için yerleştirme ve toplama görevlerini birleştirme.
+    operation: After a putaway the WMS looks for the nearest useful task and sends it to the driver. || Yerleştirmeden sonra WMS en yakın uygun görevi arar ve sürücüye gönderir.
+    principle: Every empty trip is a chance to carry something. || Her boş sefer bir şey taşıma fırsatıdır.
+    purpose: Get more pallets moved with the same trucks. || Aynı araçlarla daha çok palet taşımak.
+    example: A driver puts a pallet away at the far end. Instead of returning empty, the next pallet for loading is ten metres away. || Sürücü uzak uca palet yerleştirir. Boş dönmek yerine, yüklenecek bir sonraki palet on metre ötededir.
+    pros:
+      - Less empty driving || Daha az boş sürüş
+    cons:
+      - Needs a WMS that knows all tasks || Tüm görevleri bilen bir WMS gerekir
+    sentence: Task interleaving cut empty driving at night. || Görev birleştirme gece boş sürüşü azalttı.
+    ind:
+      - 3pl
+      - grocery
+    rel:
+      related:
+        - putaway
+        - wms
+        - forklift-truck
+        - equipment-utilization
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Task Interleaving' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Task Interleaving' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

@@ -544,3 +544,301 @@ items:
     verified:
       date: "2027-01-02"
       note: "Management by exception for shipments compared with the 'Exception Alert' entry in the LogisticsInnovation glossary. Its use in other areas was not. The other sections are our own. || Sevkiyatlarda istisnaya göre yönetim, LogisticsInnovation sözlüğünün 'Exception Alert' maddesiyle karşılaştırıldı. Diğer alanlardaki kullanımı karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: demand-sensing
+    name: Demand Sensing || Talep algılama
+    sub: ord-forecast
+    def: Updating the short-term forecast again and again with fresh signals such as sales and order data. || Kısa vadeli tahmini satış ve sipariş gibi taze sinyallerle sürekli güncelleme.
+    operation: Daily data enters a model that corrects the forecast for the next days or weeks. || Günlük veri, sonraki gün ya da haftaların tahminini düzelten modele girer.
+    principle: For the near future the latest signals say more than last year's pattern. || Yakın gelecek için en son sinyaller geçen yılın düzeninden daha çok şey söyler.
+    purpose: React to a change before it becomes a stockout. || Değişim stoksuzluğa dönüşmeden tepki vermek.
+    example: The first warm weekend arrives in March. Ice cream sales on Friday raise the forecast for Saturday, and an extra truck is sent. || İlk sıcak hafta sonu martta gelir. Cuma günkü dondurma satışı cumartesi tahminini yükseltir, ek araç gönderilir.
+    pros:
+      - Faster reaction to change || Değişime daha hızlı tepki
+    cons:
+      - Needs clean data every day || Her gün temiz veri ister
+    sentence: Demand sensing corrected the forecast on Friday. || Talep algılama tahmini cuma günü düzeltti.
+    ind:
+      - fmcg
+      - grocery
+      - retail
+    rel:
+      similar:
+        - demand-forecasting
+      related:
+        - point-of-sale
+        - demand-shaping
+        - machine-learning
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Demand Sensing' in the LogisticsInnovation glossary and 'Demand Sensing' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Demand Sensing' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Demand Sensing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: demand-shaping
+    name: Demand Shaping || Talep şekillendirme
+    sub: ord-forecast
+    def: Influencing how much, when and what customers buy so that demand fits stock and capacity better. || Talebi stok ve kapasiteye uydurmak için müşterinin ne kadar, ne zaman ve ne alacağını etkileme.
+    operation: Price, promotions, delivery options and product placement move demand. || Fiyat, promosyon, teslimat seçeneği ve ürün konumu talebi yönlendirir.
+    principle: Instead of only following demand, the company also acts on it. || Şirket talebi yalnızca izlemez, ona etki de eder.
+    purpose: Avoid peaks and sell what is available. || Yığılmayı önlemek ve eldekini satmak.
+    example: Saturday delivery slots are always full. A lower fee on Tuesday moves one order in six. || Cumartesi teslimat saatleri hep doludur. Salı günkü düşük ücret her altı siparişten birini kaydırır.
+    pros:
+      - Smoother work and less waste || Daha dengeli iş ve daha az fire
+    cons:
+      - Discounts can cost more than they save || İndirim sağladığından çok maliyet doğurabilir
+    sentence: We use demand shaping to fill quiet days. || Sakin günleri doldurmak için talebi şekillendiriyoruz.
+    ind:
+      - retail
+      - fmcg
+      - ecommerce
+    rel:
+      related:
+        - demand-sensing
+        - promotion-management
+        - markdown
+        - demand-planning
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Demand Shaping' in the LogisticsInnovation glossary and 'Demand Shaping' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Demand Shaping' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Demand Shaping' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: vendor-managed-inventory
+    name: Vendor Managed Inventory || Tedarikçi yönetimli stok
+    abbr: VMI
+    sub: ord-replenish
+    def: The supplier decides when and how much to deliver, based on the customer's stock and sales data. || Tedarikçinin, müşterinin stok ve satış verisine bakarak ne zaman ve ne kadar göndereceğine karar vermesi.
+    operation: The customer sends daily data, both sides agree on minimum and maximum, and the supplier keeps stock between them. || Müşteri günlük veri gönderir, taraflar alt ve üst sınırda anlaşır, tedarikçi stoku bu aralıkta tutar.
+    principle: The side that sees all customers can plan production and deliveries better. || Tüm müşterileri gören taraf üretimi ve teslimatı daha iyi planlar.
+    purpose: Raise stock turns and lower stockouts with less ordering work. || Daha az sipariş işiyle stok devrini artırmak, yokluğu azaltmak.
+    example: A gas supplier reads tank levels online and sends a truck before the customer notices. || Gaz tedarikçisi tank seviyesini uzaktan okur ve müşteri fark etmeden aracı gönderir.
+    pros:
+      - Fewer orders and fewer gaps || Daha az sipariş ve daha az boşluk
+    cons:
+      - The customer depends on one supplier's care || Müşteri tek tedarikçinin özenine bağlıdır
+    sentence: Packaging is under vendor managed inventory. || Ambalaj stokunu tedarikçi yönetiyor.
+    ind:
+      - retail
+      - fmcg
+      - manufacturing
+    rel:
+      confused:
+        - consignment-stock
+      related:
+        - cpfr
+        - automated-replenishment
+        - edi
+        - continuous-replenishment
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Vendor Managed Inventory (VMI)' in the LogisticsInnovation glossary and 'Vendor-Managed Inventory (VMI)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Vendor Managed Inventory (VMI)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Vendor-Managed Inventory (VMI)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: available-to-promise
+    name: Available to Promise || Söz verilebilir stok
+    abbr: ATP
+    sub: ord-params
+    def: The quantity of an item that can still be promised for a date without breaking earlier promises. || Önceki sözleri bozmadan belirli bir tarih için hâlâ söz verilebilecek ürün miktarı.
+    operation: The system takes stock and expected receipts, subtracts confirmed orders and shows the rest by date. || Sistem stoku ve beklenen girişleri alır, onaylı siparişleri düşer, kalanı tarihe göre gösterir.
+    principle: Stock on the shelf is not free stock. Part of it already belongs to someone. || Raftaki stok serbest stok değildir. Bir kısmı zaten birine aittir.
+    purpose: Give the customer a date that will be kept. || Müşteriye tutulacak bir tarih vermek.
+    example: 100 units are in stock, 80 are ordered and 50 arrive on Friday. You can promise 20 today and 70 from Friday. || Stokta 100 adet var, 80'i siparişli, cuma 50 adet gelecek. Bugün 20, cumadan itibaren 70 adet söz verilebilir.
+    pros:
+      - Reliable delivery dates || Güvenilir teslim tarihi
+    cons:
+      - Late receipts break the promise || Geciken giriş verilen sözü bozar
+    sentence: The ATP date is Friday. || Söz verilebilir tarih cuma.
+    syn:
+      - Available-to-promise
+    ind:
+      - ecommerce
+      - manufacturing
+      - cross-industry
+    rel:
+      related:
+        - stock-reservation
+        - order-management
+        - stock-visibility
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Available-to-Promise (ATP)' in the LogisticsInnovation glossary and 'Available to Promise (ATP)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Available-to-Promise (ATP)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Available to Promise (ATP)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: min-max-system
+    name: Min-Max System || Min-maks sistemi
+    sub: ord-replenish
+    def: A rule that orders when stock falls to a minimum and fills it up to a maximum. || Stok alt sınıra düştüğünde sipariş veren ve üst sınıra kadar dolduran kural.
+    operation: The system compares stock plus open orders with the minimum, then orders the gap to the maximum. || Sistem stok ile açık siparişi alt sınırla karşılaştırır, sonra üst sınıra kadar olan farkı sipariş eder.
+    principle: The quantity changes each time, because it depends on how low the stock fell. || Miktar her seferinde değişir; stokun ne kadar düştüğüne bağlıdır.
+    purpose: Automate simple items with two easy numbers. || Basit ürünleri iki kolay rakamla otomatikleştirmek.
+    example: Minimum is 40, maximum 120 and stock is 35 with nothing on order. The system orders 85. || Alt sınır 40, üst sınır 120'dir; stok 35'tir ve açık sipariş yoktur. Sistem 85 sipariş eder.
+    pros:
+      - Easy to understand and explain || Anlaması ve anlatması kolay
+    cons:
+      - Old limits stay when demand changes || Talep değişince eski sınırlar kalır
+    sentence: Screws run on a min-max system. || Vidalar min-maks sistemiyle yönetiliyor.
+    ind:
+      - cross-industry
+    rel:
+      dependsOn:
+        - minimum-stock
+        - maximum-stock
+      similar:
+        - base-stock-system
+      related:
+        - reorder-point
+        - automated-replenishment
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Min-Max system' in the LogisticsInnovation glossary and 'Min-Max System' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Min-Max system' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Min-Max System' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: base-stock-system
+    name: Base Stock System || Baz stok sistemi
+    sub: ord-replenish
+    def: A rule where each withdrawal is replaced by an order for the same quantity. || Her çıkışın, aynı miktarda siparişle yerine konduğu kural.
+    operation: Take one, order one. Stock and open orders together always equal the base level. || Bir al, bir sipariş et. Stok ile açık siparişin toplamı hep baz seviyeye eşittir.
+    principle: It fits costly, slow items where ordering one piece is cheap compared with holding it. || Tek adet sipariş etmenin, elde tutmaya göre ucuz kaldığı pahalı ve yavaş ürünlere uyar.
+    purpose: Keep a fixed cover with the least possible stock. || En az stokla sabit bir güvence sağlamak.
+    example: An airline keeps three pumps. When one is fitted, one is ordered at once, so two on the shelf and one on the way make three. || Havayolu üç pompa tutar. Biri takılınca hemen biri sipariş edilir; rafta iki, yolda bir, toplam üç olur.
+    pros:
+      - Stock never drifts upwards || Stok kendiliğinden artmaz
+    cons:
+      - Many small orders || Çok sayıda küçük sipariş
+    sentence: Spare parts follow a base stock system. || Yedek parçalar baz stok sistemiyle izlenir.
+    syn:
+      - Par stock system
+    ind:
+      - pharma
+      - retail
+      - aviation
+    rel:
+      similar:
+        - min-max-system
+      related:
+        - reorder-quantity
+        - kanban
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Base Stock System' in the LogisticsInnovation glossary and 'Base Stock System' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Base Stock System' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Base Stock System' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: continuous-replenishment
+    name: Continuous Replenishment || Sürekli ikmal
+    sub: ord-replenish
+    def: Goods are resupplied steadily from real sales or stock use instead of in large, irregular orders. || Ürünün büyük ve düzensiz siparişlerle değil, gerçek satış ya da tüketime göre düzenli olarak yenilenmesi.
+    operation: Sales data flows to the supplier or warehouse, which sends small amounts often. || Satış verisi tedarikçiye ya da depoya akar; buradan sık ve küçük miktarlar gönderilir.
+    principle: Supply follows use, not the calendar of a buyer. || İkmal satın almacının takvimini değil tüketimi izler.
+    purpose: Keep shelves full with less stock. || Daha az stokla rafı dolu tutmak.
+    example: A store used to order 300 detergents a month. Now 10 leave the warehouse each day, and the back room is half empty. || Mağaza eskiden ayda 300 deterjan sipariş ederdi. Şimdi depodan her gün 10 adet çıkar, arka depo yarı boştur.
+    pros:
+      - Steady work in the whole chain || Tüm zincirde dengeli iş
+    cons:
+      - Small deliveries must be combined to stay cheap || Ucuz kalması için küçük teslimatlar birleştirilmelidir
+    sentence: Detergents are on continuous replenishment. || Deterjanlar sürekli ikmalle yönetiliyor.
+    ind:
+      - retail
+      - fmcg
+      - grocery
+    rel:
+      similar:
+        - vendor-managed-inventory
+      related:
+        - point-of-sale
+        - order-frequency
+      usedIn:
+        - retail-replenishment-process
+      measuredBy:
+        - on-shelf-availability
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Continuous Replenishment' in the LogisticsInnovation glossary and 'Continuous Replenishment' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Continuous Replenishment' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Continuous Replenishment' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: tracking-signal
+    name: Tracking Signal || İzleme sinyali
+    sub: ord-forecast
+    def: A control figure that warns when a forecast is too high or too low again and again. || Tahmin sürekli yüksek ya da düşük kaldığında uyaran kontrol değeri.
+    operation: The sum of forecast errors is divided by the average size of the errors. A result outside agreed limits triggers a review. || Tahmin hatalarının toplamı, hataların ortalama büyüklüğüne bölünür. Sonuç kararlaştırılan sınırı aşarsa inceleme başlar.
+    principle: Random errors cancel out. Errors in one direction add up. || Rastgele hatalar birbirini götürür. Tek yöndeki hatalar birikir.
+    purpose: Find items whose forecast model no longer fits. || Tahmin modeli artık uymayan ürünleri bulmak.
+    example: "Errors in four weeks are +10, +10, +10 and +10. The sum is 40, the average size 10, and the signal is 4: a clear warning. || Dört haftanın hataları +10, +10, +10 ve +10'dur. Toplam 40, ortalama büyüklük 10, sinyal 4'tür: açık bir uyarı."
+    pros:
+      - Checks thousands of items automatically || Binlerce ürünü otomatik denetler
+    cons:
+      - Limits that are too tight cause false alarms || Çok dar sınır yanlış alarm verir
+    sentence: The tracking signal flagged 40 items. || İzleme sinyali 40 ürünü işaretledi.
+    ind:
+      - cross-industry
+    rel:
+      similar:
+        - forecast-bias
+      related:
+        - forecast-accuracy
+        - statistical-forecast
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Tracking Signal (Forecast)' in the LogisticsInnovation glossary and 'Tracking Signal' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Tracking Signal (Forecast)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Tracking Signal' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: exponential-smoothing
+    name: Exponential Smoothing || Üstel düzeltme
+    sub: ord-forecast
+    def: A forecasting method that gives recent data more weight than old data. || Yeni veriye eski veriden daha çok ağırlık veren tahmin yöntemi.
+    operation: The new forecast is the old one corrected by a part of the last error. || Yeni tahmin, eski tahminin son hatanın bir bölümüyle düzeltilmiş hâlidir.
+    principle: "The weight decides the character: high reacts fast, low stays calm. || Karakteri ağırlık belirler: yüksek ağırlık hızlı tepki verir, düşük ağırlık sakin kalır."
+    purpose: Forecast many items with little data storage. || Az veri saklayarak çok sayıda ürünü tahmin etmek.
+    example: The forecast was 100, sales were 120 and the weight is 0.3. The next forecast is 100 + 0.3 × 20 = 106. || Tahmin 100, satış 120, ağırlık 0,3'tür. Sonraki tahmin 100 + 0,3 × 20 = 106'dır.
+    pros:
+      - Simple and quick || Basit ve hızlı
+    cons:
+      - The basic form follows trends and seasons too late || Temel biçimi eğilim ve sezonu geç izler
+    sentence: We use exponential smoothing for stable items. || Dengeli ürünlerde üstel düzeltme kullanıyoruz.
+    ind:
+      - cross-industry
+    rel:
+      similar:
+        - moving-average
+      partOf:
+        - statistical-forecast
+      related:
+        - demand-forecasting
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Exponential smoothing (forecasting method)' in the LogisticsInnovation glossary and 'Exponential Smoothing Forecast' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Exponential smoothing (forecasting method)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Exponential Smoothing Forecast' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: moving-average
+    name: Moving Average || Hareketli ortalama
+    sub: ord-forecast
+    def: A simple method that smooths demand by averaging the last few periods. || Son birkaç dönemin ortalamasını alarak talebi yumuşatan basit yöntem.
+    operation: Each new period enters the average and the oldest one leaves it. || Her yeni dönem ortalamaya girer, en eskisi çıkar.
+    principle: More periods give a calmer line and a slower reaction. || Daha çok dönem daha sakin bir çizgi ve daha yavaş tepki verir.
+    purpose: Get a first forecast that everyone understands. || Herkesin anladığı bir ilk tahmin elde etmek.
+    example: Sales were 90, 110 and 130. The three-month moving average is 110, although sales are clearly rising. || Satışlar 90, 110 ve 130'dur. Satış açıkça artarken üç aylık hareketli ortalama 110 çıkar.
+    pros:
+      - Can be checked by hand || Elle kontrol edilebilir
+    cons:
+      - Always late when demand rises or falls || Talep artarken ya da düşerken hep geride kalır
+    sentence: Start with a three-month moving average. || Üç aylık hareketli ortalamayla başlayın.
+    ind:
+      - cross-industry
+    rel:
+      similar:
+        - exponential-smoothing
+      partOf:
+        - statistical-forecast
+      related:
+        - demand-forecasting
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Moving average (demand forecast)' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Moving average (demand forecast)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

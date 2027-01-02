@@ -358,3 +358,245 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with section 6.6 of OpenStax Principles of Finance. It also measures profit against assets and equity. The other sections are our own. || Tanım, OpenStax Principles of Finance kitabının 6.6 bölümüyle karşılaştırıldı. Kitap kârı varlıklara ve özkaynağa göre de ölçer. Diğer bölümler bize aittir."
+  - slug: landed-cost
+    name: Landed Cost || Varış maliyeti
+    sub: fin-cost
+    def: "The full cost of a product when it reaches you: goods, freight, insurance, duty and handling. || Ürünün size ulaştığındaki tam maliyeti: mal bedeli, navlun, sigorta, vergi ve elleçleme."
+    operation: All costs of a shipment are collected and divided among the items by value, weight or volume. || Sevkiyatın tüm maliyetleri toplanır ve ürünlere değer, ağırlık ya da hacme göre dağıtılır.
+    principle: The cheapest unit price is not always the cheapest product. || En düşük birim fiyat her zaman en ucuz ürün değildir.
+    purpose: Compare near and far suppliers fairly. || Yakın ve uzak tedarikçileri adil karşılaştırmak.
+    example: "A toy costs 4.00 abroad plus 0.90 freight, 0.05 insurance and 0.40 duty: 5.35 landed. The local offer of 5.20 is cheaper. || Oyuncak yurt dışında 4,00'dır; 0,90 navlun, 0,05 sigorta ve 0,40 vergiyle varış maliyeti 5,35 olur. 5,20'lik yerli teklif daha ucuzdur."
+    pros:
+      - Honest price comparison || Dürüst fiyat kıyası
+    cons:
+      - Some costs arrive late and are estimated || Bazı maliyetler geç gelir ve tahmin edilir
+    sentence: Compare landed cost, not unit price. || Birim fiyatı değil varış maliyetini karşılaştırın.
+    syn:
+      - Total landed cost
+    ind:
+      - cross-industry
+    rel:
+      similar:
+        - total-cost-of-ownership
+      related:
+        - incoterms
+        - commodity-code
+        - transportation-cost
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Landed Cost' in the LogisticsInnovation glossary and 'Landed Cost' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Landed Cost' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Landed Cost' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: activity-based-costing
+    name: Activity-Based Costing || Faaliyet tabanlı maliyetleme
+    abbr: ABC
+    sub: fin-cost
+    def: A method that assigns overhead to products or customers by the activities they use. || Genel giderleri, ürün ya da müşterilerin kullandığı faaliyetlere göre dağıtan yöntem.
+    operation: Cost is first given to activities such as receiving or picking, then to customers by how often they use each. || Maliyet önce mal kabul ya da toplama gibi faaliyetlere, sonra kullanım sıklığına göre müşterilere dağıtılır.
+    principle: Work causes cost, not turnover. || Maliyeti ciro değil iş doğurur.
+    purpose: See which customers and products really earn money. || Hangi müşteri ve ürünün gerçekten kazandırdığını görmek.
+    example: Two customers buy for 100,000 each. One orders 10 pallets, the other 4,000 single pieces. Only this method shows the difference. || İki müşteri de 100.000'lik alır. Biri 10 palet, diğeri 4.000 tek parça sipariş eder. Farkı yalnızca bu yöntem gösterir.
+    pros:
+      - Fair prices for services || Hizmetlere adil fiyat
+    cons:
+      - Much data work || Çok veri işi
+    sentence: Activity-based costing changed our price list. || Faaliyet tabanlı maliyetleme fiyat listemizi değiştirdi.
+    ind:
+      - 3pl
+      - manufacturing
+      - cross-industry
+    rel:
+      related:
+        - cost-to-serve
+        - warehousing-cost
+        - profitability
+      confused:
+        - abc-analysis
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Activity-Based Costing' in the LogisticsInnovation glossary and 'Activity Based Costing (ABC)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Activity-Based Costing' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Activity Based Costing (ABC)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: fixed-cost
+    name: Fixed Cost || Sabit maliyet
+    sub: fin-cost
+    def: Cost that stays the same in the short run, however much work is done. || Kısa vadede yapılan iş miktarından bağımsız olarak aynı kalan maliyet.
+    operation: Rent, depreciation and basic software fees are typical examples. || Kira, amortisman ve temel yazılım ücretleri tipik örneklerdir.
+    principle: The total stays, but the cost per unit falls when volume grows. || Toplam değişmez, ancak hacim arttıkça birim maliyet düşer.
+    purpose: Understand how low volume can fall before the company loses money. || Şirket zarar etmeden hacmin ne kadar düşebileceğini anlamak.
+    example: Rent is 50,000 a month. At 10,000 orders it costs 5 per order, at 25,000 orders only 2. || Kira ayda 50.000'dir. 10.000 siparişte sipariş başına 5, 25.000 siparişte yalnızca 2 eder.
+    pros:
+      - Easy to plan || Planlaması kolay
+    cons:
+      - Must be paid in quiet months too || Sakin aylarda da ödenir
+    sentence: Rent is our largest fixed cost. || En büyük sabit maliyetimiz kiradır.
+    syn:
+      - Fixed costs
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - variable-cost
+      usedIn:
+        - warehouse-operations-process
+        - break-even-point
+      related:
+        - warehousing-cost
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Fixed costs' in the LogisticsInnovation glossary and 'Fixed Costs' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Fixed costs' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Fixed Costs' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: variable-cost
+    name: Variable Cost || Değişken maliyet
+    sub: fin-cost
+    def: Cost that rises and falls with the amount of work. || İş miktarıyla birlikte artan ve azalan maliyet.
+    operation: Cartons, parcel fees and hourly staff are typical in a warehouse. || Depoda koli, kargo ücreti ve saatlik çalışan tipik örneklerdir.
+    principle: The cost per unit stays roughly the same while the total moves. || Birim maliyet aşağı yukarı aynı kalır, toplam değişir.
+    purpose: Know what one more order really costs. || Bir sipariş daha almanın gerçek maliyetini bilmek.
+    example: Each order needs a carton for 0.60 and a parcel for 4.40. One hundred more orders add 500. || Her sipariş 0,60'lık koli ve 4,40'lık kargo ister. Yüz sipariş daha 500 ekler.
+    pros:
+      - Falls when sales fall || Satış düşünce düşer
+    cons:
+      - No saving per unit from volume alone || Yalnızca hacimle birim başına tasarruf olmaz
+    sentence: Packaging is a variable cost. || Ambalaj değişken bir maliyettir.
+    syn:
+      - Variable costs
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - fixed-cost
+      usedIn:
+        - outbound-logistics-process
+        - break-even-point
+      related:
+        - contribution-margin
+        - cost-per-order
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Variable Cost' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Variable Cost' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: break-even-point
+    name: Break-Even Point || Başabaş noktası
+    abbr: BEP
+    sub: fin-capital
+    def: The volume at which income equals cost, so there is neither profit nor loss. || Gelirin maliyete eşit olduğu, ne kâr ne zarar edilen hacim.
+    operation: Divide fixed cost by what each unit adds after its variable cost. || Sabit maliyet, birimin değişken maliyetten sonra bıraktığı tutara bölünür.
+    principle: Below it each unit reduces the loss. Above it each unit adds profit. || Altında her birim zararı azaltır, üstünde her birim kâr ekler.
+    purpose: Judge before the start whether a volume is realistic. || Başlamadan önce hacmin gerçekçi olup olmadığını değerlendirmek.
+    example: A new service has 60,000 fixed cost, a price of 20 and 8 variable cost per order. 60,000 ÷ 12 = 5,000 orders are needed. || Yeni hizmetin sabit maliyeti 60.000, fiyatı 20, sipariş başı değişken maliyeti 8'dir. 60.000 ÷ 12 = 5.000 sipariş gerekir.
+    pros:
+      - One clear number for a decision || Karar için tek açık rakam
+    cons:
+      - Assumes that price and cost stay constant || Fiyat ve maliyetin sabit kaldığını varsayar
+    sentence: We reach the break-even point in May. || Başabaş noktasına mayısta ulaşıyoruz.
+    syn:
+      - Break-even
+    ind:
+      - cross-industry
+    rel:
+      dependsOn:
+        - fixed-cost
+        - variable-cost
+      related:
+        - contribution-margin
+        - payback-period
+      usedIn:
+        - operational-excellence-process
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Break-Even Point', 'Break-Even Chart' in the 2013 glossary shared by CSCMP. The formula was not compared. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Break-Even Point', 'Break-Even Chart' maddeleri ile karşılaştırıldı. Formül karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: net-present-value
+    name: Net Present Value || Net bugünkü değer
+    abbr: NPV
+    sub: fin-capital
+    def: The value today of all future cash flows of a project, less what it costs. || Bir projenin gelecekteki tüm nakit akışlarının bugünkü değerinden maliyetinin çıkarılmış hâli.
+    operation: Each future amount is reduced by an interest rate for every year of waiting, then all are added up. || Gelecekteki her tutar, beklenen her yıl için faiz oranıyla azaltılır ve hepsi toplanır.
+    principle: Money today is worth more than the same amount later. || Bugünkü para, aynı miktarın gelecekteki hâlinden değerlidir.
+    purpose: Compare investments that pay back at different times. || Farklı zamanlarda geri dönen yatırımları karşılaştırmak.
+    example: An investment of 100 brings 121 in two years. At 10 percent that is 121 ÷ 1.21 = 100 today, so the net present value is zero. || 100'lük yatırım iki yılda 121 getirir. Yüzde 10'la bu bugün 121 ÷ 1,21 = 100 eder; net bugünkü değer sıfırdır.
+    pros:
+      - Takes time and the whole life into account || Zamanı ve tüm ömrü hesaba katar
+    cons:
+      - The chosen rate strongly changes the result || Seçilen oran sonucu çok değiştirir
+    sentence: The project has a positive net present value. || Projenin net bugünkü değeri pozitif.
+    ind:
+      - cross-industry
+    rel:
+      similar:
+        - internal-rate-of-return
+      related:
+        - payback-period
+        - return-on-investment
+      usedIn:
+        - wms-implementation-process
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Net Present Value (NPV)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Net Present Value (NPV)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: internal-rate-of-return
+    name: Internal Rate of Return || İç verim oranı
+    abbr: IRR
+    sub: fin-capital
+    def: The interest rate at which the net present value of an investment is exactly zero. || Bir yatırımın net bugünkü değerinin tam sıfır olduğu faiz oranı.
+    operation: Software tries rates until the value reaches zero, and the result is compared with the required rate. || Yazılım değer sıfıra inene kadar oran dener; sonuç istenen getiriyle karşılaştırılır.
+    principle: A project is attractive when its rate is above the cost of the money used. || Oranı, kullanılan paranın maliyetinden yüksekse proje çekicidir.
+    purpose: Express the yield of an investment as one percentage. || Yatırımın getirisini tek bir yüzdeyle anlatmak.
+    example: 100 invested today returns 110 in one year. The internal rate of return is 10 percent, and a loan at 12 percent makes the project a loss. || Bugün yatırılan 100 bir yılda 110 getirir. İç verim oranı yüzde 10'dur; yüzde 12'lik krediyle proje zarar eder.
+    pros:
+      - Easy to compare with a loan rate || Kredi faiziyle kolayca kıyaslanır
+    cons:
+      - Ignores the size of the project || Projenin büyüklüğünü göstermez
+    sentence: The sorter has an internal rate of return of 18 percent. || Ayrıştırma sisteminin iç verim oranı yüzde 18.
+    ind:
+      - cross-industry
+    rel:
+      similar:
+        - net-present-value
+      related:
+        - return-on-investment
+        - payback-period
+      usedIn:
+        - wms-implementation-process
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Internal rate of return (logistics investment)' in the LogisticsInnovation glossary and 'Internal Rate of Return (IRR)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Internal rate of return (logistics investment)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Internal Rate of Return (IRR)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: cost-of-goods-sold
+    name: Cost of Goods Sold || Satılan malın maliyeti
+    abbr: COGS
+    sub: fin-cost
+    def: "The direct cost of the goods sold in a period: material, direct labour and assigned production overhead. || Bir dönemde satılan malın doğrudan maliyeti: malzeme, doğrudan işçilik ve payına düşen üretim gideri."
+    operation: For a retailer it is opening stock plus purchases minus closing stock. || Perakendecide başlangıç stoku artı alımlar eksi dönem sonu stokudur.
+    principle: Only sold goods count. Goods still in stock are not yet a cost of the period. || Yalnızca satılan mal sayılır. Stokta duran mal henüz dönem gideri değildir.
+    purpose: Show what remains from sales after paying for the goods. || Malın bedeli ödendikten sonra satıştan ne kaldığını göstermek.
+    example: Opening stock 200,000, purchases 700,000 and closing stock 150,000 give a cost of goods sold of 750,000. || Başlangıç stoku 200.000, alımlar 700.000, dönem sonu stoku 150.000 ise satılan malın maliyeti 750.000'dir.
+    pros:
+      - Base for margin and turnover || Marj ve devir hızının temeli
+    cons:
+      - Depends on the stock valuation method || Stok değerleme yöntemine bağlıdır
+    sentence: Cost of goods sold rose faster than sales. || Satılan malın maliyeti satıştan hızlı arttı.
+    ind:
+      - cross-industry
+    rel:
+      usedIn:
+        - inventory-turnover
+        - gross-margin
+        - cash-conversion-cycle
+      related:
+        - holding-cost
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Cost of Goods Sold (COGS)' in the 2013 glossary shared by CSCMP. The retail formula was not compared. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Cost of Goods Sold (COGS)' maddesi ile karşılaştırıldı. Perakende formülü karşılaştırılmadı. Diğer bölümler bize aittir."

@@ -603,3 +603,59 @@ items:
     verified:
       date: "2027-01-02"
       note: "Judging by several measures instead of one compared with section 15.1 of the textbook Warehouse & Distribution Science, which covers warehouses, not people. The other sections are our own. || Tek ölçü yerine birkaç ölçüyle değerlendirme, Warehouse & Distribution Science ders kitabının 15.1 bölümüyle karşılaştırıldı. Kitap kişileri değil depoları ele alır. Diğer bölümler bize aittir."
+  - slug: andon
+    name: Andon || Andon uyarı sistemi
+    sub: opx-flow
+    def: Lights, sounds or boards at the workplace that report a problem at once and call for help. || Sorunu hemen bildiren ve yardım çağıran, iş yerindeki ışık, ses ya da panolar.
+    operation: A worker presses a button or pulls a cord, a light goes on, and the team leader comes within an agreed time. || Çalışan düğmeye basar ya da ipi çeker, ışık yanar, ekip lideri kararlaştırılan sürede gelir.
+    principle: Showing a problem must be welcome, or nobody will press the button. || Sorunu göstermek hoş karşılanmalıdır; yoksa kimse düğmeye basmaz.
+    purpose: Solve problems where and when they appear. || Sorunu ortaya çıktığı yerde ve anda çözmek.
+    example: Packing runs out of small cartons. A yellow light brings new ones in three minutes, and nobody leaves the table. || Paketlemede küçük koli biter. Sarı ışık üç dakikada yenisini getirir, kimse masadan ayrılmaz.
+    pros:
+      - Fast help || Hızlı yardım
+    cons:
+      - Loses its value if nobody reacts || Kimse tepki vermezse değerini yitirir
+    sentence: Press the andon button if a label is missing. || Etiket eksikse andon düğmesine basın.
+    ind:
+      - manufacturing
+      - 3pl
+    rel:
+      partOf:
+        - visual-management
+      related:
+        - poka-yoke
+        - exception-management
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Andon' in the LogisticsInnovation glossary and 'Andon' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Andon' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Andon' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: one-piece-flow
+    name: One-Piece Flow || Tek parça akışı
+    abbr: OPF
+    sub: opx-flow
+    def: Each piece goes straight to the next step after work on it, instead of waiting for a batch. || Her parçanın, parti dolmasını beklemeden işi biter bitmez sonraki adıma geçmesi.
+    operation: Steps stand close together and work at the same speed. || Adımlar birbirine yakındır ve aynı hızda çalışır.
+    principle: Less waiting means a shorter time and faster notice of errors. || Daha az bekleme, daha kısa süre ve hataların daha çabuk fark edilmesi demektir.
+    purpose: Make work flow without piles between steps. || Adımlar arasında yığılma olmadan işi akıtmak.
+    example: Three steps take one minute each. In batches of 10 the first finished piece appears after 21 minutes, in one-piece flow after 3. || Üç adımın her biri bir dakika sürer. 10'luk partide ilk bitmiş parça 21. dakikada, tek parça akışında 3. dakikada çıkar.
+    pros:
+      - Errors show at once || Hatalar hemen görünür
+    cons:
+      - One stopped step stops all || Duran tek adım hepsini durdurur
+    sentence: Gift packing works in one-piece flow. || Hediye paketleme tek parça akışıyla çalışıyor.
+    ind:
+      - manufacturing
+      - ecommerce
+    rel:
+      related:
+        - batch-picking
+        - takt-time
+        - work-in-process
+        - lean-management
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'One-Piece Flow' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'One-Piece Flow' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

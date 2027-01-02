@@ -37,3 +37,47 @@
 - {"abbr": "DC", "means": "Direct Current || Doğru akım", "sector": "Electrical || Elektrik"}
 - {"abbr": "CC", "means": "Cycle Counting || Döngüsel sayım", "sector": "Warehousing || Depoculuk", "term": "cycle-counting"}
 - {"abbr": "FLT", "means": "Forklift Truck || Forklift", "sector": "Warehousing || Depoculuk", "term": "forklift-truck"}
+- {"abbr": "LC", "means": "Letter of Credit || Akreditif", "sector": "Logistics || Lojistik", "term": "letter-of-credit"}
+- {"abbr": "CO", "means": "Certificate of Origin || Menşe şahadetnamesi", "sector": "Logistics || Lojistik", "term": "certificate-of-origin"}
+- {"abbr": "AWB", "means": "Air Waybill || Hava konşimentosu", "sector": "Logistics || Lojistik", "term": "air-waybill"}
+- {"abbr": "EXW", "means": "Ex Works || İş yerinde teslim", "sector": "Logistics || Lojistik", "term": "ex-works"}
+- {"abbr": "FCA", "means": "Free Carrier || Taşıyıcıya teslim", "sector": "Logistics || Lojistik", "term": "free-carrier"}
+- {"abbr": "FOB", "means": "Free on Board || Gemi bordasında teslim", "sector": "Logistics || Lojistik", "term": "free-on-board"}
+- {"abbr": "CIF", "means": "Cost, Insurance and Freight || Masraf, sigorta ve navlun", "sector": "Logistics || Lojistik", "term": "cost-insurance-freight"}
+- {"abbr": "DDP", "means": "Delivered Duty Paid || Gümrük vergileri ödenmiş teslim", "sector": "Logistics || Lojistik", "term": "delivered-duty-paid"}
+- {"abbr": "DG", "means": "Dangerous Goods || Tehlikeli madde", "sector": "Logistics || Lojistik", "term": "dangerous-goods"}
+- {"abbr": "NVOCC", "means": "Non-Vessel Operating Common Carrier || Gemisi olmayan taşıyıcı", "sector": "Logistics || Lojistik", "term": "nvocc"}
+- {"abbr": "TEU", "means": "Twenty-foot Equivalent Unit || Yirmi ayaklık konteyner birimi", "sector": "Logistics || Lojistik", "term": "teu"}
+- {"abbr": "DSD", "means": "Direct Store Delivery || Mağazaya doğrudan teslimat", "sector": "Retail || Perakende", "term": "direct-store-delivery"}
+- {"abbr": "MTS", "means": "Make-to-Stock || Stoka üretim", "sector": "Supply chain planning || Tedarik zinciri planlama", "term": "make-to-stock"}
+- {"abbr": "MTO", "means": "Make-to-Order || Siparişe üretim", "sector": "Supply chain planning || Tedarik zinciri planlama", "term": "make-to-order"}
+- {"abbr": "ATO", "means": "Assemble-to-Order || Siparişe montaj", "sector": "Supply chain planning || Tedarik zinciri planlama", "term": "assemble-to-order"}
+- {"abbr": "CODP", "means": "Decoupling Point || Ayrışma noktası", "sector": "Supply chain planning || Tedarik zinciri planlama", "term": "decoupling-point"}
+- {"abbr": "APS", "means": "Advanced Planning and Scheduling || İleri planlama ve çizelgeleme", "sector": "Information technology || Bilgi teknolojileri", "term": "aps"}
+- {"abbr": "CPFR", "means": "Collaborative Planning, Forecasting and Replenishment || Ortak planlama, tahmin ve ikmal", "sector": "Supply chain planning || Tedarik zinciri planlama", "term": "cpfr"}
+- {"abbr": "BCP", "means": "Business Continuity Plan || İş sürekliliği planı", "sector": "Supply chain planning || Tedarik zinciri planlama", "term": "business-continuity-plan"}
+- {"abbr": "WIP", "means": "Work in Process || Süreç içi stok", "sector": "Warehousing || Depoculuk", "term": "work-in-process"}
+- {"abbr": "SN", "means": "Serial Number || Seri numarası", "sector": "Warehousing || Depoculuk", "term": "serial-number"}
+- {"abbr": "VMI", "means": "Vendor Managed Inventory || Tedarikçi yönetimli stok", "sector": "Inventory planning || Stok planlama", "term": "vendor-managed-inventory"}
+- {"abbr": "ATP", "means": "Available to Promise || Söz verilebilir stok", "sector": "Inventory planning || Stok planlama", "term": "available-to-promise"}
+- {"abbr": "PTL", "means": "Pick-to-Light || Işıkla toplama", "sector": "Warehousing || Depoculuk", "term": "pick-to-light"}
+- {"abbr": "GTP", "means": "Goods-to-Person || Ürünün çalışana gelmesi", "sector": "Warehousing || Depoculuk", "term": "goods-to-person"}
+- {"abbr": "VA", "means": "Value Analysis || Değer analizi", "sector": "Procurement || Satın alma", "term": "value-analysis"}
+- {"abbr": "ASL", "means": "Approved Supplier List || Onaylı tedarikçi listesi", "sector": "Procurement || Satın alma", "term": "approved-supplier-list"}
+- {"abbr": "ABC", "means": "Activity-Based Costing || Faaliyet tabanlı maliyetleme", "sector": "Finance || Finans", "term": "activity-based-costing"}
+- {"abbr": "BEP", "means": "Break-Even Point || Başabaş noktası", "sector": "Finance || Finans", "term": "break-even-point"}
+- {"abbr": "NPV", "means": "Net Present Value || Net bugünkü değer", "sector": "Finance || Finans", "term": "net-present-value"}
+- {"abbr": "IRR", "means": "Internal Rate of Return || İç verim oranı", "sector": "Finance || Finans", "term": "internal-rate-of-return"}
+- {"abbr": "COGS", "means": "Cost of Goods Sold || Satılan malın maliyeti", "sector": "Finance || Finans", "term": "cost-of-goods-sold"}
+- {"abbr": "AQL", "means": "Acceptable Quality Level || Kabul edilebilir kalite düzeyi", "sector": "Quality || Kalite", "term": "acceptable-quality-level"}
+- {"abbr": "COA", "means": "Certificate of Analysis || Analiz sertifikası", "sector": "Quality || Kalite", "term": "certificate-of-analysis"}
+- {"abbr": "FMEA", "means": "Failure Mode and Effects Analysis || Hata türü ve etkileri analizi", "sector": "Quality || Kalite", "term": "fmea"}
+- {"abbr": "OPF", "means": "One-Piece Flow || Tek parça akışı", "sector": "Lean || Yalın", "term": "one-piece-flow"}
+- {"abbr": "GLN", "means": "Global Location Number || Küresel lokasyon numarası", "sector": "Information technology || Bilgi teknolojileri", "term": "gln"}
+- {"abbr": "EPC", "means": "Electronic Product Code || Elektronik ürün kodu", "sector": "Information technology || Bilgi teknolojileri", "term": "epc"}
+- {"abbr": "DWH", "means": "Data Warehouse || Veri ambarı", "sector": "Information technology || Bilgi teknolojileri", "term": "data-warehouse"}
+- {"abbr": "WBS", "means": "Work Breakdown Structure || İş kırılım yapısı", "sector": "Project management || Proje yönetimi", "term": "work-breakdown-structure"}
+- {"abbr": "ABC", "means": "ABC Analysis || ABC analizi", "sector": "Inventory planning || Stok planlama", "term": "abc-analysis"}
+- {"abbr": "EPC", "means": "Engineering, Procurement and Construction || Mühendislik, tedarik ve inşaat", "sector": "Construction || İnşaat"}
+- {"abbr": "VA", "means": "Value Added || Katma değer", "sector": "Lean || Yalın"}
+- {"abbr": "RACI", "means": "Responsible, Accountable, Consulted, Informed || Yapan, hesap veren, danışılan, bilgilendirilen", "sector": "Project management || Proje yönetimi", "term": "responsibility-matrix"}

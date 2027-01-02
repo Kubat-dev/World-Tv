@@ -375,9 +375,6 @@ items:
       - manufacturing
       - retail
       - ecommerce
-    syn:
-      - Direct store delivery
-      - Drop shipping
     rel:
       opposite:
         - consolidation
@@ -1337,3 +1334,531 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with the CIPS glossary and the US Federal Highway Administration freight glossary. The other sections are our own. || Tanım, CIPS sözlüğü ve ABD Federal Karayolu İdaresi (FHWA) taşımacılık sözlüğü ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: letter-of-credit
+    name: Letter of Credit || Akreditif
+    abbr: LC
+    sub: log-docs
+    def: A bank's promise to pay the seller once the agreed documents are presented on time. || Bankanın, üzerinde anlaşılan belgeler zamanında sunulduğunda satıcıya ödeme yapma taahhüdü.
+    operation: The buyer's bank opens it, the seller ships the goods and hands in the documents, and the bank checks them and pays. || Alıcının bankası akreditifi açar, satıcı malı yükleyip belgeleri verir, banka belgeleri inceleyip öder.
+    principle: The bank checks papers, not goods. A small difference in a document can stop the payment. || Banka malı değil belgeyi inceler. Belgedeki küçük bir fark ödemeyi durdurabilir.
+    purpose: Let two companies trade when neither wants to take the first risk. || İki tarafın da ilk riski almak istemediği durumda ticareti mümkün kılmak.
+    example: The credit asks for shipment by 30 June. The bill of lading shows 2 July, so the bank reports a discrepancy and holds the payment. || Akreditif 30 Haziran'a kadar yükleme ister. Konşimentoda 2 Temmuz yazar; banka rezerv bildirip ödemeyi bekletir.
+    pros:
+      - The seller relies on a bank, not only on the buyer || Satıcı yalnızca alıcıya değil bankaya güvenir
+    cons:
+      - Bank fees and strict paperwork || Banka masrafı ve katı belge düzeni
+    sentence: The letter of credit expires on Friday. || Akreditifin süresi cuma günü doluyor.
+    syn:
+      - Documentary credit
+      - L/C
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - commercial-invoice
+        - bill-of-lading
+      usedIn:
+        - import-process
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Letter of credit' in the LogisticsInnovation glossary and 'Letter of Credit' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Letter of credit' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Letter of Credit' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: commercial-invoice
+    name: Commercial Invoice || Ticari fatura
+    sub: log-docs
+    def: The seller's invoice for a cross-border sale. It asks for payment and gives customs the value of the goods. || Satıcının sınır ötesi satış için düzenlediği fatura. Ödemeyi talep eder ve gümrüğe malın değerini bildirir.
+    operation: It names buyer and seller, describes the goods and states quantity, price, currency and often the delivery term. || Alıcı ile satıcıyı, malın tanımını, miktarı, fiyatı, para birimini ve çoğu zaman teslim şeklini gösterir.
+    principle: Its figures must agree with the packing list and the transport document. || Rakamları çeki listesi ve taşıma belgesiyle uyuşmalıdır.
+    purpose: Support payment, customs declaration and import tax with one document. || Ödemeyi, gümrük beyanını ve ithalat vergisini tek belgeyle desteklemek.
+    example: The invoice says 500 cartons and the packing list 480. Customs asks for an explanation and the container waits two days. || Faturada 500, çeki listesinde 480 koli yazar. Gümrük açıklama ister, konteyner iki gün bekler.
+    pros:
+      - One reference for bank, customs and buyer || Banka, gümrük ve alıcı için tek dayanak
+    cons:
+      - A vague product description causes customs questions || Belirsiz ürün tanımı gümrükte soru doğurur
+    sentence: Please send the commercial invoice before the ship arrives. || Lütfen gemi varmadan ticari faturayı gönderin.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - customs-clearance
+        - packing-list
+      confused:
+        - proforma-invoice
+      usedIn:
+        - import-process
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Commercial invoice' in the LogisticsInnovation glossary and 'Commercial Invoice' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Commercial invoice' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Commercial Invoice' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: proforma-invoice
+    name: Proforma Invoice || Proforma fatura
+    sub: log-docs
+    def: A document sent before shipment that shows goods, quantity and value like an invoice but does not demand payment. || Yükleme öncesinde gönderilen, malı, miktarı ve değeri fatura gibi gösteren ama ödeme talep etmeyen belge.
+    operation: The buyer uses it to approve the offer, to open a letter of credit or to ask for an import permit. || Alıcı bu belgeyle teklifi onaylar, akreditif açtırır ya da ithalat izni ister.
+    principle: It gives the details before the sale is final. The commercial invoice replaces it later. || Satış kesinleşmeden ayrıntıları verir. Sonrasında yerini ticari fatura alır.
+    purpose: Let the buyer prepare money and permits in advance. || Alıcının parayı ve izinleri önceden hazırlamasını sağlamak.
+    example: A buyer takes the proforma for 20,000 euros to the bank, and the letter of credit is opened with the same figures. || Alıcı 20.000 avroluk proformayı bankaya götürür, akreditif aynı rakamlarla açılır.
+    pros:
+      - Errors are found before goods move || Hatalar mal yola çıkmadan bulunur
+    cons:
+      - May be booked as a real invoice by mistake || Yanlışlıkla gerçek fatura gibi kaydedilebilir
+    sentence: The bank wants to see the proforma invoice first. || Banka önce proforma faturayı görmek istiyor.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - commercial-invoice
+      related:
+        - letter-of-credit
+        - purchase-order
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Proforma invoice' in the LogisticsInnovation glossary and 'Pro-Forma Invoice' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Proforma invoice' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Pro-Forma Invoice' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: packing-list
+    name: Packing List || Çeki listesi
+    sub: log-docs
+    def: A shipping document that lists what is in each package, with markings, sizes and weights but no prices. || Her kolide ne olduğunu işaret, ölçü ve ağırlıkla gösteren, fiyat içermeyen sevk belgesi.
+    operation: The shipper prepares it while packing. The receiver compares the delivery with it. || Gönderici paketleme sırasında hazırlar. Alıcı gelen malı bununla karşılaştırır.
+    principle: It follows the packages, so a checker can find one item without opening everything. || Koli düzenini izler; kontrol eden kişi her şeyi açmadan tek bir ürünü bulabilir.
+    purpose: Help the receiver, the carrier and customs check a shipment quickly. || Alıcının, taşıyıcının ve gümrüğün sevkiyatı hızla kontrol etmesini sağlamak.
+    example: Customs wants to see one machine part. The packing list shows carton 14, and only that carton is opened. || Gümrük tek bir makine parçasını görmek ister. Çeki listesi 14 numaralı koliyi gösterir ve yalnızca o koli açılır.
+    pros:
+      - Faster checks at receiving and customs || Mal kabulde ve gümrükte daha hızlı kontrol
+    cons:
+      - Useless if packed goods change afterwards || Paket içeriği sonradan değişirse işe yaramaz
+    sentence: The packing list shows 12 pallets. || Çeki listesinde 12 palet görünüyor.
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - commercial-invoice
+        - advance-shipping-notice
+      usedIn:
+        - receiving
+        - packing
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Packing list' in the LogisticsInnovation glossary and 'Packing List' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Packing list' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Packing List' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: certificate-of-origin
+    name: Certificate of Origin || Menşe şahadetnamesi
+    abbr: CO
+    sub: log-docs
+    def: A document that certifies in which country a product was made. || Ürünün hangi ülkede üretildiğini belgeleyen evrak.
+    operation: The exporter applies to an authorised body with proof of production, and the buyer presents the certificate to customs. || İhracatçı üretim kanıtıyla yetkili kuruma başvurur, alıcı belgeyi gümrüğe sunar.
+    principle: Origin is where goods were made, not where they were shipped from. || Menşe, malın gönderildiği değil üretildiği yerdir.
+    purpose: Let the importing country apply its trade rules and statistics. || İthalatçı ülkenin ticaret kurallarını ve istatistiğini uygulamasını sağlamak.
+    example: Shirts made in one country are shipped from a warehouse in another. The certificate still names the country of production. || Bir ülkede üretilen gömlekler başka ülkedeki depodan gönderilir. Belgede yine üretim ülkesi yazar.
+    pros:
+      - Clear basis for trade rules || Ticaret kuralları için açık dayanak
+    cons:
+      - A missing paper can hold the shipment || Eksik belge sevkiyatı durdurabilir
+    sentence: Ask the supplier for a certificate of origin. || Tedarikçiden menşe şahadetnamesi isteyin.
+    syn:
+      - Menşe belgesi
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - customs-clearance
+        - commodity-code
+      usedIn:
+        - import-process
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Certificate of origin' in the LogisticsInnovation glossary and 'Certificate of Origin' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Certificate of origin' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Certificate of Origin' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: commodity-code
+    name: Commodity Code || Gümrük tarife kodu
+    sub: log-docs
+    def: A number that classifies a product under a customs tariff. || Ürünü gümrük tarifesine göre sınıflandıran numara.
+    operation: The importer finds the code from material, use and design, and the code then decides duty and controls. || İthalatçı malzeme, kullanım ve yapıya göre kodu bulur; vergi ve kontroller bu koda göre belirlenir.
+    principle: Countries share the first digits of an international system and add their own digits for detail. || Ülkeler uluslararası sistemin ilk hanelerini paylaşır, ayrıntı için kendi hanelerini ekler.
+    purpose: Give everyone in international trade the same name for the same product. || Uluslararası ticarette aynı ürüne herkesin aynı adı vermesini sağlamak.
+    example: A cable is declared under the code of a whole device. Duty is paid at the wrong rate and must be corrected later. || Bir kablo bütün cihazın koduyla beyan edilir. Vergi yanlış orandan ödenir ve sonra düzeltilir.
+    pros:
+      - Duty can be calculated before buying || Vergi satın almadan önce hesaplanabilir
+    cons:
+      - Classification needs expert knowledge || Sınıflandırma uzmanlık ister
+    sentence: Store the commodity code in the item master. || Gümrük tarife kodunu ürün ana verisinde tutun.
+    syn:
+      - HS code
+      - Harmonized code
+      - Customs tariff number
+      - GTİP
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - customs-clearance
+        - certificate-of-origin
+        - landed-cost
+      dependsOn:
+        - master-data
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Commodity code (customs tariff)' in the LogisticsInnovation glossary and 'Harmonized Code' in the 2013 glossary shared by CSCMP. The use of shared first digits was not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Commodity code (customs tariff)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Harmonized Code' maddesi ile karşılaştırıldı. İlk hanelerin ortak olması karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: air-waybill
+    name: Air Waybill || Hava konşimentosu
+    abbr: AWB
+    sub: log-docs
+    def: The transport document for air freight. It is a receipt for the goods and proof of the contract of carriage. || Hava taşımacılığının taşıma belgesi. Malın teslim alındığını ve taşıma sözleşmesini gösterir.
+    operation: The carrier or its agent issues it at handover, and its number is used to follow the shipment. || Taşıyıcı ya da acentesi teslimde düzenler; sevkiyat bu numarayla izlenir.
+    principle: Acceptance obliges the carrier to bring the goods to the named airport. || Kabul, taşıyıcıyı malı belirtilen havalimanına götürmekle yükümlü kılar.
+    purpose: Give sender, airline and receiver one common record. || Gönderici, havayolu ve alıcıya ortak bir kayıt vermek.
+    example: A vaccine shipment is delayed. With the waybill number the receiver sees that it is still at the transfer airport and prepares a later cold vehicle. || Aşı sevkiyatı gecikir. Alıcı belge numarasıyla malın aktarma havalimanında olduğunu görür ve soğutmalı aracı ileri saate alır.
+    pros:
+      - One number for the whole journey || Tüm yolculuk için tek numara
+    cons:
+      - A wrong address is hard to change in transit || Yanlış adres yolda zor düzeltilir
+    sentence: The air waybill number is on the label. || Hava konşimentosu numarası etikette yazıyor.
+    ind:
+      - aviation
+      - pharma
+      - electronics
+    rel:
+      similar:
+        - bill-of-lading
+      related:
+        - shipment
+        - freight-forwarder
+      usedIn:
+        - transportation-process
+      measuredBy:
+        - on-time-delivery
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Air waybill (AWB)' in the LogisticsInnovation glossary and 'Air Waybill (AWB)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Air waybill (AWB)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Air Waybill (AWB)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: ex-works
+    name: Ex Works || İş yerinde teslim
+    abbr: EXW
+    sub: log-freight
+    def: An Incoterms rule where the seller only makes the goods available at its own or another named place. The buyer carries all further cost and risk. || Satıcının malı yalnızca kendi yerinde ya da belirtilen yerde hazır ettiği Incoterms kuralı. Sonraki tüm maliyet ve risk alıcıdadır.
+    operation: The buyer sends a vehicle and arranges transport, insurance and customs on both sides. || Alıcı aracı gönderir; taşımayı, sigortayı ve iki taraftaki gümrüğü düzenler.
+    principle: It is the lightest duty a seller can have. || Satıcının üstlenebileceği en hafif yükümlülüktür.
+    purpose: Suit buyers who want to control the whole transport. || Tüm taşımayı kendisi yönetmek isteyen alıcıya uymak.
+    example: A retailer buys from ten small makers in one town and collects everything with its own truck under EXW. || Bir perakendeci aynı ilçedeki on küçük üreticiden alır ve hepsini EXW ile kendi aracıyla toplar.
+    pros:
+      - The buyer sees and controls freight cost || Alıcı navlunu görür ve yönetir
+    cons:
+      - The buyer must handle export formalities in a foreign country || Alıcı yabancı ülkede ihracat işlemini üstlenir
+    sentence: The price is EXW Bursa. || Fiyat EXW Bursa'dır.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - incoterms
+      opposite:
+        - delivered-duty-paid
+      related:
+        - free-carrier
+      usedIn:
+        - import-process
+      measuredBy:
+        - supply-chain-cost-ratio
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'EXW (Ex Works)' in the LogisticsInnovation glossary and 'Ex Works (EXW)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'EXW (Ex Works)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Ex Works (EXW)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: free-carrier
+    name: Free Carrier || Taşıyıcıya teslim
+    abbr: FCA
+    sub: log-freight
+    def: An Incoterms rule where the seller hands the goods over to the carrier chosen by the buyer at a named place. || Satıcının malı, alıcının seçtiği taşıyıcıya belirtilen yerde teslim ettiği Incoterms kuralı.
+    operation: The seller brings or loads the goods as agreed, and the buyer pays the main transport. || Satıcı malı anlaşıldığı gibi getirir ya da yükler; ana taşımayı alıcı öder.
+    principle: The duty of the seller ends at the handover, so the exact place must be written down. || Satıcının görevi teslimle biter; bu yüzden yer açıkça yazılmalıdır.
+    purpose: Share the work clearly when the buyer books the main transport. || Ana taşımayı alıcı ayarladığında işi açıkça paylaştırmak.
+    example: Machines are handed over at a forwarder's terminal near the factory. A crane accident there one hour later is the buyer's risk. || Makineler fabrikaya yakın nakliyeci terminalinde teslim edilir. Bir saat sonraki vinç kazası alıcının riskidir.
+    pros:
+      - Works for every mode of transport || Her taşıma moduna uyar
+    cons:
+      - Disputes when the place is described loosely || Yer belirsiz yazılırsa anlaşmazlık çıkar
+    sentence: We deliver FCA at the forwarder's terminal. || Nakliyecinin terminalinde FCA teslim ediyoruz.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - incoterms
+      related:
+        - ex-works
+        - free-on-board
+      usedIn:
+        - import-process
+      measuredBy:
+        - supply-chain-cost-ratio
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'FCA (Free Carrier)' in the LogisticsInnovation glossary and 'Free Carrier (FCA)' in the 2013 glossary shared by CSCMP. The moment when risk passes was not compared in detail. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'FCA (Free Carrier)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Free Carrier (FCA)' maddesi ile karşılaştırıldı. Riskin geçtiği an ayrıntılı karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: free-on-board
+    name: Free on Board || Gemi bordasında teslim
+    abbr: FOB
+    sub: log-freight
+    def: An Incoterms rule for sea freight where the seller is responsible until the goods are loaded on the ship at the named port. || Satıcının, mal belirtilen limanda gemiye yüklenene kadar sorumlu olduğu deniz taşımacılığı Incoterms kuralı.
+    operation: The seller brings the goods to the port and clears them for export. The buyer books and pays the ship. || Satıcı malı limana getirir ve ihracat işlemini yapar. Gemiyi alıcı ayarlar ve öder.
+    principle: In the United States the same letters are also used in domestic trade to show where title passes, so name the Incoterms edition. || ABD'de aynı harfler iç ticarette mülkiyetin nerede geçtiğini anlatmak için de kullanılır; bu yüzden Incoterms yılını yazın.
+    purpose: Give the buyer control of the sea freight while the seller handles the home country. || Satıcı kendi ülkesindeki işleri yaparken deniz navlununun yönetimini alıcıya bırakmak.
+    example: An importer with a yearly contract at a shipping line buys FOB, because its own freight rate is lower. || Armatörle yıllık sözleşmesi olan ithalatçı FOB alır; çünkü kendi navlunu daha düşüktür.
+    pros:
+      - The buyer can use its own freight contract || Alıcı kendi navlun sözleşmesini kullanabilir
+    cons:
+      - Often used wrongly for containers and road || Konteyner ve karayolunda sıkça yanlış kullanılır
+    sentence: The quote is FOB Izmir. || Teklif FOB İzmir'dir.
+    ind:
+      - maritime
+      - cross-industry
+    rel:
+      partOf:
+        - incoterms
+      related:
+        - free-carrier
+        - cost-insurance-freight
+      usedIn:
+        - import-process
+      measuredBy:
+        - supply-chain-cost-ratio
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'FOB (Free on Board)' in the LogisticsInnovation glossary and 'Free on Board (FOB)' in the 2013 glossary shared by CSCMP. The CSCMP entry describes only the US use, where the term shows where title passes. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'FOB (Free on Board)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Free on Board (FOB)' maddesi ile karşılaştırıldı. CSCMP maddesi yalnızca mülkiyetin geçtiği yeri gösteren ABD kullanımını anlatır. Diğer bölümler bize aittir."
+  - slug: cost-insurance-freight
+    name: Cost, Insurance and Freight || Masraf, sigorta ve navlun
+    abbr: CIF
+    sub: log-freight
+    def: An Incoterms rule for sea freight where the seller pays cost, insurance and freight up to the port of destination. || Satıcının varış limanına kadar mal bedelini, sigortayı ve navlunu karşıladığı deniz taşımacılığı Incoterms kuralı.
+    operation: The seller books the ship and the insurance. The buyer takes over at the port, with unloading, duty and inland transport as agreed. || Gemiyi ve sigortayı satıcı ayarlar. Alıcı limanda devralır; boşaltma, vergi ve iç taşıma anlaşmaya göre ona aittir.
+    principle: Paying the freight and carrying the risk are two different things, so read both in the rule. || Navlunu ödemek ile riski taşımak aynı şey değildir; kuralda ikisini de okuyun.
+    purpose: Offer the buyer a price that already includes the sea journey. || Alıcıya deniz yolculuğunu içeren bir fiyat sunmak.
+    example: "Two offers for coffee are compared: 3.10 FOB and 3.40 CIF. Only after adding freight and insurance to the first can they be compared. || İki kahve teklifi karşılaştırılır: 3,10 FOB ve 3,40 CIF. İlkine navlun ve sigorta eklenmeden kıyas yapılamaz."
+    pros:
+      - Simple for a buyer without freight knowledge || Navlun bilgisi olmayan alıcı için kolay
+    cons:
+      - The buyer cannot see the real freight cost || Alıcı gerçek navlunu göremez
+    sentence: The goods were bought CIF Mersin. || Mal CIF Mersin alındı.
+    ind:
+      - maritime
+      - cross-industry
+    rel:
+      partOf:
+        - incoterms
+      related:
+        - free-on-board
+        - landed-cost
+      usedIn:
+        - import-process
+      measuredBy:
+        - supply-chain-cost-ratio
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'CIF (Cost, Insurance and Freight)' in the LogisticsInnovation glossary and 'Cost, Insurance, Freight (CIF)' in the 2013 glossary shared by CSCMP. The point where risk passes was not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'CIF (Cost, Insurance and Freight)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Cost, Insurance, Freight (CIF)' maddesi ile karşılaştırıldı. Riskin geçtiği nokta karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: delivered-duty-paid
+    name: Delivered Duty Paid || Gümrük vergileri ödenmiş teslim
+    abbr: DDP
+    sub: log-freight
+    def: An Incoterms rule where the seller bears all cost and risk up to the destination, import duty included. || Satıcının, ithalat vergisi dâhil varış yerine kadar tüm maliyet ve riski üstlendiği Incoterms kuralı.
+    operation: The seller arranges transport, export, import and delivery. The buyer receives and unloads. || Satıcı taşıma, ihracat, ithalat ve teslimatı düzenler. Alıcı teslim alır ve boşaltır.
+    principle: It is the heaviest duty a seller can have. || Satıcının üstlenebileceği en ağır yükümlülüktür.
+    purpose: Make buying abroad as easy as buying at home. || Yurt dışından almayı yurt içinden almak kadar kolaylaştırmak.
+    example: An online seller ships DDP, so the customer pays nothing at the door and returns fall. || Çevrim içi satıcı DDP gönderir; müşteri kapıda ek ödeme yapmaz ve iadeler azalır.
+    pros:
+      - No surprise cost for the buyer || Alıcı için sürpriz maliyet yok
+    cons:
+      - The seller needs to know the import rules of the buyer's country || Satıcı alıcının ülkesindeki ithalat kurallarını bilmelidir
+    sentence: We quote DDP to your warehouse. || Deponuza DDP fiyat veriyoruz.
+    ind:
+      - cross-industry
+    rel:
+      partOf:
+        - incoterms
+      opposite:
+        - ex-works
+      related:
+        - landed-cost
+      usedIn:
+        - import-process
+      measuredBy:
+        - supply-chain-cost-ratio
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'DDP (Delivered Duty Paid)' in the LogisticsInnovation glossary and 'Delivered Duty Paid (DDP)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'DDP (Delivered Duty Paid)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Delivered Duty Paid (DDP)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: dangerous-goods
+    name: Dangerous Goods || Tehlikeli madde
+    abbr: DG
+    sub: log-freight
+    def: Substances and articles that can harm people, animals or the environment in transport and need special rules. || Taşıma sırasında insana, hayvana ya da çevreye zarar verebilen ve özel kurallara tabi madde ve eşyalar.
+    operation: The sender classifies the goods, packs and labels them, and adds the required papers. Trained staff load them. || Gönderici malı sınıflandırır, paketler, etiketler ve gerekli evrakı ekler. Yüklemeyi eğitimli çalışan yapar.
+    principle: Goods that react with each other must be kept apart. || Birbiriyle tepkimeye giren maddeler ayrı tutulmalıdır.
+    purpose: Prevent accidents and help rescue teams act correctly. || Kazayı önlemek ve kurtarma ekibinin doğru davranmasını sağlamak.
+    example: "Everyday goods can belong here: a pallet of spray cans or lithium batteries needs labels that a pallet of towels does not. || Günlük ürünler de bu gruba girebilir: sprey ya da lityum pil paleti, havlu paletinin gerektirmediği etiketleri ister."
+    pros:
+      - Clear rules lower the risk || Açık kurallar riski azaltır
+    cons:
+      - Higher cost and fewer carriers || Daha yüksek maliyet, daha az taşıyıcı
+    sentence: This carrier does not accept dangerous goods. || Bu taşıyıcı tehlikeli madde kabul etmiyor.
+    syn:
+      - Hazardous materials
+      - Hazmat
+    ind:
+      - chemicals
+      - pharma
+      - 3pl
+    rel:
+      related:
+        - occupational-health-safety
+        - compliance
+        - risk-assessment
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Dangerous goods' in the LogisticsInnovation glossary and 'Dangerous Goods' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Dangerous goods' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Dangerous Goods' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: freight-forwarder
+    name: Freight Forwarder || Taşıma işleri organizatörü
+    sub: log-freight
+    def: A company that organises transport for a client and stands between the shipper and the carriers. || Müşterisi adına taşımayı düzenleyen, gönderici ile taşıyıcılar arasında duran firma.
+    operation: It compares carriers, books space, prepares papers and follows the shipment. || Taşıyıcıları karşılaştırır, yer ayırtır, belgeleri hazırlar ve sevkiyatı izler.
+    principle: It sells organisation and knowledge, and usually buys the transport itself. || Organizasyon ve bilgi satar; taşımayı çoğu zaman dışarıdan alır.
+    purpose: Give a shipper access to many carriers through one contact. || Göndericiye tek muhatapla birçok taşıyıcıya erişim sağlamak.
+    example: A small furniture maker ships four times a year. The forwarder joins its goods with others and the price falls. || Küçük bir mobilyacı yılda dört kez yükleme yapar. Organizatör malı başkalarınınkiyle birleştirir, fiyat düşer.
+    pros:
+      - One contact for several countries || Birçok ülke için tek muhatap
+    cons:
+      - Less direct contact with the carrier || Taşıyıcıyla doğrudan temas azalır
+    sentence: Our freight forwarder booked the container. || Konteyneri taşıma organizatörümüz ayırttı.
+    syn:
+      - Nakliye organizatörü
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - nvocc
+      related:
+        - third-party-logistics
+        - customs-clearance
+        - consolidation
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'freight forwarder' in the LogisticsInnovation glossary and 'Freight Forwarder' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'freight forwarder' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Freight Forwarder' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: nvocc
+    name: Non-Vessel Operating Common Carrier || Gemisi olmayan taşıyıcı
+    abbr: NVOCC
+    sub: log-freight
+    def: A company that acts as a sea carrier and issues its own bills of lading but does not operate the ships. || Deniz taşıyıcısı gibi davranan ve kendi konşimentosunu düzenleyen, ama gemileri kendisi işletmeyen firma.
+    operation: It buys space from shipping lines and sells it on in smaller parts under its own document. || Armatörlerden yer alır ve kendi belgesiyle daha küçük parçalar hâlinde satar.
+    principle: For the shipper it is the carrier. For the shipping line it is the customer. || Gönderici için taşıyıcı, armatör için müşteridir.
+    purpose: Offer small shippers sea transport under one contract. || Küçük göndericilere tek sözleşmeyle deniz taşıması sunmak.
+    example: Nine shippers share one container. Each gets a house bill from the NVOCC, which holds the master bill of the line. || Dokuz gönderici bir konteyneri paylaşır. Her biri NVOCC'den ara konşimento alır; armatörün ana konşimentosu NVOCC'dedir.
+    pros:
+      - Small volumes get better rates || Küçük hacimler daha iyi fiyat alır
+    cons:
+      - One more party in the chain || Zincire bir taraf daha eklenir
+    sentence: The house bill was issued by the NVOCC. || Ara konşimentoyu NVOCC düzenledi.
+    ind:
+      - maritime
+    rel:
+      confused:
+        - freight-forwarder
+      related:
+        - lcl
+        - bill-of-lading
+        - teu
+      usedIn:
+        - import-process
+      measuredBy:
+        - cost-per-delivery
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'NVOCC (Non-Vessel Operating Common Carrier)' in the LogisticsInnovation glossary and 'Non-Vessel-Owning Common Carrier (NVOCC)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'NVOCC (Non-Vessel Operating Common Carrier)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Non-Vessel-Owning Common Carrier (NVOCC)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: teu
+    name: Twenty-foot Equivalent Unit || Yirmi ayaklık konteyner birimi
+    abbr: TEU
+    sub: log-freight
+    def: The unit for counting container capacity. One TEU is one standard 20-foot container. || Konteyner kapasitesini sayma birimi. Bir TEU, bir standart 20 ayak konteynerdir.
+    operation: Ships, ports and contracts add up all containers in this unit. || Gemi, liman ve sözleşmeler tüm konteynerleri bu birimle toplar.
+    principle: A 40-foot container counts as two units because it takes the place of two. || 40 ayak konteyner iki konteynerin yerini tuttuğu için iki birim sayılır.
+    purpose: Compare ships and volumes with boxes of different length. || Farklı boylardaki konteynerlerle gemi ve hacimleri karşılaştırmak.
+    example: A company ships 30 boxes of 20 feet and 50 of 40 feet. Its volume is 30 + 50 × 2 = 130 TEU. || Bir firma 30 adet 20 ayak ve 50 adet 40 ayak konteyner yükler. Hacmi 30 + 50 × 2 = 130 TEU'dur.
+    pros:
+      - One number for mixed container sizes || Karışık boylar için tek rakam
+    cons:
+      - Says nothing about weight || Ağırlık hakkında bilgi vermez
+    sentence: The line offers a lower rate above 500 TEU a year. || Armatör yılda 500 TEU üzerinde daha düşük fiyat veriyor.
+    ind:
+      - maritime
+    rel:
+      related:
+        - fcl
+        - lcl
+      usedIn:
+        - import-process
+      measuredBy:
+        - vehicle-fill-rate
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'TEU (Twenty-foot Equivalent Unit)' in the LogisticsInnovation glossary and 'Twenty-foot Equivalent Unit (TEU)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'TEU (Twenty-foot Equivalent Unit)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Twenty-foot Equivalent Unit (TEU)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: cabotage
+    name: Cabotage || Kabotaj
+    sub: log-freight
+    def: Carrying goods between two places inside a country by a foreign carrier. Most countries limit it. || Yabancı bir taşıyıcının bir ülke içindeki iki nokta arasında yük taşıması. Çoğu ülke bunu sınırlar.
+    operation: Before taking a domestic load abroad, the carrier checks how many trips and days are allowed. || Taşıyıcı yurt dışında iç yük almadan önce kaç sefer ve güne izin verildiğini kontrol eder.
+    principle: In law the word can also name the rule that keeps this traffic for national carriers, as in US coastal shipping. || Hukukta sözcük, bu taşımayı yerli taşıyıcılara ayıran kuralı da anlatabilir; ABD kıyı taşımacılığında böyledir.
+    purpose: Protect the home market, or open it in a controlled way. || İç pazarı korumak ya da kontrollü biçimde açmak.
+    example: A foreign truck unloads in one city and could take a load to the next on its way home. It may do so only if the local rules allow it. || Yabancı bir kamyon bir şehirde yükünü boşaltır, dönüş yolunda başka şehre yük alabilir. Bunu ancak yerel kural izin verirse yapar.
+    pros:
+      - Fewer empty trips where it is allowed || İzin verilen yerde daha az boş sefer
+    cons:
+      - Rules differ by country and change || Kurallar ülkeye göre farklıdır ve değişir
+    sentence: Cabotage rules limit this trip. || Bu seferi kabotaj kuralları sınırlıyor.
+    ind:
+      - 3pl
+      - maritime
+    rel:
+      related:
+        - backhaul
+        - empty-miles
+        - compliance
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'cabotage' in the LogisticsInnovation glossary and 'Cabotage' in the 2013 glossary shared by CSCMP. How many countries limit it was not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'cabotage' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Cabotage' maddesi ile karşılaştırıldı. Kaç ülkenin sınırladığı karşılaştırılmadı. Diğer bölümler bize aittir."

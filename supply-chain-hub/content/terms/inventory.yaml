@@ -1076,3 +1076,215 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Allocated Item' in the 2013 glossary shared by CSCMP. The word reservation is not used there. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Allocated Item' maddesiyle karşılaştırıldı. Orada rezervasyon sözcüğü geçmez. Diğer bölümler bize aittir."
+  - slug: in-transit-inventory
+    name: In-Transit Inventory || Yoldaki stok
+    sub: inv-levels
+    def: Goods that have left one place but have not yet arrived and been booked in at the next. || Bir yerden çıkmış ama diğerine varıp kaydı yapılmamış mal.
+    operation: The system moves the goods to a separate transit status at dispatch and clears it at receipt. || Sistem malı sevkte ayrı bir yolda durumuna alır, kabulde bu kaydı kapatır.
+    principle: Its size follows daily volume and transit time. || Büyüklüğünü günlük hacim ve yol süresi belirler.
+    purpose: See stock that is paid for but cannot be sold yet. || Parası ödenmiş ama henüz satılamayan stoku görmek.
+    example: At 50 units a day and 30 days at sea, 1,500 units are always on the water. || Günde 50 adet ve 30 günlük deniz yoluyla her an 1.500 adet denizdedir.
+    pros:
+      - Prevents ordering the same goods twice || Aynı malın iki kez sipariş edilmesini önler
+    cons:
+      - Errors stay hidden until arrival || Hatalar varışa kadar gizli kalır
+    sentence: We have 1,500 units in transit. || Yolda 1.500 adet stokumuz var.
+    syn:
+      - Stock in transit
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - transit-time
+        - stock-visibility
+        - shipment
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'In-transit inventory' in the LogisticsInnovation glossary and 'In-transit Inventory' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'In-transit inventory' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'In-transit Inventory' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: work-in-process
+    name: Work in Process || Süreç içi stok
+    abbr: WIP
+    sub: inv-levels
+    def: Orders or parts that were started but are not finished, including those waiting between steps. || Başlanmış ama bitmemiş sipariş ya da parçalar; adımlar arasında bekleyenler de buna dâhildir.
+    operation: It grows when a step starts more work than the next one can take. || Bir adım, sonrakinin kaldırabileceğinden çok iş başlattığında artar.
+    principle: At the same output, less work in process means a shorter time from start to finish. || Aynı çıktıda daha az süreç içi stok, baştan sona daha kısa süre demektir.
+    purpose: Show how much money and time is stuck inside the process. || Sürecin içinde ne kadar para ve zaman beklediğini göstermek.
+    example: A line finishes 100 orders an hour and 400 are open. A new order needs about four hours to come out. || Hat saatte 100 sipariş bitirir, 400 sipariş açıktır. Yeni bir siparişin çıkması yaklaşık dört saat sürer.
+    pros:
+      - A quick sign of blockage || Tıkanmayı hızla gösterir
+    cons:
+      - Some is needed to keep steps working || Adımların çalışması için bir miktarı gereklidir
+    sentence: Work in process doubled before packing. || Paketleme öncesinde süreç içi stok iki katına çıktı.
+    syn:
+      - Work in progress
+      - Yarı mamul stoku
+    ind:
+      - manufacturing
+    rel:
+      related:
+        - cycle-time
+        - throughput
+        - one-piece-flow
+        - bottleneck-analysis
+      usedIn:
+        - operational-excellence-process
+      measuredBy:
+        - process-cycle-efficiency
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Work in Process (WIP)' in the LogisticsInnovation glossary and 'Work-in-Process (WIP)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Work in Process (WIP)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Work-in-Process (WIP)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: average-inventory
+    name: Average Inventory || Ortalama stok
+    sub: inv-levels
+    def: The average stock level of an item or warehouse over a period. || Bir ürünün ya da deponun belirli bir dönemdeki ortalama stok seviyesi.
+    operation: Stock is measured at regular moments, such as each day or month end, and the values are averaged. || Stok her gün ya da ay sonu gibi düzenli anlarda ölçülür ve ortalaması alınır.
+    principle: More measuring points give a truer average, because month ends are often unusual. || Ay sonları çoğu zaman olağan dışı olduğundan, daha çok ölçüm daha doğru ortalama verir.
+    purpose: Give a fair base for turnover and holding cost. || Devir hızı ve elde tutma maliyeti için adil bir taban sağlamak.
+    example: Stock is 900, 300 and 600 at three month ends. The average is 1,800 ÷ 3 = 600 units. || Üç ay sonunda stok 900, 300 ve 600'dür. Ortalama 1.800 ÷ 3 = 600 adettir.
+    pros:
+      - Smooths single peaks || Tekil yükselişleri yumuşatır
+    cons:
+      - Hides stockouts inside the period || Dönem içindeki yoklukları gizler
+    sentence: Use average inventory, not the year-end figure. || Yıl sonu rakamını değil ortalama stoku kullanın.
+    ind:
+      - cross-industry
+    rel:
+      usedIn:
+        - inventory-turnover
+        - days-of-inventory
+      related:
+        - holding-cost
+        - order-cycle
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Average inventory' in the LogisticsInnovation glossary and 'Average Inventory' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Average inventory' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Average Inventory' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: consignment-stock
+    name: Consignment Stock || Konsinye stok
+    sub: inv-levels
+    def: Goods stored at the customer or shop that belong to the supplier until they are sold or used. || Müşteride ya da mağazada duran, satılana ya da kullanılana kadar tedarikçiye ait olan mal.
+    operation: The supplier delivers, usage is reported, and only used goods are invoiced. || Tedarikçi malı teslim eder, kullanım bildirilir, yalnızca kullanılan mal faturalanır.
+    principle: "Place and ownership are separate: the goods are here but still belong to the supplier. || Yer ile mülkiyet ayrıdır: mal buradadır ama hâlâ tedarikçinindir."
+    purpose: Keep goods at hand without paying for them first. || Önceden ödemeden malı elde bulundurmak.
+    example: A hospital keeps 40 implant sizes on the shelf and pays only for the six used this month. || Hastane rafta 40 implant ölçüsü bulundurur, yalnızca bu ay kullanılan altısını öder.
+    pros:
+      - Less capital for the customer || Müşteri için daha az sermaye
+    cons:
+      - Both sides must count and agree || İki tarafın da sayması ve anlaşması gerekir
+    sentence: These parts are consignment stock. || Bu parçalar konsinye stoktur.
+    syn:
+      - Consignment inventory
+    ind:
+      - retail
+      - pharma
+      - manufacturing
+    rel:
+      confused:
+        - vendor-managed-inventory
+      related:
+        - working-capital
+        - supplier-relationship-management
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Consignment Inventory' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Consignment Inventory' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: anticipation-stock
+    name: Anticipation Stock || Ön stok
+    sub: inv-levels
+    def: Extra stock built up before an expected event such as a season, promotion or supply problem. || Sezon, promosyon ya da tedarik sorunu gibi beklenen bir olaydan önce oluşturulan ek stok.
+    operation: The plan sets a start date, a peak amount and a date by which it should be gone. || Plan başlangıç tarihini, en yüksek miktarı ve stokun biteceği tarihi belirler.
+    principle: Safety stock covers the unexpected. Anticipation stock covers something you see coming. || Emniyet stoğu beklenmeyeni, ön stok geldiği görüleni karşılar.
+    purpose: Meet a peak that daily capacity cannot meet. || Günlük kapasitenin yetmeyeceği yoğunluğu karşılamak.
+    example: A heater maker can build 1,000 a week but sells 3,000 a week in winter. It starts filling stock in summer. || Isıtıcı üreticisi haftada 1.000 üretir, kışın haftada 3.000 satar. Stok doldurmaya yazın başlar.
+    pros:
+      - Steady production through the year || Yıl boyunca dengeli üretim
+    cons:
+      - If the event does not come, the stock stays || Olay gerçekleşmezse stok kalır
+    sentence: We build anticipation stock from August. || Ağustostan itibaren ön stok yapıyoruz.
+    syn:
+      - Anticipation inventory
+      - Seasonal stock
+    ind:
+      - retail
+      - fmcg
+      - fashion
+    rel:
+      similar:
+        - safety-stock
+      related:
+        - sales-forecast
+        - promotion-management
+        - warehouse-capacity
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Anticipation Inventories' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Anticipation Inventories' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: book-inventory
+    name: Book Inventory || Kaydi stok
+    sub: inv-control
+    def: "The stock that the records show: opening stock plus receipts minus issues. || Kayıtların gösterdiği stok: başlangıç stoku artı girişler eksi çıkışlar."
+    operation: Every booked movement changes it. A count compares it with the physical stock. || Kaydedilen her hareket onu değiştirir. Sayım onu fiziksel stokla karşılaştırır.
+    principle: It is only as true as the bookings behind it. || Ancak arkasındaki kayıtlar kadar doğrudur.
+    purpose: Know the stock without counting it every time. || Her seferinde saymadan stoku bilmek.
+    example: "Opening stock 200, received 150, issued 120: book inventory is 230. The count finds 226, so four units must be explained. || Başlangıç 200, giriş 150, çıkış 120: kaydi stok 230'dur. Sayımda 226 çıkar, dört adet açıklanmalıdır."
+    pros:
+      - Available at any moment || Her an elde edilebilir
+    cons:
+      - Theft and breakage do not book themselves || Hırsızlık ve kırılma kendiliğinden kaydolmaz
+    sentence: Book inventory and count differ by four units. || Kaydi stok ile sayım arasında dört adet fark var.
+    ind:
+      - cross-industry
+    rel:
+      confused:
+        - physical-inventory
+      related:
+        - stock-accuracy
+        - stock-reconciliation
+        - phantom-inventory
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Book inventory' in the LogisticsInnovation glossary and 'Book Inventory' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Book inventory' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Book Inventory' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: serial-number
+    name: Serial Number || Seri numarası
+    abbr: SN
+    sub: inv-rotation
+    def: A unique number for one single piece of a product. || Bir ürünün tek bir parçasına ait benzersiz numara.
+    operation: It is scanned at receipt, sale and repair, so the history of that piece can be followed. || Kabulde, satışta ve onarımda okutulur; böylece o parçanın geçmişi izlenir.
+    principle: A lot number names a group. A serial number names one piece. || Parti numarası bir grubu, seri numarası tek parçayı gösterir.
+    purpose: Identify one piece for warranty, theft and recall. || Garanti, hırsızlık ve geri çağırma için tek parçayı tanımak.
+    example: A customer returns a broken phone. The serial number shows that it was sold by another shop two years ago. || Müşteri bozuk telefon iade eder. Seri numarası, telefonun iki yıl önce başka mağazada satıldığını gösterir.
+    pros:
+      - Exact history of each piece || Her parçanın kesin geçmişi
+    cons:
+      - One scan per piece takes time || Parça başına okutma zaman alır
+    sentence: Scan the serial number before packing. || Paketlemeden önce seri numarasını okutun.
+    ind:
+      - electronics
+      - pharma
+      - aviation
+    rel:
+      confused:
+        - lot-tracking
+      related:
+        - traceability
+        - return-rate
+        - barcode
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Serial number (logistics reference)' in the LogisticsInnovation glossary and 'Serial Number' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Serial number (logistics reference)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Serial Number' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

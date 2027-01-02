@@ -629,3 +629,122 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with the 'Traceability' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Traceability' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: acceptable-quality-level
+    name: Acceptable Quality Level || Kabul edilebilir kalite düzeyi
+    abbr: AQL
+    sub: qua-quality
+    def: The highest share of faulty units that is still accepted when a delivery is checked by sample. || Örneklemeyle kontrol edilen teslimatta hâlâ kabul edilen en yüksek hatalı ürün payı.
+    operation: Tables give a sample size and the number of faults allowed for each lot size. || Tablolar her parti büyüklüğü için örnek sayısını ve izin verilen hata sayısını verir.
+    principle: It is a limit for deciding, not a quality goal. || Karar için bir sınırdır, kalite hedefi değildir.
+    purpose: Decide on a whole lot by checking only a part. || Yalnızca bir bölümü kontrol ederek tüm partiye karar vermek.
+    example: A plan asks for 80 shirts from a lot and allows 5 faults. Six are found, and the lot is refused. || Plan partiden 80 gömlek alınmasını ister ve 5 hataya izin verir. Altı hata bulunur, parti reddedilir.
+    pros:
+      - Less checking work with clear rules || Açık kuralla daha az kontrol işi
+    cons:
+      - Some faulty units always pass || Bir miktar hatalı ürün her zaman geçer
+    sentence: We agreed on an AQL of 2.5 for small faults. || Küçük hatalar için 2,5 AQL'de anlaştık.
+    ind:
+      - fashion
+      - electronics
+      - manufacturing
+    rel:
+      usedIn:
+        - quality-control
+      related:
+        - supplier-defect-rate
+        - receiving
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Acceptable Quality Level (AQL)' in the LogisticsInnovation glossary and 'Acceptable Quality Level (AQL)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Acceptable Quality Level (AQL)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Acceptable Quality Level (AQL)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: certificate-of-analysis
+    name: Certificate of Analysis || Analiz sertifikası
+    abbr: COA
+    sub: qua-quality
+    def: A document that shows the tests, limits and measured results for one batch. || Tek bir partinin testlerini, sınır değerlerini ve ölçülen sonuçlarını gösteren belge.
+    operation: The maker or a laboratory tests the batch, signs the results and sends them with the goods. || Üretici ya da laboratuvar partiyi test eder, sonucu imzalar ve malla birlikte gönderir.
+    principle: It is valid only for the batch whose number it carries. || Yalnızca üzerinde numarası yazan parti için geçerlidir.
+    purpose: Let the receiver release goods on the basis of measured values. || Alıcının malı ölçülmüş değerlere dayanarak serbest bırakmasını sağlamak.
+    example: Flour arrives with a certificate for batch 118, but the bags say 181. The goods stay blocked until the right paper comes. || Un, 118 numaralı partinin sertifikasıyla gelir ama torbalarda 181 yazar. Doğru belge gelene kadar mal bloke kalır.
+    pros:
+      - Proof before use || Kullanımdan önce kanıt
+    cons:
+      - Still needs sample checks || Yine de örnek kontrolü gerekir
+    sentence: No release without a certificate of analysis. || Analiz sertifikası olmadan serbest bırakılmaz.
+    ind:
+      - pharma
+      - food
+      - chemicals
+    rel:
+      related:
+        - batch-management
+        - quality-control
+        - receiving
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Certificate of Analysis' in the LogisticsInnovation glossary and 'Certificate of Analysis (COA)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Certificate of Analysis' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Certificate of Analysis (COA)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: quarantine
+    name: Quarantine Stock || Karantina stoku
+    sub: qua-quality
+    def: Goods set aside and blocked because their quality is in doubt, until someone decides what to do. || Kalitesi şüpheli olduğu için ayrılan ve karar verilene kadar bloke edilen mal.
+    operation: The goods get a status in the system and a marked, secured place. After a check they are released, returned or destroyed. || Mal sistemde bir durum ve işaretli, güvenli bir yer alır. Kontrolden sonra serbest bırakılır, iade edilir ya da imha edilir.
+    principle: Block it in the system and on the floor. One without the other fails. || Hem sistemde hem sahada bloke edin. Biri olmadan diğeri işe yaramaz.
+    purpose: Stop doubtful goods from reaching a customer by accident. || Şüpheli malın yanlışlıkla müşteriye gitmesini önlemek.
+    example: A cold truck arrives at 11 degrees. The pallets go to quarantine, and the quality team decides after reading the recorder. || Soğuk araç 11 dereceyle gelir. Paletler karantinaya alınır, kalite ekibi kayıt cihazını okuduktan sonra karar verir.
+    pros:
+      - Safe time to decide || Karar için güvenli zaman
+    cons:
+      - Goods without an owner stay there for months || Sahipsiz mal aylarca kalır
+    sentence: Put the wet cartons in quarantine. || Islak kolileri karantinaya alın.
+    ind:
+      - pharma
+      - food
+      - electronics
+    rel:
+      usedIn:
+        - recall-process
+      related:
+        - non-conformance
+        - stock-integrity
+        - quality-control
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Quarantine' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Quarantine' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: fmea
+    name: Failure Mode and Effects Analysis || Hata türü ve etkileri analizi
+    abbr: FMEA
+    sub: qua-quality
+    def: A preventive method that lists what can fail, with effects and causes, and ranks it by risk before it happens. || Nelerin aksayabileceğini etki ve nedenleriyle listeleyip olmadan önce riske göre sıralayan önleyici yöntem.
+    operation: For each step the team rates how serious, how likely and how hard to notice a failure is, then works on the highest risks. || Ekip her adımda hatanın ağırlığını, olasılığını ve fark edilme güçlüğünü puanlar, sonra en yüksek riske odaklanır.
+    principle: Root cause analysis looks back. FMEA looks forward. || Kök neden analizi geriye, FMEA ileriye bakar.
+    purpose: Prevent failures while change is still cheap. || Değişiklik hâlâ ucuzken hatayı önlemek.
+    example: Before a new packing line starts, the team sees that a swapped label would be noticed only by the customer. A scan check is added. || Yeni paketleme hattı başlamadan ekip, karışan etiketi ancak müşterinin fark edeceğini görür. Okutma kontrolü eklenir.
+    pros:
+      - Problems are solved on paper || Sorunlar kâğıt üzerinde çözülür
+    cons:
+      - Ratings are opinions and need discussion || Puanlar görüştür, tartışma ister
+    sentence: Update the FMEA after every complaint. || Her şikâyetten sonra FMEA'yı güncelleyin.
+    syn:
+      - Failure modes and effects analysis
+    ind:
+      - automotive
+      - manufacturing
+      - pharma
+    rel:
+      related:
+        - risk-assessment
+        - preventive-action
+        - root-cause-analysis
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'FMEA (Failure Mode and Effects Analysis)' in the LogisticsInnovation glossary and 'Failure Modes Effects Analysis (FMEA)' in the 2013 glossary shared by CSCMP. The three ratings were not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'FMEA (Failure Mode and Effects Analysis)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Failure Modes Effects Analysis (FMEA)' maddesi ile karşılaştırıldı. Üç puanlama ölçütü karşılaştırılmadı. Diğer bölümler bize aittir."

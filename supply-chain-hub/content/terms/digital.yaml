@@ -847,3 +847,185 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with section 1 of Kay's Material Handling Equipment. The other sections are our own. || Tanım, Kay'in Material Handling Equipment kitabının 1. bölümüyle karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: aps
+    name: Advanced Planning and Scheduling || İleri planlama ve çizelgeleme
+    abbr: APS
+    sub: dig-systems
+    def: Planning software that looks at material, capacity and dates together and calculates a plan that can really be carried out. || Malzeme, kapasite ve tarihleri birlikte ele alıp gerçekten uygulanabilir plan hesaplayan planlama yazılımı.
+    operation: It takes orders and stock from the ERP, calculates a schedule and sends it back. || Sipariş ve stoku ERP'den alır, çizelgeyi hesaplar ve geri gönderir.
+    principle: Limits are part of the calculation from the start, not checked afterwards. || Kısıtlar sonradan kontrol edilmez, baştan hesaba katılır.
+    purpose: Replace plans that look right on paper but cannot be produced. || Kâğıt üzerinde doğru görünüp üretilemeyen planların yerini almak.
+    example: The old plan gave one machine 30 hours of work a day. The APS moves two orders to a second machine and shows the later date. || Eski plan bir makineye günde 30 saat iş verir. APS iki siparişi ikinci makineye kaydırır ve yeni tarihi gösterir.
+    pros:
+      - Realistic dates || Gerçekçi tarihler
+    cons:
+      - Depends on exact times in master data || Ana verideki sürelerin doğruluğuna bağlıdır
+    sentence: The APS runs every night. || APS her gece çalışır.
+    ind:
+      - manufacturing
+      - automotive
+      - electronics
+    rel:
+      related:
+        - erp
+        - mrp
+        - production-planning
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Advanced Planning and Scheduling (APS)' in the LogisticsInnovation glossary and 'Advanced Planning and Scheduling (APS)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Advanced Planning and Scheduling (APS)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Advanced Planning and Scheduling (APS)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: gln
+    name: Global Location Number || Küresel lokasyon numarası
+    abbr: GLN
+    sub: dig-id
+    def: A 13-digit GS1 number that identifies a company, department or place. || Bir şirketi, bölümü ya da yeri tanımlayan 13 haneli GS1 numarası.
+    operation: Partners exchange the numbers once, and messages then carry a number instead of a written address. || Ortaklar numaraları bir kez paylaşır; mesajlarda yazılı adres yerine numara geçer.
+    principle: GTIN names the product, SSCC the pallet and GLN the place. || GTIN ürünü, SSCC paleti, GLN yeri tanımlar.
+    purpose: Avoid mistakes caused by different spellings of one address. || Aynı adresin farklı yazılmasından doğan hataları önlemek.
+    example: One store was in the system as Main St. 5 and 5 Main Street. Two deliveries were sent, until the GLN made it one place. || Aynı mağaza sistemde iki farklı yazımla kayıtlıdır. İki teslimat gider; GLN ikisini tek yer yapar.
+    pros:
+      - One clear address in all systems || Tüm sistemlerde tek açık adres
+    cons:
+      - Must be updated when sites move || Tesis taşınınca güncellenmelidir
+    sentence: The EDI order carries the store's GLN. || EDI siparişi mağazanın GLN'sini taşır.
+    syn:
+      - Global location number
+    ind:
+      - retail
+      - pharma
+      - 3pl
+    rel:
+      similar:
+        - gtin
+        - sscc
+      related:
+        - edi
+        - master-data
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'GLN (Global Location Number)' in the LogisticsInnovation glossary and 'Global Location Number (GLN)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'GLN (Global Location Number)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Global Location Number (GLN)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: epc
+    name: Electronic Product Code || Elektronik ürün kodu
+    abbr: EPC
+    sub: dig-id
+    def: A GS1 code that identifies one single object and is usually stored on an RFID tag. || Tek bir nesneyi tanımlayan ve genellikle RFID etiketinde saklanan GS1 kodu.
+    operation: A reader collects the codes of many tags at once, without seeing each label. || Okuyucu, etiketleri tek tek görmeden birçok kodu aynı anda toplar.
+    principle: A normal product barcode says what it is. An EPC also says which one it is. || Normal ürün barkodu ne olduğunu, EPC hangisi olduğunu da söyler.
+    purpose: Count and follow single pieces quickly. || Tek parçaları hızla saymak ve izlemek.
+    example: A shop holds 40 equal shirts. The reader counts 40 different codes, so no shirt is counted twice. || Mağazada 40 aynı gömlek vardır. Okuyucu 40 farklı kod sayar, hiçbir gömlek iki kez sayılmaz.
+    pros:
+      - Fast counts of single pieces || Tek parçada hızlı sayım
+    cons:
+      - Every piece needs a tag || Her parça etiket ister
+    sentence: Each jacket has its own EPC. || Her ceketin kendi EPC'si var.
+    ind:
+      - retail
+      - fashion
+      - pharma
+    rel:
+      usedIn:
+        - rfid
+      related:
+        - gtin
+        - serial-number
+        - barcode
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Electronic Product Code (EPC)' in the LogisticsInnovation glossary and 'Electronic Product Code (EPC or ePC)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Electronic Product Code (EPC)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Electronic Product Code (EPC or ePC)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: edifact
+    name: EDIFACT || EDIFACT standardı
+    sub: dig-data
+    def: The United Nations standard for exchanging business documents between computers in a fixed structure. || İş belgelerinin bilgisayarlar arasında sabit bir yapıyla değişimi için Birleşmiş Milletler standardı.
+    operation: Each document type has a message name. Software translates it into the format of the own system. || Her belge türünün bir mesaj adı vardır. Yazılım bunu kendi sisteminin biçimine çevirir.
+    principle: EDI is the idea, EDIFACT is one of the languages. || EDI fikirdir, EDIFACT bu işin dillerinden biridir.
+    purpose: Let partners exchange orders and invoices without retyping. || Ortakların sipariş ve faturayı yeniden yazmadan değişmesini sağlamak.
+    example: An order goes out as an ORDERS message and the shipping notice comes back as DESADV. Nobody types a line. || Sipariş ORDERS mesajıyla gider, sevk bildirimi DESADV olarak döner. Kimse tek satır yazmaz.
+    pros:
+      - Used worldwide || Dünya çapında kullanılır
+    cons:
+      - Partners still have to agree on details || Ortakların ayrıntıda yine anlaşması gerekir
+    sentence: Our customers send orders by EDIFACT. || Müşterilerimiz siparişi EDIFACT ile gönderiyor.
+    syn:
+      - UN/EDIFACT
+    ind:
+      - retail
+      - automotive
+      - 3pl
+    rel:
+      partOf:
+        - edi
+      related:
+        - advance-shipping-notice
+        - api
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'EDIFACT' in the LogisticsInnovation glossary and 'EDIFACT' in the 2013 glossary shared by CSCMP. The message names were not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'EDIFACT' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'EDIFACT' maddesi ile karşılaştırıldı. Mesaj adları karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: data-cleansing
+    name: Data Cleansing || Veri temizliği
+    sub: dig-data
+    def: Finding and correcting or removing wrong, missing or double records in a data set. || Veri kümesindeki yanlış, eksik ya da çift kayıtları bulup düzeltme veya silme.
+    operation: Rules find doubtful records, people decide on the difficult ones, and the cause is corrected too. || Kurallar şüpheli kayıtları bulur, zor olanlara insanlar karar verir, kaynağındaki neden de düzeltilir.
+    principle: Cleaning without closing the source has to be repeated. || Kaynağı kapatmadan yapılan temizlik tekrar gerekir.
+    purpose: Give systems and decisions data they can rely on. || Sistemlere ve kararlara güvenilir veri vermek.
+    example: Before a new WMS starts, 30,000 items are checked. 1,900 have no weight and 240 exist twice. || Yeni WMS öncesi 30.000 ürün kontrol edilir. 1.900'ünün ağırlığı yoktur, 240'ı iki kez kayıtlıdır.
+    pros:
+      - Fewer errors later in the process || Sürecin devamında daha az hata
+    cons:
+      - Boring work that is easily postponed || Kolayca ertelenen sıkıcı iş
+    sentence: Plan four weeks for data cleansing. || Veri temizliğine dört hafta ayırın.
+    syn:
+      - Data cleaning
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - master-data
+        - big-data
+      usedIn:
+        - wms-implementation-process
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Data cleansing (logistics IT)' in the LogisticsInnovation glossary and 'Data Cleansing' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Data cleansing (logistics IT)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Data Cleansing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: data-warehouse
+    name: Data Warehouse || Veri ambarı
+    abbr: DWH
+    sub: dig-data
+    def: A central database that joins data from several systems and keeps it for reports and analysis. || Birkaç sistemin verisini birleştirip rapor ve analiz için saklayan merkezî veritabanı.
+    operation: Data is copied from the daily systems, put into one form and stored with its date. || Veri günlük sistemlerden kopyalanır, tek biçime getirilir ve tarihiyle saklanır.
+    principle: Daily systems show now. The warehouse also keeps how it was. || Günlük sistemler şimdiyi gösterir. Veri ambarı geçmişi de saklar.
+    purpose: Answer questions that cross several systems. || Birden çok sistemi ilgilendiren soruları yanıtlamak.
+    example: Sales sit in one system and freight in another. Joined in the warehouse, they show that one region sells at a loss. || Satış bir sistemde, navlun başka sistemdedir. Veri ambarında birleşince bir bölgenin zararına sattığı görülür.
+    pros:
+      - One source for reports || Raporlar için tek kaynak
+    cons:
+      - Not meant for live control || Canlı yönetim için değildir
+    sentence: The report comes from the data warehouse. || Rapor veri ambarından geliyor.
+    ind:
+      - cross-industry
+    rel:
+      usedIn:
+        - business-intelligence
+      related:
+        - big-data
+        - erp
+        - kpi-management
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Data Warehouse' in the LogisticsInnovation glossary and 'Data Warehouse' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Data Warehouse' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Data Warehouse' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

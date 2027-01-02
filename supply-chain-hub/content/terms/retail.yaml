@@ -858,3 +858,63 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with the Shopify guide 'Micro Fulfillment'. That it is usually automated was not compared. The other sections are our own. || Tanım, Shopify'ın 'Micro Fulfillment' rehberiyle karşılaştırıldı. Genellikle otomasyonlu olduğu karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: drop-shipping
+    name: Drop Shipping || Stoksuz satış
+    sub: ret-omni
+    def: The retailer sells goods it does not store, and the maker or wholesaler ships them straight to the customer. || Perakendecinin stoklamadığı ürünü satması, üretici ya da toptancının doğrudan müşteriye göndermesi.
+    operation: The shop passes each order on. The supplier packs and ships, and the shop answers the customer. || Mağaza her siparişi iletir. Tedarikçi paketleyip gönderir, müşteriye mağaza cevap verir.
+    principle: The shop carries no stock but still carries the promise. || Mağaza stok taşımaz ama verilen sözü taşır.
+    purpose: Offer a wide range without buying stock first. || Önceden stok almadan geniş çeşit sunmak.
+    example: A customer orders a lamp and a chair from one shop. They come from two suppliers in two parcels on two days. || Müşteri bir mağazadan lamba ve sandalye sipariş eder. İkisi iki tedarikçiden, iki ayrı pakette ve iki ayrı günde gelir.
+    pros:
+      - Little money tied up || Az sermaye bağlar
+    cons:
+      - Little control over stock and packing || Stok ve paketleme üzerinde az kontrol
+    sentence: We sell the large items by drop shipping. || Büyük ürünleri stoksuz satışla sunuyoruz.
+    syn:
+      - Dropshipping
+      - Drop ship
+    ind:
+      - ecommerce
+    rel:
+      similar:
+        - direct-shipping
+      related:
+        - ecommerce-fulfillment
+        - order-management
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Dropshipping (direct shipping in online retail)' in the LogisticsInnovation glossary and 'Drop Ship' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Dropshipping (direct shipping in online retail)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Drop Ship' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: direct-store-delivery
+    name: Direct Store Delivery || Mağazaya doğrudan teslimat
+    abbr: DSD
+    sub: ret-store
+    def: The supplier delivers to each store itself, without the retailer's distribution centre. || Tedarikçinin, perakendecinin dağıtım merkezini kullanmadan malı her mağazaya kendisinin teslim etmesi.
+    operation: The supplier's driver brings the goods, often fills the shelf and takes back old or unsold items. || Tedarikçinin sürücüsü malı getirir, çoğu zaman rafı doldurur, eski ya da satılmayan ürünü geri alır.
+    principle: It fits goods that are fresh, bulky or sold very fast. || Taze, hacimli ya da çok hızlı satılan ürüne uygundur.
+    purpose: Shorten the way to the shelf for goods that cannot wait. || Bekleyemeyen ürünün rafa giden yolunu kısaltmak.
+    example: Bread arrives at six every morning from the bakery, while dry food comes from the distribution centre twice a week. || Ekmek her sabah altıda fırından gelir; kuru gıda haftada iki kez dağıtım merkezinden gelir.
+    pros:
+      - Fresh goods and less warehouse work || Taze ürün ve daha az depo işi
+    cons:
+      - Many small deliveries at the back door || Arka kapıda çok sayıda küçük teslimat
+    sentence: Milk comes by direct store delivery. || Süt mağazaya doğrudan teslim edilir.
+    ind:
+      - grocery
+      - fmcg
+    rel:
+      similar:
+        - direct-shipping
+      related:
+        - store-operations
+        - shelf-replenishment
+        - cross-docking
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Direct Store Delivery (DSD)' in the LogisticsInnovation glossary and 'Direct Store Delivery (DSD)' in the 2013 glossary shared by CSCMP. Shelf filling by the driver was not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Direct Store Delivery (DSD)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Direct Store Delivery (DSD)' maddesi ile karşılaştırıldı. Sürücünün rafı doldurması karşılaştırılmadı. Diğer bölümler bize aittir."

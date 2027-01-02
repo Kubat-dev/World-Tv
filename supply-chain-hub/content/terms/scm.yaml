@@ -697,3 +697,335 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with the 'Cold chain' entry in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Cold chain' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: bullwhip-effect
+    name: Bullwhip Effect || Kamçı etkisi
+    sub: scm-planning
+    def: Small changes in customer demand grow into larger and larger order swings up the supply chain. || Müşteri talebindeki küçük değişimlerin, tedarik zincirinde yukarı çıktıkça büyüyen sipariş dalgalarına dönüşmesi.
+    operation: Each step sees only the orders of the next one and adds its own reserve. || Her halka yalnızca bir sonrakinin siparişini görür ve kendi payını ekler.
+    principle: Distorted information causes it, not the final customer. || Nedeni son müşteri değil, bozulan bilgidir.
+    purpose: Explain why factories see wild swings while shop sales are calm. || Mağaza satışı sakinken fabrikanın neden sert dalga gördüğünü açıklamak.
+    example: Shop sales rise 5 percent. The shop orders 10 percent more, the wholesaler 20, and the factory plans 40 percent more. || Mağaza satışı yüzde 5 artar. Mağaza yüzde 10, toptancı yüzde 20 fazla sipariş verir; fabrika yüzde 40 fazla planlar.
+    pros:
+      - Knowing it points to shared sales data as a cure || Bilinmesi, çözüm olarak ortak satış verisini gösterir
+    cons:
+      - Causes stock, overtime and shortage in turn || Sırayla stok, fazla mesai ve yokluk doğurur
+    sentence: Weekly sales data reduced the bullwhip effect. || Haftalık satış verisi kamçı etkisini azalttı.
+    syn:
+      - Forrester effect
+      - Whiplash effect
+    ind:
+      - fmcg
+      - retail
+      - cross-industry
+    rel:
+      related:
+        - demand-planning
+        - supply-chain-visibility
+        - safety-stock
+        - vendor-managed-inventory
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Bullwhip Effect' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Bullwhip Effect' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: make-to-stock
+    name: Make-to-Stock || Stoka üretim
+    abbr: MTS
+    sub: scm-planning
+    def: Products are made in advance from a forecast and sold from finished stock. || Ürünlerin tahmine göre önceden üretilip mamul stokundan satılması.
+    operation: The plan fills stock to a target, and customer orders are shipped from the shelf. || Plan stoku hedefe kadar doldurur, müşteri siparişi raftan karşılanır.
+    principle: The company pays with stock to give a short delivery time. || Şirket kısa teslim süresinin bedelini stokla öder.
+    purpose: Serve customers who will not wait. || Beklemeyecek müşteriye hizmet vermek.
+    example: Nobody waits a week for toothpaste. It is made before anyone asks for it. || Kimse diş macunu için bir hafta beklemez. Kimse istemeden önce üretilir.
+    pros:
+      - Short delivery time and steady production || Kısa teslim süresi ve dengeli üretim
+    cons:
+      - A wrong forecast becomes dead stock || Yanlış tahmin ölü stoka dönüşür
+    sentence: Standard colours are made to stock. || Standart renkler stoka üretilir.
+    ind:
+      - fmcg
+      - manufacturing
+    rel:
+      opposite:
+        - make-to-order
+      related:
+        - demand-forecasting
+        - production-planning
+        - decoupling-point
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Make-to-Stock (MTS)' in the LogisticsInnovation glossary and 'Make-to-stock (Manufacture-to-stock)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Make-to-Stock (MTS)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Make-to-stock (Manufacture-to-stock)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: make-to-order
+    name: Make-to-Order || Siparişe üretim
+    abbr: MTO
+    sub: scm-planning
+    def: Production of a product starts only after a customer has ordered it. || Ürünün üretimine ancak müşteri sipariş verdikten sonra başlanması.
+    operation: The order releases material and capacity, and the product goes to the customer when it is ready. || Sipariş malzeme ve kapasiteyi harekete geçirir; ürün hazır olunca müşteriye gider.
+    principle: The customer pays with waiting time instead of the company paying with stock. || Şirketin stokla ödediği bedeli burada müşteri bekleyerek öder.
+    purpose: Offer many variants without storing each one. || Her birini stoklamadan çok sayıda çeşit sunmak.
+    example: A kitchen maker offers 400 combinations. It stores boards and hinges, and cuts only after an order. || Mutfak üreticisi 400 kombinasyon sunar. Levha ve menteşe stoklar, kesimi sipariş gelince yapar.
+    pros:
+      - Almost no finished stock || Neredeyse hiç mamul stoku yok
+    cons:
+      - Longer delivery time || Daha uzun teslim süresi
+    sentence: Special sizes are made to order. || Özel ölçüler siparişe üretilir.
+    ind:
+      - manufacturing
+      - construction
+    rel:
+      opposite:
+        - make-to-stock
+      similar:
+        - assemble-to-order
+      related:
+        - order-lead-time
+        - decoupling-point
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Make-to-Order (MTO)' in the LogisticsInnovation glossary and 'Make-to-Order (Manufacture-to-order)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Make-to-Order (MTO)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Make-to-Order (Manufacture-to-order)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: assemble-to-order
+    name: Assemble-to-Order || Siparişe montaj
+    abbr: ATO
+    sub: scm-planning
+    def: Parts and modules are made in advance, and the final product is put together after the order. || Parça ve modüllerin önceden üretilip son ürünün sipariş geldikten sonra birleştirilmesi.
+    operation: Modules are planned from a forecast. Assembly follows the customer's order. || Modüller tahmine göre planlanır. Montaj müşteri siparişine göre yapılır.
+    principle: Forecasting a few modules is easier than forecasting many finished variants. || Az sayıda modülü tahmin etmek, çok sayıda bitmiş çeşidi tahmin etmekten kolaydır.
+    purpose: Combine many choices with a fairly short delivery time. || Çok seçeneği oldukça kısa teslim süresiyle birleştirmek.
+    example: With 4 screens, 5 memories and 3 covers a laptop maker stores 12 modules and can sell 60 models. || Dizüstü üreticisi 4 ekran, 5 bellek ve 3 kapakla 12 modül stoklar ve 60 model satabilir.
+    pros:
+      - Much choice with little stock || Az stokla çok seçenek
+    cons:
+      - One missing module stops the order || Tek eksik modül siparişi durdurur
+    sentence: We moved from stock to assemble-to-order. || Stoka üretimden siparişe montaja geçtik.
+    ind:
+      - electronics
+      - automotive
+      - manufacturing
+    rel:
+      similar:
+        - make-to-order
+        - postponement
+      related:
+        - kitting
+        - decoupling-point
+      usedIn:
+        - order-to-cash-process
+      measuredBy:
+        - schedule-adherence
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Assemble-to-Order (ATO)' in the LogisticsInnovation glossary and 'Assemble-to-order' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Assemble-to-Order (ATO)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Assemble-to-order' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: decoupling-point
+    name: Decoupling Point || Ayrışma noktası
+    abbr: CODP
+    sub: scm-planning
+    def: The place in the chain where work based on a forecast ends and work based on a real order begins. || Zincirde tahmine dayalı işin bittiği, gerçek siparişe dayalı işin başladığı nokta.
+    operation: Stock is kept at this point. Goods before it are pushed by the plan, and goods after it are pulled by orders. || Stok bu noktada tutulur. Öncesi planla itilir, sonrası siparişle çekilir.
+    principle: The later the point, the shorter the wait and the higher the stock risk. || Nokta ne kadar sondaysa bekleme o kadar kısa, stok riski o kadar yüksektir.
+    purpose: Decide where to hold stock and where to wait for the customer. || Nerede stok tutulup nerede müşterinin bekleneceğine karar vermek.
+    example: Paint shops hold white paint and mix the colour at the counter. The decoupling point is the counter. || Boya mağazası beyaz boya tutar, rengi tezgâhta karıştırır. Ayrışma noktası tezgâhtır.
+    pros:
+      - Makes the stock strategy visible || Stok stratejisini görünür kılar
+    cons:
+      - Moving it changes processes and contracts || Yerini değiştirmek süreç ve sözleşmeleri etkiler
+    sentence: Our decoupling point is the semi-finished warehouse. || Ayrışma noktamız yarı mamul deposudur.
+    syn:
+      - Customer order decoupling point
+    ind:
+      - manufacturing
+      - cross-industry
+    rel:
+      related:
+        - make-to-stock
+        - make-to-order
+        - postponement
+        - buffer-stock
+      usedIn:
+        - sales-operations-planning-process
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Customer Order Decoupling Point (CODP)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Customer Order Decoupling Point (CODP)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: postponement
+    name: Postponement || Erteleme stratejisi
+    sub: scm-foundations
+    def: Final steps such as assembly, colour or packaging are delayed until as late as possible. || Montaj, renk ya da ambalaj gibi son adımların olabildiğince sona bırakılması.
+    operation: A neutral product is stored, and the last step is done when the market or order is known. || Nötr ürün stoklanır, son adım pazar ya da sipariş belli olunca yapılır.
+    principle: One common stock covers swings between variants better than many separate stocks. || Ortak tek stok, çeşitler arası dalgayı ayrı stoklardan daha iyi karşılar.
+    purpose: Lower finished stock while keeping choice. || Seçeneği koruyarak mamul stokunu azaltmak.
+    example: A maker stores phones without a manual or plug and adds the right ones when a country orders. || Üretici telefonları kılavuz ve fişsiz stoklar, ülke sipariş verince doğrusunu ekler.
+    pros:
+      - Less stock in the wrong variant || Yanlış çeşitte daha az stok
+    cons:
+      - The product must be designed for it || Ürünün buna göre tasarlanması gerekir
+    sentence: Postponement let us store one version instead of nine. || Erteleme sayesinde dokuz yerine tek sürüm stokluyoruz.
+    ind:
+      - fashion
+      - electronics
+      - fmcg
+    rel:
+      dependsOn:
+        - decoupling-point
+      similar:
+        - assemble-to-order
+      related:
+        - packing
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Postponement' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Postponement' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: vertical-integration
+    name: Vertical Integration || Dikey bütünleşme
+    sub: scm-foundations
+    def: A company takes over steps before or after its own in the supply chain. || Şirketin tedarik zincirinde kendi adımından önceki ya da sonraki adımları üstlenmesi.
+    operation: Backward it buys or builds supply, forward it takes over distribution or shops. || Geriye doğru tedariki, ileriye doğru dağıtımı ya da mağazaları devralır.
+    principle: More steps give more control and more fixed cost. || Daha çok adım daha çok kontrol ve daha çok sabit maliyet getirir.
+    purpose: Secure supply, quality or access to customers. || Tedariki, kaliteyi ya da müşteriye erişimi güvenceye almak.
+    example: A clothing chain buys its main dye house. New colours now take days instead of weeks. || Bir giyim zinciri ana boyahanesini satın alır. Yeni renkler haftalar yerine günler alır.
+    pros:
+      - Control over key steps || Kritik adımlarda kontrol
+    cons:
+      - Money and attention tied up outside the core business || Ana iş dışına bağlanan para ve dikkat
+    sentence: Vertical integration secured our raw material. || Dikey bütünleşme hammaddemizi güvenceye aldı.
+    ind:
+      - manufacturing
+      - retail
+    rel:
+      opposite:
+        - outsourcing
+      related:
+        - supply-chain-strategy
+      usedIn:
+        - sales-operations-planning-process
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Vertical integration' in the LogisticsInnovation glossary and 'Vertical integration' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Vertical integration' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Vertical integration' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: outsourcing
+    name: Outsourcing || Dış kaynak kullanımı
+    sub: scm-foundations
+    def: Giving a task to an outside company instead of doing it yourself. || Bir işi kendisi yapmak yerine dışarıdaki bir firmaya verme.
+    operation: The company describes the task, chooses a provider, agrees on measures and hands the work over. || Şirket işi tanımlar, firmayı seçer, ölçülerde anlaşır ve işi devreder.
+    principle: The work can be handed over, but the responsibility towards the customer stays. || İş devredilebilir, müşteriye karşı sorumluluk devredilemez.
+    purpose: Use the skill and scale of a specialist and keep attention on the core business. || Uzman firmanın bilgi ve ölçeğinden yararlanmak, dikkati ana işte tutmak.
+    example: A web shop packs 200 orders a day itself. Before the season it hands packing to a provider that can handle 2,000. || Bir web mağazası günde 200 siparişi kendisi paketler. Sezon öncesi paketlemeyi 2.000 siparişi kaldırabilen firmaya verir.
+    pros:
+      - Fixed cost becomes variable || Sabit maliyet değişkene döner
+    cons:
+      - Knowledge leaves the company || Bilgi şirketten çıkar
+    sentence: We outsource returns handling. || İade işlemlerini dışarıya veriyoruz.
+    syn:
+      - Dış kaynak
+    ind:
+      - cross-industry
+    rel:
+      opposite:
+        - vertical-integration
+      related:
+        - third-party-logistics
+        - contract-management
+        - supplier-management
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Outsourcing' in the LogisticsInnovation glossary and 'Outsource' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Outsourcing' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Outsource' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: cpfr
+    name: Collaborative Planning, Forecasting and Replenishment || Ortak planlama, tahmin ve ikmal
+    abbr: CPFR
+    sub: scm-planning
+    def: Retailer and manufacturer build plans, forecasts and replenishment together and share the data. || Perakendeci ile üreticinin plan, tahmin ve ikmali birlikte yapması ve veriyi paylaşması.
+    operation: Both sides agree on goals, compare their forecasts, discuss large differences and then turn the forecast into orders. || Taraflar hedefte anlaşır, tahminleri karşılaştırır, büyük farkları görüşür ve tahmini siparişe çevirir.
+    principle: One shared forecast is better than two secret ones. || Ortak tek tahmin, gizli iki tahminden iyidir.
+    purpose: Cut stock and stockouts on both sides at once. || Stoku ve yokluğu iki tarafta birden azaltmak.
+    example: The retailer plans a promotion and the maker a factory stop in the same week. The joint calendar shows it in time. || Aynı hafta perakendeci promosyon, üretici ise fabrika duruşu planlar. Ortak takvim bunu zamanında gösterir.
+    pros:
+      - Differences are found before they cost money || Farklar para kaybettirmeden bulunur
+    cons:
+      - Needs trust and regular time || Güven ve düzenli zaman ister
+    sentence: We run CPFR with three key suppliers. || Üç ana tedarikçiyle CPFR yürütüyoruz.
+    ind:
+      - retail
+      - fmcg
+    rel:
+      related:
+        - vendor-managed-inventory
+        - demand-planning
+        - supplier-relationship-management
+        - promotion-management
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Collaborative Planning, Forecasting and Replenishment (CPFR)' in the LogisticsInnovation glossary and 'Collaborative Planning, Forecasting and Replenishment (CPFR®)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Collaborative Planning, Forecasting and Replenishment (CPFR)' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Collaborative Planning, Forecasting and Replenishment (CPFR®)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: business-continuity-plan
+    name: Business Continuity Plan || İş sürekliliği planı
+    abbr: BCP
+    sub: scm-risk
+    def: A plan that says how work goes on when normal operation is interrupted. || Normal işleyiş kesildiğinde işin nasıl süreceğini belirleyen plan.
+    operation: The team names critical processes, sets how long each may stop, prepares alternatives and practises them. || Ekip kritik süreçleri belirler, her birinin ne kadar durabileceğini saptar, seçenek hazırlar ve tatbikat yapar.
+    principle: A plan that was never practised is only a document. || Hiç denenmemiş plan yalnızca belgedir.
+    purpose: Keep customers served after a fire, strike, flood or system failure. || Yangın, grev, sel ya da sistem arızasından sonra müşteriye hizmeti sürdürmek.
+    example: The WMS fails at ten. With printed stock lists and paper labels from the plan, urgent orders still leave at noon. || WMS saat onda çöker. Plandaki basılı stok listesi ve kâğıt etiketlerle acil siparişler yine öğlen çıkar.
+    pros:
+      - Faster, calmer reaction || Daha hızlı ve sakin tepki
+    cons:
+      - Gets old quickly if nobody owns it || Sahibi yoksa hızla eskir
+    sentence: We test the business continuity plan twice a year. || İş sürekliliği planını yılda iki kez deniyoruz.
+    syn:
+      - Business continuity planning
+    ind:
+      - cross-industry
+    rel:
+      related:
+        - supply-chain-risk-management
+        - risk-assessment
+        - dual-sourcing
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Business Continuity Plan (BCP)' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Business Continuity Plan (BCP)' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: carbon-footprint
+    name: Carbon Footprint || Karbon ayak izi
+    sub: scm-risk
+    def: The total greenhouse gas emissions caused by a person, product, company or activity. || Bir kişinin, ürünün, şirketin ya da faaliyetin yol açtığı toplam sera gazı salımı.
+    operation: Fuel, electricity and transport are measured and turned into emissions with published factors. || Yakıt, elektrik ve taşıma ölçülür, yayımlanmış katsayılarla salıma çevrilir.
+    principle: State what is counted, because two footprints with different limits cannot be compared. || Neyin sayıldığını yazın; sınırları farklı iki ayak izi karşılaştırılamaz.
+    purpose: Show where a cut in emissions has the largest effect. || Salım azaltmanın en çok nerede etkili olduğunu göstermek.
+    example: A company plans solar panels for the office. The footprint shows that 80 percent comes from transport, so fuller trucks come first. || Şirket ofise güneş paneli planlar. Ayak izi salımın yüzde 80'inin taşımadan geldiğini gösterir; önce araç doluluğu ele alınır.
+    pros:
+      - Turns a general goal into figures || Genel hedefi rakama çevirir
+    cons:
+      - Supplier data is often estimated || Tedarikçi verisi çoğu zaman tahminidir
+    sentence: The carbon footprint per parcel fell. || Paket başına karbon ayak izi düştü.
+    ind:
+      - cross-industry
+    rel:
+      measuredBy:
+        - co2-per-tonne-km
+      related:
+        - sustainable-supply-chain
+        - modal-split
+      usedIn:
+        - transportation-process
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Carbon Footprint' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Carbon Footprint' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."

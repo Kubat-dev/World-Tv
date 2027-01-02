@@ -569,3 +569,150 @@ items:
     verified:
       date: "2027-01-02"
       note: "Definition compared with 'Supplier Certification' in the 2013 glossary shared by CSCMP. It covers cost, quality, delivery and environmental requirements. Legal and labour rules were not compared. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Supplier Certification' maddesiyle karşılaştırıldı. Maliyet, kalite, teslimat ve çevre şartlarını kapsar. Yasal ve çalışma kuralları karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: single-sourcing
+    name: Single Sourcing || Tek kaynaktan tedarik
+    sub: prc-sourcing
+    def: Deliberately buying an item from one supplier although others are available. || Başka tedarikçiler varken bir ürünü bilerek tek tedarikçiden alma.
+    operation: The company compares suppliers, chooses one and builds a longer contract with it. || Şirket tedarikçileri karşılaştırır, birini seçer ve onunla daha uzun sözleşme yapar.
+    principle: It is a choice. If only one supplier exists, buyers speak of sole sourcing. || Bu bir tercihtir. Zaten tek tedarikçi varsa buna zorunlu tek kaynak (sole sourcing) denir.
+    purpose: Gain better prices, equal quality and closer teamwork. || Daha iyi fiyat, eşit kalite ve yakın iş birliği sağlamak.
+    example: All packaging is bought from one printer. Colours finally match, but a fire there would stop four product lines. || Tüm ambalaj tek matbaadan alınır. Renkler sonunda tutar; ama oradaki bir yangın dört ürün hattını durdurur.
+    pros:
+      - Volume in one place || Hacim tek yerde toplanır
+    cons:
+      - High risk when that supplier fails || O tedarikçi aksarsa risk yüksektir
+    sentence: Labels are single sourced. || Etiketler tek kaynaktan alınıyor.
+    ind:
+      - automotive
+      - manufacturing
+    rel:
+      opposite:
+        - dual-sourcing
+      related:
+        - strategic-sourcing
+        - supplier-relationship-management
+        - supply-chain-risk-management
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Single Sourcing' in the LogisticsInnovation glossary and 'Single Sourcing' in the 2013 glossary shared by CSCMP. The difference from sole sourcing was not compared. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Single Sourcing' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Single Sourcing' maddesi ile karşılaştırıldı. Zorunlu tek kaynakla farkı karşılaştırılmadı. Diğer bölümler bize aittir."
+  - slug: dual-sourcing
+    name: Dual Sourcing || İki kaynaktan tedarik
+    sub: prc-sourcing
+    def: Buying the same item from two independent suppliers at the same time. || Aynı ürünü aynı anda birbirinden bağımsız iki tedarikçiden alma.
+    operation: The volume is divided, for example 70 to 30, and the share can move with performance. || Hacim örneğin 70'e 30 bölünür, pay performansa göre değişebilir.
+    principle: The second supplier must be truly independent, also in its raw material and region. || İkinci tedarikçi hammadde ve bölge bakımından da gerçekten bağımsız olmalıdır.
+    purpose: Keep supply running when one source stops. || Bir kaynak durduğunda tedariki sürdürmek.
+    example: Two suppliers in two towns both buy steel from one mill. When the mill stops, both stop, and the company sees that it had one source. || İki ayrı ilçedeki iki tedarikçi çeliği aynı fabrikadan alır. Fabrika durunca ikisi de durur; şirket aslında tek kaynağı olduğunu görür.
+    pros:
+      - Security and real price comparison || Güvence ve gerçek fiyat kıyası
+    cons:
+      - Smaller volume for each supplier || Her tedarikçiye daha küçük hacim
+    sentence: Critical parts need dual sourcing. || Kritik parçalar iki kaynaktan alınmalı.
+    ind:
+      - manufacturing
+      - pharma
+      - cross-industry
+    rel:
+      opposite:
+        - single-sourcing
+      related:
+        - business-continuity-plan
+        - supply-chain-risk-management
+      usedIn:
+        - supplier-selection-process
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Dual sourcing' in the LogisticsInnovation glossary. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Dual sourcing' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: reverse-auction
+    name: Reverse Auction || Açık eksiltme
+    sub: prc-sourcing
+    def: A usually electronic auction where sellers bid against each other and the price goes down. || Satıcıların birbiriyle yarıştığı ve fiyatın düştüğü, genellikle elektronik ihale.
+    operation: The buyer describes the need, invites qualified suppliers and opens the bidding for a set time. || Alıcı ihtiyacı tanımlar, yeterli tedarikçileri davet eder ve teklifleri belirli süre için açar.
+    principle: It works when the need is exactly described and several suppliers can meet it. || İhtiyaç tam tanımlıysa ve birden çok tedarikçi karşılayabiliyorsa işe yarar.
+    purpose: Find the market price quickly and openly. || Piyasa fiyatını hızlı ve açık biçimde bulmak.
+    example: Six approved suppliers bid for a year of cartons. The price falls by 7 percent, and the lowest bidder still has to pass the quality check. || Onaylı altı tedarikçi bir yıllık koli için yarışır. Fiyat yüzde 7 düşer; en düşük teklif yine de kalite kontrolünden geçmelidir.
+    pros:
+      - Fast and transparent || Hızlı ve şeffaf
+    cons:
+      - Can damage a close partnership || Yakın ortaklığa zarar verebilir
+    sentence: We buy cartons by reverse auction. || Kolileri açık eksiltmeyle alıyoruz.
+    ind:
+      - cross-industry
+    rel:
+      usedIn:
+        - supplier-selection-process
+      related:
+        - request-for-quotation
+        - purchasing
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Reverse Auction' in the LogisticsInnovation glossary and 'Reverse Auction' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Reverse Auction' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Reverse Auction' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: value-analysis
+    name: Value Analysis || Değer analizi
+    abbr: VA
+    sub: prc-cost
+    def: A team method that studies what a product must do and looks for the cheapest way to do it well. || Ürünün ne yapması gerektiğini inceleyip bunu iyi yapmanın en ucuz yolunu arayan ekip yöntemi.
+    operation: The team lists functions, gives each one its cost and looks for other solutions for the costly ones. || Ekip işlevleri listeler, her birinin maliyetini yazar, pahalı olanlara başka çözüm arar.
+    principle: Ask what a part does, not what it costs. || Parçanın kaça mal olduğunu değil ne işe yaradığını sorun.
+    purpose: Lower cost without taking away what the customer needs. || Müşterinin ihtiyacını eksiltmeden maliyeti düşürmek.
+    example: A box has a printed inner lid that no customer notices. Its function is only to stop dust, and plain paper does the same. || Kutuda müşterinin fark etmediği baskılı bir iç kapak vardır. İşlevi yalnızca tozu önlemektir; düz kâğıt da aynısını yapar.
+    pros:
+      - Savings that do not hurt quality || Kaliteyi bozmayan tasarruf
+    cons:
+      - Takes time from several departments || Birkaç bölümün zamanını alır
+    sentence: Value analysis removed two parts from the box. || Değer analizi kutudan iki parçayı çıkardı.
+    ind:
+      - manufacturing
+      - construction
+    rel:
+      related:
+        - cost-reduction
+        - total-cost-of-ownership
+        - supplier-relationship-management
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Value analysis' in the LogisticsInnovation glossary and 'Value Analysis' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Value analysis' maddesi ve CSCMP'nin paylaştığı 2013 sözlüğünün 'Value Analysis' maddesi ile karşılaştırıldı. Diğer bölümler bize aittir."
+  - slug: approved-supplier-list
+    name: Approved Supplier List || Onaylı tedarikçi listesi
+    abbr: ASL
+    sub: prc-supplier
+    def: The list of suppliers from which the company is allowed to buy. || Şirketin satın alma yapmasına izin verilen tedarikçilerin listesi.
+    operation: A supplier is checked for quality, finance and past performance, then added. Poor results lead to removal. || Tedarikçi kalite, mali durum ve geçmiş performans açısından incelenip eklenir. Kötü sonuç listeden çıkarır.
+    principle: Approval is given per supplier and product group, not for everything. || Onay her şey için değil, tedarikçi ve ürün grubu bazında verilir.
+    purpose: Keep unchecked suppliers out of daily buying. || Denetlenmemiş tedarikçiyi günlük alımın dışında tutmak.
+    example: A buyer finds cheaper gloves online. The system blocks the order because the seller is not on the list for protective equipment. || Satın almacı internette daha ucuz eldiven bulur. Satıcı koruyucu ekipman listesinde olmadığı için sistem siparişi engeller.
+    pros:
+      - Same rules for every buyer || Her satın almacı için aynı kural
+    cons:
+      - An old list blocks good new suppliers || Eski liste iyi yeni tedarikçiyi engeller
+    sentence: Is this firm on the approved supplier list? || Bu firma onaylı tedarikçi listesinde mi?
+    syn:
+      - Approved vendor list
+      - AVL
+    ind:
+      - manufacturing
+      - pharma
+      - food
+    rel:
+      related:
+        - supplier-evaluation
+        - supplier-selection
+        - supplier-compliance
+      usedIn:
+        - supplier-onboarding-process
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Approved Vendor List (AVL)' in the 2013 glossary shared by CSCMP. Approval by product group was not compared. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Approved Vendor List (AVL)' maddesi ile karşılaştırıldı. Ürün grubu bazında onay karşılaştırılmadı. Diğer bölümler bize aittir."

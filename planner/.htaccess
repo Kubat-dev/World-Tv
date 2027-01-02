@@ -1,0 +1,4 @@
+# Paylaşımlı hosting: klasörün tamamını public/ altına yönlendirir, kaynak kod dışarı açılmaz.
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(?!public/)(.*)$ public/$1 [L]

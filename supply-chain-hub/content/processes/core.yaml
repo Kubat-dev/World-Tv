@@ -408,3 +408,8 @@ items:
       measuredBy:
         - kaizen-implementation-rate
         - process-cycle-efficiency
+    src:
+      - ecampus-operations
+    verified:
+      date: "2027-01-02"
+      note: "The path from defining the problem to keeping the result was compared with DMAIC in chapter 6 of Fundamentals of Operations Management. The pilot was not. The controls, risks and advice are our own. || Sorunu tanımlamaktan sonucu korumaya uzanan yol, Fundamentals of Operations Management kitabının 6. bölümündeki DMAIC ile karşılaştırıldı. Pilot adımı karşılaştırılmadı. Kontroller, riskler ve öneriler bize aittir."

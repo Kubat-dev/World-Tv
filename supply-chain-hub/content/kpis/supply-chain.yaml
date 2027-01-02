@@ -126,7 +126,11 @@ items:
       related:
         - service-level
     src:
+      - cscmp-terms
       - ascm-scor
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with 'Perfect Order', 'Perfect Order Index (POI)' in the 2013 glossary shared by CSCMP. The target and advice are our own. || Tanım ve formül, CSCMP'nin paylaştığı 2013 sözlüğünün 'Perfect Order', 'Perfect Order Index (POI)' maddeleriyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: order-cycle-time
     name: Order Cycle Time || Sipariş çevrim süresi
     category: performance
@@ -193,7 +197,11 @@ items:
       confused:
         - forecast-bias
     src:
+      - cscmp-terms
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with 'Forecast Accuracy' in the 2013 glossary shared by CSCMP. It calls this the volume-weighted form of MAPE. The target and advice are our own. || Tanım ve formül, CSCMP'nin paylaştığı 2013 sözlüğünün 'Forecast Accuracy' maddesiyle karşılaştırıldı. Sözlük buna MAPE'nin hacim ağırlıklı biçimi der. Hedef ve öneriler bize aittir."
   - slug: forecast-bias
     name: Forecast Bias || Tahmin sapması
     category: performance

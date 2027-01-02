@@ -163,6 +163,11 @@ items:
         - cold-chain-management
         - cold-chain-compliance
         - haccp
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with 'Temperature deviation rate (cold chain)' in the LogisticsInnovation glossary. The glossary measures the opposite, the share of transports outside the range; here readings inside the range are counted. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Temperature deviation rate (cold chain)' maddesiyle karşılaştırıldı. Sözlük tersini, aralık dışına çıkan taşımaların payını ölçer; burada aralıkta kalan okumalar sayılır. Hedef ve öneriler bize aittir."
   - slug: incident-rate
     name: Recordable Incident Rate || Kayda değer iş kazası oranı
     abbr: TRIR

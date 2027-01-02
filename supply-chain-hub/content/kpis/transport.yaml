@@ -184,6 +184,11 @@ items:
       related:
         - cube-utilization
         - pallet
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with 'Cube Utilization' in the 2013 glossary shared by CSCMP. It measures a storage area, trailer or container; using it for a pallet is our own choice. The target and advice are our own. || Tanım ve formül, CSCMP'nin paylaştığı 2013 sözlüğünün 'Cube Utilization' maddesiyle karşılaştırıldı. Sözlük depo alanı, treyler veya konteyneri ölçer; palete uygulamak bizim tercihimizdir. Hedef ve öneriler bize aittir."
   - slug: empty-miles-rate
     name: Empty Miles Rate || Boş kilometre oranı
     category: transport
@@ -372,6 +377,12 @@ items:
       related:
         - truck-turnaround-time
         - dock-scheduling
+    src:
+      - cfr-376-2
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Holding a vehicle beyond free time compared with 49 CFR 376.2(m), where it concerns the trailer. The average per visit is our own formula. The target and advice are our own. || Aracın serbest süreyi aşan bekletilmesi, konuyu treyler için tanımlayan 49 CFR 376.2(m) ile karşılaştırıldı. Ziyaret başına ortalama bizim formülümüzdür. Hedef ve öneriler bize aittir."
   - slug: first-attempt-delivery
     name: First-Attempt Delivery Rate || İlk denemede teslimat oranı
     abbr: FADR

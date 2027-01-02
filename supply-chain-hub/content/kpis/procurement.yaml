@@ -190,6 +190,11 @@ items:
       related:
         - contract-management
         - spend-analysis
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with 'Framework agreement quota' in the LogisticsInnovation glossary. Whether the contracted terms were applied was not. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Framework agreement quota' maddesiyle karşılaştırıldı. Sözleşme koşullarının uygulanıp uygulanmadığı karşılaştırılmadı. Hedef ve öneriler bize aittir."
   - slug: supplier-lead-time-variability
     name: Supplier Lead Time Variability || Tedarik süresi değişkenliği
     category: procurement
@@ -216,6 +221,11 @@ items:
         - supplier-lead-time
         - safety-stock
         - safety-stock-level
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Replenishment time variance', 'Coefficient of variation in demand' in the LogisticsInnovation glossary. The glossary uses the coefficient of variation for demand; here it is applied to lead time. The target and advice are our own. || Tanım, LogisticsInnovation sözlüğünün 'Replenishment time variance', 'Coefficient of variation in demand' maddeleriyle karşılaştırıldı. Sözlük değişim katsayısını talep için kullanır; burada tedarik süresine uygulanmıştır. Hedef ve öneriler bize aittir."
   - slug: spend-under-management
     name: Spend Under Management || Yönetilen harcama oranı
     abbr: SUM

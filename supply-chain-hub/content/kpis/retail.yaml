@@ -65,6 +65,11 @@ items:
         - planogram
         - store-compliance
         - facing
+    src:
+      - lumen-retail
+    verified:
+      date: "2027-01-02"
+      note: "The check of place and number of facings against the planogram compared with the page 'Retail Audits' in Lumen Retail Management. The percentage is our own formula. The target and advice are our own. || Yerin ve ön yüz sayısının planograma göre kontrolü, Lumen Retail Management kitabının 'Retail Audits' sayfasıyla karşılaştırıldı. Yüzde formülü bize aittir. Hedef ve öneriler bize aittir."
   - slug: sales-per-square-metre
     name: Sales per Square Metre || Metrekare başına satış
     category: retail

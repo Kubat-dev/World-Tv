@@ -57,6 +57,11 @@ items:
       related:
         - labor-turnover
         - labor-productivity
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with 'Sickness rate (warehouse staff)' in the LogisticsInnovation glossary. The glossary counts illness only; here all unplanned absence is counted. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Sickness rate (warehouse staff)' maddesiyle karşılaştırıldı. Sözlük yalnızca hastalığı sayar; burada tüm plansız devamsızlık sayılır. Hedef ve öneriler bize aittir."
   - slug: labor-turnover
     name: Labor Turnover Rate || Personel devir oranı
     category: performance
@@ -175,7 +180,11 @@ items:
         - occupational-health-safety
         - labor-turnover
     src:
+      - li-glossary
       - osha-pit
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with 'Training quota for occupational safety' in the LogisticsInnovation glossary. It counts people; here required training courses are counted. Validity was not compared. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Training quota for occupational safety' maddesiyle karşılaştırıldı. Sözlük kişileri sayar; burada zorunlu eğitimler sayılır. Geçerlilik süresi karşılaştırılmadı. Hedef ve öneriler bize aittir."
   - slug: warehouse-productivity
     name: Warehouse Productivity || Depo verimliliği
     category: performance

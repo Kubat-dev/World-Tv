@@ -277,8 +277,8 @@ items:
     name: Post-Implementation Review || Uygulama sonrası değerlendirme
     abbr: PIR
     sub: prj-delivery
-    def: A review some months after the start that compares results with the original plan. || Başlangıçtan birkaç ay sonra sonuçları ilk planla karşılaştıran değerlendirme.
-    operation: It looks at benefits, costs, problems and lessons. || Fayda, maliyet, sorun ve dersleri inceler.
+    def: A review after a project that compares results with the original plan and records lessons. || Proje bittikten sonra sonuçları ilk planla karşılaştıran ve dersleri kaydeden değerlendirme.
+    operation: It looks at benefits, costs, problems and lessons. Benefits are easier to measure some months after the start. || Fayda, maliyet, sorun ve dersleri inceler. Fayda, kullanıma geçtikten birkaç ay sonra daha kolay ölçülür.
     principle: The expected figures come from the business case, and the real ones from the same source. || Beklenen değer iş gerekçesinden, gerçek değer aynı kaynaktan alınır.
     purpose: Prove the benefit and learn for the next project. || Faydayı kanıtlamak ve sonraki projeye ders çıkarmak.
     example: Picking reached only half of the planned gain. The review finds that slotting was never updated. || Toplama planlanan kazancın yarısına ulaşır. Değerlendirme, yerleşimin hiç güncellenmediğini bulur.
@@ -297,3 +297,8 @@ items:
         - continuous-improvement
       measuredBy:
         - return-on-investment-kpi
+    src:
+      - oguz-project
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with section 13.4 of Oguz's Project Management and corrected: the book places the review at the end of the project. Measuring benefits months later is our own advice. The other sections are our own. || Tanım, Oguz'un Project Management kitabının 13.4 bölümüyle karşılaştırıldı ve düzeltildi: kitap bu değerlendirmeyi proje sonuna koyar. Faydayı aylar sonra ölçmek bizim önerimizdir. Diğer bölümler bize aittir."

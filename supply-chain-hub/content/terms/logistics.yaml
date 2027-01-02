@@ -280,6 +280,11 @@ items:
         - middle-mile-logistics
       measuredBy:
         - cost-per-delivery
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Freight cost share first mile' in the LogisticsInnovation glossary. The entry says that the first mile runs from the point of origin to the first transshipment point. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Freight cost share first mile' maddesiyle karşılaştırıldı. Madde, ilk kilometrenin çıkış noktasından ilk aktarma noktasına kadar olduğunu söyler. Diğer bölümler bize aittir."
   - slug: middle-mile-logistics
     name: Middle Mile Logistics || Orta kilometre lojistiği
     sub: log-flows
@@ -477,6 +482,11 @@ items:
         - sorting
       measuredBy:
         - dock-to-stock-time
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Break-Bulk', 'DC Bypass' in the 2013 glossary shared by CSCMP. The glossary describes the same step mainly under break-bulk. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Break-Bulk', 'DC Bypass' maddeleriyle karşılaştırıldı. Sözlük aynı işlemi esas olarak break-bulk adıyla anlatır. Diğer bölümler bize aittir."
   - slug: shipment
     name: Shipment || Gönderi
     sub: log-docs
@@ -510,7 +520,7 @@ items:
   - slug: dispatch
     name: Dispatch || Sevk (araç çıkışı)
     sub: log-yard
-    def: Releasing a loaded vehicle with its driver, route and documents. || Yüklü aracı sürücüsü, rotası ve belgeleriyle yola çıkarma.
+    def: Planning vehicles, drivers and loads and sending them on their way. || Araç, sürücü ve yükü planlayıp yola çıkarma.
     operation: The dispatcher checks the load and papers, seals the vehicle and records departure. || Sevk sorumlusu yükü ve evrakı kontrol eder, aracı mühürler ve çıkışı kaydeder.
     principle: Departure changes the status to in transit and starts the arrival estimate. || Çıkış, durumu yolda olarak değiştirir ve varış tahminini başlatır.
     purpose: Start each trip complete and on time. || Her seferi eksiksiz ve zamanında başlatmak.
@@ -534,6 +544,12 @@ items:
         - shipping
       measuredBy:
         - on-time-shipping
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Dispatch' in the LogisticsInnovation glossary and 'Dispatching' in the glossary shared by CSCMP, and corrected to include planning. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Dispatch' ve CSCMP'nin paylaştığı sözlüğün 'Dispatching' maddeleriyle karşılaştırıldı ve planlamayı kapsayacak biçimde düzeltildi. Diğer bölümler bize aittir."
   - slug: delivery
     name: Delivery || Teslimat
     sub: log-docs
@@ -1020,6 +1036,11 @@ items:
         - etd
       measuredBy:
         - on-time-delivery
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'ETA' in the 2013 glossary shared by CSCMP. The glossary gives only the full name, estimated time of arrival. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'ETA' maddesiyle karşılaştırıldı. Sözlük yalnızca açılımını verir: estimated time of arrival. Diğer bölümler bize aittir."
   - slug: etd
     name: Estimated Time of Departure || Tahmini kalkış zamanı
     abbr: ETD
@@ -1044,6 +1065,11 @@ items:
         - eta
       measuredBy:
         - on-time-shipping
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'ETD' in the 2013 glossary shared by CSCMP. The glossary gives only the full name, estimated time of departure. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'ETD' maddesiyle karşılaştırıldı. Sözlük yalnızca açılımını verir: estimated time of departure. Diğer bölümler bize aittir."
   - slug: proof-of-delivery
     name: Proof of Delivery || Teslimat kanıtı
     abbr: POD

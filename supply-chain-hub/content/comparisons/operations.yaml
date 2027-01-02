@@ -432,6 +432,12 @@ items:
         right: Picture of the future state || Gelecek durum görünümü
     example: The value stream map shows four days of waiting before packing. A process map then shows the steps that cause it. || Değer akışı haritası paketleme öncesi dört gün beklemeyi gösterir. Süreç haritası buna yol açan adımları gösterir.
     guidance: Value stream first to find the place, process map next to fix it. || Yeri bulmak için önce değer akışı, düzeltmek için sonra süreç haritası kullanın.
+    src:
+      - cscmp-terms
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Process mapping was compared with the CIPS glossary, and material and information flow in the value stream map with 'Value Stream Mapping' in the glossary shared by CSCMP. Neither compares the two directly. The table, example and advice are our own. || Süreç haritalama CIPS sözlüğüyle; değer akışı haritasındaki malzeme ve bilgi akışı, CSCMP'nin paylaştığı sözlüğün 'Value Stream Mapping' maddesiyle karşılaştırıldı. İki kaynak da bunları doğrudan karşılaştırmaz. Tablo, örnek ve öneriler bize aittir."
   - slug: sop-vs-standard-work
     name: SOP vs Standard Work || SOP ve Standard Work farkı
     category: opex

@@ -386,6 +386,11 @@ items:
         - maximum-stock
       measuredBy:
         - stockout-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Maximum Order Quantity' in the 2013 glossary shared by CSCMP. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Maximum Order Quantity' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: order-constraints
     name: Order Constraints || Sipariş kısıtları
     sub: ord-params

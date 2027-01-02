@@ -559,3 +559,8 @@ items:
         - advance-shipping-notice
       measuredBy:
         - audit-score
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Supplier Certification' in the 2013 glossary shared by CSCMP. It covers cost, quality, delivery and environmental requirements. Legal and labour rules were not compared. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Supplier Certification' maddesiyle karşılaştırıldı. Maliyet, kalite, teslimat ve çevre şartlarını kapsar. Yasal ve çalışma kuralları karşılaştırılmadı. Diğer bölümler bize aittir."

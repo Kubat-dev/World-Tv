@@ -246,6 +246,11 @@ items:
         - slow-moving-stock
         - dead-stock
         - inventory-turnover
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with 'Inventory retention rate (slow-mover share)' in the LogisticsInnovation glossary. The glossary counts items; using value is our own choice. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Inventory retention rate (slow-mover share)' maddesiyle karşılaştırıldı. Sözlük ürün sayısını kullanır; değer kullanmak bizim tercihimizdir. Hedef ve öneriler bize aittir."
   - slug: obsolete-stock-ratio
     name: Obsolete Stock Ratio || Atıl stok oranı
     category: inventory

@@ -139,6 +139,11 @@ items:
         - equipment-utilization
       usedIn:
         - putaway
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with 'Units Moved per Man Hour', 'Put Away' in the 2013 glossary shared by CSCMP. The general formula is applied here to putaway. The target and advice are our own. || Tanım ve formül, CSCMP'nin paylaştığı 2013 sözlüğünün 'Units Moved per Man Hour', 'Put Away' maddeleriyle karşılaştırıldı. Genel formül burada yerleştirmeye uygulanmıştır. Hedef ve öneriler bize aittir."
   - slug: putaway-accuracy
     name: Putaway Accuracy || Yerleştirme doğruluğu
     category: performance
@@ -389,6 +394,11 @@ items:
       usedIn:
         - shipping
         - dispatch
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with 'Delivery Performance to Commit Date' in the 2013 glossary shared by CSCMP. It counts only complete orders. The target and advice are our own. || Tanım ve formül, CSCMP'nin paylaştığı 2013 sözlüğünün 'Delivery Performance to Commit Date' maddesiyle karşılaştırıldı. Sözlük yalnızca eksiksiz siparişleri sayar. Hedef ve öneriler bize aittir."
   - slug: packing-productivity
     name: Packing Productivity || Paketleme verimliliği
     category: performance

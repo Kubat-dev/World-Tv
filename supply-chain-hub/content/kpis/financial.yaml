@@ -64,6 +64,11 @@ items:
         - cost-per-order
         - cost-per-pallet
         - warehousing-cost
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with 'Operating costs per unit' in the LogisticsInnovation glossary. The glossary divides by units processed; cases shipped are used here. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Operating costs per unit' maddesiyle karşılaştırıldı. Sözlük işlenen birime böler; burada sevk edilen koli kullanılır. Hedef ve öneriler bize aittir."
   - slug: cost-per-pallet
     name: Cost per Pallet || Palet başına maliyet
     category: performance
@@ -91,6 +96,11 @@ items:
         - cost-per-case
         - cross-docking
         - pallet
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with 'Cost per pallet' in the LogisticsInnovation glossary. The glossary counts handling only; storage cost is our addition. The target and advice are our own. || Tanım ve formül, LogisticsInnovation sözlüğünün 'Cost per pallet' maddesiyle karşılaştırıldı. Sözlük yalnızca elleçlemeyi sayar; depolama maliyetini biz ekledik. Hedef ve öneriler bize aittir."
   - slug: inventory-carrying-cost-rate
     name: Inventory Carrying Cost Rate || Stok bulundurma maliyeti oranı
     category: finance

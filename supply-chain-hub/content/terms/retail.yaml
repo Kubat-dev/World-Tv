@@ -83,6 +83,12 @@ items:
       measuredBy:
         - on-shelf-availability
         - planogram-compliance
+    src:
+      - cscmp-terms
+      - lumen-retail
+    verified:
+      date: "2027-01-02"
+      note: "Deciding place, facings and quantity compared with 'Planogram' in the 2013 glossary shared by CSCMP and the page 'Retail Audits' in Lumen Retail Management. Filling and cleaning were not. The other sections are our own. || Yer, ön yüz ve miktar kararı, CSCMP'nin paylaştığı 2013 sözlüğünün 'Planogram' maddesi ve Lumen Retail Management kitabının 'Retail Audits' sayfasıyla karşılaştırıldı. Raf doldurma ve temizlik karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: planogram
     name: Planogram || Planogram (raf yerleşim planı)
     sub: ret-shelf
@@ -466,6 +472,11 @@ items:
       measuredBy:
         - planogram-compliance
         - audit-score
+    src:
+      - lumen-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the page 'Retail Audits' in Lumen Retail Management, which covers display, pricing, health and safety. The weighting of points was not. The other sections are our own. || Tanım, teşhir, fiyat, sağlık ve güvenliği kapsayan Lumen Retail Management kitabının 'Retail Audits' sayfasıyla karşılaştırıldı. Puan ağırlıkları karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: price-integrity
     name: Price Integrity || Fiyat bütünlüğü
     sub: ret-store
@@ -516,6 +527,11 @@ items:
       measuredBy:
         - gross-margin
         - sell-through-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Promotion Planning', 'Promotion' in the 2013 glossary shared by CSCMP. Work in the stores was not. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Promotion Planning', 'Promotion' maddeleriyle karşılaştırıldı. Mağazadaki uygulama karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: campaign-management
     name: Campaign Management || Kampanya yönetimi
     sub: ret-commercial
@@ -540,6 +556,11 @@ items:
         - promotion-process
       measuredBy:
         - conversion-rate
+    src:
+      - lumen-retail
+    verified:
+      date: "2027-01-02"
+      note: "Coordinating messages and channels compared with the pages 'Integrated Marketing Communications' and 'Marketing Communication Program' in Lumen Retail Management. The single theme and time limit were not. The other sections are our own. || Mesaj ve kanalların eşgüdümü, Lumen Retail Management kitabının 'Integrated Marketing Communications' ve 'Marketing Communication Program' sayfalarıyla karşılaştırıldı. Tek tema ve süre sınırı karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: markdown
     name: Markdown || Fiyat indirimi (tasfiye)
     sub: ret-commercial

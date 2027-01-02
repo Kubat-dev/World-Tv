@@ -459,6 +459,11 @@ items:
         - process-standardization
       measuredBy:
         - kaizen-implementation-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Best Practice' in the 2013 glossary shared by CSCMP. It also says that a practice must be checked for the given situation. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Best Practice' maddesiyle karşılaştırıldı. Sözlük de uygulamanın duruma uygunluğunun incelenmesi gerektiğini söyler. Diğer bölümler bize aittir."
   - slug: performance-management
     name: Performance Management || Performans yönetimi
     sub: opx-process
@@ -558,6 +563,11 @@ items:
         - hoshin-kanri
       measuredBy:
         - schedule-adherence
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Process governance' in the LogisticsInnovation glossary. Meeting rhythm and escalation were not. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Process governance' maddesiyle karşılaştırıldı. Toplantı düzeni ve üst kademeye taşıma karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: performance
     name: Performance || Performans
     sub: opx-process

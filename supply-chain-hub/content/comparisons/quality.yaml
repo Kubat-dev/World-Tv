@@ -45,7 +45,12 @@ items:
     example: A falling carton that hits nobody is an incident. If it hits a foot, it is also an accident. || Kimseye çarpmayan düşen koli incident'tır. Ayağa çarparsa aynı zamanda accident'tır.
     guidance: Use one reporting form for both and mark the harm. || İkisi için tek form kullanın ve zararı işaretleyin.
     src:
+      - cfr-1910-119
+      - hse-hsg245
       - iso-45001
+    verified:
+      date: "2027-01-02"
+      note: "The broad meaning of incident was compared with 29 CFR 1910.119(m), accident and near miss with HSE guide HSG245. That guide uses incident more narrowly, without accidents. The table, example and advice are our own. || Olayın geniş anlamı 29 CFR 1910.119(m) ile, kaza ve ramak kala HSE'nin HSG245 rehberiyle karşılaştırıldı. Bu rehber olay sözcüğünü daha dar, kazaları dışarıda bırakarak kullanır. Tablo, örnek ve öneriler bize aittir."
   - slug: corrective-vs-preventive-action
     name: Corrective vs Preventive Action || Corrective ve Preventive Action farkı
     category: quality

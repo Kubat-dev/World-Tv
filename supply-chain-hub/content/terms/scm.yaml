@@ -61,7 +61,11 @@ items:
       measuredBy:
         - supply-chain-cost-ratio
     src:
+      - cscmp-terms
       - ascm-scor
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Integrated Logistics', 'Supply Chain' in the 2013 glossary shared by CSCMP. The glossary describes the same view under integrated logistics. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Integrated Logistics', 'Supply Chain' maddeleriyle karşılaştırıldı. Sözlük aynı bakışı integrated logistics adıyla anlatır. Diğer bölümler bize aittir."
   - slug: supply-chain-strategy
     name: Supply Chain Strategy || Tedarik zinciri stratejisi
     sub: scm-foundations
@@ -210,6 +214,11 @@ items:
         - demand-planning
       measuredBy:
         - capacity-utilization
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Supply Planning' in the 2013 glossary shared by CSCMP. The glossary speaks of finding and prioritising all sources of supply. The calculation of net need was not compared. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Supply Planning' maddesiyle karşılaştırıldı. Sözlük, tüm arz kaynaklarının belirlenip önceliklendirilmesinden söz eder. Net ihtiyaç hesabı karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: inventory-planning
     name: Inventory Planning || Stok planlama
     sub: scm-planning

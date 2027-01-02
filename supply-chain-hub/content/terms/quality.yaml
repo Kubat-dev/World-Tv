@@ -277,7 +277,12 @@ items:
       measuredBy:
         - incident-rate
     src:
+      - cfr-1910-119
+      - hse-hsg245
       - iso-45001
+    verified:
+      date: "2027-01-02"
+      note: "That the word covers harm that occurred or could have occurred compared with 29 CFR 1910.119(m), a US process safety rule. HSE guide HSG245 uses it only for near misses and hazardous conditions. The other sections are our own. || Sözcüğün, oluşan ve oluşabilecek zararı birlikte kapsadığı, ABD'nin proses güvenliği kuralı 29 CFR 1910.119(m) ile karşılaştırıldı. HSE'nin HSG245 rehberi bunu yalnızca ramak kala ve tehlikeli durumlar için kullanır. Diğer bölümler bize aittir."
   - slug: accident
     name: Accident || İş kazası
     sub: qua-safety

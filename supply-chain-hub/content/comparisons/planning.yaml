@@ -93,6 +93,11 @@ items:
         right: Supply or shelf filling || Tedarik ya da raf dolumu
     example: "Milk stands in the cold room while the shelf is empty: out of stock without a stockout. || Süt soğuk odadadır, raf boştur: stockout olmadan out of stock."
     guidance: Measure both in stores. They lead to different actions. || Mağazada ikisini de ölçün. Farklı aksiyon gerektirirler.
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "The difference compared with 'Stock Out', 'Out Of Stock', 'Out of Stocks' in the 2013 glossary shared by CSCMP. It separates the event and the state, and also uses the words as synonyms. The table, example and advice are our own. || Fark, CSCMP'nin paylaştığı 2013 sözlüğünün 'Stock Out', 'Out Of Stock', 'Out of Stocks' maddeleriyle karşılaştırıldı. Sözlük olayı ve durumu ayırır, sözcükleri eş anlamlı da kullanır. Tablo, örnek ve öneriler bize aittir."
   - slug: rop-vs-safety-stock
     name: Reorder Point vs Safety Stock || Reorder Point ve Safety Stock farkı
     category: inventory
@@ -136,6 +141,11 @@ items:
         right: Stop ordering || Siparişi durdur
     example: "Minimum 24, maximum 96, stock 20: the system orders 76. || Minimum 24, maksimum 96, stok 20: sistem 76 sipariş eder."
     guidance: Set both in days of sales so that they follow demand. || İkisini satış günü olarak belirleyin, talebi izlesinler.
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "The two limits compared with 'Min-Max System', 'Maximum Inventory' in the 2013 glossary shared by CSCMP. The table, example and advice are our own. || İki sınır, CSCMP'nin paylaştığı 2013 sözlüğünün 'Min-Max System', 'Maximum Inventory' maddeleriyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: route-planning-vs-optimization
     name: Route Planning vs Route Optimization || Route Planning ve Route Optimization farkı
     category: transport

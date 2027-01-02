@@ -861,7 +861,11 @@ items:
         - pdca
         - operational-governance
     src:
+      - cscmp-terms
       - lean-lexicon
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Hoshin Planning' in the 2013 glossary shared by CSCMP. Aligned goals and plans with regular review match. The glossary adds a five-year vision, which is not described here. The steps and advice are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Hoshin Planning' maddesiyle karşılaştırıldı. Uyumlu hedef ve planlar ile düzenli gözden geçirme örtüşür. Sözlük, burada anlatılmayan beş yıllık bir vizyon da ekler. Adımlar ve öneriler bize aittir."
   - slug: root-cause-analysis
     name: Root Cause Analysis || Kök Neden Analizi
     abbr: RCA

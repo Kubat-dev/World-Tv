@@ -158,7 +158,7 @@ items:
   - slug: buffer-stock
     name: Buffer Stock || Tampon stok
     sub: inv-levels
-    def: Stock placed between two steps so that a stop in one does not stop the other. || Bir adımdaki duruşun diğerini durdurmaması için iki adım arasına konan stok.
+    def: Stock that absorbs variation in supply, demand or pace, so that one step does not stop another. || Arz, talep veya hızdaki dalgalanmayı karşılayan, bir adımın diğerini durdurmasını önleyen stok.
     operation: Many companies use the term for safety stock. In flow design it usually means decoupling stock between processes. || Birçok şirket emniyet stoğuyla eş anlamlı kullanır. Akış tasarımında ise genellikle süreçleri ayıran stoku ifade eder.
     principle: It fills when the next step stops and empties when the step before stops. || Sonraki adım durunca dolar, önceki adım durunca boşalır.
     purpose: Keep a bottleneck working. || Darboğazı çalışır tutmak.
@@ -182,7 +182,11 @@ items:
       measuredBy:
         - throughput
     src:
+      - cscmp-terms
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Inventory Buffers', 'Buffer Stock' in the 2013 glossary shared by CSCMP. The glossary treats buffer stock and safety stock as the same; stock between process steps was not compared. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Inventory Buffers', 'Buffer Stock' maddeleriyle karşılaştırıldı. Sözlük tampon stoku ve emniyet stokunu aynı sayar; süreç adımları arasındaki stok karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: minimum-stock
     name: Minimum Stock || Minimum stok
     sub: inv-levels
@@ -209,6 +213,11 @@ items:
         - safety-stock
       measuredBy:
         - stockout-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Min-Max System' in the 2013 glossary shared by CSCMP. There the minimum is the level that triggers an order. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Min-Max System' maddesiyle karşılaştırıldı. Orada minimum, siparişi tetikleyen seviyedir. Diğer bölümler bize aittir."
   - slug: maximum-stock
     name: Maximum Stock || Maksimum stok
     sub: inv-levels
@@ -297,6 +306,11 @@ items:
         - minimum-order-quantity
       measuredBy:
         - eoq-level
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Fixed Order Quantity' in the 2013 glossary shared by CSCMP. The glossary describes the case in which the amount is fixed. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Fixed Order Quantity' maddesiyle karşılaştırıldı. Sözlük, miktarın sabit olduğu durumu anlatır. Diğer bölümler bize aittir."
   - slug: economic-order-quantity
     name: Economic Order Quantity || Ekonomik sipariş miktarı
     abbr: EOQ
@@ -956,6 +970,11 @@ items:
         - cold-chain-management
       measuredBy:
         - expiry-loss-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Shelf life' in the 2013 glossary shared by CSCMP. Use-by and best-before dates were not. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Shelf life' maddesiyle karşılaştırıldı. Son tüketim ve tavsiye edilen tüketim tarihi ayrımı karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: stock-reconciliation
     name: Stock Reconciliation || Stok mutabakatı
     sub: inv-control
@@ -1036,3 +1055,8 @@ items:
         - stock-visibility
       measuredBy:
         - cancellation-rate
+    src:
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Allocated Item' in the 2013 glossary shared by CSCMP. The word reservation is not used there. The other sections are our own. || Tanım, CSCMP'nin paylaştığı 2013 sözlüğünün 'Allocated Item' maddesiyle karşılaştırıldı. Orada rezervasyon sözcüğü geçmez. Diğer bölümler bize aittir."

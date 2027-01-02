@@ -1108,6 +1108,11 @@ items:
       measuredBy:
         - purchase-price-variance
         - detention-time
+    src:
+      - ecampus-logistics
+    verified:
+      date: "2027-01-02"
+      note: "Agreeing on terms, documents, international transport, customs and transport to the final point were compared with chapter 8 of Introduction to Logistics. The booking step and legal duties of a country were not. The controls, risks and advice are our own. || Koşullarda anlaşma, belgeler, uluslararası taşıma, gümrük ve son noktaya taşıma, Introduction to Logistics kitabının 8. bölümüyle karşılaştırıldı. Rezervasyon adımı ve ülkelerin yasal yükümlülükleri karşılaştırılmadı. Kontroller, riskler ve öneriler bize aittir."
   - slug: equipment-maintenance-process
     name: Equipment Maintenance Process || Ekipman Bakım Süreci
     category: transport
@@ -1210,3 +1215,9 @@ items:
         - on-time-shipping
       related:
         - wave-picking
+    src:
+      - li-glossary
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Grouping and releasing orders by departure time and staff were compared with 'Wave picking' in the LogisticsInnovation glossary and the glossary shared by CSCMP. The stock check and the handling of shorts were not. The controls, risks and advice are our own. || Siparişlerin çıkış saati ve personele göre gruplanıp serbest bırakılması, LogisticsInnovation sözlüğü ve CSCMP'nin paylaştığı sözlüğün 'Wave picking' maddeleriyle karşılaştırıldı. Stok kontrolü ve eksiklerin yönetimi karşılaştırılmadı. Kontroller, riskler ve öneriler bize aittir."

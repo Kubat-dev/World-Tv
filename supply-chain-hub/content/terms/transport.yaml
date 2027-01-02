@@ -271,6 +271,11 @@ items:
       measuredBy:
         - stops-per-route
         - vehicle-fill-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Vehicle productivity (tons per vehicle per day)' in the LogisticsInnovation glossary. Other measures, such as stops or revenue, were not. The other sections are our own. || Tanım, LogisticsInnovation sözlüğünün 'Vehicle productivity (tons per vehicle per day)' maddesiyle karşılaştırıldı. Durak veya gelir gibi diğer ölçüler karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: fuel-efficiency
     name: Fuel Efficiency || Yakıt verimliliği
     sub: trn-fleet
@@ -294,6 +299,11 @@ items:
       measuredBy:
         - fuel-consumption
         - co2-per-tonne-km
+    src:
+      - cfr-600-2
+    verified:
+      date: "2027-01-02"
+      note: "Distance per volume of fuel compared with 'fuel economy' in 40 CFR 600.002. Load carried per fuel was not. The other sections are our own. || Yakıt hacmi başına mesafe, 40 CFR 600.002'deki 'fuel economy' tanımıyla karşılaştırıldı. Yakıt başına taşınan yük karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: telematics
     name: Telematics || Telematik
     sub: trn-fleet

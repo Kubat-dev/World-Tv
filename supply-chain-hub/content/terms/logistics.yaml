@@ -312,6 +312,11 @@ items:
         - backhaul
       measuredBy:
         - vehicle-fill-rate
+    src:
+      - amazon-middle-mile
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with an article by Amazon Freight, a carrier. Schedules were not. The other sections are our own. || Tanım, bir taşıyıcı olan Amazon Freight'in yazısıyla karşılaştırıldı. Sefer düzeni karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: cross-docking
     name: Cross Docking || Çapraz sevkiyat
     sub: log-flows

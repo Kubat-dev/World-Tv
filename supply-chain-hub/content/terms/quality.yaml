@@ -158,7 +158,11 @@ items:
       measuredBy:
         - incident-rate
     src:
+      - bv-45001
       - iso-45001
+    verified:
+      date: "2027-01-02"
+      note: "Leadership and worker participation were compared with an article by Bureau Veritas. The text of the standard is paid and was not compared. The other sections are our own. || Liderlik ve çalışan katılımı, Bureau Veritas'ın yazısıyla karşılaştırıldı. Ücretli olan standart metni karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: occupational-health-safety
     name: Occupational Health and Safety || İş sağlığı ve güvenliği
     abbr: OHS

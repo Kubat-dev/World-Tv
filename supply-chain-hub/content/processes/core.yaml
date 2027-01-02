@@ -284,6 +284,11 @@ items:
       related:
         - automated-replenishment
         - shelf-replenishment
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Forecast, stock check, order, approval, receiving, shelving and review were compared with the nine steps on the page 'Stock Replenishment' by Shopify. Order rounding and work in the distribution centre were not. The controls, risks and advice are our own. || Tahmin, stok kontrolü, sipariş, onay, mal kabul, rafa yerleştirme ve değerlendirme, Shopify'ın 'Stock Replenishment' sayfasındaki dokuz adımla karşılaştırıldı. Sipariş yuvarlama ve dağıtım merkezindeki işler karşılaştırılmadı. Kontroller, riskler ve öneriler bize aittir."
   - slug: transportation-process
     name: Transportation Process || Taşıma Süreci
     category: transport

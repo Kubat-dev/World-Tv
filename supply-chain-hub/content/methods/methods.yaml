@@ -573,7 +573,12 @@ items:
       measuredBy:
         - schedule-adherence
     src:
+      - epa-lean-toolkit
+      - li-glossary
       - lean-lexicon
+    verified:
+      date: "2027-01-02"
+      note: "Boards with targets and results, signs and colours were compared with the EPA Lean and Environment Toolkit, and the signal light with 'Andon' in the LogisticsInnovation glossary. The history was not. The steps and advice are our own. || Hedef ve sonuç panoları, işaretler ve renkler EPA'nın Lean and Environment Toolkit belgesiyle; ışıklı uyarı LogisticsInnovation sözlüğünün 'Andon' maddesiyle karşılaştırıldı. Tarihçe karşılaştırılmadı. Adımlar ve öneriler bize aittir."
   - slug: poka-yoke
     name: Poka-Yoke || Poka-Yoke (hata önleme)
     def: A device or rule that makes an error impossible or obvious the moment it happens. || Hatayı imkânsız kılan ya da oluştuğu anda görünür yapan düzenek veya kural.

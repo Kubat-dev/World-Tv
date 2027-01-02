@@ -757,6 +757,11 @@ items:
         - abc-analysis
       measuredBy:
         - slow-moving-ratio
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the page 'Inventory Analysis' by Shopify, which sorts by sales speed or turnover. The other sections are our own. || Tanım, Shopify'ın 'Inventory Analysis' sayfasıyla karşılaştırıldı. Kaynak, satış veya devir hızına göre ayırır. Diğer bölümler bize aittir."
   - slug: fefo
     name: First Expired, First Out || Son kullanma tarihi yakın olan önce çıkar
     abbr: FEFO
@@ -946,6 +951,11 @@ items:
         - markdown
       measuredBy:
         - expiry-loss-rate
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Tracking dates, holding short-dated deliveries and selling the nearest date first were compared with the page 'Perishable Inventory' by Shopify. Life limits at dispatch were not. The other sections are our own. || Tarih takibi, kısa ömürlü teslimatın bekletilmesi ve en yakın tarihlinin önce satılması, Shopify'ın 'Perishable Inventory' sayfasıyla karşılaştırıldı. Sevkteki ömür sınırı karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: shelf-life
     name: Shelf Life || Raf ömrü
     sub: inv-rotation

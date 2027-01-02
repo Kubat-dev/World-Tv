@@ -513,6 +513,12 @@ items:
         - business-intelligence
       measuredBy:
         - otif
+    src:
+      - epa-lean-metrics
+      - cscmp-terms
+    verified:
+      date: "2027-01-02"
+      note: "Choosing measures that serve the goals was compared with the EPA Lean Government Metrics Guide, and the KPI with 'Key Performance Indicator' in the glossary shared by CSCMP. Ownership and review dates were not. The other sections are our own. || Hedeflere hizmet eden ölçü seçimi EPA'nın Lean Government Metrics Guide belgesiyle, KPI kavramı CSCMP'nin paylaştığı sözlüğün 'Key Performance Indicator' maddesiyle karşılaştırıldı. Sahiplik ve gözden geçirme tarihi karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: business-process-management
     name: Business Process Management || İş süreçleri yönetimi
     abbr: BPM

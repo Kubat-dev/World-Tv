@@ -490,6 +490,11 @@ items:
       measuredBy:
         - expiry-loss-rate
         - on-shelf-availability
+    src:
+      - mit-sc1x
+    verified:
+      date: "2027-01-02"
+      note: "Weighing the cost of too much against too little was compared with the single period model in the MIT CTL.SC1x key concepts. Its use in an automatic system was not. The other sections are our own. || Fazla ve eksik ürünün maliyetini tartma, MIT CTL.SC1x belgesindeki tek dönemli modelle karşılaştırıldı. Otomatik sistemde kullanımı karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: exception-management
     name: Exception Management || İstisna yönetimi
     sub: ord-replenish

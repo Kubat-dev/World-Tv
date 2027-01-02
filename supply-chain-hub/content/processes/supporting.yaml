@@ -46,6 +46,11 @@ items:
         - shrinkage-rate
       related:
         - physical-inventory
+    src:
+      - gao-inventory-counts
+    verified:
+      date: "2027-01-02"
+      note: "All steps were compared with the GAO guide on physical counts (GAO-02-447G). It does not always require a different person for the second count. The controls, risks and advice are our own. || Tüm adımlar, GAO'nun fiziksel sayım rehberiyle (GAO-02-447G) karşılaştırıldı. Rehber, ikinci sayım için her zaman farklı kişi şartı koymaz. Kontroller, riskler ve öneriler bize aittir."
   - slug: returns-process
     name: Returns Process || İade Süreci
     category: logistics

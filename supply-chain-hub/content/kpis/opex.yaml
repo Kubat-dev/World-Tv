@@ -108,6 +108,11 @@ items:
         - value-stream-mapping
         - lead-time
         - waste-elimination
+    src:
+      - epa-lean-metrics
+    verified:
+      date: "2027-01-02"
+      note: "Definition and formula compared with 'Percent Value Added Time' in the EPA Lean Government Metrics Guide. The target and advice are our own. || Tanım ve formül, EPA'nın Lean Government Metrics Guide belgesindeki 'Percent Value Added Time' ölçüsüyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: capacity-utilization
     name: Capacity Utilization || Kapasite kullanım oranı
     category: performance

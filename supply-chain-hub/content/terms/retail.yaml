@@ -499,6 +499,11 @@ items:
         - store-compliance
       measuredBy:
         - price-accuracy
+    src:
+      - nist-price
+    verified:
+      date: "2027-01-02"
+      note: "The match between displayed or advertised price and price charged was compared with the NIST price verification page. Online prices were not. The other sections are our own. || Gösterilen veya ilan edilen fiyatın kasadakiyle eşleşmesi, NIST'in fiyat doğrulama sayfasıyla karşılaştırıldı. İnternet fiyatı karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: promotion-management
     name: Promotion Management || Promosyon yönetimi
     sub: ret-commercial

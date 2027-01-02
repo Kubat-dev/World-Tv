@@ -1229,6 +1229,7 @@ items:
       measuredBy:
         - temperature-compliance
     src:
+      - ritehite-shelters
       - mhi-glossary
     equipment:
       group: dock
@@ -1239,6 +1240,9 @@ items:
         cost: Low to medium || Düşük-orta
         space: No storage effect || Depolamaya etkisi yok
         suits: Temperature-controlled and busy docks || Sıcaklık kontrollü ve yoğun rampalar
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the product page of the manufacturer Rite-Hite. The other sections are our own. || Tanım, üretici Rite-Hite'ın ürün sayfasıyla karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: racking-system
     name: Racking System || Raf sistemi
     sub: mhe-dock

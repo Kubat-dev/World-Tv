@@ -36,6 +36,11 @@ items:
       dependsOn:
         - shelf-replenishment
         - planogram
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the page 'Product Availability' by Shopify. It counts units expected on the shelf; here listed products are counted. The target and advice are our own. || Tanım, Shopify'ın 'Product Availability' sayfasıyla karşılaştırıldı. Kaynak rafta beklenen adedi sayar; burada listeli ürünler sayılır. Hedef ve öneriler bize aittir."
   - slug: planogram-compliance
     name: Planogram Compliance || Planogram uyum oranı
     category: retail
@@ -252,6 +257,11 @@ items:
         - price-integrity
         - store-compliance
         - promotion-management
+    src:
+      - nist-price
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the NIST price verification page. It sees an error rate above 2% as a failed inspection; our stricter target is our own. The target and advice are our own. || Tanım, NIST'in fiyat doğrulama sayfasıyla karşılaştırıldı. NIST %2'yi aşan hatayı başarısız denetim sayar; daha sıkı hedef bize aittir. Hedef ve öneriler bize aittir."
   - slug: click-and-collect-ready-time
     name: Click and Collect Ready Time || Mağazadan teslim hazırlama süresi
     category: retail

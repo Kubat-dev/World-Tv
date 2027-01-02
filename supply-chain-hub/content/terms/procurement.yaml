@@ -481,6 +481,11 @@ items:
         - cost-optimization
       measuredBy:
         - procurement-savings-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with 'Cost reduction program (logistics)' in the LogisticsInnovation glossary, which speaks of a permanent reduction. The other sections are our own. || Tanım, kalıcı düşüşten söz eden LogisticsInnovation sözlüğünün 'Cost reduction program (logistics)' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: cost-avoidance
     name: Cost Avoidance || Maliyetten kaçınma
     sub: prc-cost

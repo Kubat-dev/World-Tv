@@ -225,6 +225,11 @@ items:
       related:
         - near-miss
         - incident-rate
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Compared with 'Near miss rate' in the LogisticsInnovation glossary. The glossary divides by hours worked, per 1,000,000 hours; using 100 employees is our own choice. The target and advice are our own. || LogisticsInnovation sözlüğünün 'Near miss rate' maddesiyle karşılaştırıldı. Sözlük 1.000.000 çalışma saatine oranlar; 100 çalışana oranlamak bizim tercihimizdir. Hedef ve öneriler bize aittir."
   - slug: audit-score
     name: Compliance Audit Score || Denetim uyum puanı
     category: quality

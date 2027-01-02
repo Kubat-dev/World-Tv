@@ -230,7 +230,12 @@ items:
       confused:
         - forecast-accuracy
     src:
+      - mit-sc1x
+      - li-glossary
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the MIT CTL.SC1x key concepts and 'Bias' in the LogisticsInnovation glossary. MIT measures it with the mean percent error; dividing totals is our own simpler form. The target and advice are our own. || Tanım, MIT CTL.SC1x belgesi ve LogisticsInnovation sözlüğünün 'Bias' maddesiyle karşılaştırıldı. MIT ortalama yüzde hatayı kullanır; toplamları bölmek bizim sadeleştirmemizdir. Hedef ve öneriler bize aittir."
   - slug: service-level
     name: Service Level || Hizmet seviyesi
     category: performance
@@ -410,7 +415,12 @@ items:
       dependsOn:
         - supplier-lead-time
     src:
+      - mit-sc1x
+      - ncsu-safety-stock
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "The formula for varying demand and lead time was compared with the lesson on lead time variability in the MIT CTL.SC1x key concepts, and the service factor with NC State. The target and advice are our own. || Değişken talep ve tedarik süresi formülü, MIT CTL.SC1x belgesinin tedarik süresi değişkenliği dersiyle; hizmet katsayısı NC State sayfasıyla karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: reorder-point-level
     name: Reorder Point Calculation || Yeniden sipariş noktası hesaplaması
     abbr: ROP

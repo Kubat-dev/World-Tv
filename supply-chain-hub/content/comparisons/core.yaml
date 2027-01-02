@@ -249,7 +249,7 @@ items:
     sub: inv-levels
     left: safety-stock
     right: buffer-stock
-    def: Safety stock covers uncertainty of demand and supply. Buffer stock separates process steps. In daily use the words are often mixed. || Safety stock talep ve tedarik belirsizliğini karşılar. Buffer stock süreç adımlarını ayırır. Günlük dilde çoğu zaman karıştırılır.
+    def: Many sources use the two as one term for stock against uncertain demand and supply. In flow design, buffer stock also means stock between process steps, and the table compares that use. || Birçok kaynak ikisini aynı anlamda, talep ve tedarik belirsizliğine karşı tutulan stok için kullanır. Akış tasarımında buffer stock süreç adımları arasındaki stoku da anlatır; tablo bu kullanımı karşılaştırır.
     rows:
       - aspect: Protects against || Koruduğu durum
         left: Higher demand, late supply || Yüksek talep, geç tedarik

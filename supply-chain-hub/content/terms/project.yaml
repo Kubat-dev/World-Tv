@@ -136,6 +136,11 @@ items:
         - compliance
       measuredBy:
         - schedule-adherence
+    src:
+      - vic-governance
+    verified:
+      date: "2027-01-02"
+      note: "Structure, roles, decisions and reporting were compared with the project governance guide of the Victoria Department of Treasury and Finance, written for public projects. The other sections are our own. || Yapı, roller, kararlar ve raporlama, Victoria Hazine ve Maliye Bakanlığı'nın kamu projeleri için hazırladığı proje yönetişimi rehberiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: risk-register
     name: Risk Register || Risk kaydı
     sub: prj-planning

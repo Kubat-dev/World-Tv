@@ -148,6 +148,11 @@ items:
         - stockout-rate
       dependsOn:
         - safety-stock
+    src:
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "The meaning of availability was compared with the page 'Product Availability' by Shopify. The share of active items is our own formula. The target and advice are our own. || Bulunurluk kavramı, Shopify'ın 'Product Availability' sayfasıyla karşılaştırıldı. Aktif ürünlerin payı bizim formülümüzdür. Hedef ve öneriler bize aittir."
   - slug: stockout-rate
     name: Stockout Rate || Yok satma oranı
     category: inventory
@@ -279,6 +284,12 @@ items:
       related:
         - dead-stock
         - slow-moving-ratio
+    src:
+      - cscmp-terms
+      - shopify-retail
+    verified:
+      date: "2027-01-02"
+      note: "The meaning of obsolete stock was compared with 'Obsolete Inventory' in the 2013 glossary shared by CSCMP and on the Shopify site. The ratio is our own formula. The target and advice are our own. || Atıl stok kavramı, CSCMP'nin paylaştığı 2013 sözlüğünün ve Shopify'ın 'Obsolete Inventory' açıklamalarıyla karşılaştırıldı. Oran bizim formülümüzdür. Hedef ve öneriler bize aittir."
   - slug: gmroi
     name: Gross Margin Return on Inventory || Stok yatırımının brüt kâr getirisi
     abbr: GMROI

@@ -24,6 +24,11 @@ items:
         - picking-productivity
         - orders-per-labor-hour
         - productivity
+    src:
+      - ecampus-operations
+    verified:
+      date: "2027-01-02"
+      note: "Formula compared with section 2.4 of Fundamentals of Operations Management. The target and advice are our own. || Formül, Fundamentals of Operations Management kitabının 2.4 bölümüyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: absenteeism-rate
     name: Absenteeism Rate || Devamsızlık oranı
     category: performance
@@ -198,3 +203,8 @@ items:
         - labor-productivity
         - picking-productivity
         - throughput
+    src:
+      - gt-warehouse-science
+    verified:
+      date: "2027-01-02"
+      note: "Cartons handled per labour hour compared with section 15.1 of the textbook Warehouse & Distribution Science. Adding received and shipped cases is our own choice. The target and advice are our own. || İşçilik saati başına elleçlenen koli, Warehouse & Distribution Science ders kitabının 15.1 bölümüyle karşılaştırıldı. Gelen ve giden kolileri toplamak bizim tercihimizdir. Hedef ve öneriler bize aittir."

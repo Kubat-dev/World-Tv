@@ -258,7 +258,11 @@ items:
       measuredBy:
         - stockout-rate
     src:
+      - ecampus-operations
       - ascm-dictionary
+    verified:
+      date: "2027-01-02"
+      note: "The cycle service level compared with section 8.7 of Fundamentals of Operations Management. The book uses it as a planned probability; here it is measured from past cycles. The target and advice are our own. || Çevrim servis seviyesi, Fundamentals of Operations Management kitabının 8.7 bölümüyle karşılaştırıldı. Kitap bunu planlanan olasılık olarak kullanır; burada geçmiş çevrimlerden ölçülür. Hedef ve öneriler bize aittir."
   - slug: cash-conversion-cycle
     name: Cash Conversion Cycle || Nakit dönüşüm süresi
     abbr: CCC

@@ -513,6 +513,12 @@ items:
         - staging
       measuredBy:
         - throughput
+    src:
+      - ncsu-mhe
+      - gt-warehouse-science
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the sortation conveyor entry in Kay's Material Handling Equipment. Manual sorting was not compared. The other sections are our own. || Tanım, Kay'in Material Handling Equipment kitabındaki 'Sortation conveyor' maddesiyle karşılaştırıldı. Elle ayrıştırma karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: staging
     name: Staging || Sevk hazırlık alanı
     sub: wh-outbound
@@ -632,6 +638,11 @@ items:
         - abc-analysis
       measuredBy:
         - picking-productivity
+    src:
+      - gt-warehouse-science
+    verified:
+      date: "2027-01-02"
+      note: "Moving products as their popularity changes compared with section 1.2 of the textbook Warehouse & Distribution Science, which does not use the word re-slotting. The other sections are our own. || Ürünlerin talep değiştikçe yer değiştirmesi, Warehouse & Distribution Science ders kitabının 1.2 bölümüyle karşılaştırıldı. Kitapta re-slotting sözcüğü geçmez. Diğer bölümler bize aittir."
   - slug: cycle-counting
     name: Cycle Counting || Döngüsel sayım
     abbr: CC
@@ -725,6 +736,11 @@ items:
         - wms
       measuredBy:
         - putaway-accuracy
+    src:
+      - gt-warehouse-science
+    verified:
+      date: "2027-01-02"
+      note: "Address, size, weight limit and status of each location compared with sections 2.4, 3.2 and 4.2 of the textbook Warehouse & Distribution Science. The other sections are our own. || Her lokasyonun adresi, ölçüsü, ağırlık sınırı ve doluluk durumu, Warehouse & Distribution Science ders kitabının 2.4, 3.2 ve 4.2 bölümleriyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: bin-location
     name: Bin Location || Raf gözü / lokasyon
     sub: wh-storage
@@ -752,6 +768,11 @@ items:
         - putaway
       measuredBy:
         - inventory-accuracy
+    src:
+      - gt-warehouse-science
+    verified:
+      date: "2027-01-02"
+      note: "The unique address and the scan at putaway compared with sections 2.4 and 3.2 of the textbook Warehouse & Distribution Science, which speaks of storage locations. The other sections are our own. || Benzersiz adres ve yerleştirmede okutma, Warehouse & Distribution Science ders kitabının 2.4 ve 3.2 bölümleriyle karşılaştırıldı. Kitap bunlara storage location der. Diğer bölümler bize aittir."
   - slug: rack-management
     name: Rack Management || Raf yönetimi
     sub: wh-storage

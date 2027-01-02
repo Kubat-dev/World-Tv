@@ -53,6 +53,11 @@ items:
         - store-compliance
       measuredBy:
         - conversion-rate
+    src:
+      - lumen-retail
+    verified:
+      date: "2027-01-02"
+      note: "Opening, closing, cleaning and checkout work compared with the page 'Store Maintenance' in Lumen Retail Management. Receiving and price changes were not. The other sections are our own. || Açılış, kapanış, temizlik ve kasa işleri, Lumen Retail Management kitabının 'Store Maintenance' sayfasıyla karşılaştırıldı. Mal kabul ve fiyat değişikliği karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: shelf-management
     name: Shelf Management || Raf yönetimi (mağaza)
     sub: ret-shelf
@@ -339,6 +344,11 @@ items:
         - store-layout
       measuredBy:
         - units-per-transaction
+    src:
+      - lumen-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition and the display places compared with the pages 'Product Layout' and 'Presentation Techniques' in Lumen Retail Management. The other sections are our own. || Tanım ve teşhir yerleri, Lumen Retail Management kitabının 'Product Layout' ve 'Presentation Techniques' sayfalarıyla karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: assortment-planning
     name: Assortment Planning || Ürün çeşidi planlama
     sub: ret-commercial
@@ -397,6 +407,11 @@ items:
         - product-placement
       measuredBy:
         - sales-per-square-metre
+    src:
+      - lumen-retail
+    verified:
+      date: "2027-01-02"
+      note: "The grid, loop and free-flow layouts compared with the page 'Store Layout Designs' in Lumen Retail Management. The other sections are our own. || Izgara, döngü ve serbest akış yerleşimleri, Lumen Retail Management kitabının 'Store Layout Designs' sayfasıyla karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: store-productivity
     name: Store Productivity || Mağaza verimliliği
     sub: ret-store
@@ -550,6 +565,11 @@ items:
         - overstock
       measuredBy:
         - markdown-rate
+    src:
+      - lumen-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with Lumen Retail Management, which calls a markdown permanent and a promotion temporary. It notes that retailers use the words differently; Shopify also counts temporary cuts. The other sections are our own. || Tanım, markdown'ı kalıcı, promosyonu geçici sayan Lumen Retail Management kitabıyla karşılaştırıldı. Kitap, perakendecilerin bu sözcükleri farklı kullandığını belirtir; Shopify geçici indirimleri de sayar. Diğer bölümler bize aittir."
   - slug: point-of-sale
     name: Point of Sale || Satış noktası (kasa)
     abbr: POS

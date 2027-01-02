@@ -451,3 +451,9 @@ items:
         right: Team and supervisor || Ekip ve amir
     example: The SOP says how to seal a carton safely. Standard work says in which order and that it takes 84 seconds. || SOP kolinin güvenli nasıl kapatılacağını söyler. Standard work sırayı ve 84 saniye sürdüğünü belirtir.
     guidance: SOP for compliance and training, standard work for repeated manual tasks. || Uyum ve eğitim için SOP, tekrarlı el işleri için standard work kullanın.
+    src:
+      - epa-sop
+      - lean-lexicon
+    verified:
+      date: "2027-01-02"
+      note: "The SOP was compared with EPA guidance QA/G-6 and standard work with Lean Enterprise Institute pages. Neither compares the two directly. The table, example and advice are our own. || SOP, EPA'nın QA/G-6 rehberiyle; standart iş, Lean Enterprise Institute sayfalarıyla karşılaştırıldı. İki kaynak da bunları doğrudan karşılaştırmaz. Tablo, örnek ve öneriler bize aittir."

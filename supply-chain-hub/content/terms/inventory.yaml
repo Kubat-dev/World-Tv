@@ -426,6 +426,11 @@ items:
         - abc-analysis
       measuredBy:
         - inventory-turnover
+    src:
+      - gt-warehouse-science
+    verified:
+      date: "2027-01-02"
+      note: "Ranking by number of requests compared with sections 2.3 and 14.2 of the textbook Warehouse & Distribution Science. It warns that the ranking changes with the measure: picks, cases or pieces. The other sections are our own. || İstek sayısına göre sıralama, Warehouse & Distribution Science ders kitabının 2.3 ve 14.2 bölümleriyle karşılaştırıldı. Kitap, sıralamanın ölçüye (toplama, koli veya adet) göre değiştiği konusunda uyarır. Diğer bölümler bize aittir."
   - slug: non-moving-stock
     name: Non-Moving Stock || Hareketsiz stok
     sub: inv-analysis

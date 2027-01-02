@@ -479,6 +479,11 @@ items:
         - labor-productivity
         - cost-per-order
         - warehouse-productivity
+    src:
+      - gt-warehouse-science
+    verified:
+      date: "2027-01-02"
+      note: "The ratio of orders to labour hours compared with section 15.1 of the textbook Warehouse & Distribution Science. The target and advice are our own. || Siparişin işçilik saatine oranı, Warehouse & Distribution Science ders kitabının 15.1 bölümüyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: perfect-pallet-rate
     name: Load Compliance Rate || Yükleme uygunluk oranı
     category: performance

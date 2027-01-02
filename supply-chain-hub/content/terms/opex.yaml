@@ -582,3 +582,8 @@ items:
       measuredBy:
         - otif
         - labor-productivity
+    src:
+      - gt-warehouse-science
+    verified:
+      date: "2027-01-02"
+      note: "Judging by several measures instead of one compared with section 15.1 of the textbook Warehouse & Distribution Science, which covers warehouses, not people. The other sections are our own. || Tek ölçü yerine birkaç ölçüyle değerlendirme, Warehouse & Distribution Science ders kitabının 15.1 bölümüyle karşılaştırıldı. Kitap kişileri değil depoları ele alır. Diğer bölümler bize aittir."

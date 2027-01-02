@@ -291,6 +291,11 @@ items:
         - reorder-quantity
       measuredBy:
         - days-of-inventory
+    src:
+      - ecampus-operations
+    verified:
+      date: "2027-01-02"
+      note: "Definition and the average of half the order quantity compared with section 8.5 of Fundamentals of Operations Management. The other sections are our own. || Tanım ve ortalamanın sipariş miktarının yarısı olduğu, Fundamentals of Operations Management kitabının 8.5 bölümüyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: order-lead-time
     name: Order Lead Time || Sipariş tedarik süresi
     sub: ord-params

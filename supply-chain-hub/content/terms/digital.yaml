@@ -775,6 +775,11 @@ items:
         - warehouse-automation
       measuredBy:
         - picking-productivity
+    src:
+      - ncsu-mhe
+    verified:
+      date: "2027-01-02"
+      note: "Moving, picking and stacking goods compared with the industrial robot and robotic palletizer entries in Kay's Material Handling Equipment. Mobile robots were not. The other sections are our own. || Ürünü taşıma, toplama ve istifleme, Kay'in Material Handling Equipment kitabındaki endüstriyel robot ve robotik paletleyici maddeleriyle karşılaştırıldı. Mobil robotlar karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: warehouse-automation
     name: Warehouse Automation || Depo otomasyonu
     category: mhe
@@ -837,4 +842,8 @@ items:
       measuredBy:
         - equipment-utilization
     src:
+      - ncsu-mhe
       - mhi-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with section 1 of Kay's Material Handling Equipment. The other sections are our own. || Tanım, Kay'in Material Handling Equipment kitabının 1. bölümüyle karşılaştırıldı. Diğer bölümler bize aittir."

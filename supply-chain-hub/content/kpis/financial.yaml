@@ -215,6 +215,11 @@ items:
       related:
         - return-on-investment-kpi
         - working-capital
+    src:
+      - openstax-finance
+    verified:
+      date: "2027-01-02"
+      note: "Formula with average total assets compared with section 6.6 of OpenStax Principles of Finance. The target and advice are our own. || Ortalama toplam varlıklı formül, OpenStax Principles of Finance kitabının 6.6 bölümüyle karşılaştırıldı. Hedef ve öneriler bize aittir."
   - slug: gross-margin
     name: Gross Margin || Brüt kâr marjı
     category: finance
@@ -272,6 +277,11 @@ items:
         - cost-to-serve
       confused:
         - gross-margin
+    src:
+      - openstax-accounting
+    verified:
+      date: "2027-01-02"
+      note: "Formula compared with the key terms in chapter 3 of OpenStax Managerial Accounting, which calls this percentage the contribution margin ratio. The target and advice are our own. || Formül, OpenStax Managerial Accounting kitabının 3. bölümündeki temel terimlerle karşılaştırıldı. Kitap bu yüzdeye contribution margin ratio der. Hedef ve öneriler bize aittir."
   - slug: working-capital-ratio
     name: Current Ratio || Cari oran
     category: finance

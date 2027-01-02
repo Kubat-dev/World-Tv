@@ -52,7 +52,11 @@ items:
       measuredBy:
         - schedule-adherence
     src:
+      - watt-project
       - pmi-standards
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with chapter 7 of Watt's Project Management. The budget was not compared. The other sections are our own. || Tanım, Watt'ın Project Management kitabının 7. bölümüyle karşılaştırıldı. Bütçe karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: project-timeline
     name: Project Timeline || Proje zaman planı
     sub: prj-planning
@@ -76,7 +80,11 @@ items:
       measuredBy:
         - schedule-adherence
     src:
+      - watt-project
       - pmi-standards
+    verified:
+      date: "2027-01-02"
+      note: "Milestones, the Gantt chart and the critical path compared with chapter 10 of Watt's Project Management. The other sections are our own. || Kilometre taşları, Gantt şeması ve kritik yol, Watt'ın Project Management kitabının 10. bölümüyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: stakeholder-management
     name: Stakeholder Management || Paydaş yönetimi
     sub: prj-planning

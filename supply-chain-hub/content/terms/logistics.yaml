@@ -185,6 +185,12 @@ items:
       measuredBy:
         - cost-per-case
         - warehouse-productivity
+    src:
+      - gt-warehouse-science
+      - ecampus-logistics
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with section 1.2 of the textbook Warehouse & Distribution Science and chapter 5 of Introduction to Logistics. The other sections are our own. || Tanım, Warehouse & Distribution Science ders kitabının 1.2 bölümü ve Introduction to Logistics kitabının 5. bölümüyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: freight-management
     name: Freight Management || Yük (navlun) yönetimi
     sub: log-freight
@@ -582,6 +588,11 @@ items:
       measuredBy:
         - vehicle-fill-rate
         - truck-turnaround-time
+    src:
+      - gt-warehouse-science
+    verified:
+      date: "2027-01-02"
+      note: "Loading in reverse order of delivery compared with section 3.5 of the textbook Warehouse & Distribution Science. Load securing was not. The other sections are our own. || Teslimat sırasının tersine yükleme, Warehouse & Distribution Science ders kitabının 3.5 bölümüyle karşılaştırıldı. Yük sabitleme karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: unloading
     name: Unloading || Boşaltma
     sub: log-yard

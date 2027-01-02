@@ -18,6 +18,12 @@ items:
         right: General management || Genel müdürlük
     example: S&OP decides to build stock in spring. IBP asks whether the cash for it is available. || S&OP ilkbaharda stok yapmaya karar verir. IBP bunun için nakit olup olmadığını sorar.
     guidance: Build a working S&OP first and extend it. Some companies use both names for one process. || Önce çalışan bir S&OP kurun, sonra genişletin. Bazı şirketler iki adı tek süreç için kullanır.
+    src:
+      - ibm-think
+      - cips-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference was compared with the IBM page 'What is integrated business planning?' and the S&OP entry in the CIPS glossary. The table, example and advice are our own. || Fark, IBM'in 'What is integrated business planning?' sayfası ve CIPS sözlüğünün S&OP maddesiyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: demand-planning-vs-forecasting
     name: Demand Planning vs Demand Forecasting || Demand Planning ve Demand Forecasting farkı
     category: scm
@@ -37,6 +43,12 @@ items:
         right: Expected value and error || Beklenen değer ve hata
     example: The model forecasts 8,000. Marketing adds a campaign, and the plan becomes 10,500. || Model 8.000 tahmin eder. Pazarlama kampanya ekler, plan 10.500 olur.
     guidance: Record both numbers so that you can see whether people improve the model. || İnsan katkısının modeli iyileştirip iyileştirmediğini görmek için iki rakamı da kaydedin.
+    src:
+      - ibm-think
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "Demand planning was compared with the IBM page 'What is demand planning?' and forecasting with the LogisticsInnovation glossary. The table, example and advice are our own. || Talep planlama, IBM'in 'What is demand planning?' sayfasıyla; tahminleme, LogisticsInnovation sözlüğüyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."
   - slug: mrp-vs-drp
     name: MRP vs DRP || MRP ve DRP farkı
     category: scm
@@ -143,6 +155,11 @@ items:
         right: Addresses, times, volumes, limits || Adres, süre, hacim, kısıt
     example: A planner builds 12 routes by hand in two hours. Software finds ten routes for the same stops. || Planlamacı iki saatte elle 12 rota kurar. Yazılım aynı duraklar için on rota bulur.
     guidance: Even the best software needs a planner who knows the customers. || En iyi yazılım bile müşteriyi tanıyan bir planlamacı ister.
+    src:
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The two sides were compared with the entries 'Tour planning' and 'Routing algorithm (tour planning)' in the LogisticsInnovation glossary, which does not compare them directly. The table, example and advice are our own. || İki taraf, LogisticsInnovation sözlüğünün 'Tour planning' ve 'Routing algorithm (tour planning)' maddeleriyle karşılaştırıldı. Sözlük bunları doğrudan karşılaştırmaz. Tablo, örnek ve öneriler bize aittir."
   - slug: empty-miles-vs-backhaul
     name: Empty Miles vs Backhaul || Empty Miles ve Backhaul farkı
     category: transport

@@ -42,6 +42,11 @@ items:
         right: Higher || Daha yüksek
     example: The forklift brings pallets to the aisle entrance. The VNA truck stores them. || Forklift paleti koridor girişine getirir. VNA yerleştirir.
     guidance: They complete each other. A VNA area always needs another truck to feed it. || Birbirini tamamlarlar. VNA alanını besleyecek başka araç her zaman gerekir.
+    src:
+      - ncsu-mhe
+    verified:
+      date: "2027-01-02"
+      note: "Flexibility, aisle width and stacking height were compared with Kay's Material Handling Equipment: 12-13 ft aisles for a sit-down counterbalanced truck, 5-7 ft for a turret truck. The table, example and advice are our own. || Esneklik, koridor genişliği ve istif yüksekliği, Kay'in Material Handling Equipment kitabıyla karşılaştırıldı: oturmalı denge ağırlıklı forklift için 12-13 ft, taret çatallı araç için 5-7 ft koridor. Tablo, örnek ve öneriler bize aittir."
   - slug: stacker-vs-forklift
     name: Electric Stacker vs Counterbalance Forklift || Electric Stacker ve Forklift farkı
     category: mhe
@@ -61,6 +66,11 @@ items:
         right: Possible || Mümkün
     example: A shop back room with 20 pallets a day uses a stacker. A dock with 400 needs forklifts. || Günde 20 paletlik mağaza deposu stacker kullanır. 400 paletlik rampa forklift ister.
     guidance: Decide by pallets per day, lift height and distance. Check local licence rules for both. || Günlük palet, yükseklik ve mesafeye göre karar verin. İkisi için de yerel belge kurallarını kontrol edin.
+    src:
+      - ncsu-mhe
+    verified:
+      date: "2027-01-02"
+      note: "Walking or riding, and indoor and outdoor use of the forklift, were compared with Kay's Material Handling Equipment. That the stacker is for indoor work was not. The table, example and advice are our own. || Yürüyerek ya da binerek kullanım ve forkliftin iç ve dış mekânda çalışması, Kay'in Material Handling Equipment kitabıyla karşılaştırıldı. İstif makinesinin iç mekâna uygunluğu karşılaştırılmadı. Tablo, örnek ve öneriler bize aittir."
   - slug: hand-vs-electric-pallet-truck
     name: Hand vs Electric Pallet Truck || Hand ve Electric Pallet Truck farkı
     category: mhe
@@ -105,7 +115,11 @@ items:
     example: A workshop stores 3,000 tools in one VLM. A food producer stores 20,000 pallets in an AS/RS. || Atölye 3.000 takımı tek VLM'de saklar. Gıda üreticisi 20.000 paleti AS/RS'te saklar.
     guidance: Add VLMs one by one for small parts. Plan an AS/RS only for stable high volume. || Küçük parça için VLM'leri tek tek ekleyin. AS/RS'i yalnızca istikrarlı yüksek hacimde planlayın.
     src:
+      - ncsu-mhe
       - mhi-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The difference was compared with the vertical lift module and AS/RS entries in Kay's Material Handling Equipment. Shuttle systems were not. The table, example and advice are our own. || Fark, Kay'in Material Handling Equipment kitabındaki dikey kaldırma modülü ve AS/RS maddeleriyle karşılaştırıldı. Mekik sistemleri karşılaştırılmadı. Tablo, örnek ve öneriler bize aittir."
   - slug: shuttle-vs-mini-load
     name: Shuttle System vs Mini Load || Shuttle System ve Mini Load farkı
     category: mhe
@@ -149,3 +163,9 @@ items:
         right: Shares paths || Yolu paylaşır
     example: 3,000 cartons an hour to the sorter need a conveyor. 60 totes an hour to five stations suit AMRs. || Saatte 3.000 koli ayrıştırıcıya konveyör ister. Beş istasyona saatte 60 kasa AMR'ye uygundur.
     guidance: Conveyor for one busy path, AMR for many quiet ones. || Tek yoğun hat için konveyör, çok sayıda sakin hat için AMR.
+    src:
+      - ncsu-mhe
+      - li-glossary
+    verified:
+      date: "2027-01-02"
+      note: "The conveyor was compared with Kay's Material Handling Equipment, which describes free-ranging guided vehicles but not AMRs; the AMR with the LogisticsInnovation glossary. The table, example and advice are our own. || Konveyör, serbest dolaşan otomatik araçları anlatan ama AMR'den söz etmeyen Kay'in Material Handling Equipment kitabıyla; AMR ise LogisticsInnovation sözlüğüyle karşılaştırıldı. Tablo, örnek ve öneriler bize aittir."

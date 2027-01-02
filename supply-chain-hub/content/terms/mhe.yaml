@@ -572,6 +572,7 @@ items:
       usedIn:
         - storage
     src:
+      - ncsu-mhe
       - osha-pit
       - mhi-glossary
     equipment:
@@ -588,6 +589,9 @@ items:
         space: High for long goods || Uzun üründe yüksek
         cost: High || Yüksek
         suits: Timber, steel and pipe yards || Kereste, çelik ve boru sahaları
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with the sideloader entry in Kay's Material Handling Equipment. The other sections are our own. || Tanım, Kay'in Material Handling Equipment kitabındaki 'Sideloader' maddesiyle karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: tugger
     name: Tow Tractor (Tugger) || Çekici araç (tugger)
     sub: mhe-trucks
@@ -1130,6 +1134,7 @@ items:
       measuredBy:
         - receiving-productivity
     src:
+      - ncsu-mhe
       - mhi-glossary
     equipment:
       group: loading
@@ -1143,6 +1148,9 @@ items:
         efficiency: High for loose cartons || Dökme kolide yüksek
         cost: Medium || Orta
         suits: Parcel hubs, import docks || Kargo merkezi, ithalat rampası
+    verified:
+      date: "2027-01-02"
+      note: "Use for loading and unloading trailers compared with Kay's Material Handling Equipment, which calls it a telescopic boom on a belt conveyor. The other sections are our own. || Araç yükleme ve boşaltmada kullanımı, bunu bantlı konveyöre takılan teleskopik kol olarak anlatan Kay'in Material Handling Equipment kitabıyla karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: dock-leveller
     name: Dock Leveller || Rampa dengeleyici
     sub: mhe-dock

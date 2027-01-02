@@ -85,6 +85,11 @@ items:
       measuredBy:
         - cost-per-pallet
         - cost-per-case
+    src:
+      - gt-warehouse-science
+    verified:
+      date: "2027-01-02"
+      note: "Space, equipment, energy and labour costs compared with sections 2.4 and 3.6 of the textbook Warehouse & Distribution Science. System costs were not. The other sections are our own. || Alan, ekipman, enerji ve işçilik maliyetleri, Warehouse & Distribution Science ders kitabının 2.4 ve 3.6 bölümleriyle karşılaştırıldı. Sistem maliyetleri karşılaştırılmadı. Diğer bölümler bize aittir."
   - slug: inventory-carrying-cost
     name: Inventory Carrying Cost || Stok bulundurma maliyeti
     sub: fin-cost
@@ -320,6 +325,12 @@ items:
         - profitability
       measuredBy:
         - return-on-assets-kpi
+    src:
+      - openstax-finance
+      - lumen-retail
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with section 6.6 of OpenStax Principles of Finance; the product of margin and asset turnover with Lumen Retail Management. The other sections are our own. || Tanım, OpenStax Principles of Finance kitabının 6.6 bölümüyle; marj ile varlık devir hızının çarpımı Lumen Retail Management kitabıyla karşılaştırıldı. Diğer bölümler bize aittir."
   - slug: profitability
     name: Profitability || Kârlılık
     sub: fin-capital
@@ -342,3 +353,8 @@ items:
       measuredBy:
         - gross-margin
         - contribution-margin
+    src:
+      - openstax-finance
+    verified:
+      date: "2027-01-02"
+      note: "Definition compared with section 6.6 of OpenStax Principles of Finance. It also measures profit against assets and equity. The other sections are our own. || Tanım, OpenStax Principles of Finance kitabının 6.6 bölümüyle karşılaştırıldı. Kitap kârı varlıklara ve özkaynağa göre de ölçer. Diğer bölümler bize aittir."

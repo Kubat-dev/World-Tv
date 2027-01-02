@@ -1007,6 +1007,11 @@ items:
       measuredBy:
         - picking-productivity
         - space-utilization
+    src:
+      - gt-warehouse-science
+    verified:
+      date: "2027-01-02"
+      note: "Ranking by picks, the placement rules and the waist-high zone were compared with chapters 9 and 14 of the textbook Warehouse & Distribution Science. Moving in small groups and measuring were not. The controls, risks and advice are our own. || Toplama sayısına göre sıralama, yerleştirme kuralları ve bel hizası bölgesi, Warehouse & Distribution Science ders kitabının 9. ve 14. bölümleriyle karşılaştırıldı. Küçük gruplarla taşıma ve ölçme adımları karşılaştırılmadı. Kontroller, riskler ve öneriler bize aittir."
   - slug: dock-appointment-process
     name: Dock Appointment Process || Rampa Randevu Süreci
     category: logistics

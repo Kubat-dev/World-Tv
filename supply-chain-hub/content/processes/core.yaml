@@ -75,6 +75,12 @@ items:
       related:
         - inbound-logistics-process
         - outbound-logistics-process
+    src:
+      - gt-warehouse-science
+      - ecampus-logistics
+    verified:
+      date: "2027-01-02"
+      note: "The steps were compared with chapter 3 of the textbook Warehouse & Distribution Science. The controls, risks and advice are our own. || Adımlar, Warehouse & Distribution Science ders kitabının 3. bölümüyle karşılaştırıldı. Kontroller, riskler ve öneriler bize aittir."
   - slug: inbound-logistics-process
     name: Inbound Logistics Process || Giriş Lojistiği Süreci
     category: logistics
@@ -136,6 +142,11 @@ items:
         - receiving-productivity
       related:
         - inbound-logistics
+    src:
+      - gt-warehouse-science
+    verified:
+      date: "2027-01-02"
+      note: "Advance notice, receiving, inspection, recording and putaway were compared with sections 3.1 and 3.2 of the textbook Warehouse & Distribution Science. The supplier and transport steps were not. The controls, risks and advice are our own. || Ön bildirim, mal kabul, kontrol, kayıt ve yerleştirme, Warehouse & Distribution Science ders kitabının 3.1 ve 3.2 bölümleriyle karşılaştırıldı. Tedarikçi ve taşıma adımları karşılaştırılmadı. Kontroller, riskler ve öneriler bize aittir."
   - slug: outbound-logistics-process
     name: Outbound Logistics Process || Çıkış Lojistiği Süreci
     category: logistics
@@ -201,6 +212,11 @@ items:
         - on-time-delivery
       related:
         - outbound-logistics
+    src:
+      - gt-warehouse-science
+    verified:
+      date: "2027-01-02"
+      note: "The steps from order check to loading were compared with sections 3.3 to 3.5 of the textbook Warehouse & Distribution Science. Transport, delivery and proof of delivery were not. The controls, risks and advice are our own. || Sipariş kontrolünden yüklemeye kadar olan adımlar, Warehouse & Distribution Science ders kitabının 3.3-3.5 bölümleriyle karşılaştırıldı. Taşıma, teslimat ve teslimat kanıtı karşılaştırılmadı. Kontroller, riskler ve öneriler bize aittir."
   - slug: retail-replenishment-process
     name: Retail Replenishment Process || Perakende İkmal Süreci
     category: ordering

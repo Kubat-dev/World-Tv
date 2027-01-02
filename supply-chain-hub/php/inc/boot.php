@@ -79,6 +79,22 @@ function fold(string $s): string
 }
 
 /** The folder the site lives in: "" at the top of a domain, "/hub" below it. */
+/**
+ * Page addresses need the rewrite rule in .htaccess. File managers hide that file, so it is often left out of an upload;
+ * then it is written here. Returns the rules when a person has to save them by hand, otherwise null.
+ */
+function ensure_rewrite(): ?string
+{
+    if (!preg_match('/apache|litespeed/i', $_SERVER['SERVER_SOFTWARE'] ?? '')) return null;
+    $file = dirname(__DIR__) . '/.htaccess';
+    $now = is_file($file) ? @file_get_contents($file) : '';
+    if ($now !== false && preg_match('/^\s*RewriteRule\s+\S+\s+\/?(\S+\/)?index\.php\b/mi', $now)) return null;
+    $rules = "# Supply Chain Knowledge Hub\nDirectoryIndex index.php\n<IfModule mod_rewrite.c>\n  RewriteEngine On\n  RewriteCond %{REQUEST_FILENAME} !-f\n  RewriteCond %{REQUEST_FILENAME} !-d\n  RewriteRule ^ index.php [L]\n</IfModule>\n";
+    // Anything the host or the owner already keeps in the file stays.
+    if ($now !== false && @file_put_contents($file, ($now === '' ? '' : "\n") . $rules, FILE_APPEND | LOCK_EX) !== false) return null;
+    return $rules;
+}
+
 function base(): string { return rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/'); }
 /** Also true behind a proxy that ends the encryption. */
 function https(): bool { return ($_SERVER['HTTPS'] ?? 'off') !== 'off' || strtolower($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https'; }

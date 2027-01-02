@@ -7,9 +7,12 @@ GEREKENLER
 
 KURULUM
 1. Hosting panelinden boş bir veritabanı ve kullanıcı oluşturun. Kullanıcıya bu veritabanında tüm yetkileri verin.
-2. Zip içindeki her şeyi site klasörüne yükleyin (public_html ya da onun bir alt klasörü). Nokta ile başlayan .htaccess dosyaları da gitmeli.
+2. Zip içindeki her şeyi site klasörüne yükleyin (public_html ya da onun bir alt klasörü). Nokta ile başlayan .htaccess dosyaları da gitmeli; dosya yöneticisi bunları gizleyebilir.
 3. Tarayıcıda siteadresiniz/install.php sayfasını açıp bilgileri girin. Kurulumu yüklemeden hemen sonra yapın.
 4. Yönetim paneli: siteadresiniz/tr/admin
+
+ANA SAYFA VEYA DİĞER SAYFALAR 404 VERİYORSA
+Ana klasördeki .htaccess dosyası eksiktir. install.php sayfasını açın: dosyayı kendisi oluşturur, oluşturamazsa ne yazacağınızı gösterir.
 
 NGINX AYARI (site kök dizindeyse)
 location / { try_files $uri $uri/ /index.php?$query_string; }

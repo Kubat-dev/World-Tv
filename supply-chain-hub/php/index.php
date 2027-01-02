@@ -58,7 +58,7 @@ if ($path === 'sitemap.xml') {
 if (!in_array($locale, ['tr', 'en'], true)) {
     $cookie = $_COOKIE['locale'] ?? '';
     $choice = in_array($cookie, ['tr', 'en'], true) ? $cookie : (preg_match('/^\s*en\b/i', $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '') ? 'en' : 'tr');
-    if ($path === '') { header('Cache-Control: no-store'); header('Vary: Cookie, Accept-Language'); header('Location: ' . base() . "/$choice"); exit; }
+    if ($path === '') { ensure_rewrite(); header('Cache-Control: no-store'); header('Vary: Cookie, Accept-Language'); header('Location: ' . base() . "/$choice"); exit; }
     http_response_code(404);
     $locale = $choice;
 }

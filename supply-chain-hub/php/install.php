@@ -65,6 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$missing) {
         $error = 'Beklenmeyen hata: ' . $e->getMessage();
     }
 }
+$rules = $missing ? null : ensure_rewrite();
 $field = fn(string $name, string $label, string $help = '', string $type = 'text', bool $required = true) =>
     '<label>' . h($label) . '<input type="' . $type . '" name="' . $name . '"' . ($type === 'password' ? ' autocomplete="new-password"' : ' value="' . h((string) ($form[$name] ?? '')) . '"') . ($required ? ' required' : '') . '>' . ($help ? '<small>' . h($help) . '</small>' : '') . '</label>';
 ?>
@@ -81,10 +82,6 @@ small{display:block;font-weight:400;color:#52606f}button,.go{display:inline-bloc
 <?php elseif ($done && !$installed): ?>
 <h1>Kurulum tamam</h1><p class="ok"><?= $done['saved'] ?> kayıt yüklendi<?= $done['unchanged'] + $done['kept'] ? ", {$done['unchanged']} kayıt zaten vardı, {$done['kept']} kayıt panelden düzenlendiği için olduğu gibi kaldı" : '' ?>.</p>
 <p><a class="go" href="<?= h(base()) ?>/tr">Siteyi aç</a></p><p>Yönetim paneli: <a href="<?= h(base()) ?>/tr/admin"><?= h(base()) ?>/tr/admin</a></p>
-<div id="rewrite" hidden><p class="bad">Sayfa adresleri henüz çalışmıyor. Apache kullanıyorsanız <code>.htaccess</code> dosyasının yüklendiğinden ve <code>mod_rewrite</code> ile <code>AllowOverride All</code> ayarının açık olduğundan emin olun. Nginx kullanıyorsanız site ayarına şunu ekleyin:</p>
-<pre>location <?= h(base()) ?>/ { try_files $uri $uri/ <?= h(base()) ?>/index.php?$query_string; }
-location ~ ^<?= h(base()) ?>/(inc|setup)/ { deny all; }</pre></div>
-<script>fetch(<?= json_encode(base() . '/tr/terms', JSON_HEX_TAG) ?>).then(r=>{if(!r.ok)throw 0}).catch(()=>{document.getElementById('rewrite').hidden=false})</script>
 <?php elseif ($done): ?>
 <h1>İçerik güncellendi</h1><p class="ok"><?= $done['saved'] ?> kayıt yüklendi, <?= $done['unchanged'] ?> kayıt aynıydı, panelden düzenlenen veya silinen <?= $done['kept'] ?> kayda dokunulmadı.</p><p><a class="go" href="<?= h(base()) ?>/tr">Siteyi aç</a></p>
 <?php elseif ($manual): ?>
@@ -103,5 +100,13 @@ location ~ ^<?= h(base()) ?>/(inc|setup)/ { deny all; }</pre></div>
 <h2>Yönetim paneli</h2>
 <?= $field('admin', 'Yönetici parolası', 'En az 10 karakter. Panele bu parolayla girilir.', 'password') . $field('again', 'Yönetici parolası (tekrar)', '', 'password') ?>
 <button>Kur</button></form>
+<?php endif ?>
+<?php if (config() && !$missing): ?>
+<div id="rewrite" hidden><p class="bad">Sayfa adresleri henüz çalışmıyor.</p>
+<?php if ($rules): ?><p>Hosting panelinizin dosya yöneticisinde bu klasörde <code>.htaccess</code> adlı bir dosya oluşturun (varsa sonuna ekleyin) ve şunu yazın:</p><pre><?= h($rules) ?></pre>
+<?php else: ?><p>Apache veya LiteSpeed kullanıyorsanız hosting desteğinden <code>mod_rewrite</code> ile <code>AllowOverride All</code> ayarını açmasını isteyin; OpenLiteSpeed'de sunucuyu yeniden başlatmak gerekir. Nginx kullanıyorsanız site ayarına şunu ekleyin:</p>
+<pre>location <?= h(base()) ?>/ { try_files $uri $uri/ <?= h(base()) ?>/index.php?$query_string; }
+location ~ ^<?= h(base()) ?>/(inc|setup)/ { deny all; }</pre><?php endif ?></div>
+<script>fetch(<?= json_encode(base() . '/tr/terms', JSON_HEX_TAG) ?>).then(r=>{if(!r.ok)throw 0}).catch(()=>{document.getElementById('rewrite').hidden=false})</script>
 <?php endif ?>
 </main></body></html>
